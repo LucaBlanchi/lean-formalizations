@@ -1,0 +1,115 @@
+version: "v0.4"
+project:
+  name: Irreducibility of random Littlewood polynomials
+  description: >-
+    A uniformly random monic sign polynomial is irreducible over the rationals
+    with probability tending to one. The formalization gives quantitative
+    bounds for its cyclotomic and noncyclotomic factors, arithmetic asymptotics
+    for reducibility, and exponential bounds for autocorrelation ambiguity
+    among integer sequences.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, math.PR]
+  msc2020: ["11R09", "11C08", "60C05"]
+sources:
+  - title: Irreducibility of Random Littlewood Polynomials
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: formalizes
+    location: https://lucablanchi.it/ai-math/irreducibility-random-littlewood-polynomials.html
+    id: https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/src/content/ai-math/irreducibility-random-littlewood-polynomials.typ
+    note: The theorem numbers refer to the preprint. The development adapts the earlier Lean supplement by the same contributor.
+    author_endorsement: participated
+  - title: The Odlyzko–Poonen Conjecture on Irreducibility of Random Polynomials
+    authors: [Constantin Kogler]
+    type: article
+    relationship: background
+    id: arXiv:2609.26771v2
+    location: https://arxiv.org/abs/2609.26771v2
+    note: Source of the exposure method and the separation argument for noncyclotomic factors.
+  - title: The Odlyzko–Poonen conjecture
+    authors: [Constantin Kogler]
+    type: formalization
+    relationship: background
+    location: https://github.com/ckkogler/odlyzko-poonen-lean/tree/e79540e23d591907eed55268f1ada10340d1de69
+    license: 0BSD
+    note: The proof uses a vendored subset of the library adapted to Lean modules.
+  - title: Sequences with Identical Autocorrelation Functions
+    authors: [Daniel J. Katz, Adeebur Rahman, Michael J. Ward]
+    type: article
+    relationship: background
+    id: arXiv:2308.07467
+    location: https://arxiv.org/abs/2308.07467
+    note: Open Problem 1.8 concerns competing binary sequences.
+related_formalizations:
+  - id: https://github.com/ckkogler/odlyzko-poonen-lean/tree/e79540e23d591907eed55268f1ada10340d1de69
+    relationship: builds-on
+    note: Kogler treats binary coefficients. The present results concern signs and integer competitors.
+  - id: https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/public/ai-math/checks/irreducibility-random-littlewood-polynomials-lean.zip
+    relationship: adapts
+    note: Earlier Littlewood development with the same mathematical targets.
+status:
+  scope: >-
+    Five compared statements cover the main results of the preprint.
+    Intermediate lemmas are documented separately. The five intentional
+    Challenge placeholders are excluded from the count for the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python scripts for verification and porting
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Formalize the manuscript results, test the proofs and prepare independently readable statements for comparison.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records the present
+    port. A complete log of models for the earlier development is unavailable.
+fidelity:
+  divergences: >-
+    Theorem 1.1 uses existence of a cyclotomic product divisor of degree at
+    least L to express the tail with multiplicities. Some proofs differ,
+    including a Fourier and lattice argument for the binomial collision estimate.
+    See README.md for the precise scope and conventions.
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: Automated mathematical and statement audits. No human has reviewed the mathematics. No external registry approval is claimed.
+alignment:
+  namespace: Littlewood
+  statements:
+    - source: Theorem 1.1
+      lean: Littlewood.noncyclotomic_part
+      module: Solution
+      status: proved
+      note: The divisor formulation counts multiplicities.
+    - source: Introduction
+      lean: Littlewood.irreducibility
+      module: Solution
+      status: proved
+      note: All degrees tend to infinity.
+    - source: Corollary 1.2
+      lean: Littlewood.asymptotics
+      module: Solution
+      status: proved
+      note: The arithmetic filters refer to the number of coefficients.
+    - source: Theorem 1.3
+      lean: Littlewood.reciprocal_products
+      module: Solution
+      status: proved
+      note: Monic integer competitors of the same degree.
+    - source: Autocorrelation consequence
+      lean: Littlewood.autocorrelation
+      module: Solution
+      status: proved
+      note: All signs are random and competitors have the same length.
+acknowledgements: This project uses Mathlib and Constantin Kogler’s Odlyzko–Poonen library.

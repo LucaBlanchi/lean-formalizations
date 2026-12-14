@@ -1,0 +1,19 @@
+name = "AiMathVerification"
+version = "0.1.0"
+defaultTargets = ["AiMath", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "OdlyzkoPoonen"
+path = "vendor/odlyzko-poonen-lean"
+
+[[lean_lib]]
+name = "AiMath"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Littlewood.noncyclotomic_part",
+    "Littlewood.irreducibility",
+    "Littlewood.asymptotics",
+    "Littlewood.reciprocal_products",
+    "Littlewood.autocorrelation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
