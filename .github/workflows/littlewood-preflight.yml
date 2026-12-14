@@ -1,0 +1,17 @@
+name: Littlewood Palomar preflight
+on:
+  push:
+    branches: [codex/palomar-littlewood-d871246]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: d8712463ab14a832c8043adfdc46b47dc73172ef
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: littlewood01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"littlewood","comparator_config_path":"littlewood/comparator.json","formalization_metadata_path":"littlewood/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
