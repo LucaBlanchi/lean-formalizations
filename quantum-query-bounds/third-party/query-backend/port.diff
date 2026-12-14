@@ -1,0 +1,191 @@
+--- upstream/PaperLib/Computability/QuantumQuery/Adaptive.lean
++++ ported/PaperLib/Computability/QuantumQuery/Adaptive.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import PaperLib.Computability.QuantumQuery.Composition
++public import AiMath.QuantumQueryVendor.PaperLib.Computability.QuantumQuery.Composition
+ public import Mathlib.Analysis.MeanInequalitiesPow
+ 
+ import Mathlib.Algebra.BigOperators.Ring.Finset
+--- upstream/PaperLib/Computability/QuantumQuery/AdaptiveLasVegas.lean
++++ ported/PaperLib/Computability/QuantumQuery/AdaptiveLasVegas.lean
+@@ -1,8 +1,7 @@
+ module
+ 
+-public import PaperLib.Computability.QuantumQuery.Adaptive
+-public import PaperLib.Computability.QuantumQuery.ControlledGrover
+-public import PaperLib.Computability.QueryComplexity.RelationalYao
++public import AiMath.QuantumQueryVendor.PaperLib.Computability.QuantumQuery.Adaptive
++public import AiMath.QuantumQueryVendor.PaperLib.Computability.QuantumQuery.ControlledGrover
+ 
+ import Mathlib.Algebra.BigOperators.Ring.Finset
+ import Mathlib.Data.Fintype.BigOperators
+@@ -703,41 +702,7 @@
+   have hdisj : Disjoint ({ω₀} : Set Ω) {ω} := Set.disjoint_singleton.mpr (Ne.symm hne)
+   linarith [A.prob_disjoint_add f hdisj, A.prob_le_one f ({ω₀} ∪ {ω}), A.prob_nonneg f {ω}]
+ 
+-/-- Compile any deterministic decision tree `T : QueryComplexity.DTree D Bool G` into a
+-single-measurement quantum algorithm with query count `≤ T.depth` and zero error. -/
+-theorem QuantumAlgorithm.ofDTree {D : Type*} [Fintype D] [Nonempty D] {G : Type*}
+-    (T : QueryComplexity.DTree D Bool G) :
+-    ∃ (d : ℕ) (A : QuantumAlgorithm D Bool G),
+-      A.query = extendQuery (stdBitQuery D) d ∧ A.numQueries ≤ T.depth ∧
+-      ∀ x : D → Bool, A.prob x {T.eval x} = 1 := by
+-  induction T with
+-  | leaf g =>
+-    refine ⟨0, constStdBitAlg D g, rfl, le_rfl, fun x ↦ ?_⟩
+-    classical rw [QueryComplexity.DTree.eval_leaf, constStdBitAlg_prob]; simp
+-  | node a k ih =>
+-    rcases ih false with ⟨d₀, A₀, hQ₀, hn₀, hp₀⟩; rcases ih true with ⟨d₁, A₁, hQ₁, hn₁, hp₁⟩
+-    let n₂ := max A₀.numQueries A₁.numQueries
+-    obtain ⟨d, B, hQB, hnB, hpB⟩ := exists_composeStdBit (n₂ := n₂)
+-      (readBitAlg D a) (readBitAlg_query D a) (readBitAlg_numQueries D a)
+-      (fun b ↦ if b then d₁ else d₀) (fun b ↦ if b then A₁ else A₀)
+-      (fun | false => hQ₀ | true => hQ₁)
+-      (fun | false => le_max_left _ _ | true => le_max_right _ _)
+-    refine ⟨d, B, hQB, ?_, fun x ↦ ?_⟩
+-    · rw [hnB, QueryComplexity.DTree.depth_node]
+-      have hsup : n₂ ≤ Finset.univ.sup (fun b : Bool ↦ (k b).depth) := max_le
+-        (hn₀.trans (Finset.le_sup (f := fun b : Bool ↦ (k b).depth) (Finset.mem_univ false)))
+-        (hn₁.trans (Finset.le_sup (f := fun b : Bool ↦ (k b).depth) (Finset.mem_univ true)))
+-      omega
+-    · rw [hpB, QueryComplexity.DTree.eval_node]; have hR1 := readBitAlg_prob_self a x
+-      cases hxa : x a
+-      · rw [hxa] at hR1
+-        have hRt : (readBitAlg D a).prob x {true} = 0 :=
+-          prob_singleton_eq_zero_of_prob_singleton_eq_one hR1 (by decide)
+-        rw [Fintype.sum_bool, hRt, zero_mul, zero_add, hR1, one_mul]; exact hp₀ x
+-      · rw [hxa] at hR1
+-        have hRf : (readBitAlg D a).prob x {false} = 0 :=
+-          prob_singleton_eq_zero_of_prob_singleton_eq_one hR1 (by decide)
+-        rw [Fintype.sum_bool, hR1, one_mul, hRf, zero_mul, add_zero]; exact hp₁ x
++/- Classical decision-tree compiler omitted: not used by adaptive truncation. -/
+ 
+ private noncomputable def sampleDistVec {Ω : Type*} [Fintype Ω] (w : Ω → ℝ) :
+     EuclideanSpace ℂ (Fin (2 ^ Nat.clog 2 (Fintype.card Ω))) :=
+@@ -845,81 +810,7 @@
+     · simp [sampleDistVec, M, hj]
+   · intro habs; exact absurd (Finset.mem_univ j₀) habs
+ 
+-/-- Compile any total relational problem `R : (D → Bool) → G → Prop` on finite nonempty `D, G`
+-into a single-measurement quantum algorithm making at most
+-`QueryComplexity.RandDTree.relQueryComplexity ε R` queries with success probability `≥ 1 - ε`. -/
+-theorem QuantumAlgorithm.ofRandDTree {D G : Type*} [Fintype D] [Nonempty D]
+-    [Finite G] [Nonempty G] {ε : ℝ} (hε : 0 ≤ ε)
+-    (R : (D → Bool) → G → Prop) (hR : ∀ x, ∃ g, R x g) :
+-    ∃ (d : ℕ) (A : QuantumAlgorithm D Bool G),
+-      A.query = extendQuery (stdBitQuery D) d ∧
+-      A.numQueries ≤ QueryComplexity.RandDTree.relQueryComplexity ε R ∧
+-      ∀ x : D → Bool, 1 - ε ≤ A.prob x {g | R x g} := by
+-  cases nonempty_fintype G; classical
+-  let k := QueryComplexity.RandDTree.relQueryComplexity ε R
+-  have hex_set : ({d : ℕ | ∃ A_tree : QueryComplexity.RandDTree D Bool G,
+-      A_tree.ComputesRelWithError ε R ∧ A_tree.maxDepth ≤ d}).Nonempty := by
+-    obtain ⟨T₀, hT₀, _⟩ := QueryComplexity.DTree.exists_computesRel_of_total hR
+-    exact ⟨T₀.depth, QueryComplexity.RandDTree.ofDTree T₀,
+-      QueryComplexity.RandDTree.computesRelWithError_ofDTree hε hT₀,
+-      (QueryComplexity.RandDTree.maxDepth_ofDTree T₀).le⟩
+-  obtain ⟨A_tree, hA_err, hA_depth⟩ := Nat.sInf_mem hex_set
+-  rw [← QueryComplexity.RandDTree.relQueryComplexity_def ε R] at hA_depth
+-  let τ_fin := QueryComplexity.BoundedDTree D Bool G k
+-  let t₀ : τ_fin := Classical.arbitrary τ_fin
+-  let toBdd : QueryComplexity.DTree D Bool G → τ_fin :=
+-    fun T ↦ if h : T.depth ≤ k then T.toBoundedDTree k h else t₀
+-  let μ : PMF τ_fin := A_tree.dist.map toBdd; let w : τ_fin → ℝ := fun t ↦ (μ t).toReal
+-  have hw0 : ∀ t, 0 ≤ w t := fun _ ↦ ENNReal.toReal_nonneg
+-  have hw1 : ∑ t : τ_fin, w t = 1 := by
+-    have htsum := μ.tsum_coe; rw [tsum_fintype] at htsum
+-    have h := congrArg ENNReal.toReal htsum
+-    rwa [ENNReal.toReal_sum (fun t _ ↦ μ.apply_ne_top t), ENNReal.toReal_one] at h
+-  choose dt₀ Bt₀ hQt₀ hnt₀ hpt₀ using fun t : τ_fin ↦ QuantumAlgorithm.ofDTree t.toDTree
+-  obtain ⟨d, comp, hQc, hnc, hpc⟩ := exists_composeStdBit (n₂ := k)
+-    (sampleDistAlg D w hw0 hw1) (sampleDistAlg_query D w hw0 hw1)
+-    (sampleDistAlg_numQueries D w hw0 hw1) dt₀ Bt₀ hQt₀
+-    (fun t ↦ (hnt₀ t).trans t.depth_toDTree_le)
+-  refine ⟨d, comp, hQc, by omega, fun x ↦ ?_⟩; rw [hpc]
+-  have herr_eq : ∑ t ∈ Finset.univ.filter (fun t : τ_fin ↦ ¬ R x (t.toDTree.eval x)), w t =
+-      A_tree.errorProb R x := by
+-    let badB : Set τ_fin := {t | ¬ R x (t.toDTree.eval x)}
+-    let badT : Set (QueryComplexity.DTree D Bool G) := {T | ¬ R x (T.eval x)}
+-    have hout : μ.toOuterMeasure badB = A_tree.dist.toOuterMeasure badT := by
+-      rw [PMF.toOuterMeasure_map_apply, PMF.toOuterMeasure_apply, PMF.toOuterMeasure_apply]
+-      congr 1; ext T
+-      by_cases hT : T ∈ A_tree.dist.support
+-      · have hd : T.depth ≤ k :=
+-          (QueryComplexity.RandDTree.maxDepth_le_iff A_tree).mp hA_depth T hT
+-        have htb : (toBdd T).toDTree = T := by
+-          dsimp only [toBdd]; split_ifs; exact T.toDTree_toBoundedDTree k hd
+-        by_cases hRx : R x (T.eval x) <;> simp [badB, badT, htb, hRx]
+-      · have hzero : A_tree.dist T = 0 := by rwa [PMF.mem_support_iff, not_not] at hT
+-        simp [Set.indicator_apply, hzero]
+-    have hfin : ∀ t : τ_fin, badB.indicator μ t ≠ ⊤ := fun t ↦
+-      ne_top_of_le_ne_top (μ.apply_ne_top t) (Set.indicator_le_self _ _ _)
+-    rw [QueryComplexity.RandDTree.errorProb_def, ← hout, PMF.toOuterMeasure_apply,
+-      tsum_fintype, ENNReal.toReal_sum fun t _ ↦ hfin t, Finset.sum_filter]
+-    refine Finset.sum_congr rfl fun t _ ↦ ?_
+-    by_cases h : R x (t.toDTree.eval x) <;> simp [badB, w, h]
+-  have hgood_sum :
+-      1 - ε ≤ ∑ t ∈ Finset.univ.filter (fun t : τ_fin ↦ R x (t.toDTree.eval x)), w t := by
+-    have hsplit := Finset.sum_filter_add_sum_filter_not Finset.univ
+-      (fun t : τ_fin ↦ R x (t.toDTree.eval x)) w
+-    linarith [(QueryComplexity.RandDTree.computesRelWithError_iff A_tree ε R).mp hA_err x]
+-  refine hgood_sum.trans ?_
+-  calc ∑ t ∈ Finset.univ.filter (fun t : τ_fin ↦ R x (t.toDTree.eval x)), w t
+-      = ∑ t ∈ Finset.univ.filter (fun t : τ_fin ↦ R x (t.toDTree.eval x)),
+-          (sampleDistAlg D w hw0 hw1).prob x {t} * (Bt₀ t).prob x {g | R x g} := by
+-        refine Finset.sum_congr rfl fun t ht ↦ ?_
+-        have hRt : R x (t.toDTree.eval x) := (Finset.mem_filter.mp ht).2
+-        have hpB : (Bt₀ t).prob x {g | R x g} = 1 :=
+-          le_antisymm ((Bt₀ t).prob_le_one x _)
+-            ((hpt₀ t x).symm.trans_le ((Bt₀ t).prob_mono x (Set.singleton_subset_iff.mpr hRt)))
+-        rw [sampleDistAlg_prob_singleton, hpB, mul_one]
+-    _ ≤ ∑ t : τ_fin, (sampleDistAlg D w hw0 hw1).prob x {t} * (Bt₀ t).prob x {g | R x g} :=
+-        Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun t _ _ ↦
+-          mul_nonneg ((sampleDistAlg D w hw0 hw1).prob_nonneg x _) ((Bt₀ t).prob_nonneg x _)
++/- Randomized decision-tree compiler omitted: not used by adaptive truncation. -/
+ 
+ end StdBitQuery
+ 
+--- upstream/PaperLib/Computability/QuantumQuery/Composition.lean
++++ ported/PaperLib/Computability/QuantumQuery/Composition.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import PaperLib.Computability.QuantumQuery.Basic
++public import AiMath.QuantumQueryVendor.PaperLib.Computability.QuantumQuery.Basic
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+ public import Mathlib.Data.Fin.Tuple.Sort
+ 
+--- upstream/PaperLib/Computability/QuantumQuery/ControlledGrover.lean
++++ ported/PaperLib/Computability/QuantumQuery/ControlledGrover.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import PaperLib.Computability.QuantumQuery.PhaseEstimation
++public import AiMath.QuantumQueryVendor.PaperLib.Computability.QuantumQuery.PhaseEstimation
+ 
+ import Mathlib.Algebra.BigOperators.Ring.Finset
+ import Mathlib.Data.Fintype.BigOperators
+--- upstream/PaperLib/Computability/QuantumQuery/Grover.lean
++++ ported/PaperLib/Computability/QuantumQuery/Grover.lean
+@@ -1,7 +1,7 @@
+ module
+ 
+-public import PaperLib.Computability.QuantumQuery.Adaptive
+-public import PaperLib.Computability.QuantumQuery.ControlledGrover
++public import AiMath.QuantumQueryVendor.PaperLib.Computability.QuantumQuery.Adaptive
++public import AiMath.QuantumQueryVendor.PaperLib.Computability.QuantumQuery.ControlledGrover
+ 
+ import Mathlib.Algebra.BigOperators.Ring.Finset
+ import Mathlib.Analysis.SpecialFunctions.Pow.Real
+--- upstream/PaperLib/Computability/QuantumQuery/PhaseEstimation.lean
++++ ported/PaperLib/Computability/QuantumQuery/PhaseEstimation.lean
+@@ -1,6 +1,6 @@
+ module
+ 
+-public import PaperLib.Computability.QuantumQuery.Adaptive
++public import AiMath.QuantumQueryVendor.PaperLib.Computability.QuantumQuery.Adaptive
+ public import Mathlib.Analysis.Real.Pi.Bounds
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds

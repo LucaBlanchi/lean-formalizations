@@ -1,0 +1,220 @@
+{
+  "status": "All23 vendor modules compiled; standalone278 and combined3459 standard-three-axiom audits passed. Actual fixed-conjugate standard-bit oracle and complete program transport to ReadoutAlgorithm are proved; approximate_counting_readout and coarse_bias_readout are individually GREEN/std3. Public release graph unchanged.",
+  "pins": {
+    "Papers": {
+      "repository": "google-deepmind/formal-papers-2026",
+      "revision": "704d409a167f1834d9c4b31e8c03bba27373ed83",
+      "project": "arxiv/2608.00741"
+    },
+    "CslibFrontier": {
+      "repository": "cslib-community/cslib-frontier",
+      "revision": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+    },
+    "Cslib": {
+      "repository": "leanprover/cslib",
+      "revision": "22b39634cb3dc80d829683ad1f65c5680b722309"
+    }
+  },
+  "upstream_lean": "v4.36.0",
+  "upstream_mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "target_lean": "v4.35.0-rc2",
+  "target_mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "modules": {
+    "Cslib/Probability/PMF.lean": {
+      "original_sha256": "3a6e89bd91cf20591872936071da8a35165116261023c6bf8780cb9546e3f481",
+      "ported_sha256": "cdf8e70f029de21687df68458ccb65cdc4291dc906d61b6c848e7982baa27052",
+      "original_lines": 150,
+      "ported_lines": 150
+    },
+    "CslibFrontier/Foundations/Analysis/SpecialFunctions/ExpBounds.lean": {
+      "original_sha256": "f7d190f114a97d330206173a737767b92d2f32523c6d25364a90a9703626ed75",
+      "ported_sha256": "f133777303ca378bedd6715eca0d6198d441875a066485376f9d4221fa7496ff",
+      "original_lines": 129,
+      "ported_lines": 129
+    },
+    "CslibFrontier/Foundations/Data/Finset/Expect.lean": {
+      "original_sha256": "c8304064b0fd053a114eb4d10cf36468f3e7f6c27cb1469e41307d19a3b2e1aa",
+      "ported_sha256": "90c5ddcaaf71b37b5ecbc47b8d0d2e6e110d3d6d360d994cac497abe5e946128",
+      "original_lines": 436,
+      "ported_lines": 436
+    },
+    "CslibFrontier/Foundations/LinearAlgebra/Matrix/Kronecker.lean": {
+      "original_sha256": "56da11f78f4655202cc239b830634a7d2689a0099dc95851214fb97426e3be47",
+      "ported_sha256": "9f7bef23a2685d479958143f3a3f3c7acb3937fba7c527362995d89bd8246cfc",
+      "original_lines": 95,
+      "ported_lines": 95
+    },
+    "CslibFrontier/Foundations/LinearAlgebra/Matrix/Rank.lean": {
+      "original_sha256": "5c9ea1fc8419dbc982581982e96c1b58379c70f2a113686b33174d4f34bc2b37",
+      "ported_sha256": "1471b870aa5f6ca7dc20c6e4e1dbb8effaba70a6ec873a00b62de53b19fe3b53",
+      "original_lines": 155,
+      "ported_lines": 155
+    },
+    "CslibFrontier/Foundations/Quantum/Bipartite.lean": {
+      "original_sha256": "6a2d1d9180dfdfb2d6423c6f72fdca5468f9663d93419001cc356c17a139e27f",
+      "ported_sha256": "bedad2619d52a8e4cd2a96b87b820d1ca1aaccda5ca70c37ffa439e06b795bff",
+      "original_lines": 163,
+      "ported_lines": 163
+    },
+    "CslibFrontier/Foundations/Quantum/Measurement/Overlap.lean": {
+      "original_sha256": "1d04a55b427ffad5a08a74dea3f910c744e9e6c465daa4604e07987072eb0a20",
+      "ported_sha256": "31ee4e11c70346c9aedc38b836688ba4d37c8cce1acd8f77620fb5356ec8000a",
+      "original_lines": 143,
+      "ported_lines": 143
+    },
+    "CslibFrontier/Probability/Conditioning.lean": {
+      "original_sha256": "9e8511a02ee720d4284b03ea9c07ee2a1d491abcd63fb83ec0588876480708a7",
+      "ported_sha256": "a254f980fa2247677e0fab9bda089b1d6956e689411eaad5be89f49b283ac40c",
+      "original_lines": 190,
+      "ported_lines": 190
+    },
+    "CslibFrontier/Probability/IID.lean": {
+      "original_sha256": "64bdace431b51f7f48a0b8df89d07e9c25260ae96b8364436e01527f1767a4ce",
+      "ported_sha256": "d3e8ba2fe8215e455e5daa04465fd7e4db420f17c74c4bd9bc990336ac8a22a0",
+      "original_lines": 339,
+      "ported_lines": 339
+    },
+    "CslibFrontier/Probability/PMF/Bind.lean": {
+      "original_sha256": "54ffe2248641db06ba064372b4b2c8f5851a339c8281e0d99a19bb2f9486eb8e",
+      "ported_sha256": "ad288e9f7f5a1bb45f48595032eb7d79f70fa35b265143f19a43448eb0fe0ff5",
+      "original_lines": 148,
+      "ported_lines": 148
+    },
+    "CslibFrontier/Probability/PMF/Bool.lean": {
+      "original_sha256": "9a211ef82a37a098053212612faf1ade5862cbf8a8ff81b575e94d95d180b882",
+      "ported_sha256": "4027646a6256a486847cb075b2824e01bf3718ce14ff3a65eae8839bec44f2f0",
+      "original_lines": 155,
+      "ported_lines": 155
+    },
+    "CslibFrontier/Probability/PMF/Event.lean": {
+      "original_sha256": "685bf2ae2983cc08a77e31a44dbdcff69c0b7b7283dfa79b547e45f6688aee7c",
+      "ported_sha256": "d048b011da2d44881407f88cd3a4825d35974ff886b1cd5cfa02a7ba10d10661",
+      "original_lines": 161,
+      "ported_lines": 161
+    },
+    "CslibFrontier/Probability/PMF/Expect.lean": {
+      "original_sha256": "07f2ed997f3ce53d3c2e83d143452366cdb4b28fe1b9334398532dea8f279d1f",
+      "ported_sha256": "3e16c5435b4180e6f2113e87f9c84c03ecb8a52d1126b6fe4d0f709f07e05693",
+      "original_lines": 215,
+      "ported_lines": 215
+    },
+    "CslibFrontier/Probability/PMF/Map.lean": {
+      "original_sha256": "521fe4caa5c09cedcb49c62b54ee173325574d3ed2dc8969d5cc6f5724e7368e",
+      "ported_sha256": "6c9012ee115fdaa145a34e942c9e65ddf6fc0541a2f5dbb9319569315530b0ff",
+      "original_lines": 140,
+      "ported_lines": 140
+    },
+    "CslibFrontier/Probability/PMF/SupportTsum.lean": {
+      "original_sha256": "60346515b61975f5503792059843c54f9393cb5bcf94fb01f4d69eee527a9570",
+      "ported_sha256": "9fc93202460e635e80e11a6c611db201ce6ee6b1d116c51478963952109f2326",
+      "original_lines": 74,
+      "ported_lines": 74
+    },
+    "CslibFrontier/Probability/PMF/ToReal.lean": {
+      "original_sha256": "30075015cd2a0d4d805ccb1b9fd83e78ece1d10e0b3890ec66405be20b76ac02",
+      "ported_sha256": "c2d7ae7e82c3ab22b13ca4ec6f2de4ebd9c45b383493300a6c44b59346c97af0",
+      "original_lines": 58,
+      "ported_lines": 58
+    },
+    "CslibFrontier/Probability/PMF.lean": {
+      "original_sha256": "c54a0afde3f169429d2e827ddfc2d4d2b901a43ffba1141067906abf232e1181",
+      "ported_sha256": "47415e5182a193392a54d78fa418aea7a7a0cd7a3e7558a0b13a8897f1a976a8",
+      "original_lines": 93,
+      "ported_lines": 93
+    },
+    "CslibFrontier/Probability/Product.lean": {
+      "original_sha256": "b0c1359aaf7486367ec619f966c850b2873b52161526f54758ea1610b118a2bd",
+      "ported_sha256": "5b7d7610c5434a4f03df4b2fac7ef473d821de1704879ea5c0d1a1880d32583a",
+      "original_lines": 299,
+      "ported_lines": 299
+    },
+    "Papers/arxiv_2608_00741/AmplitudeAmplification.lean": {
+      "original_sha256": "a420757f623d7cf328c3ef9d993adb76f609fcc8f76d8b51133b04d4b4d3af09",
+      "ported_sha256": "4637342b538a4306f09ffffbfea5a8cf5d3eb45373fa63cb8db09c360b25ff03",
+      "original_lines": 1066,
+      "ported_lines": 330
+    },
+    "Papers/arxiv_2608_00741/AmplitudeEstimation.lean": {
+      "original_sha256": "cf8ed25a1c9cb3a8326b3e74e32ab60698d260c44c19ab7a0ff32d4fd1fa75d0",
+      "ported_sha256": "c1400c565a14e074e6f07c7afbfe3a376939eb450232ca1df4d533f48003ef7b",
+      "original_lines": 908,
+      "ported_lines": 908
+    },
+    "Papers/arxiv_2608_00741/PhaseEstimation.lean": {
+      "original_sha256": "641d53c9b6651af7cdae245a8350cfbeb90f36a9c7c76ecac088a6dfb31d8e30",
+      "ported_sha256": "c48fe67ef2fb300086bd77c37f643fcbd099682199bd604d6149351fc50b71d7",
+      "original_lines": 725,
+      "ported_lines": 725
+    },
+    "Papers/arxiv_2608_00741/QuantumOracle.lean": {
+      "original_sha256": "b62d1607ea484d56244b22411e63b59fce741804cdc9ca5ebb748fed9db06078",
+      "ported_sha256": "3b08ccc6ff4ae99864ae2c5dc619d4e63db6004870abf2f5b2d0e6c41433adc4",
+      "original_lines": 1191,
+      "ported_lines": 810
+    },
+    "Papers/arxiv_2608_00741/UnitaryGadgets.lean": {
+      "original_sha256": "a1f9025791dfb9b48a8bf829d95ff744b00efa3a85e1a04e85a22bf9fd8e4de9",
+      "ported_sha256": "b601a86c9cda7f50d1975da8b9ab475d95fe7e59475883ca075fdf5c7961a28d",
+      "original_lines": 664,
+      "ported_lines": 664
+    }
+  },
+  "new_modules": 23,
+  "reused_already_ported_modules": [
+    "AiMath.QuantumAGZVendor.Cslib.Init",
+    "AiMath.QuantumAGZVendor.CslibFrontier.Foundations.Quantum.Measurement",
+    "AiMath.QuantumAGZVendor.CslibFrontier.Init"
+  ],
+  "missing_mathlib_import_paths": [],
+  "changes": [
+    "All selected imports relocated; already audited AGZ-vendor dependencies reused at identical Cslib pins.",
+    "QuantumOracle: omitted unrelated SimilarMeans distribution-access models and decision problem interfaces; retained the complete generic oracle circuit, actual output law, sequential composition and replication proofs.",
+    "AmplitudeAmplification: retained projections, Grover rotation and mode-swap facts; omitted unused deterministic amplitude-amplification construction.",
+    "Original source notices and adapted-paper CC BY4.0 attribution preserved; repository Apache notices/license snapshots included.",
+    "Mathlib compatibility: qualify ENNReal infinite-sum lemmas (tsum_add, tsum_le_tsum, le_tsum, tsum_sigma, tsum_comm, tsum_prod') and replace the newer unqualified tsum_eq_zero_iff with the identical old-pin ENNReal.tsum_eq_zero. No mathematical statement or added input changed."
+  ],
+  "semantic_endpoint": "Exists actual QuantumOracleCircuit with normalized run/outputDist, fixed query cap32*t*(ceil(9log(1/delta))+1), uniform over every unitary U, estimating actual projection mass a with error sqrt(a(1-a))/t+1/t^2 and success>=1-delta.",
+  "bridge_pending": "None for generic full-program transport or actual finite approximate counter. Global Hamming walk/cleanup/asymptotic join remains separate.",
+  "axiom_audit_theorems": 278,
+  "build_log": "build.log",
+  "combined_import_audit": {
+    "result": "PASS",
+    "theorems_checked": 3459,
+    "log": "../backend-transport.log",
+    "scope": "full core roots plus completed common-layer compilers; later counter and recovery wrappers individually checked, combined refresh pending"
+  },
+  "authored_green_modules": {
+    "QuantumAEBitOracle": {
+      "path": "AiMath/QuantumAEBitOracle.lean",
+      "sha256": "756803415c81f3af6594fc2c26d0dc1ac91681928ead9e3b4db4ac51fdd58b56"
+    },
+    "QuantumAEConjugate": {
+      "path": "AiMath/QuantumAEConjugate.lean",
+      "sha256": "984b78f9b357bef79326c01f02a82abad8f31fa9789fa457697d8600ad59e8db"
+    },
+    "QuantumAEProgram": {
+      "path": "AiMath/QuantumAEProgram.lean",
+      "sha256": "89dee2b1e0f7960aa9f17c1ce8be05f9cbe149c42687b02f90ff879fa7745e9e"
+    },
+    "QuantumAEUniformCounting": {
+      "path": "AiMath/QuantumAEUniformCounting.lean",
+      "sha256": "ad6b1594579009591cfcf2658fa052b006a7397083df716c94f05a5d38c21453"
+    },
+    "QuantumAEOutputMass": {
+      "path": "AiMath/QuantumAEOutputMass.lean",
+      "sha256": "68bddb4bdb9a6e0b73069c820663605e7e28412c85a386f60a1524eb600ee2f2"
+    },
+    "QuantumAEApproximateCounting": {
+      "path": "AiMath/QuantumAEApproximateCounting.lean",
+      "sha256": "fdb9ecd80f32312b6c0fdddf23dfe4f24f269cec9850655e4386e09badb49a04"
+    },
+    "QuantumAECoarseBias": {
+      "path": "AiMath/QuantumAECoarseBias.lean",
+      "sha256": "063cac3bd017cca07b1cc7d0805669d22915d51404b3db5259f8dc0b2892b00a"
+    },
+    "QuantumAECoarseScale": {
+      "path": "AiMath/QuantumAECoarseScale.lean",
+      "sha256": "732f049dd32ac1da0ea6011ec946471761061a25a511cc6fb0b528c085e0dc93"
+    }
+  }
+}

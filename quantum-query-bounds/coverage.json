@@ -1,0 +1,472 @@
+{
+  "manuscript": "manuscript.typ",
+  "sha256": "50f8d4b5c735631883d521c0f63110fa756ecd29a6402331b3cdeaf349ecb43f",
+  "scope": "Quantum only",
+  "claims": [
+    {
+      "id": "Q1",
+      "location": "\u00a71 Theorem 1",
+      "claim": "Uniform unrestricted small-error threshold",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.quantumThreshold_fixed_lower",
+        "AiMath.Quantum.quantumThreshold_uniform"
+      ],
+      "scope": "Actual physical unrestricted optimum. For every fixed 0<epsilon0<1/10: there exists a>0, for all sufficiently large n uniformly for 0<epsilon<=epsilon0, the printed saturated min(n,sqrt(n log(1/epsilon))) lower and upper hold. Actual MSS, parity restriction and binomial CLT discharged; no desired-threshold or finite partition premise."
+    },
+    {
+      "id": "Q2",
+      "location": "\u00a72 Theorem 2",
+      "claim": "Parallel universal upper and random-function asymptotic",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.theorem2_parallel_upper",
+        "AiMath.Quantum.theorem2_worst_parallel_asymptotic",
+        "AiMath.Quantum.theorem2_almost_all_parallel_asymptotic"
+      ],
+      "scope": "Literal normalized physical simultaneous bit-query model, all complex initial states and complete POVMs; optimal errors are infima over all finite ancillas. Finite upper and both almost-all relative errors plus worst-function ratio limit are joined. Independent source correspondence review passed; exact release reproduction is recorded separately."
+    },
+    {
+      "id": "Q3",
+      "location": "\u00a73 Theorem 3",
+      "claim": "SOS dual formula and two-sided bounds",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.quantum_theorem_three",
+        "AiMath.Quantum.fourier_complexSOS_iff"
+      ],
+      "scope": "Actual maximum over Boolean functions of the individual SOS approximation-error infima. Low-degree complex-modulus cone identified with real cone; attained exact dual formula, sharp required RI lower bound, actual GSW-based upper and zero-tail case are joined."
+    },
+    {
+      "id": "A1",
+      "location": "\u00a71 paragraph2",
+      "claim": "Quantum amplitudes have Fourier degree at most q",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.PhysicalBitCircuit.lowDegree",
+        "AiMath.Quantum.BitCircuit.acceptance_sos"
+      ],
+      "scope": "Every actual normalized unitary bit-oracle circuit maps to the degree overapproximation, which proves each measured amplitude belongs to the actual low-degree complex Fourier space."
+    },
+    {
+      "id": "A2",
+      "location": "\u00a71 compression",
+      "claim": "Restriction norm and compression inequality",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.quantumError_compression_norm"
+      ],
+      "scope": "Literal principal-submatrix Euclidean operator norm through real and complex Fourier restriction, actual unitary bit circuits and arbitrary POVMs to the actual physical-error infimum."
+    },
+    {
+      "id": "A3",
+      "location": "\u00a71 tail bounds lower",
+      "claim": "Restricted invertibility application and singleton case",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.worstQuantumError_ge_binomialTail_sq"
+      ],
+      "scope": "Sharp restricted invertibility proved with exact required constants, applied to actual Fourier-complement projection, plus singleton small-rank case, physical compression and actual worst-error supremum."
+    },
+    {
+      "id": "A4",
+      "location": "\u00a71 tail bounds upper",
+      "claim": "Interrogation algorithm with error gamma",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.quantumError_le_binomialTail",
+        "AiMath.Quantum.worstQuantumError_le_binomialTail",
+        "AiMath.Quantum.worstQuantumError_full"
+      ],
+      "scope": "Actual normalized unitary bit-oracle interrogation, arbitrary Boolean output, valid complete measurement, and physical worst-error infimum/supremum, including exact recovery at q=n."
+    },
+    {
+      "id": "A5",
+      "location": "\u00a71 parity restriction",
+      "claim": "Complementary characters and frame partition",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.worstQuantumError_parity_lower"
+      ],
+      "scope": "Actual complementary Walsh frame on even inputs, explicit orthonormal columns and row norms, full proved MSS partition and physical compression; no partition or spectral bound assumed."
+    },
+    {
+      "id": "A6",
+      "location": "\u00a71 parity restriction",
+      "claim": "CLT fixed-error excess",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.quantumThreshold_fixed_lower"
+      ],
+      "scope": "Actual finite-binomial CLT joined to physical MSS/parity lower bound, choosing a positive slope for every fixed error below 1/10."
+    },
+    {
+      "id": "C1",
+      "location": "\u00a71 proof of Theorem1",
+      "claim": "Chernoff upper tail",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.binomialTail_chernoff",
+        "AiMath.Quantum.binomialTail_hoeffding"
+      ],
+      "scope": "Actual fair-binomial law with exact KL Chernoff and quadratic Hoeffding bounds, including the exact finite tail sum."
+    },
+    {
+      "id": "C2",
+      "location": "\u00a71 proof of Theorem1",
+      "claim": "Tilted lower tail uniform in query budget",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.binomialTail_tilt_lower",
+        "AiMath.Quantum.binomialTail_shifted_tilt_lower",
+        "AiMath.Quantum.binomialTail_rough_lower"
+      ],
+      "scope": "Actual biased product law normalization/mean/variance/Chebyshev and likelihood ratio; literal shifted parameter and uniform rough lower bound for n\u2265256,q\u2208[n/2,5n/8]."
+    },
+    {
+      "id": "B1",
+      "location": "\u00a72 measurement",
+      "claim": "Positive effects summing to identity and error bound",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.theorem2_parallel_upper"
+      ],
+      "scope": "Actual valid PSD complementary effects, projection-column probabilities, pointwise interrogation error estimate and full physical simultaneous-query realization are joined."
+    },
+    {
+      "id": "B2",
+      "location": "\u00a72 optimal measurement",
+      "claim": "Parallel state representation and Helstrom optimum",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.canonical_real_measurement",
+        "AiMath.Quantum.canonical_parallel_measurement_realized",
+        "AiMath.Quantum.canonical_fixed_weight_optimum",
+        "AiMath.Quantum.parallel_spectral_error_bounds"
+      ],
+      "scope": "Both directions actual physical parallel batch/canonical model, including zero weights, plus construction of an optimal spectral binary POVM for fixed weights and proof of its exact trace-absolute error against every valid POVM. The displayed spectral bounds also hold for the actual optimized parallel average error, with r identified as the largest actual eigenvalue of the squared-entry retained kernel."
+    },
+    {
+      "id": "B3",
+      "location": "\u00a72 optimal measurement",
+      "claim": "Two weighted trace-norm inequalities",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.weighted_absolute_trace_bounds"
+      ],
+      "scope": "Actual Hermitian involution and nonnegative normalized weights; lower trace-absolute bound from a valid half-shift effect and upper from the constructed optimal spectral effect plus weighted Cauchy\u2013Schwarz. No optimal-effect assumption."
+    },
+    {
+      "id": "B4",
+      "location": "\u00a72 lower bound",
+      "claim": "Autocorrelation diagonalization and weight closeness",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.fourierSquareKernel_diagonalization",
+        "AiMath.Quantum.fourier_square_global_gap",
+        "AiMath.Quantum.weight_closeness_from_spectral_gap",
+        "AiMath.Quantum.canonicalAverageError_lower"
+      ],
+      "scope": "Actual Fourier convolution/autocorrelation diagonalization, retained-kernel quadratic gap, near-optimal weight closeness and actual canonical/physical joins are proved; no query representation or desired spectral inequality remains as an unproved input."
+    },
+    {
+      "id": "B5",
+      "location": "\u00a72 lower bound",
+      "claim": "Block involution trace identity",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.block_involution_absolute_trace_defect"
+      ],
+      "scope": "Literal nonlinear CFC.abs trace identity for any real Hermitian block involution, including unequal dimensions and singular matrices; finite spectral interpolation proved."
+    },
+    {
+      "id": "B6",
+      "location": "\u00a72 lower bound",
+      "claim": "Diagonal defect and weight perturbation",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.block_absolute_diagonal_defect_bound",
+        "AiMath.Quantum.nonnegative_diagonal_perturbation",
+        "AiMath.Quantum.diagonal_mass_square_le"
+      ],
+      "scope": "Actual CFC absolute-value PSD defect/diagonal bound and general fourth-mass perturbation estimates. Concrete Fourier/missing-block instantiation still tracked separately."
+    },
+    {
+      "id": "C3",
+      "location": "\u00a72 random signs",
+      "claim": "Uniform autocorrelation concentration",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.cubeAutocorrelation_max_tail",
+        "AiMath.Quantum.cubeAutocorrelation_high_probability",
+        "AiMath.Quantum.correlationThreshold_tendsto"
+      ],
+      "scope": "Actual full uniform truth-table space; every nonzero XOR shift paired by a proved equivalence. Explicit simultaneous bound 2/N at sqrt(8 log N/N)."
+    },
+    {
+      "id": "C4",
+      "location": "\u00a72 Auxiliary fourth-moment proof of Theorem 2",
+      "claim": "Exact kappa expectation and variance",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.quantumKappa_variance"
+      ],
+      "scope": "Actual uniform truth-table law: exact expectation and centered variance, all n including 0, proved independently through fair-sign moments of orders 6 and 8 and balanced Walsh-mask half-blocks. Budget-independent concentration also checked."
+    },
+    {
+      "id": "B7",
+      "location": "\u00a72 explicit separation",
+      "claim": "Quadratic bent function and flat Walsh spectrum",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.symmetricBentFunction_autocorrelation",
+        "AiMath.Quantum.symmetricBentFunction_flat",
+        "AiMath.Quantum.symmetricBentFunction_kappa"
+      ],
+      "scope": "Literal choose(Hammingweight,2) mod2 example for even n, its polar nondegeneracy, balanced derivatives, flat Fourier squares, and kappa=1; actual physical parallel lower and rounded-budget limit also checked."
+    },
+    {
+      "id": "A7",
+      "location": "\u00a72 explicit separation",
+      "claim": "Adaptive Hamming-weight algorithm separation",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.Hamming.hamming_count_fixed_error_cubeRoot",
+        "AiMath.Quantum.Hamming.symmetricBent_fixed_error_cubeRoot",
+        "AiMath.Quantum.cubeRootBudget_le_bentSeparationBudget",
+        "AiMath.Quantum.quantumError_tendsto_zero_of_cubeRootUpperBound",
+        "AiMath.Quantum.symmetricBent_quantumError_tendsto_zero"
+      ],
+      "scope": "Actual all-input finite modulus-two Hamming-weight readouts at n/2+O_epsilon(n^(1/3)) queries and the unconditional FixedErrorCubeRootUpperBound for symmetricBentFunction. Coarse estimation, coherent matching preparation, one-query real-walk execution, global transport, capped cleanup, common-cap readout composition and conversion to physical quantumError are proved. No counting algorithm, transport defect or desired upper bound is assumed. The rounded-budget vanishing-error endpoint is unconditional."
+    },
+    {
+      "id": "B8",
+      "location": "\u00a72 proposition",
+      "claim": "Regular simplex class measurement",
+      "status": "proved",
+      "scope": "Actual interrogation simplex, class geometry, explicit complete PSD binary effect with exact Born probabilities, and genuine complex-instrument/physical simultaneous-query realization give the printed class-error upper. The same constructed measurement is also realized by an unrestricted physical circuit.",
+      "lean": [
+        "AiMath.Quantum.parallelError_simplex_upper",
+        "AiMath.Quantum.quantumError_simplex_upper"
+      ]
+    },
+    {
+      "id": "A8",
+      "location": "\u00a72 proposition",
+      "claim": "Exact unrestricted one-missing-character maximum",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.quantumError_one_missing_singleton_exact",
+        "AiMath.Quantum.quantumError_one_missing_cosingleton_exact",
+        "AiMath.Quantum.readout_nonNeedle",
+        "AiMath.Quantum.worstQuantumError_one_missing_exact"
+      ],
+      "scope": "For every n>0, the actual unrestricted worst-function error at n\u22121 standard bit queries equals 1/(1+(2^n\u22121)^2). A constructive modulus-two readout classification is proved without an AGZ/classification hypothesis and converted into actual physical circuits; singleton/cosingleton optima provide the matching lower bound."
+    },
+    {
+      "id": "B9",
+      "location": "\u00a72 proposition",
+      "claim": "Bent parallel exact error",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.parallelError_bent_exact_one_missing",
+        "AiMath.Quantum.parallelError_symmetricBent_exact_one_missing"
+      ],
+      "scope": "Exact 1/(2(N+1)) actual physical parallel error at n\u22121 for every positive-n bent truth table, including the literal symmetric example. Class balance, lower obstruction and matching explicit simplex algorithm are all proved."
+    },
+    {
+      "id": "D1",
+      "location": "\u00a73 cone",
+      "claim": "Actual SOS representation, closedness and dual",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.isSOS_range_iff_supported_gram",
+        "AiMath.Quantum.isSOS_range_isClosed",
+        "AiMath.Quantum.dual_sos_range_iff_posSemidef",
+        "AiMath.Quantum.fourier_complexSOS_iff"
+      ],
+      "scope": "Actual low-degree complex cone equals real projection-range SOS; supported PSD Gram representation, closedness via compact Gram slices, and exact matrix dual all proved."
+    },
+    {
+      "id": "D2",
+      "location": "\u00a73 proof",
+      "claim": "Minimax dual negative-mass identity",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.worstSOSError_dual_formula",
+        "AiMath.Quantum.fourier_complexSOS_iff"
+      ],
+      "scope": "Literal max-over-functions/min-error identity and actual low-degree complex cone correspondence are proved, with closedness, bipolar identity, dual compactness and attainment."
+    },
+    {
+      "id": "D3",
+      "location": "\u00a73 proof",
+      "claim": "Gram\u2013Schmidt Walk covariance theorem",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.BackgroundGSW.gswPMF_quadForm_le_norm_sq"
+      ],
+      "scope": "Actual well-founded Gram\u2013Schmidt Walk construction and covariance/norm bound ported from pinned public source, compiled under the existing toolchain; recursive axiom dependencies standard three only. Application to the Fourier complement remains separate in D4."
+    },
+    {
+      "id": "D4",
+      "location": "\u00a73 proof",
+      "claim": "SOS upper bound from signing second moments",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.projection_signing_distribution",
+        "AiMath.Quantum.negativeMass_projection_upper",
+        "AiMath.Quantum.quantum_sos_upper"
+      ],
+      "scope": "Actual constructed finite GSW sign law, projection residual second moment at every coordinate, averaged dual square tests and all-tail upper bound including gamma=0."
+    },
+    {
+      "id": "D5",
+      "location": "\u00a73 last paragraph",
+      "claim": "Tight one-missing-character SOS value",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.quantum_sos_one_missing"
+      ],
+      "scope": "For every n>0, the literal worst-function SOS error at n\u22121 equals 1/(1+(2^n\u22121)^2), by exact singleton compression lower and constructed-signing upper."
+    },
+    {
+      "id": "C5",
+      "location": "\u00a74",
+      "claim": "Moderate deviations and large deviations",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.binomialTail_large_deviation",
+        "AiMath.Quantum.binomialTail_moderate_deviation",
+        "AiMath.Quantum.binomial_central_limit",
+        "AiMath.Quantum.binomial_parity_parameter_limit"
+      ],
+      "scope": "Actual finite fair-binomial law, canonical floor budgets, moderate/large log-tail asymptotics and central limit distribution. Threshold inversion is tracked separately in E1."
+    },
+    {
+      "id": "E1",
+      "location": "\u00a74 table",
+      "claim": "All threshold limits including saturation",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.sosThreshold_moderate_limit",
+        "AiMath.Quantum.parallelThreshold_moderate_limit",
+        "AiMath.Quantum.parallelThreshold_linear_limit",
+        "AiMath.Quantum.sosThreshold_linear_limit",
+        "AiMath.Quantum.quantumThreshold_linear_subseq_bounds",
+        "AiMath.Quantum.quantumThreshold_moderate_subseq_bounds"
+      ],
+      "scope": "Complete displayed table for actual error profiles: exact moderate parallel/SOS limits and unrestricted subsequential interval; actual inverse rate proved from continuity/strict monotonicity/IVT; exact linear parallel/SOS limits and unrestricted subsequential interval including critical/supercritical saturation."
+    },
+    {
+      "id": "M1",
+      "location": "Introduction: model hierarchy",
+      "claim": "Actual SOS, unrestricted and parallel model inclusions",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.parallelFeasibleErrors_subset_quantum",
+        "AiMath.Quantum.quantumError_le_parallelError",
+        "AiMath.Quantum.quantumFeasibleErrors_subset_sos",
+        "AiMath.Quantum.sosError_le_quantumError",
+        "AiMath.Quantum.worstSOSError_le_worstQuantumError",
+        "AiMath.Quantum.worstQuantumError_le_worstParallelError"
+      ],
+      "scope": "Both per-function and worst-function inequalities concern the literal physical/relaxation infima and suprema, in the stated order. Any arbitrary complex simultaneous batch is simulated with the same number of sequential standard bit queries, preserving both outcome probabilities on every input; both probabilities of any physical circuit belong to the actual complex/real SOS cone."
+    },
+    {
+      "id": "B10",
+      "location": "\u00a72 Spectral criterion",
+      "claim": "Average and worst parallel error limits",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.parallel_spectral_tail_lower",
+        "AiMath.Quantum.parallel_spectral_tail_limit"
+      ],
+      "scope": "With \u03b3 tending to zero and q<n eventually, the squared counting norm of K applied to the missing-set indicator is bounded by |C|(1\u2212\u03c1)s\u00b2 for s tending to zero. This parametrizes \u03c4=o(\u221a\u03b4). A one-sided autocorrelation bound suffices."
+    },
+    {
+      "id": "B11",
+      "location": "\u00a72 Universal algorithms",
+      "claim": "Worst-case universal adaptive error is asymptotic to \u03b3/2",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.common_state",
+        "AiMath.Quantum.universal_upper",
+        "AiMath.Quantum.universal_dominates_parallel",
+        "AiMath.Quantum.universalError_ratio_tendsto"
+      ],
+      "scope": "The physical circuit precedes the universal quantifier over functions. The upper bound shares its prepared state. For the lower bound a translated direct sum and controlled instruments give a parallel algorithm for each target with the same error guarantee."
+    },
+    {
+      "id": "C6",
+      "location": "\u00a73 Exact parallel computation",
+      "claim": "Almost every function needs n parallel queries for zero error",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.random_exact_parallel_requires_all",
+        "AiMath.Quantum.random_exact_parallel_feasible"
+      ],
+      "scope": "Apply Theorem 2 at n\u22121 and use monotonicity. Even the probability of zero infimal error at any smaller budget tends to zero."
+    },
+    {
+      "id": "C7",
+      "location": "\u00a73 Exact representations",
+      "claim": "Deterministic level-set implication",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.level_sos_of_columns",
+        "AiMath.Quantum.level_solve",
+        "AiMath.Quantum.level_sos_of_frame_bound"
+      ],
+      "scope": "For R=I\u2212P with diagonal at most 1/16, a level set carrying at least one quarter of the squared norm of every vector in range R has its indicator in the SOS cone of range P. Apply separately to both sets. This does not prove the probability estimate."
+    },
+    {
+      "id": "B12",
+      "location": "\u00a72 Addressed parities",
+      "claim": "Polynomial-size addressed functions attain both parallel error limits with sublinear exact adaptive cost",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.addressed_family_exists",
+        "AiMath.Quantum.addressed_description_bound",
+        "AiMath.Quantum.addressed_queryCost_bound",
+        "AiMath.Quantum.addressed_queryCost_ratio_tendsto",
+        "AiMath.Quantum.addressed_queryCost_log_bound_of_lt",
+        "AiMath.Quantum.addressed_tables_exist",
+        "AiMath.Quantum.addressed_parameters_eventually",
+        "AiMath.Quantum.addressed_sampling_exists",
+        "AiMath.Quantum.addressed_sampling_fourier",
+        "AiMath.Quantum.addressed_sampling_sizes",
+        "AiMath.Quantum.addressed_sampling_collisions",
+        "AiMath.Quantum.cubeNoise_hypercontractive",
+        "AiMath.Quantum.biased_noise_small_set_power",
+        "AiMath.Quantum.addressed_noise_ratio_tendsto"
+      ],
+      "scope": "For every budget sequence q<n eventually with gamma tending to zero, an actual addressed function family attains both optimal physical parallel error ratios. The returned modulus2 readout constructs exact adaptive computation at m+r. Stored tables use at most2n10 bits. The printed O(n log L/L+log n) cost has explicit bound300n log L/L+(20+9/log2)log n+2; its ratio to n tends0, and a logarithmic bound follows when L\u2265cn. Every sampling, gap and noise hypothesis is discharged. Safe address dimensions handle small n and agree with the printed ceiling eventually."
+    },
+    {
+      "id": "C8",
+      "location": "\u00a73 Exact representations of random functions",
+      "claim": "Almost every Boolean function and its complement are exact SOS at the stated degree budget",
+      "status": "proved",
+      "lean": [
+        "AiMath.Quantum.random_exactSOS_probability_tendsto",
+        "AiMath.Quantum.probability_not_exactSOS_random_budget_le",
+        "AiMath.Quantum.missingFraction_randomSOSBudget_le",
+        "AiMath.Quantum.probability_not_exactSOSPair_projection_le",
+        "AiMath.Quantum.signMatrixSum_trace_moment_bound",
+        "AiMath.Quantum.signMatrixSum_quadratic_probability_le",
+        "AiMath.Quantum.hermitian_trace_odd_mean_value"
+      ],
+      "scope": "No premises. Actual uniform truth-table probability of failure of either real SOS indicator in range(actual cutoff projection) tends0 at ceil(n/2+sqrt(n log(100n)/2)). Finite failure bound\u22642(4/25)^n for n>0. All matrix trace inequalities, sign-flip identities, moments, spectral tail and quarter-frame implications are proved. Existing complex/real SOS equivalence identifies the manuscript cone. The deterministic formal proof uses duality in place of the manuscript Neumann series; the probabilistic proof now matches the verified moment argument."
+    }
+  ],
+  "main_results_complete": 3,
+  "main_results_total": 3,
+  "main_result_coverage_percent": 100,
+  "previous_source_sha256": "ea6f95c74bab8aa7ff1a4d2d7f5af98729cb73085c0c00b1809507123eb81d53",
+  "source_change_audit": "All remaining addressed-parity and exact random-SOS assertions are proved. The SOS probabilistic proof now uses the verified trace moment argument and its finite bound2(4/25)^n. The addressed sampling proof uses the verified finite failure bounds. Main statements and budgets are unchanged.",
+  "paper_fully_formalized": true,
+  "remaining_external_inputs": [],
+  "coverage_note": "All mathematical statements inventoried from the manuscript are proved. Exact adaptive readouts, polynomial descriptions and cost estimates, biased sampling, hypercontractivity, matrix concentration and both random-SOS indicators are included. Proof correspondence is documented separately from the axiom audit; bibliographic history and originality are not formalized.",
+  "unformalized": {}
+}

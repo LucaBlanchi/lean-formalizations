@@ -1,0 +1,121 @@
+[
+  {
+    "module": "TauCeti.LinearAlgebra.Matrix.PosSemidef",
+    "original_lines": 378,
+    "ported_lines": 313,
+    "original_sha256": "4c26b6fd45e43b0d0d6f5d2340b87a1fe1d493e100acd74f2e3c0441167c3efb",
+    "ported_sha256": "6654558f6222443407afecd627c0e9e9ea4763642e9390264e764687c31a4efe"
+  },
+  {
+    "module": "PaperLib.Analysis.Matrix.SpectralPartition.Basic",
+    "original_lines": 1051,
+    "ported_lines": 159,
+    "original_sha256": "24b3b95f07b3525db333bebfa196926ab09f70d77704957f5bc72f29b86bde7f",
+    "ported_sha256": "36ba03a38468b538e076860f63cc98a05e7b9542b79f714f624cc0484dad7d07"
+  },
+  {
+    "module": "TauCeti.Analysis.Analytic.Order",
+    "original_lines": 351,
+    "ported_lines": 375,
+    "original_sha256": "8d6119369a2240bb3e043e47fabdf04c9817803fac2ba15924df714f3b8968fe",
+    "ported_sha256": "83c241fad974adcd4105668834a79743bc8eba0195c5c52ed4d80d86f23b150c"
+  },
+  {
+    "module": "TauCeti.Analysis.Calculus.IteratedDeriv.Within",
+    "original_lines": 67,
+    "ported_lines": 67,
+    "original_sha256": "85cf6e7b9fa0b9cdf3d99aa8456c3a9533125df4d1b3d37984a2bd7ed5e8c4fd",
+    "ported_sha256": "fb58fa54a4a3f33fa59f3a114a93e1b7fb45195ba75d90ba10f3101850704f77"
+  },
+  {
+    "module": "TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive",
+    "original_lines": 68,
+    "ported_lines": 52,
+    "original_sha256": "a8edf68fdbd87717054a0c6eac4a712d0cb7a58b15fe457b25bb81572d2993bb",
+    "ported_sha256": "4954fe5f93a5d7837c73ce6903fcc40faef0d7c67a97ab3a8f859908e8ec7c36"
+  },
+  {
+    "module": "TauCeti.Analysis.Calculus.ContDiff.ClosedInterval",
+    "original_lines": 235,
+    "ported_lines": 236,
+    "original_sha256": "baa992a97f49a6769af60e17ccf71291750af0ab3d0505889e0b1a65ff66a02a",
+    "ported_sha256": "76427a0b562cc6d57860a49f8c535977685f836e7a2aa18ad43b663ef1bac492"
+  },
+  {
+    "module": "TauCeti.Topology.Order.Interval",
+    "original_lines": 392,
+    "ported_lines": 392,
+    "original_sha256": "04fa3abce2ba25a7c8f54bcdac3097ee0f5395570fd8f9b27c17b5cdfa252412",
+    "ported_sha256": "cbf88d1601d6b223c125e82e8ef22a447c4fb80b81a1cf53bf6dcdb328b1f6e7"
+  },
+  {
+    "module": "TauCeti.Analysis.Calculus.DSlope.Continuous",
+    "original_lines": 171,
+    "ported_lines": 171,
+    "original_sha256": "ffcde0d8dba42a4698fe245c3190d43f222b2b1e8de757fe0b768924b5bfb233",
+    "ported_sha256": "042bdebadce6be3b28f57322c0a4e60ab64de35035ff4dfe224b0570d056b725"
+  },
+  {
+    "module": "TauCeti.Analysis.Complex.Basic",
+    "original_lines": 274,
+    "ported_lines": 274,
+    "original_sha256": "ed139372b8c4599426e3e0eb64396718a0c718814f32110365456e3cc22a712b",
+    "ported_sha256": "6d647b08181894cb526f0106e627665330c7d1439224709999cc808ee733dfb9"
+  },
+  {
+    "module": "TauCeti.Analysis.Contour.Winding.AbsolutelyContinuous.Basic",
+    "original_lines": 106,
+    "ported_lines": 106,
+    "original_sha256": "b4724aad30c5874ac87d3b1863d407d0e0a074403be2db7a07f0f5632c6616b1",
+    "ported_sha256": "edcd726ec743f532597cc962ea71baa54fbbcb6e9043cca7be9cf8aa98bf1706"
+  },
+  {
+    "module": "TauCeti.Analysis.Analytic.ExtractZeros",
+    "original_lines": 139,
+    "ported_lines": 152,
+    "original_sha256": "479069bc11e9c572e1435b1bf98efecc93a90f829e221e0f646468ac3dace686",
+    "ported_sha256": "4265513cf1ac8c4d0f0285f9b79f8d058cf0b7bc4bb7b6db7dcaf379cf2c4ea6"
+  },
+  {
+    "module": "TauCeti.Analysis.Meromorphic.PrincipalPart",
+    "original_lines": 393,
+    "ported_lines": 393,
+    "original_sha256": "fd095cfde1d6c8d93506311782ad9dba70ecb204dd776e26a5c4f5c7598866ba",
+    "ported_sha256": "c7fcd3ce06fd0cee9d91ddfbf3f9b74c180117a072ae9744bcaa3f8f521d95b9"
+  },
+  {
+    "module": "PaperLib.Analysis.Interlacing.Wagner",
+    "original_lines": 1476,
+    "ported_lines": 1476,
+    "original_sha256": "453d1f9382c9c2aaf2a88e8de62c76c6ab2ae1f50621f71a468551b6a94d1cdc",
+    "ported_sha256": "3cdbd2a0086c3dbd3e35320f31ec91a976111f37bda5353425987f468033b06c"
+  },
+  {
+    "module": "PaperLib.Analysis.PolyaSchur.Basic",
+    "original_lines": 787,
+    "ported_lines": 787,
+    "original_sha256": "90e766094eb9624e1bc011c21a452172201b87e0b256696afcaac4125d7cd698",
+    "ported_sha256": "9d8fd7e1db3bc06125c513f384ea2150c1a66707c619fc12a4d7bbfae51b3409"
+  },
+  {
+    "module": "PaperLib.Analysis.Matrix.SpectralPartition.BarrierBound",
+    "original_lines": 1019,
+    "ported_lines": 1032,
+    "original_sha256": "b86681568f0d85c57492ac678ff5e33fcd7780f5a14264e3a5fec3e46d2ff8fa",
+    "ported_sha256": "633e6221804fd396ef255961b4eabb2102b21ad1beb5bc136de0c230f690f8c2"
+  },
+  {
+    "module": "PaperLib.Combinatorics.SpectralGraph.JoinSpectrum",
+    "original_lines": 549,
+    "ported_lines": 74,
+    "original_sha256": "41f9a823c5ce47e93e5d3e9a52197c2f7c0f56880f720a45fb6f06c7be12285d",
+    "ported_sha256": "74b09cdd15b01c4efd6e7dfbb0eb28577f7ae19daecaadba3439d66923b53e84"
+  },
+  {
+    "module": "PaperLib.Analysis.Matrix.SpectralPartition.MultiwayPartition",
+    "original_lines": 1275,
+    "ported_lines": 538,
+    "original_sha256": "0272076d6d6f8f38a255c0396730b31a6085bb42871d74ab1fe065f75274c0b7",
+    "ported_sha256": "44038747f83a8a1a2b453ac3d0df65b121d95bfaf4c84ed30aca2c818a61ac1e"
+  }
+]

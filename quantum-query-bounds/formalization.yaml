@@ -1,0 +1,218 @@
+version: v0.4
+project:
+  name: Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error
+  description: >-
+    The largest quantum query complexity of a total n-bit Boolean function at
+    error ε is n/2 + Θ(min{n, √(n log(1/ε))}), uniformly for 0 < ε ≤ ε₀ < 1/10
+    with ε₀ fixed. Put γ = Pr[Bin(n, 1/2) > q]. As γ tends to zero through
+    positive values, the worst error with q parallel queries is asymptotic to
+    γ/2. Almost all functions attain this asymptotic, as do some functions
+    with sublinear exact adaptive complexity. The worst error of the
+    sum-of-squares relaxation is of order γ².
+  authors:
+  - Luca Blanchi
+  responsible_maintainers:
+  - Luca Blanchi
+  license: Apache-2.0
+classification:
+  arxiv:
+  - cs.CC
+  - quant-ph
+  msc2020:
+  - 68Q17
+  - 81P68
+  - 68Q12
+sources:
+- title: Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error
+  type: preprint
+  authors:
+  - Luca Blanchi
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/src/content/ai-math/quantum-query-bounds.typ
+  location: https://lucablanchi.it/ai-math/quantum-query-bounds.html
+  author_endorsement: participated
+  note: The numbers refer to the three theorems in the linked manuscript. The complete statement
+    correspondence is in STATEMENTS.md.
+- title: 'Beyond the n/2 Threshold: Quantum Query Complexity for Computing Hamming Weight and Symmetric
+    Functions'
+  authors:
+  - Yuan Deng
+  - Zihan Hao
+  - Honghao Lin
+  - Qipeng Liu
+  - Vahab Mirrokni
+  - Jianan Shao
+  - David P. Woodruff
+  type: article
+  relationship: background
+  id: arXiv:2611.09809v1
+  location: https://arxiv.org/abs/2611.09809v1
+  note: Question on worst-case overhead and Hamming-weight algorithm for symmetric functions.
+- title: Formal Papers
+  authors:
+  - google-deepmind contributors
+  type: formalization
+  relationship: background
+  location: https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819
+  license: Apache-2.0
+  note: Restricted invertibility, frame partitions, exact query algorithms and auxiliary results.
+- title: Formal Papers 2026
+  authors:
+  - google-deepmind contributors
+  type: formalization
+  relationship: background
+  location: https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83
+  license: Apache-2.0
+  note: Gram–Schmidt walk and amplitude estimation.
+- title: Tau Ceti
+  authors:
+  - TauCetiProject contributors
+  type: formalization
+  relationship: background
+  location: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+  license: Apache-2.0
+  note: Support for the frame partition theorem.
+- title: CSLib Frontier
+  authors:
+  - cslib-community contributors
+  type: formalization
+  relationship: background
+  location: https://github.com/cslib-community/cslib-frontier/tree/3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c
+  license: Apache-2.0
+  note: Imported components of the quantum circuit library.
+- title: CSLib
+  authors:
+  - leanprover contributors
+  type: formalization
+  relationship: background
+  location: https://github.com/leanprover/cslib/tree/22b39634cb3dc80d829683ad1f65c5680b722309
+  license: Apache-2.0
+  note: Finite circuit and ancillary definitions.
+- title: The Odlyzko–Poonen conjecture
+  authors:
+  - Constantin Kogler
+  type: formalization
+  relationship: background
+  location: https://github.com/ckkogler/odlyzko-poonen-lean/tree/e79540e23d591907eed55268f1ada10340d1de69
+  license: 0BSD
+  note: Uniform finite probabilities and binomial counting. Two definitions also appear in Challenge.lean.
+related_formalizations:
+- id: https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/public/ai-math/checks/quantum-query-bounds-lean.zip
+  relationship: adapts
+  note: Earlier proof archive for the same preprint. This project ports its import closure and adds
+    a separate statement file and a circuit-level separation theorem.
+- id: https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819
+  relationship: builds-on
+  note: Restricted invertibility, frame partitions, exact query algorithms and auxiliary results.
+- id: https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83
+  relationship: builds-on
+  note: Gram–Schmidt walk and amplitude estimation.
+- id: https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+  relationship: builds-on
+  note: Support for the frame partition theorem.
+- id: https://github.com/cslib-community/cslib-frontier/tree/3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c
+  relationship: builds-on
+  note: Imported components of the quantum circuit library.
+- id: https://github.com/leanprover/cslib/tree/22b39634cb3dc80d829683ad1f65c5680b722309
+  relationship: builds-on
+  note: Finite circuit and ancillary definitions.
+- id: https://github.com/ckkogler/odlyzko-poonen-lean/tree/e79540e23d591907eed55268f1ada10340d1de69
+  relationship: builds-on
+  note: Uniform finite probabilities and binomial counting. Two definitions also appear in Challenge.lean.
+status:
+  scope: Ten comparison targets cover Theorems 1–3, the binomial identity, the universal error limit,
+    the separation with sublinear exact adaptive cost, and two typical exact-computation results.
+    The remaining results are mapped to proofs in STATEMENTS.md. The ten holes in Challenge are excluded
+    from the proof count.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4, Lake, Mathlib and Python scripts for verification and porting
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Port the proof archive to Lean modules, isolate the principal mathematical results
+      and verify their statements and dependencies.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. AI systems developed, wrote and reviewed the mathematics
+    and Lean development. The model entry records the present port. A complete log of models for
+    the earlier development is unavailable.
+fidelity:
+  divergences: The real SOS cone is equivalent to the complex one by splitting amplitudes. The exact
+    random SOS proof uses duality in place of inverting the entrywise square of a projection. The
+    comparison target for separation records an actual zero-error circuit with sublinear cost. The
+    quantitative cost and table size are separate proved statements. The threshold table and auxiliary
+    propositions are outside the ten comparison targets.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Automated mathematical and statement audits. No human has reviewed the mathematics. No external
+    registry approval is claimed.
+alignment:
+  namespace: Quantum
+  statements:
+  - source: Theorem 1
+    lean: Quantum.uniform_threshold
+    module: Solution
+    status: proved
+    note: Theorem 1. Uniformity includes arbitrarily small positive error.
+  - source: Theorem 2, upper bound
+    lean: Quantum.parallel_upper
+    module: Solution
+    status: proved
+    note: Theorem 2. Finite upper bound for simultaneous queries.
+  - source: Theorem 2, maximum
+    lean: Quantum.parallel_limit
+    module: Solution
+    status: proved
+    note: Theorem 2. Worst-function parallel asymptotic.
+  - source: Theorem 2, typical errors
+    lean: Quantum.typical_parallel
+    module: Solution
+    status: proved
+    note: Theorem 2. Typical errors under uniform and worst inputs.
+  - source: Theorem 3
+    lean: Quantum.sos_duality
+    module: Solution
+    status: proved
+    note: Theorem 3. Attained dual maximum and both finite bounds.
+  - source: Section 3, exact parallel computation
+    lean: Quantum.exact_parallel
+    module: Solution
+    status: proved
+    note: Almost all functions require every bit for exact parallel computation.
+  - source: Section 3, exact sums of squares
+    lean: Quantum.typical_sos
+    module: Solution
+    status: proved
+    note: Both level sets admit exact sums of squares at the stated budget with high probability.
+  - source: Section 2, universal algorithms
+    lean: Quantum.universal_limit
+    module: Solution
+    status: proved
+    note: Universal algorithms have the same leading error as parallel algorithms.
+  - source: Section 1, Fourier dimension
+    lean: Quantum.tail_identity
+    module: Solution
+    status: proved
+    note: The missing fraction of Walsh characters is the binomial tail.
+  - source: Section 2, addressed parities
+    lean: Quantum.separation
+    module: Solution
+    status: proved
+    note: Near-maximal parallel error is compatible with exact adaptive computation at a sublinear
+      budget.
+acknowledgements: We thank the contributors to Mathlib, Formal Papers, Tau Ceti, CSLib and the Odlyzko–Poonen
+  library. The source notices, pinned revisions and licence texts are preserved in third-party and
+  vendor.

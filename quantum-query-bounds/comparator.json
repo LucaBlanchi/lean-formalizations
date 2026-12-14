@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Quantum.uniform_threshold",
+    "Quantum.parallel_upper",
+    "Quantum.parallel_limit",
+    "Quantum.typical_parallel",
+    "Quantum.sos_duality",
+    "Quantum.exact_parallel",
+    "Quantum.typical_sos",
+    "Quantum.universal_limit",
+    "Quantum.tail_identity",
+    "Quantum.separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

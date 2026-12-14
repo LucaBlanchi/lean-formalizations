@@ -1,0 +1,1669 @@
+--- upstream/Cslib/Probability/PMF.lean
++++ ported/Cslib/Probability/PMF.lean
+@@ -6,7 +6,7 @@
+ 
+ module
+ 
+-public import Cslib.Init
++public import AiMath.QuantumAGZVendor.Cslib.Init
+ public import Mathlib.Probability.ProbabilityMassFunction.Monad
+ public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+ 
+--- upstream/CslibFrontier/Foundations/Analysis/SpecialFunctions/ExpBounds.lean
++++ ported/CslibFrontier/Foundations/Analysis/SpecialFunctions/ExpBounds.lean
+@@ -7,7 +7,7 @@
+ module
+ -- upstream: candidate (Mathlib, `Mathlib/Analysis/SpecialFunctions/Exponential.lean`)
+ 
+-public import CslibFrontier.Init
++public import AiMath.QuantumAGZVendor.CslibFrontier.Init
+ public import Mathlib.Analysis.SpecialFunctions.Exp
+ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+ import Mathlib.Analysis.Complex.Exponential
+--- upstream/CslibFrontier/Foundations/Data/Finset/Expect.lean
++++ ported/CslibFrontier/Foundations/Data/Finset/Expect.lean
+@@ -7,7 +7,7 @@
+ module
+ -- upstream: candidate (Mathlib, `Mathlib/Algebra/{,Order/}BigOperators/Expect.lean`)
+ 
+-public import CslibFrontier.Init
++public import AiMath.QuantumAGZVendor.CslibFrontier.Init
+ public import Mathlib.Algebra.BigOperators.Expect
+ public import Mathlib.Algebra.Order.Field.Basic
+ public import Mathlib.Algebra.Order.Module.Defs
+--- upstream/CslibFrontier/Foundations/LinearAlgebra/Matrix/Kronecker.lean
++++ ported/CslibFrontier/Foundations/LinearAlgebra/Matrix/Kronecker.lean
+@@ -7,10 +7,10 @@
+ module
+ -- upstream: candidate (Mathlib, the rank and the action on vectors of a Kronecker product)
+ 
+-public import CslibFrontier.Init
++public import AiMath.QuantumAGZVendor.CslibFrontier.Init
+ public import Mathlib.LinearAlgebra.Matrix.Kronecker
+ public import Mathlib.LinearAlgebra.Matrix.Rank
+-import CslibFrontier.Foundations.LinearAlgebra.Matrix.Rank
++import AiMath.QuantumAEVendor.CslibFrontier.Foundations.LinearAlgebra.Matrix.Rank
+ 
+ /-!
+ # The rank of a Kronecker product, and its action on vectors
+--- upstream/CslibFrontier/Foundations/LinearAlgebra/Matrix/Rank.lean
++++ ported/CslibFrontier/Foundations/LinearAlgebra/Matrix/Rank.lean
+@@ -7,7 +7,7 @@
+ module
+ -- upstream: candidate (Mathlib, subadditivity of matrix rank and rank factorization)
+ 
+-public import CslibFrontier.Init
++public import AiMath.QuantumAGZVendor.CslibFrontier.Init
+ public import Mathlib.LinearAlgebra.Dimension.LinearMap
+ public import Mathlib.LinearAlgebra.Matrix.Rank
+ import Mathlib.LinearAlgebra.Dimension.DivisionRing
+--- upstream/CslibFrontier/Foundations/Quantum/Bipartite.lean
++++ ported/CslibFrontier/Foundations/Quantum/Bipartite.lean
+@@ -7,8 +7,8 @@
+ module
+ -- upstream: candidate
+ 
+-public import CslibFrontier.Foundations.LinearAlgebra.Matrix.Kronecker
+-public import CslibFrontier.Foundations.Quantum.Measurement
++public import AiMath.QuantumAEVendor.CslibFrontier.Foundations.LinearAlgebra.Matrix.Kronecker
++public import AiMath.QuantumAGZVendor.CslibFrontier.Foundations.Quantum.Measurement
+ 
+ /-!
+ # Bipartite pure states
+--- upstream/CslibFrontier/Foundations/Quantum/Measurement/Overlap.lean
++++ ported/CslibFrontier/Foundations/Quantum/Measurement/Overlap.lean
+@@ -7,7 +7,7 @@
+ module
+ -- upstream: candidate
+ 
+-public import CslibFrontier.Foundations.Quantum.Measurement
++public import AiMath.QuantumAGZVendor.CslibFrontier.Foundations.Quantum.Measurement
+ import Mathlib.Algebra.Ring.Identities
+ import Mathlib.Analysis.Real.Sqrt
+ 
+--- upstream/CslibFrontier/Probability/Conditioning.lean
++++ ported/CslibFrontier/Probability/Conditioning.lean
+@@ -7,9 +7,9 @@
+ module
+ -- upstream: candidate
+ 
+-public import CslibFrontier.Probability.PMF
+-import CslibFrontier.Probability.PMF.Expect
+-import CslibFrontier.Probability.PMF.Map
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Expect
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Map
+ 
+ /-!
+ # Conditioning discrete joint distributions
+@@ -48,7 +48,7 @@
+ theorem map_fst_apply (joint : PMF (α × β)) (a : α) :
+     (joint.map Prod.fst) a = ∑' b, joint (a, b) := by
+   classical
+-  rw [PMF.map_apply, tsum_prod']
++  rw [PMF.map_apply, ENNReal.tsum_prod']
+   rw [tsum_eq_single a]
+   · simp
+   · intro x hx
+@@ -72,9 +72,9 @@
+     conditionalSnd joint a b = joint (a, b) / (joint.map Prod.fst) a := by
+   classical
+   have hpost : a ∈ (joint.bind (fun pair => PMF.pure pair.1)).support := ha
+-  simp only [conditionalSnd, hpost, dite_true, PMF.map_apply, tsum_prod',
++  simp only [conditionalSnd, hpost, dite_true, PMF.map_apply, ENNReal.tsum_prod',
+     posteriorDist_apply, bind_pair_apply, PMF.pure_apply]
+-  simp [tsum_prod', div_eq_mul_inv]
++  simp [ENNReal.tsum_prod', div_eq_mul_inv]
+ 
+ /-- Multiplying by the marginal recovers the joint mass, also at zero-probability observations. -/
+ theorem marginal_mul_conditionalSnd (joint : PMF (α × β)) (a : α) (b : β) :
+--- upstream/CslibFrontier/Probability/IID.lean
++++ ported/CslibFrontier/Probability/IID.lean
+@@ -7,13 +7,13 @@
+ module
+ -- upstream: candidate
+ 
+-public import CslibFrontier.Probability.Product
+-import CslibFrontier.Probability.PMF.Bind
+-import CslibFrontier.Probability.PMF.Event
+-import CslibFrontier.Probability.PMF
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.Product
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Bind
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Event
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
+ import Mathlib.Tactic.Linarith
+ import Mathlib.Tactic.Positivity
+-import CslibFrontier.Probability.PMF.Bool
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Bool
+ 
+ /-!
+ # Independent draws from a distribution
+@@ -106,7 +106,7 @@
+         intro h
+         exact absurd (by rw [h, Fin.tail_cons]) hw
+     · intro a ha
+-      rw [PMF.map_apply, tsum_eq_zero_iff.mpr, mul_zero]
++      rw [PMF.map_apply, ENNReal.tsum_eq_zero.mpr, mul_zero]
+       intro w
+       simp only [ite_eq_right_iff]
+       intro h
+@@ -224,7 +224,7 @@
+   have lhs : ((iid μ k).bind fun v => μ.bind fun y => PMF.pure (Function.update v j y)) w =
+       ∑' p : (Fin k → α) × α,
+         (∏ i, μ (p.1 i)) * (μ p.2 * (PMF.pure (Function.update p.1 j p.2)) w) := by
+-    rw [tsum_prod']
++    rw [ENNReal.tsum_prod']
+     simp only [PMF.bind_apply, iid_apply]
+     refine tsum_congr fun v => (ENNReal.tsum_mul_left ..).symm
+   rw [lhs, ← sw.tsum_eq]
+@@ -244,7 +244,7 @@
+       ring
+     · simp [hvw, Ne.symm hvw]
+   simp_rw [hterm]
+-  rw [tsum_prod', tsum_eq_single w (fun v hv => by simp [hv])]
++  rw [ENNReal.tsum_prod', tsum_eq_single w (fun v hv => by simp [hv])]
+   simp only [↓reduceIte, ENNReal.tsum_mul_left, PMF.tsum_coe, mul_one, iid_apply]
+ 
+ /-- On a finite type, independent draws form the product distribution `pi`. -/
+--- upstream/CslibFrontier/Probability/PMF/Bind.lean
++++ ported/CslibFrontier/Probability/PMF/Bind.lean
+@@ -7,8 +7,8 @@
+ module
+ -- upstream: candidate (addition to `Cslib/Probability/PMF.lean`)
+ 
+-public import CslibFrontier.Probability.PMF
+-import CslibFrontier.Probability.PMF.SupportTsum
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.SupportTsum
+ 
+ /-!
+ # Two-stage experiments
+@@ -58,7 +58,7 @@
+     (p.bind (fun a => (f a).map (Sigma.mk a))) ⟨a, b⟩ = p a * f a b := by
+   classical
+   simp only [PMF.bind_apply, PMF.map_apply, ← ENNReal.tsum_mul_left, mul_ite, mul_zero]
+-  rw [← tsum_sigma]
++  rw [← ENNReal.tsum_sigma]
+   simp
+ 
+ /-- A continuation only needs to agree on outcomes the preceding distribution can produce. -/
+@@ -101,7 +101,7 @@
+     (h : ∀ a ∈ μ.support, f a b ≤ g₁ a b + g₂ a b) :
+     μ.bind f b ≤ μ.bind g₁ b + μ.bind g₂ b := by
+   simp only [PMF.bind_apply]
+-  exact (tsum_mul_mono_support μ h).trans_eq (by simp only [mul_add, tsum_add])
++  exact (tsum_mul_mono_support μ h).trans_eq (by simp only [mul_add, ENNReal.tsum_add])
+ 
+ /-- If every possible first-stage result gives the outcome `b` at most `c` more probability under
+ `f` than under `g`, so does the whole experiment. -/
+@@ -109,7 +109,7 @@
+     (h : ∀ a ∈ μ.support, f a b ≤ g a b + c) : μ.bind f b ≤ μ.bind g b + c := by
+   simp only [PMF.bind_apply]
+   exact (tsum_mul_mono_support μ h).trans_eq (by
+-    simp only [mul_add, tsum_add, ENNReal.tsum_mul_right, μ.tsum_coe, one_mul])
++    simp only [mul_add, ENNReal.tsum_add, ENNReal.tsum_mul_right, μ.tsum_coe, one_mul])
+ 
+ /-- Some possible outcome of the first stage of a two-stage experiment does at least as well as
+ the experiment. -/
+@@ -124,7 +124,7 @@
+ /-- An average of values at most `B` is at most `B`. -/
+ theorem tsum_mul_le_of_forall_le (μ : PMF α) {f : α → ℝ≥0∞} {B : ℝ≥0∞} (h : ∀ a, f a ≤ B) :
+     ∑' a, μ a * f a ≤ B :=
+-  calc ∑' a, μ a * f a ≤ ∑' a, μ a * B := tsum_le_tsum fun a => mul_le_mul_right (h a) _
++  calc ∑' a, μ a * f a ≤ ∑' a, μ a * B := ENNReal.tsum_le_tsum fun a => mul_le_mul_right (h a) _
+     _ = B := by rw [ENNReal.tsum_mul_right, μ.tsum_coe, one_mul]
+ 
+ /-- Values at most `1` on a finite set `T` and at most `B` elsewhere average to at most
+@@ -133,9 +133,9 @@
+     (T : Finset α) {f : α → ℝ≥0∞} {B : ℝ≥0∞} (h : ∀ a, f a ≤ (if a ∈ T then 1 else 0) + B) :
+     ∑' a, μ a * f a ≤ T.card * ε + B := by
+   calc ∑' a, μ a * f a ≤ ∑' a, (μ a * (if a ∈ T then 1 else 0) + μ a * B) :=
+-        tsum_le_tsum fun a => (mul_le_mul_right (h a) _).trans_eq (mul_add _ _ _)
++        ENNReal.tsum_le_tsum fun a => (mul_le_mul_right (h a) _).trans_eq (mul_add _ _ _)
+     _ = ∑ a ∈ T, μ a + B := by
+-        rw [tsum_add, ENNReal.tsum_mul_right, μ.tsum_coe, one_mul,
++        rw [ENNReal.tsum_add, ENNReal.tsum_mul_right, μ.tsum_coe, one_mul,
+           tsum_eq_sum (s := T) fun a ha => by simp only [ha, ↓reduceIte, mul_zero]]
+         congr 1
+         exact Finset.sum_congr rfl fun a ha => by simp only [ha, ↓reduceIte, mul_one]
+--- upstream/CslibFrontier/Probability/PMF/Bool.lean
++++ ported/CslibFrontier/Probability/PMF/Bool.lean
+@@ -7,7 +7,7 @@
+ module
+ -- upstream: candidate (addition to `Cslib/Probability/PMF.lean`)
+ 
+-public import CslibFrontier.Probability.PMF
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
+ 
+ /-!
+ # Boolean distributions and Boolean predicates
+@@ -78,7 +78,7 @@
+     (h : ∀ a ∈ p.support, E a = true → F a = true) :
+     (p.map E) true ≤ (p.map F) true := by
+   rw [PMF.map_apply, PMF.map_apply]
+-  refine tsum_le_tsum fun a => ?_
++  refine ENNReal.tsum_le_tsum fun a => ?_
+   by_cases ha : a ∈ p.support
+   · by_cases hE : true = E a
+     · simp [← hE, h a ha hE.symm]
+@@ -89,8 +89,8 @@
+ theorem map_true_le_add (p : PMF α) {E A B : α → Bool}
+     (h : ∀ a ∈ p.support, E a = true → A a = true ∨ B a = true) :
+     (p.map E) true ≤ (p.map A) true + (p.map B) true := by
+-  rw [PMF.map_apply, PMF.map_apply, PMF.map_apply, ← tsum_add]
+-  refine tsum_le_tsum fun a => ?_
++  rw [PMF.map_apply, PMF.map_apply, PMF.map_apply, ← ENNReal.tsum_add]
++  refine ENNReal.tsum_le_tsum fun a => ?_
+   by_cases ha : a ∈ p.support
+   · by_cases hE : true = E a
+     · rcases h a ha hE.symm with hA | hB
+--- upstream/CslibFrontier/Probability/PMF/Event.lean
++++ ported/CslibFrontier/Probability/PMF/Event.lean
+@@ -7,7 +7,7 @@
+ module
+ -- upstream: candidate (addition to `Cslib/Probability/PMF.lean`)
+ 
+-public import CslibFrontier.Probability.PMF
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
+ 
+ /-!
+ # Event probabilities of discrete distributions
+@@ -63,7 +63,7 @@
+ /-- An event has probability at most one. -/
+ theorem toOuterMeasure_le_one (p : PMF α) (event : Set α) : p.toOuterMeasure event ≤ 1 := by
+   rw [PMF.toOuterMeasure_apply, ← p.tsum_coe]
+-  exact tsum_le_tsum (fun a => Set.indicator_apply_le (fun _ => le_rfl))
++  exact ENNReal.tsum_le_tsum (fun a => Set.indicator_apply_le (fun _ => le_rfl))
+ 
+ /-- The probability of an event is the expectation of its indicator. -/
+ theorem toOuterMeasure_eq_tsum_mul_indicator (p : PMF α) (event : Set α) :
+@@ -117,7 +117,7 @@
+ theorem toOuterMeasure_add_compl_ennreal {α : Type*} (p : PMF α) (s : Set α) :
+     p.toOuterMeasure s + p.toOuterMeasure sᶜ = 1 := by
+   classical
+-  rw [PMF.toOuterMeasure_apply, PMF.toOuterMeasure_apply, ← tsum_add]
++  rw [PMF.toOuterMeasure_apply, PMF.toOuterMeasure_apply, ← ENNReal.tsum_add]
+   have hpt : (fun x => s.indicator p x + sᶜ.indicator p x) = p := by
+     ext x
+     by_cases hx : x ∈ s <;> simp [hx]
+--- upstream/CslibFrontier/Probability/PMF/Expect.lean
++++ ported/CslibFrontier/Probability/PMF/Expect.lean
+@@ -7,13 +7,13 @@
+ module
+ -- upstream: candidate (addition to `Cslib/Probability/PMF.lean`)
+ 
+-public import CslibFrontier.Init
+-public import CslibFrontier.Probability.PMF
++public import AiMath.QuantumAGZVendor.CslibFrontier.Init
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
+ public import Mathlib.Algebra.BigOperators.Expect
+ public import Mathlib.Data.Finset.Density
+ public import Mathlib.Basic.Real.Basic
+-import CslibFrontier.Foundations.Data.Finset.Expect
+-import CslibFrontier.Probability.PMF.Map
++import AiMath.QuantumAEVendor.CslibFrontier.Foundations.Data.Finset.Expect
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Map
+ 
+ /-!
+ # Uniform experiments as averages
+@@ -52,7 +52,7 @@
+ theorem tsum_map_mul {α β : Type*} (p : PMF α) (g : α → β) (k : β → ℝ≥0∞) :
+     (∑' b, p.map g b * k b) = ∑' a, p a * k (g a) := by
+   simp only [PMF.map_apply, ← ENNReal.tsum_mul_right]
+-  rw [tsum_comm]
++  rw [ENNReal.tsum_comm]
+   refine tsum_congr fun a => ?_
+   rw [tsum_eq_single (g a)]
+   · simp
+@@ -63,7 +63,7 @@
+ theorem tsum_bind_mul {α β : Type*} (p : PMF α) (f : α → PMF β) (k : β → ℝ≥0∞) :
+     (∑' b, (p.bind f) b * k b) = ∑' a, p a * ∑' b, f a b * k b := by
+   simp only [PMF.bind_apply, ← ENNReal.tsum_mul_right, ← ENNReal.tsum_mul_left, mul_assoc]
+-  exact tsum_comm
++  exact ENNReal.tsum_comm
+ 
+ /-- Averaging a score after a deterministic map averages its composite with that map.
+ Adapted from the cslib `crypto` branch at `5ff69ca`. -/
+--- upstream/CslibFrontier/Probability/PMF/Map.lean
++++ ported/CslibFrontier/Probability/PMF/Map.lean
+@@ -7,8 +7,8 @@
+ module
+ -- upstream: candidate
+ 
+-public import CslibFrontier.Probability.PMF
+-import CslibFrontier.Probability.PMF.Bind
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Bind
+ 
+ /-!
+ # Relabeling discrete distributions
+@@ -44,7 +44,7 @@
+ theorem le_map_apply (p : PMF α) (f : α → β) (a : α) : p a ≤ (p.map f) (f a) := by
+   classical
+   rw [PMF.map_apply]
+-  simpa using le_tsum (f := fun x => if f a = f x then p x else 0) a
++  simpa using ENNReal.le_tsum (f := fun x => if f a = f x then p x else 0) a
+ 
+ /-- Relabeling a distribution by an equivalence preserves each corresponding point mass. -/
+ theorem map_equiv_apply (p : PMF α) (e : α ≃ β) (b : β) :
+@@ -62,7 +62,7 @@
+     (b : β) : p.map f b ≤ c * q.map f b := by
+   classical
+   rw [PMF.map_apply, PMF.map_apply, ← ENNReal.tsum_mul_left]
+-  refine tsum_le_tsum fun a => ?_
++  refine ENNReal.tsum_le_tsum fun a => ?_
+   split_ifs
+   · exact h a
+   · simp
+--- upstream/CslibFrontier/Probability/PMF/SupportTsum.lean
++++ ported/CslibFrontier/Probability/PMF/SupportTsum.lean
+@@ -7,7 +7,7 @@
+ module
+ -- upstream: candidate
+ 
+-public import CslibFrontier.Probability.PMF
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
+ 
+ /-!
+ # Expectations that only see the support
+@@ -52,13 +52,13 @@
+     ∑' a, p a * (g a + f a) = c + ∑' a, p a * f a := by
+   rw [tsum_mul_congr_support p (g := fun a => c + f a) fun a ha => by rw [hg a ha]]
+   simp only [mul_add]
+-  rw [tsum_add, ENNReal.tsum_mul_right, p.tsum_coe, one_mul]
++  rw [ENNReal.tsum_add, ENNReal.tsum_mul_right, p.tsum_coe, one_mul]
+ 
+ /-- Pointwise inequalities on the support preserve `ℝ≥0∞`-valued expectations. -/
+ theorem tsum_mul_mono_support (p : PMF α) {f g : α → ℝ≥0∞}
+     (h : ∀ a ∈ p.support, f a ≤ g a) :
+     ∑' a, p a * f a ≤ ∑' a, p a * g a := by
+-  refine tsum_le_tsum fun a => ?_
++  refine ENNReal.tsum_le_tsum fun a => ?_
+   by_cases ha : a ∈ p.support
+   · exact mul_le_mul_right (h a ha) _
+   · rw [(PMF.apply_eq_zero_iff p a).mpr ha, zero_mul, zero_mul]
+--- upstream/CslibFrontier/Probability/PMF/ToReal.lean
++++ ported/CslibFrontier/Probability/PMF/ToReal.lean
+@@ -7,7 +7,7 @@
+ module
+ -- upstream: candidate (addition to `Cslib/Probability/PMF.lean`)
+ 
+-public import CslibFrontier.Init
++public import AiMath.QuantumAGZVendor.CslibFrontier.Init
+ public import Mathlib.Probability.ProbabilityMassFunction.Basic
+ 
+ /-!
+--- upstream/CslibFrontier/Probability/PMF.lean
++++ ported/CslibFrontier/Probability/PMF.lean
+@@ -7,8 +7,8 @@
+ module
+ -- upstream: candidate (addition to `Cslib/Probability/PMF.lean`)
+ 
+-public import CslibFrontier.Init
+-public import Cslib.Probability.PMF
++public import AiMath.QuantumAGZVendor.CslibFrontier.Init
++public import AiMath.QuantumAEVendor.Cslib.Probability.PMF
+ 
+ /-!
+ # Monad notation and real-valued masses for discrete distributions
+--- upstream/CslibFrontier/Probability/Product.lean
++++ ported/CslibFrontier/Probability/Product.lean
+@@ -7,10 +7,10 @@
+ module
+ -- upstream: candidate
+ 
+-public import CslibFrontier.Probability.PMF.Map
+-public import CslibFrontier.Probability.Conditioning
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Map
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.Conditioning
+ public import Mathlib.Probability.Independence.Basic
+-import CslibFrontier.Probability.PMF.Expect
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Expect
+ import Mathlib.Algebra.BigOperators.Ring.Finset
+ public import Mathlib.Data.Fintype.Pi
+ 
+@@ -251,7 +251,7 @@
+       intro hcons
+       exact absurd (by rw [hcons, Fin.tail_cons]) hw
+   · intro a ha
+-    rw [PMF.map_apply, tsum_eq_zero_iff.mpr, mul_zero]
++    rw [PMF.map_apply, ENNReal.tsum_eq_zero.mpr, mul_zero]
+     intro w
+     rw [ite_eq_right]
+     intro hcons
+--- upstream/Papers/arxiv_2608_00741/AmplitudeAmplification.lean
++++ ported/Papers/arxiv_2608_00741/AmplitudeAmplification.lean
+@@ -10,7 +10,7 @@
+    authors is implied. See README.md.
+ -/
+ 
+-public import Papers.arxiv_2608_00741.QuantumOracle
++public import AiMath.QuantumAEVendor.Papers.arxiv_2608_00741.QuantumOracle
+ 
+ import Mathlib.Analysis.InnerProductSpace.PiL2
+ import Mathlib.Analysis.Real.Pi.Bounds
+@@ -300,541 +300,7 @@
+ 
+ /-! ### Lemma 2.6: Deterministic Quantum Amplitude Amplification -/
+ 
+-/-- Number of Grover iterations `k = ⌈π / (4 arcsin √a) - 1/2⌉` for deterministic amplitude
+-amplification from known success probability `a ∈ (0, 1]`. -/
+-noncomputable def daaSteps (a : ℝ) : ℕ :=
+-  Nat.ceil (Real.pi / (4 * Real.arcsin (Real.sqrt a)) - 1 / 2)
+-
+-/-- Target rotated angle `θ̃ = π / (2 (2k + 1))` achieving `sin((2k + 1) θ̃) = 1`. -/
+-noncomputable def daaAngle (a : ℝ) : ℝ :=
+-  Real.pi / (2 * (2 * (daaSteps a : ℝ) + 1))
+-
+-/-- Elementary bounds `x ≤ arcsin x ≤ (π / 2) x` on `[0, 1]`. -/
+-private theorem le_arcsin_and_arcsin_le {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
+-    x ≤ Real.arcsin x ∧ Real.arcsin x ≤ (Real.pi / 2) * x := by
+-  have hθ0 : 0 ≤ Real.arcsin x := Real.arcsin_nonneg.mpr hx0
+-  have hθ1 : Real.arcsin x ≤ Real.pi / 2 := Real.arcsin_le_pi_div_two x
+-  have hsin : Real.sin (Real.arcsin x) = x := Real.sin_arcsin (by linarith) hx1
+-  constructor
+-  · conv_lhs => rw [← hsin]
+-    exact Real.sin_le hθ0
+-  · have hmul := Real.mul_le_sin hθ0 hθ1
+-    rw [hsin] at hmul
+-    have hpi : 0 < Real.pi := Real.pi_pos
+-    have hmul' : Real.arcsin x * (2 / Real.pi) ≤ x := by linarith
+-    have hle := mul_le_mul_of_nonneg_left hmul' (show (0 : ℝ) ≤ Real.pi / 2 by positivity)
+-    calc Real.arcsin x
+-        = (Real.pi / 2) * (Real.arcsin x * (2 / Real.pi)) := by field_simp
+-      _ ≤ (Real.pi / 2) * x := hle
+-
+-/-- The tuned angle satisfies `0 < daaAngle a ≤ arcsin √a ≤ π / 2` and
+-`sin²(daaAngle a) ≤ a`. -/
+-theorem daaAngle_le_arcsin {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
+-    0 < daaAngle a ∧ daaAngle a ≤ Real.arcsin (Real.sqrt a) ∧
+-      (Real.sin (daaAngle a)) ^ 2 ≤ a := by
+-  have hs0 : 0 < Real.sqrt a := Real.sqrt_pos.mpr ha0
+-  have hs1 : Real.sqrt a ≤ 1 := by rw [Real.sqrt_le_one]; exact ha1
+-  have hθ_pos : 0 < Real.arcsin (Real.sqrt a) := Real.arcsin_pos.mpr hs0
+-  have hθ_le : Real.arcsin (Real.sqrt a) ≤ Real.pi / 2 := Real.arcsin_le_pi_div_two _
+-  have hceil : Real.pi / (4 * Real.arcsin (Real.sqrt a)) - 1 / 2 ≤ (daaSteps a : ℝ) :=
+-    Nat.le_ceil _
+-  have h2k : Real.pi / (2 * Real.arcsin (Real.sqrt a)) ≤ 2 * (daaSteps a : ℝ) + 1 := by
+-    have h4 : Real.pi / (4 * Real.arcsin (Real.sqrt a)) =
+-        (1 / 2) * (Real.pi / (2 * Real.arcsin (Real.sqrt a))) := by ring
+-    linarith
+-  have hdenom : 0 < 2 * (daaSteps a : ℝ) + 1 := by positivity
+-  have hpos : 0 < daaAngle a := by unfold daaAngle; positivity
+-  have hle : daaAngle a ≤ Real.arcsin (Real.sqrt a) := by
+-    unfold daaAngle
+-    rw [div_le_iff₀ (by positivity : (0 : ℝ) < 2 * (2 * (daaSteps a : ℝ) + 1))]
+-    have hmul := mul_le_mul_of_nonneg_left h2k (show (0 : ℝ) ≤ 2 * Real.arcsin (Real.sqrt a) by
+-      positivity)
+-    have hsimp : 2 * Real.arcsin (Real.sqrt a) * (Real.pi / (2 * Real.arcsin (Real.sqrt a))) =
+-        Real.pi := by field_simp
+-    linarith
+-  have hsin_le : Real.sin (daaAngle a) ≤ Real.sqrt a := by
+-    have hm := Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos]) hθ_le hle
+-    rwa [Real.sin_arcsin (by linarith) hs1] at hm
+-  have hsin_nn : 0 ≤ Real.sin (daaAngle a) :=
+-    Real.sin_nonneg_of_nonneg_of_le_pi hpos.le (by linarith)
+-  have hsq : (Real.sin (daaAngle a)) ^ 2 ≤ a := by
+-    calc (Real.sin (daaAngle a)) ^ 2
+-        ≤ (Real.sqrt a) ^ 2 := sq_le_sq' (by linarith) hsin_le
+-      _ = a := Real.sq_sqrt ha0.le
+-  exact ⟨hpos, hle, hsq⟩
+-
+-/-- Query count of deterministic amplitude amplification is `Θ(1 / √a)`:
+-`1 / √a ≤ 2 * daaSteps a + 1 ≤ 4 / √a` for every `a ∈ (0, 1]`. -/
+-theorem daaQueries_bounds {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
+-    1 / Real.sqrt a ≤ (2 * daaSteps a + 1 : ℕ) ∧
+-      ((2 * daaSteps a + 1 : ℕ) : ℝ) ≤ 4 / Real.sqrt a := by
+-  have hs0 : 0 < Real.sqrt a := Real.sqrt_pos.mpr ha0
+-  have hs1 : Real.sqrt a ≤ 1 := by rw [Real.sqrt_le_one]; exact ha1
+-  obtain ⟨hlo, hhi⟩ := le_arcsin_and_arcsin_le hs0.le hs1
+-  have hθ_pos : 0 < Real.arcsin (Real.sqrt a) := lt_of_lt_of_le hs0 hlo
+-  have hceil_lo : Real.pi / (4 * Real.arcsin (Real.sqrt a)) - 1 / 2 ≤ (daaSteps a : ℝ) :=
+-    Nat.le_ceil _
+-  push_cast
+-  constructor
+-  · have h1 : Real.pi / (2 * Real.arcsin (Real.sqrt a)) ≤ 2 * (daaSteps a : ℝ) + 1 := by
+-      have h4 : Real.pi / (4 * Real.arcsin (Real.sqrt a)) =
+-          (1 / 2) * (Real.pi / (2 * Real.arcsin (Real.sqrt a))) := by ring
+-      linarith
+-    have h2 : 1 / Real.sqrt a ≤ Real.pi / (2 * Real.arcsin (Real.sqrt a)) := by
+-      rw [div_le_div_iff₀ hs0 (by positivity)]
+-      linarith
+-    exact h2.trans h1
+-  · by_cases hneg : Real.pi / (4 * Real.arcsin (Real.sqrt a)) - 1 / 2 ≤ 0
+-    · have hk0 : daaSteps a = 0 := Nat.ceil_eq_zero.mpr hneg
+-      rw [hk0]; simp only [Nat.cast_zero, mul_zero, zero_add]
+-      rw [le_div_iff₀ hs0]; linarith
+-    · push Not at hneg
+-      have hceil_hi : (daaSteps a : ℝ) < Real.pi / (4 * Real.arcsin (Real.sqrt a)) - 1 / 2 + 1 :=
+-        Nat.ceil_lt_add_one hneg.le
+-      have h1 : 2 * (daaSteps a : ℝ) + 1 ≤ Real.pi / (2 * Real.arcsin (Real.sqrt a)) + 2 := by
+-        have h4 : Real.pi / (4 * Real.arcsin (Real.sqrt a)) =
+-            (1 / 2) * (Real.pi / (2 * Real.arcsin (Real.sqrt a))) := by ring
+-        linarith
+-      have h2 : Real.pi / (2 * Real.arcsin (Real.sqrt a)) ≤ Real.pi / (2 * Real.sqrt a) := by
+-        rw [div_le_div_iff₀ (by positivity) (by positivity)]
+-        nlinarith [Real.pi_pos]
+-      have hpi : Real.pi < 3.15 := Real.pi_lt_d2
+-      have h3 : Real.pi / (2 * Real.sqrt a) + 2 ≤ 4 / Real.sqrt a := by
+-        rw [show Real.pi / (2 * Real.sqrt a) + 2 = (Real.pi / 2 + 2 * Real.sqrt a) / Real.sqrt a
+-          by field_simp]
+-        rw [div_le_div_iff₀ hs0 hs0]
+-        nlinarith
+-      linarith
+-
+-/-- Helper: raw action of `projAncRot` on `S × Bool`. -/
+-private noncomputable def projAncRotFun {S : Type*}
+-    (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) (r s : ℝ)
+-    (φ : EuclideanSpace ℂ (S × Bool)) : EuclideanSpace ℂ (S × Bool) :=
+-  let f : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, false)
+-  let t : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, true)
+-  WithLp.toLp 2 fun p ↦
+-    if p.2 then ((t - P t) + (s : ℂ) • P f + (r : ℂ) • P t).ofLp p.1
+-    else ((f - P f) + (r : ℂ) • P f - (s : ℂ) • P t).ofLp p.1
+-
+-private theorem projAncRotFun_comp {S : Type*} [Fintype S]
+-    (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) (hP : IsOrthogonalProj P)
+-    (r s : ℝ) (hrs : r ^ 2 + s ^ 2 = 1) (φ : EuclideanSpace ℂ (S × Bool)) :
+-    projAncRotFun P r (-s) (projAncRotFun P r s φ) = φ := by
+-  let f : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, false)
+-  let t : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, true)
+-  set f1 : EuclideanSpace ℂ S := (f - P f) + (r : ℂ) • P f - (s : ℂ) • P t
+-  set t1 : EuclideanSpace ℂ S := (t - P t) + (s : ℂ) • P f + (r : ℂ) • P t
+-  have hsf1 : (WithLp.toLp 2 fun x : S ↦ (projAncRotFun P r s φ).ofLp (x, false)) = f1 := by
+-    ext x; rfl
+-  have hst1 : (WithLp.toLp 2 fun x : S ↦ (projAncRotFun P r s φ).ofLp (x, true)) = t1 := by
+-    ext x; rfl
+-  have hPf1 : P f1 = (r : ℂ) • P f - (s : ℂ) • P t := by
+-    simp only [f1, map_sub, map_add, map_smul, hP.1, sub_self, zero_add]
+-  have hPt1 : P t1 = (s : ℂ) • P f + (r : ℂ) • P t := by
+-    simp only [t1, map_sub, map_add, map_smul, hP.1, sub_self, zero_add]
+-  have hrsC : (r : ℂ) * (r : ℂ) + (s : ℂ) * (s : ℂ) = 1 := by
+-    have := congrArg (fun x : ℝ ↦ (x : ℂ)) hrs
+-    simpa [sq] using this
+-  have hres_f : (f1 - P f1) + (r : ℂ) • P f1 - ((-s : ℝ) : ℂ) • P t1 = f := by
+-    have hcomb : (f1 - P f1) + (r : ℂ) • P f1 - ((-s : ℝ) : ℂ) • P t1 =
+-        (f - P f) + ((r : ℂ) * (r : ℂ) + (s : ℂ) * (s : ℂ)) • P f := by
+-      rw [hPf1, hPt1]
+-      simp only [f1, Complex.ofReal_neg, smul_sub, smul_add, smul_smul, add_smul]
+-      module
+-    rw [hcomb, hrsC, one_smul, sub_add_cancel]
+-  have hres_t : (t1 - P t1) + ((-s : ℝ) : ℂ) • P f1 + (r : ℂ) • P t1 = t := by
+-    have hcomb : (t1 - P t1) + ((-s : ℝ) : ℂ) • P f1 + (r : ℂ) • P t1 =
+-        (t - P t) + ((r : ℂ) * (r : ℂ) + (s : ℂ) * (s : ℂ)) • P t := by
+-      rw [hPf1, hPt1]
+-      simp only [t1, Complex.ofReal_neg, smul_sub, smul_add, smul_smul, add_smul]
+-      module
+-    rw [hcomb, hrsC, one_smul, sub_add_cancel]
+-  ext ⟨x, b⟩
+-  cases b
+-  · change (((WithLp.toLp 2 fun y ↦ (projAncRotFun P r s φ).ofLp (y, false)) -
+-        P (WithLp.toLp 2 fun y ↦ (projAncRotFun P r s φ).ofLp (y, false))) +
+-        (r : ℂ) • P (WithLp.toLp 2 fun y ↦ (projAncRotFun P r s φ).ofLp (y, false)) -
+-        ((-s : ℝ) : ℂ) • P (WithLp.toLp 2 fun y ↦ (projAncRotFun P r s φ).ofLp (y, true))).ofLp x =
+-      f.ofLp x
+-    rw [hsf1, hst1, hres_f]
+-  · change (((WithLp.toLp 2 fun y ↦ (projAncRotFun P r s φ).ofLp (y, true)) -
+-        P (WithLp.toLp 2 fun y ↦ (projAncRotFun P r s φ).ofLp (y, true))) +
+-        ((-s : ℝ) : ℂ) • P (WithLp.toLp 2 fun y ↦ (projAncRotFun P r s φ).ofLp (y, false)) +
+-        (r : ℂ) • P (WithLp.toLp 2 fun y ↦ (projAncRotFun P r s φ).ofLp (y, true))).ofLp x =
+-      t.ofLp x
+-    rw [hsf1, hst1, hres_t]
+-
+-/-- Ancilla-rotation unitary on `S × Bool`: applies the 2D rotation `(r, -s; s, r)` on `Bool`
+-conditioned on the subspace `im P`, and the identity on `ker P`. -/
+-noncomputable def projAncRot {S : Type*} [Fintype S]
+-    (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) (hP : IsOrthogonalProj P)
+-    (r s : ℝ) (hrs : r ^ 2 + s ^ 2 = 1) :
+-    EuclideanSpace ℂ (S × Bool) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (S × Bool) where
+-  toFun := projAncRotFun P r s
+-  map_add' φ ψ := by
+-    let fφ : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, false)
+-    let tφ : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, true)
+-    let fψ : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ ψ.ofLp (x, false)
+-    let tψ : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ ψ.ofLp (x, true)
+-    ext ⟨x, b⟩
+-    cases b
+-    · change ((fφ + fψ - P (fφ + fψ)) + (r : ℂ) • P (fφ + fψ) - (s : ℂ) • P (tφ + tψ)).ofLp x =
+-        (((fφ - P fφ) + (r : ℂ) • P fφ - (s : ℂ) • P tφ) +
+-          ((fψ - P fψ) + (r : ℂ) • P fψ - (s : ℂ) • P tψ)).ofLp x
+-      simp only [map_add, smul_add]
+-      abel_nf
+-    · change ((tφ + tψ - P (tφ + tψ)) + (s : ℂ) • P (fφ + fψ) + (r : ℂ) • P (tφ + tψ)).ofLp x =
+-        (((tφ - P tφ) + (s : ℂ) • P fφ + (r : ℂ) • P tφ) +
+-          ((tψ - P tψ) + (s : ℂ) • P fψ + (r : ℂ) • P tψ)).ofLp x
+-      simp only [map_add, smul_add]
+-      abel_nf
+-  map_smul' c φ := by
+-    let f : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, false)
+-    let t : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, true)
+-    ext ⟨x, b⟩
+-    cases b
+-    · change ((c • f - P (c • f)) + (r : ℂ) • P (c • f) - (s : ℂ) • P (c • t)).ofLp x =
+-        (c • ((f - P f) + (r : ℂ) • P f - (s : ℂ) • P t)).ofLp x
+-      simp only [map_smul, smul_sub, smul_add, smul_comm c (r : ℂ), smul_comm c (s : ℂ)]
+-    · change ((c • t - P (c • t)) + (s : ℂ) • P (c • f) + (r : ℂ) • P (c • t)).ofLp x =
+-        (c • ((t - P t) + (s : ℂ) • P f + (r : ℂ) • P t)).ofLp x
+-      simp only [map_smul, smul_sub, smul_add, smul_comm c (r : ℂ), smul_comm c (s : ℂ)]
+-  invFun := projAncRotFun P r (-s)
+-  left_inv := projAncRotFun_comp P hP r s hrs
+-  right_inv φ := by
+-    have hrs' : r ^ 2 + (-s) ^ 2 = 1 := by linarith
+-    simpa [neg_neg] using projAncRotFun_comp P hP r (-s) hrs' φ
+-  norm_map' φ := by
+-    change ‖projAncRotFun P r s φ‖ = ‖φ‖
+-    let f : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, false)
+-    let t : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, true)
+-    have hnorm_act : ‖projAncRotFun P r s φ‖ ^ 2 =
+-        ‖(f - P f) + ((r : ℂ) • P f - (s : ℂ) • P t)‖ ^ 2 +
+-          ‖(t - P t) + ((s : ℂ) • P f + (r : ℂ) • P t)‖ ^ 2 := by
+-      rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq,
+-        Fintype.sum_prod_type]
+-      simp only [Fintype.sum_bool, Finset.sum_add_distrib]
+-      have h1 : ∀ x : S, (projAncRotFun P r s φ).ofLp (x, false) =
+-          ((f - P f) + ((r : ℂ) • P f - (s : ℂ) • P t)).ofLp x := fun x ↦ by
+-        change ((f - P f) + (r : ℂ) • P f - (s : ℂ) • P t).ofLp x = _
+-        abel_nf
+-      have h2 : ∀ x : S, (projAncRotFun P r s φ).ofLp (x, true) =
+-          ((t - P t) + ((s : ℂ) • P f + (r : ℂ) • P t)).ofLp x := fun x ↦ by
+-        change ((t - P t) + (s : ℂ) • P f + (r : ℂ) • P t).ofLp x = _
+-        abel_nf
+-      simp_rw [h1, h2]
+-      ring
+-    have hnorm_φ : ‖φ‖ ^ 2 = ‖f‖ ^ 2 + ‖t‖ ^ 2 := by
+-      rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq,
+-        Fintype.sum_prod_type]
+-      simp only [Fintype.sum_bool, Finset.sum_add_distrib]
+-      ring
+-    have horth_f : inner ℂ (f - P f) ((r : ℂ) • P f - (s : ℂ) • P t) = 0 := by
+-      rw [inner_sub_right, inner_smul_right, inner_smul_right, ← hP.2, ← hP.2]
+-      have : P (f - P f) = 0 := by rw [map_sub, hP.1, sub_self]
+-      simp [this]
+-    have horth_t : inner ℂ (t - P t) ((s : ℂ) • P f + (r : ℂ) • P t) = 0 := by
+-      rw [inner_add_right, inner_smul_right, inner_smul_right, ← hP.2, ← hP.2]
+-      have : P (t - P t) = 0 := by rw [map_sub, hP.1, sub_self]
+-      simp [this]
+-    have h1 : ‖(f - P f) + ((r : ℂ) • P f - (s : ℂ) • P t)‖ ^ 2 =
+-        ‖f - P f‖ ^ 2 + ‖(r : ℂ) • P f - (s : ℂ) • P t‖ ^ 2 := by
+-      have := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ horth_f
+-      linarith [sq ‖(f - P f) + ((r : ℂ) • P f - (s : ℂ) • P t)‖, sq ‖f - P f‖,
+-        sq ‖(r : ℂ) • P f - (s : ℂ) • P t‖]
+-    have h2 : ‖(t - P t) + ((s : ℂ) • P f + (r : ℂ) • P t)‖ ^ 2 =
+-        ‖t - P t‖ ^ 2 + ‖(s : ℂ) • P f + (r : ℂ) • P t‖ ^ 2 := by
+-      have := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ horth_t
+-      linarith [sq ‖(t - P t) + ((s : ℂ) • P f + (r : ℂ) • P t)‖, sq ‖t - P t‖,
+-        sq ‖(s : ℂ) • P f + (r : ℂ) • P t‖]
+-    have hrot : ‖(r : ℂ) • P f - (s : ℂ) • P t‖ ^ 2 + ‖(s : ℂ) • P f + (r : ℂ) • P t‖ ^ 2 =
+-        ‖P f‖ ^ 2 + ‖P t‖ ^ 2 := by
+-      have ha := norm_sub_sq (𝕜 := ℂ) ((r : ℂ) • P f) ((s : ℂ) • P t)
+-      have hb := norm_add_sq (𝕜 := ℂ) ((s : ℂ) • P f) ((r : ℂ) • P t)
+-      have hre1 : RCLike.re (inner ℂ ((r : ℂ) • P f) ((s : ℂ) • P t)) =
+-          r * s * RCLike.re (inner ℂ (P f) (P t)) := by
+-        rw [inner_smul_left, inner_smul_right, Complex.conj_ofReal]
+-        simp only [RCLike.re_to_complex, ← mul_assoc, ← Complex.ofReal_mul, Complex.mul_re,
+-          Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+-      have hre2 : RCLike.re (inner ℂ ((s : ℂ) • P f) ((r : ℂ) • P t)) =
+-          r * s * RCLike.re (inner ℂ (P f) (P t)) := by
+-        rw [inner_smul_left, inner_smul_right, Complex.conj_ofReal]
+-        simp only [RCLike.re_to_complex, ← mul_assoc, ← Complex.ofReal_mul, Complex.mul_re,
+-          Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+-        ring
+-      simp only [norm_smul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs] at ha hb
+-      rw [hre1] at ha
+-      rw [hre2] at hb
+-      calc ‖(r : ℂ) • P f - (s : ℂ) • P t‖ ^ 2 + ‖(s : ℂ) • P f + (r : ℂ) • P t‖ ^ 2
+-          = (r ^ 2 + s ^ 2) * (‖P f‖ ^ 2 + ‖P t‖ ^ 2) := by
+-            rw [ha, hb]; ring
+-        _ = ‖P f‖ ^ 2 + ‖P t‖ ^ 2 := by rw [hrs, one_mul]
+-    have hsq : ‖projAncRotFun P r s φ‖ ^ 2 = ‖φ‖ ^ 2 := by
+-      rw [hnorm_act, hnorm_φ, h1, h2]
+-      linarith [norm_sq_proj_add_compl hP f, norm_sq_proj_add_compl hP t]
+-    nlinarith [norm_nonneg (projAncRotFun P r s φ), norm_nonneg φ]
+-
+-/-- Action of `projAncRot` on `prodState v (ket false)`. -/
+-theorem projAncRot_prodState_false {S : Type*} [Fintype S]
+-    (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) (hP : IsOrthogonalProj P)
+-    (r s : ℝ) (hrs : r ^ 2 + s ^ 2 = 1) (v : EuclideanSpace ℂ S) :
+-    projAncRot P hP r s hrs (prodState v (ket false)) =
+-      prodState ((v - P v) + (r : ℂ) • P v) (ket false) +
+-        prodState ((s : ℂ) • P v) (ket true) := by
+-  ext ⟨x, b⟩
+-  have hsf : (WithLp.toLp 2 fun y : S ↦ (prodState v (ket false)).ofLp (y, false)) = v := by
+-    ext y; simp [prodState_apply, ket_apply]
+-  have hst : (WithLp.toLp 2 fun y : S ↦ (prodState v (ket false)).ofLp (y, true)) = 0 := by
+-    ext y; simp [prodState_apply, ket_apply]
+-  cases b
+-  · change (((WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, false)) -
+-        P (WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, false))) +
+-        (r : ℂ) • P (WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, false)) -
+-        (s : ℂ) • P (WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, true))).ofLp x = _
+-    rw [hsf, hst]
+-    simp [prodState_apply, ket_apply]
+-  · change (((WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, true)) -
+-        P (WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, true))) +
+-        (s : ℂ) • P (WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, false)) +
+-        (r : ℂ) • P (WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, true))).ofLp x = _
+-    rw [hsf, hst]
+-    simp [prodState_apply, ket_apply]
+-
+-/-- Orthogonal projection `P ⊗ |false⟩⟨false|` on `S × Bool`. -/
+-noncomputable def projWithAncFalse {S : Type*} [Fintype S]
+-    (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) :
+-    EuclideanSpace ℂ (S × Bool) →L[ℂ] EuclideanSpace ℂ (S × Bool) :=
+-  LinearMap.toContinuousLinearMap
+-    { toFun := fun φ ↦
+-        let f : EuclideanSpace ℂ S := WithLp.toLp 2 fun x ↦ φ.ofLp (x, false)
+-        WithLp.toLp 2 fun p ↦ if p.2 then 0 else (P f).ofLp p.1
+-      map_add' := fun φ ψ ↦ by
+-        ext ⟨x, b⟩
+-        cases b
+-        · change (P (WithLp.toLp 2 fun y ↦ (φ + ψ).ofLp (y, false))).ofLp x =
+-            (P (WithLp.toLp 2 fun y ↦ φ.ofLp (y, false))).ofLp x +
+-              (P (WithLp.toLp 2 fun y ↦ ψ.ofLp (y, false))).ofLp x
+-          have h : (WithLp.toLp 2 fun y ↦ (φ + ψ).ofLp (y, false)) =
+-              (WithLp.toLp 2 fun y ↦ φ.ofLp (y, false)) +
+-                (WithLp.toLp 2 fun y ↦ ψ.ofLp (y, false)) := rfl
+-          rw [h, map_add]; rfl
+-        · simp
+-      map_smul' := fun c φ ↦ by
+-        ext ⟨x, b⟩
+-        cases b
+-        · change (P (WithLp.toLp 2 fun y ↦ (c • φ).ofLp (y, false))).ofLp x =
+-            c * (P (WithLp.toLp 2 fun y ↦ φ.ofLp (y, false))).ofLp x
+-          have h : (WithLp.toLp 2 fun y ↦ (c • φ).ofLp (y, false)) =
+-              c • (WithLp.toLp 2 fun y ↦ φ.ofLp (y, false)) := rfl
+-          rw [h, map_smul]; rfl
+-        · simp }
+-
+-/-- `projWithAncFalse P` is an orthogonal projection whenever `P` is. -/
+-theorem isOrthogonalProj_projWithAncFalse {S : Type*} [Fintype S]
+-    {P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S} (hP : IsOrthogonalProj P) :
+-    IsOrthogonalProj (projWithAncFalse P) := by
+-  refine ⟨fun φ ↦ ?_, fun φ ψ ↦ ?_⟩
+-  · ext ⟨x, b⟩
+-    cases b
+-    · change (P (WithLp.toLp 2 fun y ↦ (projWithAncFalse P φ).ofLp (y, false))).ofLp x =
+-        (P (WithLp.toLp 2 fun y ↦ φ.ofLp (y, false))).ofLp x
+-      have h : (WithLp.toLp 2 fun y ↦ (projWithAncFalse P φ).ofLp (y, false)) =
+-          P (WithLp.toLp 2 fun y ↦ φ.ofLp (y, false)) := by ext y; rfl
+-      rw [h, hP.1]
+-    · rfl
+-  · rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_eq_star_dotProduct]
+-    change ∑ p : S × Bool, ψ.ofLp p * star ((projWithAncFalse P φ).ofLp p) =
+-      ∑ p : S × Bool, (projWithAncFalse P ψ).ofLp p * star (φ.ofLp p)
+-    rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+-    simp only [Fintype.sum_bool]
+-    have hL : ∀ x : S, ψ.ofLp (x, true) * star ((projWithAncFalse P φ).ofLp (x, true)) = 0 :=
+-      fun _ ↦ by change _ * star (0 : ℂ) = 0; simp
+-    have hR : ∀ x : S, (projWithAncFalse P ψ).ofLp (x, true) * star (φ.ofLp (x, true)) = 0 :=
+-      fun _ ↦ by change (0 : ℂ) * _ = 0; simp
+-    simp only [hL, hR, zero_add]
+-    have h := hP.2 (WithLp.toLp 2 fun y ↦ φ.ofLp (y, false))
+-      (WithLp.toLp 2 fun y ↦ ψ.ofLp (y, false))
+-    rw [EuclideanSpace.inner_eq_star_dotProduct, EuclideanSpace.inner_eq_star_dotProduct] at h
+-    exact h
+-
+-/-- Action of `projWithAncFalse P` on `prodState v (ket b)`. -/
+-theorem projWithAncFalse_prodState_ket {S : Type*} [Fintype S]
+-    (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) (v : EuclideanSpace ℂ S) (b : Bool) :
+-    projWithAncFalse P (prodState v (ket b)) =
+-      if b then 0 else prodState (P v) (ket false) := by
+-  ext ⟨x, b'⟩
+-  cases b <;> cases b'
+-  · change (P (WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, false))).ofLp x =
+-      (prodState (P v) (ket false)).ofLp (x, false)
+-    have h : (WithLp.toLp 2 fun y ↦ (prodState v (ket false)).ofLp (y, false)) = v := by
+-      ext y; simp [prodState_apply, ket_apply]
+-    rw [h]; simp [prodState_apply, ket_apply]
+-  · change (0 : ℂ) = (prodState (P v) (ket false)).ofLp (x, true)
+-    simp [prodState_apply, ket_apply]
+-  · change (P (WithLp.toLp 2 fun y ↦ (prodState v (ket true)).ofLp (y, false))).ofLp x = 0
+-    have h : (WithLp.toLp 2 fun y ↦ (prodState v (ket true)).ofLp (y, false)) = 0 := by
+-      ext y; simp [prodState_apply, ket_apply]
+-    rw [h, map_zero]; rfl
+-  · rfl
+-
+-/-- Helper: `n`-fold composition of a unitary `V`. -/
+-noncomputable def powUnitary {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+-    (V : E ≃ₗᵢ[ℂ] E) : ℕ → (E ≃ₗᵢ[ℂ] E)
+-  | 0 => LinearIsometryEquiv.refl ℂ E
+-  | n + 1 => (powUnitary V n).trans V
+-
+-/-- Action of `powUnitary V n` equals `V^[n]`. -/
+-theorem powUnitary_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+-    (V : E ≃ₗᵢ[ℂ] E) (n : ℕ) (v : E) :
+-    powUnitary V n v = V^[n] v := by
+-  induction n with
+-  | zero => rfl
+-  | succ n ih =>
+-    change V (powUnitary V n v) = V^[n + 1] v
+-    rw [ih, Function.iterate_succ_apply']
+-
+-/-- Explicit unitary `detAmpAmpUnitary` on `S × Bool` that deterministically prepares
+-`|ψ₀⟩ ⊗ |false⟩` from `|s₀, false⟩` using `k = daaSteps a` Grover iterates. -/
+-noncomputable def detAmpAmpUnitary {S : Type*} [Fintype S] [DecidableEq S]
+-    (U : EuclideanSpace ℂ S ≃ₗᵢ[ℂ] EuclideanSpace ℂ S) (s₀ : S)
+-    (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) (hP : IsOrthogonalProj P)
+-    (a : ℝ) (ha0 : 0 < a) (ha1 : a ≤ 1) :
+-    EuclideanSpace ℂ (S × Bool) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (S × Bool) :=
+-  let hθ := daaAngle_le_arcsin ha0 ha1
+-  let r := Real.sqrt ((Real.sin (daaAngle a)) ^ 2 / a)
+-  let s := Real.sqrt (1 - (Real.sin (daaAngle a)) ^ 2 / a)
+-  have hrs : r ^ 2 + s ^ 2 = 1 := by
+-    have hdiv0 : 0 ≤ (Real.sin (daaAngle a)) ^ 2 / a := by positivity
+-    have hdiv1 : (Real.sin (daaAngle a)) ^ 2 / a ≤ 1 := (div_le_one ha0).mpr hθ.2.2
+-    rw [Real.sq_sqrt hdiv0, Real.sq_sqrt (by linarith)]
+-    ring
+-  let Rot := projAncRot P hP r s hrs
+-  let Aext := (tensorUnitary U (LinearIsometryEquiv.refl ℂ _)).trans Rot
+-  let Qext := groverIterate Aext (s₀, false) (projWithAncFalse P)
+-    (isOrthogonalProj_projWithAncFalse hP)
+-  Aext.trans (powUnitary Qext (daaSteps a))
+-
+-/-- `detAmpAmpUnitary` deterministically maps `|s₀, false⟩` to `|ψ₀⟩ ⊗ |false⟩`. -/
+-theorem detAmpAmpUnitary_apply {S : Type*} [Fintype S] [DecidableEq S]
+-    (U : EuclideanSpace ℂ S ≃ₗᵢ[ℂ] EuclideanSpace ℂ S) (s₀ : S)
+-    (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) (hP : IsOrthogonalProj P)
+-    {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1)
+-    {ψ₀ ψ₁ : EuclideanSpace ℂ S} (h0 : ‖ψ₀‖ = 1) (h1 : ‖ψ₁‖ = 1)
+-    (hP0 : P ψ₀ = ψ₀) (hP1 : P ψ₁ = 0)
+-    (hU : U (ket s₀) = ((Real.sqrt a : ℝ) : ℂ) • ψ₀ + ((Real.sqrt (1 - a) : ℝ) : ℂ) • ψ₁) :
+-    detAmpAmpUnitary U s₀ P hP a ha0 ha1 (ket (s₀, false)) = prodState ψ₀ (ket false) := by
+-  have hθ := daaAngle_le_arcsin ha0 ha1
+-  set θt := daaAngle a
+-  set r := Real.sqrt ((Real.sin θt) ^ 2 / a)
+-  set s := Real.sqrt (1 - (Real.sin θt) ^ 2 / a)
+-  have hdiv0 : 0 ≤ (Real.sin θt) ^ 2 / a := by positivity
+-  have hdiv1 : (Real.sin θt) ^ 2 / a ≤ 1 := (div_le_one ha0).mpr hθ.2.2
+-  have hrs : r ^ 2 + s ^ 2 = 1 := by
+-    rw [Real.sq_sqrt hdiv0, Real.sq_sqrt (by linarith)]; ring
+-  set Rot := projAncRot P hP r s hrs
+-  set Aext := (tensorUnitary U (LinearIsometryEquiv.refl ℂ (EuclideanSpace ℂ Bool))).trans Rot
+-  set Pext := projWithAncFalse P
+-  have hPext : IsOrthogonalProj Pext := isOrthogonalProj_projWithAncFalse hP
+-  set Qext := groverIterate Aext (s₀, false) Pext hPext
+-  have hθ_lt_pi : θt < Real.pi :=
+-    lt_of_le_of_lt hθ.2.1 (by linarith [Real.arcsin_le_pi_div_two (Real.sqrt a), Real.pi_pos])
+-  have hsin_pos : 0 < Real.sin θt := Real.sin_pos_of_pos_of_lt_pi hθ.1 hθ_lt_pi
+-  have hcos_nn : 0 ≤ Real.cos θt :=
+-    Real.cos_nonneg_of_mem_Icc ⟨by linarith [Real.pi_pos],
+-      hθ.2.1.trans (Real.arcsin_le_pi_div_two _)⟩
+-  have hAext : Aext (ket (s₀, false)) =
+-      ((Real.sin θt : ℝ) : ℂ) • prodState ψ₀ (ket false) +
+-        (((Real.sqrt (a - (Real.sin θt) ^ 2) : ℝ) : ℂ) • prodState ψ₀ (ket true) +
+-          ((Real.sqrt (1 - a) : ℝ) : ℂ) • prodState ψ₁ (ket false)) := by
+-    change Rot (tensorUnitary U (LinearIsometryEquiv.refl ℂ _) (ket (s₀, false))) = _
+-    rw [← prodState_ket, tensorUnitary_prodState, LinearIsometryEquiv.coe_refl, id_eq, hU,
+-      prodState_add_left, prodState_smul_left, prodState_smul_left, map_add, map_smul, map_smul,
+-      projAncRot_prodState_false, projAncRot_prodState_false, hP0, hP1]
+-    simp only [sub_self, zero_add, sub_zero, smul_zero, prodState_zero_left, add_zero, smul_add,
+-      prodState_smul_left, smul_smul]
+-    have hr_mul : Real.sqrt a * r = Real.sin θt := by
+-      rw [← Real.sqrt_mul ha0.le, mul_div_cancel₀ _ ha0.ne', Real.sqrt_sq hsin_pos.le]
+-    have hs_mul : Real.sqrt a * s = Real.sqrt (a - (Real.sin θt) ^ 2) := by
+-      rw [← Real.sqrt_mul ha0.le]
+-      congr 1; field_simp
+-    have hrC : ((Real.sqrt a : ℝ) : ℂ) * (r : ℂ) = (Real.sin θt : ℂ) := by
+-      rw [← Complex.ofReal_mul, hr_mul]
+-    have hsC : ((Real.sqrt a : ℝ) : ℂ) * (s : ℂ) =
+-        ((Real.sqrt (a - (Real.sin θt) ^ 2) : ℝ) : ℂ) := by
+-      rw [← Complex.ofReal_mul, hs_mul]
+-    rw [hrC, hsC, add_assoc]
+-  change powUnitary Qext (daaSteps a) (Aext (ket (s₀, false))) = _
+-  rw [powUnitary_apply]
+-  by_cases hcos0 : Real.cos θt = 0
+-  · have hsin1 : Real.sin θt = 1 := by
+-      have hsc := Real.sin_sq_add_cos_sq θt
+-      rw [hcos0] at hsc; nlinarith
+-    have ha_eq : a = 1 := by nlinarith [hθ.2.2]
+-    have hk0 : daaSteps a = 0 := by
+-      have hpi2 : θt = Real.pi / 2 := by
+-        have h1 : θt ≤ Real.pi / 2 := hθ.2.1.trans (Real.arcsin_le_pi_div_two _)
+-        have h2 : Real.arcsin (Real.sin θt) = θt :=
+-          Real.arcsin_sin (by linarith [Real.pi_pos]) h1
+-        rw [← h2, hsin1, Real.arcsin_one]
+-      have hden : 2 * (daaSteps a : ℝ) + 1 = 1 := by
+-        have hEq : Real.pi / (2 * (2 * (daaSteps a : ℝ) + 1)) = Real.pi / 2 := hpi2
+-        have hpi := Real.pi_pos.ne'
+-        field_simp at hEq
+-        linarith
+-      have : (daaSteps a : ℝ) = 0 := by linarith
+-      exact Nat.cast_eq_zero.mp this
+-    rw [hk0, Function.iterate_zero_apply, hAext, hsin1, ha_eq]
+-    simp
+-  · have hcos_pos : 0 < Real.cos θt := lt_of_le_of_ne hcos_nn (Ne.symm hcos0)
+-    set w := ((Real.sqrt (a - (Real.sin θt) ^ 2) : ℝ) : ℂ) • prodState ψ₀ (ket true) +
+-      ((Real.sqrt (1 - a) : ℝ) : ℂ) • prodState ψ₁ (ket false)
+-    have hw_orth : inner ℂ (prodState ψ₀ (ket true)) (prodState ψ₁ (ket false)) = 0 := by
+-      rw [inner_prodState]
+-      have : inner ℂ (ket true) (ket false) = 0 := by
+-        rw [EuclideanSpace.inner_eq_star_dotProduct]
+-        change ∑ b : Bool, (ket false).ofLp b * star ((ket true).ofLp b) = 0
+-        simp [ket_apply]
+-      rw [this, mul_zero]
+-    have hw_norm_sq : ‖w‖ ^ 2 = (Real.cos θt) ^ 2 := by
+-      have hi : inner ℂ (((Real.sqrt (a - (Real.sin θt) ^ 2) : ℝ) : ℂ) • prodState ψ₀ (ket true))
+-          (((Real.sqrt (1 - a) : ℝ) : ℂ) • prodState ψ₁ (ket false)) = 0 := by
+-        rw [inner_smul_left, inner_smul_right, hw_orth, mul_zero, mul_zero]
+-      have h := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero _ _ hi
+-      simp only [norm_smul, norm_prodState, h0, h1, norm_ket, mul_one, Complex.norm_real,
+-        Real.norm_eq_abs] at h
+-      have hsq1 : |Real.sqrt (a - (Real.sin θt) ^ 2)| ^ 2 = a - (Real.sin θt) ^ 2 := by
+-        rw [sq_abs, Real.sq_sqrt (by linarith [hθ.2.2])]
+-      have hsq2 : |Real.sqrt (1 - a)| ^ 2 = 1 - a := by
+-        rw [sq_abs, Real.sq_sqrt (by linarith)]
+-      have hsc := Real.sin_sq_add_cos_sq θt
+-      nlinarith [sq ‖w‖, sq |Real.sqrt (a - (Real.sin θt) ^ 2)|, sq |Real.sqrt (1 - a)|]
+-    have hw_norm : ‖w‖ = Real.cos θt := by nlinarith [norm_nonneg w]
+-    set ψ₁' : EuclideanSpace ℂ (S × Bool) := (((Real.cos θt)⁻¹ : ℝ) : ℂ) • w
+-    have hψ₀'_norm : ‖prodState ψ₀ (ket false)‖ = 1 := by
+-      rw [norm_prodState, h0, norm_ket, mul_one]
+-    have hψ₁'_norm : ‖ψ₁'‖ = 1 := by
+-      rw [norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_inv, abs_of_pos hcos_pos, hw_norm,
+-        inv_mul_cancel₀ hcos_pos.ne']
+-    have hP0' : Pext (prodState ψ₀ (ket false)) = prodState ψ₀ (ket false) := by
+-      simp [Pext, projWithAncFalse_prodState_ket, hP0]
+-    have hP1' : Pext ψ₁' = 0 := by
+-      simp [ψ₁', w, Pext, projWithAncFalse_prodState_ket, hP1, prodState_zero_left]
+-    have hAext' : Aext (ket (s₀, false)) =
+-        (Real.sin θt : ℂ) • prodState ψ₀ (ket false) + (Real.cos θt : ℂ) • ψ₁' := by
+-      rw [hAext]
+-      congr 1
+-      simp only [ψ₁', smul_smul]
+-      rw [← Complex.ofReal_mul, mul_inv_cancel₀ hcos_pos.ne', Complex.ofReal_one, one_smul]
+-    rw [hAext', groverIterate_pow_rotation Aext (s₀, false) Pext hPext hψ₀'_norm hψ₁'_norm
+-      hP0' hP1' hAext' (daaSteps a) θt]
+-    have hfinal_angle : θt + 2 * (daaSteps a : ℝ) * θt = Real.pi / 2 := by
+-      have hden : 2 * (daaSteps a : ℝ) + 1 ≠ 0 := by positivity
+-      change daaAngle a + 2 * (daaSteps a : ℝ) * daaAngle a = Real.pi / 2
+-      unfold daaAngle
+-      field_simp
+-      ring
+-    rw [hfinal_angle, Real.sin_pi_div_two, Real.cos_pi_div_two]
+-    simp
++/- Deterministic amplification construction omitted; the Grover rotation and mode-swap facts needed by QAE are retained. -/
+ 
+ private theorem inner_ket_im_eq_zero {α : Type*} [Fintype α] [DecidableEq α] (a b : α) :
+     (inner ℂ (ket a) (ket b)).im = 0 := by
+@@ -859,208 +325,6 @@
+ theorem modeSwap_ket (m₁ m₂ : OracleMode) : modeSwap m₁ m₂ (ket m₁) = ket m₂ := by
+   exact swapOrId_left (ket m₁) (ket m₂) (norm_ket m₁) (norm_ket m₂) (inner_ket_im_eq_zero m₁ m₂)
+ 
+-/-- **Lemma 2.6 (Quantum deterministic amplitude amplification)** of `arXiv:2608.00741`:
+-given a known success probability `a ∈ (0, 1]` and orthogonal projection `P`, there exists an
+-oracle-independent `QuantumOracleCircuit S Bool` making `2 * daaSteps a + 1 = Θ(1 / √a)` calls
+-(`1 / √a ≤ queries ≤ 4 / √a`) to `U` and `U†` that deterministically prepares `|ψ₀⟩` (with
+-clean ancilla `(.id, false)`) for every unitary `U` satisfying
+-`U |s₀⟩ = √a |ψ₀⟩ + √(1 - a) |ψ₁⟩`. -/
+-theorem deterministic_amplitude_amplification {S : Type*} [Fintype S] [DecidableEq S]
+-    (s₀ : S) (P : EuclideanSpace ℂ S →L[ℂ] EuclideanSpace ℂ S) (hP : IsOrthogonalProj P)
+-    {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
+-    ∃ C : QuantumOracleCircuit S Bool,
+-      C.queries = 2 * daaSteps a + 1 ∧
+-      1 / Real.sqrt a ≤ (C.queries : ℝ) ∧
+-      (C.queries : ℝ) ≤ 4 / Real.sqrt a ∧
+-      ∀ (U : EuclideanSpace ℂ S ≃ₗᵢ[ℂ] EuclideanSpace ℂ S)
+-        (ψ₀ ψ₁ : EuclideanSpace ℂ S),
+-        ‖ψ₀‖ = 1 → ‖ψ₁‖ = 1 → P ψ₀ = ψ₀ → P ψ₁ = 0 →
+-        U (ket s₀) = ((Real.sqrt a : ℝ) : ℂ) • ψ₀ + ((Real.sqrt (1 - a) : ℝ) : ℂ) • ψ₁ →
+-        C.run U = prodState ψ₀ (ket (OracleMode.id, false)) := by
+-  have hθ := daaAngle_le_arcsin ha0 ha1
+-  set r := Real.sqrt ((Real.sin (daaAngle a)) ^ 2 / a)
+-  set s := Real.sqrt (1 - (Real.sin (daaAngle a)) ^ 2 / a)
+-  have hdiv0 : 0 ≤ (Real.sin (daaAngle a)) ^ 2 / a := by positivity
+-  have hdiv1 : (Real.sin (daaAngle a)) ^ 2 / a ≤ 1 := (div_le_one ha0).mpr hθ.2.2
+-  have hrs : r ^ 2 + s ^ 2 = 1 := by
+-    rw [Real.sq_sqrt hdiv0, Real.sq_sqrt (by linarith)]; ring
+-  let Rot := projAncRot P hP r s hrs
+-  let Pext := projWithAncFalse P
+-  have hPext : IsOrthogonalProj Pext := isOrthogonalProj_projWithAncFalse hP
+-  let Rmid : EuclideanSpace ℂ (S × Bool) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (S × Bool) :=
+-    Rot.trans ((projRefl Pext hPext).trans Rot.symm)
+-  let S0ext : EuclideanSpace ℂ (S × Bool) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (S × Bool) :=
+-    stateRefl (ket (s₀, false)) (norm_ket (s₀, false))
+-  let eSB : (S × OracleMode × Bool) ≃ ((S × Bool) × OracleMode) :=
+-    { toFun := fun ⟨x, m, b⟩ ↦ ((x, b), m)
+-      invFun := fun ⟨⟨x, b⟩, m⟩ ↦ (x, m, b)
+-      left_inv := fun ⟨_, _, _⟩ ↦ rfl
+-      right_inv := fun ⟨⟨_, _⟩, _⟩ ↦ rfl }
+-  let liftSB (V : EuclideanSpace ℂ (S × Bool) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (S × Bool))
+-      (m₁ m₂ : OracleMode) :
+-      EuclideanSpace ℂ (S × OracleMode × Bool) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (S × OracleMode × Bool) :=
+-    (reindexUnitary eSB).trans
+-      ((tensorUnitary V (modeSwap m₁ m₂)).trans (reindexUnitary eSB.symm))
+-  let k := daaSteps a
+-  let stepFn : Fin (2 * k + 1) →
+-      (EuclideanSpace ℂ (S × OracleMode × Bool) ≃ₗᵢ[ℂ]
+-        EuclideanSpace ℂ (S × OracleMode × Bool)) := fun idx ↦
+-    if idx.1 = 0 then
+-      liftSB (LinearIsometryEquiv.refl ℂ _) OracleMode.id OracleMode.fwd
+-    else if idx.1 % 2 = 1 then
+-      liftSB Rmid OracleMode.fwd OracleMode.inv
+-    else
+-      liftSB S0ext OracleMode.inv OracleMode.fwd
+-  let C : QuantumOracleCircuit S Bool :=
+-    { queries := 2 * k + 1
+-      init := ket (s₀, OracleMode.id, false)
+-      init_norm := norm_ket _
+-      step := stepFn
+-      final := liftSB Rot OracleMode.fwd OracleMode.id }
+-  obtain ⟨hlo, hhi⟩ := daaQueries_bounds ha0 ha1
+-  refine ⟨C, rfl, hlo, hhi, fun U ψ₀ ψ₁ h0 h1 hP0 hP1 hU ↦ ?_⟩
+-  have hlift : ∀ (V : EuclideanSpace ℂ (S × Bool) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (S × Bool))
+-      (m₁ m₂ : OracleMode) (φ : EuclideanSpace ℂ (S × Bool)),
+-      liftSB V m₁ m₂ (reindexUnitary eSB.symm (prodState φ (ket m₁))) =
+-        reindexUnitary eSB.symm (prodState (V φ) (ket m₂)) := by
+-    intro V m₁ m₂ φ
+-    simp only [liftSB, LinearIsometryEquiv.trans_apply]
+-    have hinv : reindexUnitary eSB (reindexUnitary eSB.symm (prodState φ (ket m₁))) =
+-        prodState φ (ket m₁) := by ext p; simp [reindexUnitary_apply]
+-    rw [hinv, tensorUnitary_prodState, modeSwap_ket]
+-  have horacleSB : ∀ (φ : EuclideanSpace ℂ (S × Bool)) (m : OracleMode),
+-      oracleCall U (reindexUnitary eSB.symm (prodState φ (ket m))) =
+-        reindexUnitary eSB.symm (prodState
+-          ((match m with
+-            | .id => LinearIsometryEquiv.refl ℂ _
+-            | .fwd => tensorUnitary U (LinearIsometryEquiv.refl ℂ _)
+-            | .inv => tensorUnitary U.symm (LinearIsometryEquiv.refl ℂ _)) φ) (ket m)) := by
+-    intro φ m
+-    have hbasis : ∀ (x : S) (b : Bool),
+-        oracleCall U (reindexUnitary eSB.symm (prodState (ket (x, b)) (ket m))) =
+-          reindexUnitary eSB.symm (prodState
+-            ((match m with
+-              | .id => LinearIsometryEquiv.refl ℂ _
+-              | .fwd => tensorUnitary U (LinearIsometryEquiv.refl ℂ _)
+-              | .inv => tensorUnitary U.symm (LinearIsometryEquiv.refl ℂ _)) (ket (x, b)))
+-            (ket m)) := by
+-      intro x b
+-      have hL : reindexUnitary eSB.symm (prodState (ket (x, b)) (ket m)) =
+-          prodState (ket x) (ket (m, b)) := by
+-        rw [prodState_ket, reindexUnitary_ket, prodState_ket]; rfl
+-      rw [hL, oracleCall_prodState_ket]
+-      cases m
+-      · ext ⟨x', m', b'⟩
+-        simp only [reindexUnitary_apply, prodState_apply, LinearIsometryEquiv.coe_refl, id_eq,
+-          ket_apply, eSB, Equiv.symm_symm, Equiv.coe_fn_mk, Prod.mk.injEq]
+-        by_cases hm : m' = OracleMode.id <;> by_cases hb : b' = b <;> simp [hm, hb]
+-      · rw [show ket (x, b) = prodState (ket x) (ket b) from (prodState_ket _ _).symm,
+-          tensorUnitary_prodState]
+-        ext ⟨x', m', b'⟩
+-        simp only [reindexUnitary_apply, prodState_apply, LinearIsometryEquiv.coe_refl, id_eq,
+-          ket_apply, eSB, Equiv.symm_symm, Equiv.coe_fn_mk, Prod.mk.injEq]
+-        by_cases hm : m' = OracleMode.fwd <;> by_cases hb : b' = b <;> simp [hm, hb]
+-      · rw [show ket (x, b) = prodState (ket x) (ket b) from (prodState_ket _ _).symm,
+-          tensorUnitary_prodState]
+-        ext ⟨x', m', b'⟩
+-        simp only [reindexUnitary_apply, prodState_apply, LinearIsometryEquiv.coe_refl, id_eq,
+-          ket_apply, eSB, Equiv.symm_symm, Equiv.coe_fn_mk, Prod.mk.injEq]
+-        by_cases hm : m' = OracleMode.inv <;> by_cases hb : b' = b <;> simp [hm, hb]
+-    calc oracleCall U (reindexUnitary eSB.symm (prodState φ (ket m)))
+-        = oracleCall U (reindexUnitary eSB.symm
+-            (prodState (∑ p : S × Bool, φ.ofLp p • ket p) (ket m))) := by rw [sum_smul_ket φ]
+-      _ = ∑ p : S × Bool, φ.ofLp p •
+-            oracleCall U (reindexUnitary eSB.symm (prodState (ket p) (ket m))) := by
+-          simp only [prodState_sum_left, prodState_smul_left, map_sum, map_smul]
+-      _ = ∑ p : S × Bool, φ.ofLp p •
+-            reindexUnitary eSB.symm (prodState
+-              ((match m with
+-                | .id => LinearIsometryEquiv.refl ℂ _
+-                | .fwd => tensorUnitary U (LinearIsometryEquiv.refl ℂ _)
+-                | .inv => tensorUnitary U.symm (LinearIsometryEquiv.refl ℂ _)) (ket p))
+-              (ket m)) := by
+-          refine Finset.sum_congr rfl fun p _ ↦ by rw [hbasis p.1 p.2]
+-      _ = _ := by
+-          conv_rhs => rw [← sum_smul_ket φ]
+-          simp only [map_sum, map_smul, prodState_sum_left, prodState_smul_left]
+-  set Aext := (tensorUnitary U (LinearIsometryEquiv.refl ℂ (EuclideanSpace ℂ Bool))).trans Rot
+-  set Qext := groverIterate Aext (s₀, false) Pext hPext
+-  have hU_tensor_symm :
+-      (tensorUnitary U (LinearIsometryEquiv.refl ℂ (EuclideanSpace ℂ Bool))).symm =
+-        tensorUnitary U.symm (LinearIsometryEquiv.refl ℂ (EuclideanSpace ℂ Bool)) := by
+-    ext v ⟨x, b⟩
+-    have h1 : tensorUnitary U (LinearIsometryEquiv.refl ℂ (EuclideanSpace ℂ Bool))
+-        (tensorUnitary U.symm (LinearIsometryEquiv.refl ℂ (EuclideanSpace ℂ Bool)) v) = v := by
+-      rw [← sum_smul_ket v]
+-      simp only [map_sum, map_smul]
+-      refine Finset.sum_congr rfl fun p _ ↦ ?_
+-      rw [← prodState_ket, tensorUnitary_prodState, tensorUnitary_prodState]
+-      simp
+-    have h2 :=
+-      (tensorUnitary U (LinearIsometryEquiv.refl ℂ (EuclideanSpace ℂ Bool))).symm_apply_eq.mpr
+-        h1.symm
+-    exact congrArg (fun w : EuclideanSpace ℂ (S × Bool) ↦ w.ofLp (x, b)) h2
+-  have hQconj : ∀ φ : EuclideanSpace ℂ (S × Bool),
+-      tensorUnitary U (LinearIsometryEquiv.refl ℂ _)
+-        (S0ext (tensorUnitary U.symm (LinearIsometryEquiv.refl ℂ _) (Rmid φ))) =
+-      Rot.symm (Qext (Rot φ)) := by
+-    intro φ
+-    have hAext_symm : ∀ w : EuclideanSpace ℂ (S × Bool),
+-        Aext.symm w =
+-          tensorUnitary U.symm (LinearIsometryEquiv.refl ℂ _) (Rot.symm w) := fun w ↦ by
+-      rw [← hU_tensor_symm]
+-      rfl
+-    simp only [Qext, groverIterate, Aext, Rmid, S0ext, LinearIsometryEquiv.trans_apply,
+-      hAext_symm, Rot.symm_apply_apply]
+-  have hinv_loop : ∀ (j : ℕ) (hj : 2 * j + 1 ≤ 2 * k + 1),
+-      C.runPrefix U (2 * j + 1) hj =
+-        reindexUnitary eSB.symm
+-          (prodState (Rot.symm ((Qext)^[j] (Aext (ket (s₀, false))))) (ket OracleMode.fwd)) := by
+-    intro j
+-    induction j with
+-    | zero =>
+-      intro hj
+-      simp only [Nat.mul_zero, zero_add, Function.iterate_zero_apply]
+-      rw [QuantumOracleCircuit.runPrefix_succ, QuantumOracleCircuit.runPrefix_zero]
+-      have hinit : C.init = reindexUnitary eSB.symm (prodState (ket (s₀, false)) (ket .id)) := by
+-        rw [prodState_ket, reindexUnitary_ket]; rfl
+-      have hst0 : C.step ⟨0, hj⟩ =
+-          liftSB (LinearIsometryEquiv.refl ℂ _) OracleMode.id OracleMode.fwd := by
+-        simp [C, stepFn]
+-      rw [hinit, hst0, hlift, LinearIsometryEquiv.coe_refl, id_eq, horacleSB]
+-      simp [Aext]
+-    | succ j ih =>
+-      intro hj
+-      have hj' : 2 * j + 1 ≤ 2 * k + 1 := by omega
+-      have h1 : 2 * (j + 1) + 1 = (2 * j + 1 + 1) + 1 := by ring
+-      rw [C.runPrefix_congr U h1 hj (h1 ▸ hj)]
+-      rw [QuantumOracleCircuit.runPrefix_succ, QuantumOracleCircuit.runPrefix_succ]
+-      rw [ih hj']
+-      have hCq : C.queries = 2 * k + 1 := rfl
+-      have hst1 : C.step ⟨2 * j + 1, by rw [hCq]; omega⟩ =
+-          liftSB Rmid OracleMode.fwd OracleMode.inv := by
+-        simp [C, stepFn, show (2 * j + 1) % 2 = 1 by omega]
+-      have hst2 : C.step ⟨2 * j + 1 + 1, by rw [hCq]; omega⟩ =
+-          liftSB S0ext OracleMode.inv OracleMode.fwd := by
+-        simp [C, stepFn, show (2 * j + 1 + 1) % 2 ≠ 1 by omega]
+-      rw [hst1, hst2, hlift, horacleSB, hlift, horacleSB, hQconj,
+-        Rot.apply_symm_apply, Function.iterate_succ_apply']
+-  have hrun : C.run U = reindexUnitary eSB.symm
+-      (prodState ((Qext)^[k] (Aext (ket (s₀, false)))) (ket OracleMode.id)) := by
+-    rw [QuantumOracleCircuit.run_eq]
+-    have hq : C.queries = 2 * k + 1 := rfl
+-    rw [C.runPrefix_congr U hq le_rfl (hq ▸ le_rfl), hinv_loop k le_rfl]
+-    change liftSB Rot OracleMode.fwd OracleMode.id _ = _
+-    rw [hlift, Rot.apply_symm_apply]
+-  have hdaa := detAmpAmpUnitary_apply U s₀ P hP ha0 ha1 h0 h1 hP0 hP1 hU
+-  have hpow_eq : (Qext)^[k] (Aext (ket (s₀, false))) =
+-      detAmpAmpUnitary U s₀ P hP a ha0 ha1 (ket (s₀, false)) :=
+-    (powUnitary_apply Qext k (Aext (ket (s₀, false)))).symm
+-  rw [hrun, hpow_eq, hdaa]
+-  ext ⟨x, m, b⟩
+-  simp only [reindexUnitary_apply, prodState_apply, ket_apply, eSB, Equiv.symm_symm,
+-    Equiv.coe_fn_mk, Prod.mk.injEq]
+-  by_cases hm : m = OracleMode.id <;> by_cases hb : b = false <;> simp [hm, hb]
+ 
+ end Papers.arxiv_2608_00741
+ 
+--- upstream/Papers/arxiv_2608_00741/AmplitudeEstimation.lean
++++ ported/Papers/arxiv_2608_00741/AmplitudeEstimation.lean
+@@ -10,11 +10,11 @@
+    authors is implied. See README.md.
+ -/
+ 
+-public import Papers.arxiv_2608_00741.PhaseEstimation
+-
+-import CslibFrontier.Foundations.Analysis.SpecialFunctions.ExpBounds
+-import CslibFrontier.Probability.PMF.Event
+-import CslibFrontier.Probability.PMF.ToReal
++public import AiMath.QuantumAEVendor.Papers.arxiv_2608_00741.PhaseEstimation
++
++import AiMath.QuantumAEVendor.CslibFrontier.Foundations.Analysis.SpecialFunctions.ExpBounds
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Event
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.ToReal
+ import Mathlib.Analysis.Complex.Exponential
+ import Mathlib.Analysis.InnerProductSpace.PiL2
+ import Mathlib.Analysis.Real.Pi.Bounds
+--- upstream/Papers/arxiv_2608_00741/PhaseEstimation.lean
++++ ported/Papers/arxiv_2608_00741/PhaseEstimation.lean
+@@ -10,12 +10,12 @@
+    authors is implied. See README.md.
+ -/
+ 
+-public import Papers.arxiv_2608_00741.AmplitudeAmplification
+-
+-import CslibFrontier.Probability.IID
+-import CslibFrontier.Probability.PMF
+-import CslibFrontier.Probability.PMF.Event
+-import CslibFrontier.Probability.PMF.ToReal
++public import AiMath.QuantumAEVendor.Papers.arxiv_2608_00741.AmplitudeAmplification
++
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.IID
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.Event
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF.ToReal
+ import Mathlib.Analysis.Complex.Exponential
+ import Mathlib.Analysis.InnerProductSpace.PiL2
+ import Mathlib.Analysis.Real.Pi.Bounds
+--- upstream/Papers/arxiv_2608_00741/QuantumOracle.lean
++++ ported/Papers/arxiv_2608_00741/QuantumOracle.lean
+@@ -10,14 +10,13 @@
+    authors is implied. See README.md.
+ -/
+ 
+-public import CslibFrontier.Foundations.Quantum.Measurement
+-public import CslibFrontier.Foundations.Quantum.Bipartite
+-public import CslibFrontier.Probability.IID
+-public import Papers.arxiv_2608_00741.SimilarMeans
+-public import Papers.arxiv_2608_00741.UnitaryGadgets
+-
+-import CslibFrontier.Foundations.Quantum.Measurement.Overlap
+-import CslibFrontier.Probability.PMF
++public import AiMath.QuantumAGZVendor.CslibFrontier.Foundations.Quantum.Measurement
++public import AiMath.QuantumAEVendor.CslibFrontier.Foundations.Quantum.Bipartite
++public import AiMath.QuantumAEVendor.CslibFrontier.Probability.IID
++public import AiMath.QuantumAEVendor.Papers.arxiv_2608_00741.UnitaryGadgets
++
++import AiMath.QuantumAEVendor.CslibFrontier.Foundations.Quantum.Measurement.Overlap
++import AiMath.QuantumAEVendor.CslibFrontier.Probability.PMF
+ import Mathlib.Analysis.InnerProductSpace.PiL2
+ import Mathlib.Tactic.Linarith
+ import Mathlib.Tactic.Ring
+@@ -49,306 +48,7 @@
+ open scoped BigOperators ComplexConjugate
+ open Cslib.Quantum Cslib.Probability.PMF
+ 
+-/-! ### Quantum Distribution Access Models (Definitions 1.1, 1.2, and Purified Access) -/
+-
+-/-- Purified quantum query access oracle for a single distribution `p : PMF ι` with garbage
+-register `G` and distinguished initial basis state `init : ι × G`
+-(used in Lemmas 2.5, 3.3, and 4.3 of `arXiv:2608.00741`). -/
+-def IsPurifiedOracle {ι G : Type*} [Fintype ι] [DecidableEq ι] [Fintype G] [DecidableEq G]
+-    (p : PMF ι) (init : ι × G)
+-    (U : EuclideanSpace ℂ (ι × G) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (ι × G)) : Prop :=
+-  ∃ φ : ι → EuclideanSpace ℂ G,
+-    (∀ j : ι, ‖φ j‖ = 1) ∧
+-    U (ket init) = ∑ j : ι, ((Real.sqrt (p j).toReal : ℝ) : ℂ) • prodState (ket j) (φ j)
+-
+-/-- Unfolded characterization of `IsPurifiedOracle`. -/
+-theorem isPurifiedOracle_iff {ι G : Type*} [Fintype ι] [DecidableEq ι] [Fintype G] [DecidableEq G]
+-    {p : PMF ι} {init : ι × G}
+-    {U : EuclideanSpace ℂ (ι × G) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (ι × G)} :
+-    IsPurifiedOracle p init U ↔
+-      ∃ φ : ι → EuclideanSpace ℂ G,
+-        (∀ j : ι, ‖φ j‖ = 1) ∧
+-        U (ket init) = ∑ j : ι, ((Real.sqrt (p j).toReal : ℝ) : ℂ) • prodState (ket j) (φ j) := by
+-  rfl
+-
+-/-- **Definition 1.1 (Quantum query access)** of `arXiv:2608.00741`:
+-a unitary $O_A$ on $\mathbb{C}^{[m]} \otimes \mathbb{C}^{\{0, \dots, n\}} \otimes \mathbb{C}^G$
+-satisfying
+-$O_A |i\rangle_1 |\vec{0}\rangle_{2,3} = |i\rangle_1 \sum_{j=0}^n \sqrt{D_i(j)} |j\rangle_2
+-|\varphi_{i,j}\rangle_3$ for every $i \in [m]$, with orthonormal garbage states
+-$\langle \varphi_{i,j} | \varphi_{i,l} \rangle = \delta_{jl}$. -/
+-def IsQuantumQueryAccess {m n : ℕ} {G : Type*} [Fintype G] [DecidableEq G]
+-    (𝒟 : Fin m → PMF (Fin (n + 1))) (g₀ : G)
+-    (O_A : EuclideanSpace ℂ (Fin m × Fin (n + 1) × G) ≃ₗᵢ[ℂ]
+-      EuclideanSpace ℂ (Fin m × Fin (n + 1) × G)) : Prop :=
+-  ∃ φ : Fin m → Fin (n + 1) → EuclideanSpace ℂ G,
+-    (∀ i j, ‖φ i j‖ = 1) ∧
+-    (∀ i j l, j ≠ l → inner ℂ (φ i j) (φ i l) = 0) ∧
+-    ∀ i : Fin m,
+-      O_A (ket (i, (0 : Fin (n + 1)), g₀)) =
+-        ∑ j : Fin (n + 1), ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) •
+-          prodState (ket i) (prodState (ket j) (φ i j))
+-
+-/-- Unfolded characterization of `IsQuantumQueryAccess`. -/
+-theorem isQuantumQueryAccess_iff {m n : ℕ} {G : Type*} [Fintype G] [DecidableEq G]
+-    {𝒟 : Fin m → PMF (Fin (n + 1))} {g₀ : G}
+-    {O_A : EuclideanSpace ℂ (Fin m × Fin (n + 1) × G) ≃ₗᵢ[ℂ]
+-      EuclideanSpace ℂ (Fin m × Fin (n + 1) × G)} :
+-    IsQuantumQueryAccess 𝒟 g₀ O_A ↔
+-      ∃ φ : Fin m → Fin (n + 1) → EuclideanSpace ℂ G,
+-        (∀ i j, ‖φ i j‖ = 1) ∧
+-        (∀ i j l, j ≠ l → inner ℂ (φ i j) (φ i l) = 0) ∧
+-        ∀ i : Fin m,
+-          O_A (ket (i, (0 : Fin (n + 1)), g₀)) =
+-            ∑ j : Fin (n + 1), ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) •
+-              prodState (ket i) (prodState (ket j) (φ i j)) := by
+-  rfl
+-
+-/-- **Definition 1.2 (Quantum sampling access)** of `arXiv:2608.00741`:
+-a unitary $O_B$ on $\mathbb{C}^{[m]} \otimes \mathbb{C}^{\{0, \dots, n\}} \otimes \mathbb{C}^G$
+-satisfying
+-$O_B |\vec{0}\rangle_1 |\vec{0}\rangle_{2,3} = \sum_{i=1}^m \frac{1}{\sqrt{m}} |i\rangle_1
+-\sum_{j=0}^n \sqrt{D_i(j)} |j\rangle_2 |\varphi_{i,j}\rangle_3$, with orthonormal garbage states
+-$\langle \varphi_{i,j} | \varphi_{i,l} \rangle = \delta_{jl}$. -/
+-def IsQuantumSamplingAccess {m n : ℕ} {G : Type*} [Fintype G] [DecidableEq G]
+-    (𝒟 : Fin m → PMF (Fin (n + 1))) (i₀ : Fin m) (g₀ : G)
+-    (O_B : EuclideanSpace ℂ (Fin m × Fin (n + 1) × G) ≃ₗᵢ[ℂ]
+-      EuclideanSpace ℂ (Fin m × Fin (n + 1) × G)) : Prop :=
+-  ∃ φ : Fin m → Fin (n + 1) → EuclideanSpace ℂ G,
+-    (∀ i j, ‖φ i j‖ = 1) ∧
+-    (∀ i j l, j ≠ l → inner ℂ (φ i j) (φ i l) = 0) ∧
+-    O_B (ket (i₀, (0 : Fin (n + 1)), g₀)) =
+-      ∑ i : Fin m, ((1 / Real.sqrt (m : ℝ) : ℝ) : ℂ) •
+-        ∑ j : Fin (n + 1), ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) •
+-          prodState (ket i) (prodState (ket j) (φ i j))
+-
+-/-- Unfolded characterization of `IsQuantumSamplingAccess`. -/
+-theorem isQuantumSamplingAccess_iff {m n : ℕ} {G : Type*} [Fintype G] [DecidableEq G]
+-    {𝒟 : Fin m → PMF (Fin (n + 1))} {i₀ : Fin m} {g₀ : G}
+-    {O_B : EuclideanSpace ℂ (Fin m × Fin (n + 1) × G) ≃ₗᵢ[ℂ]
+-      EuclideanSpace ℂ (Fin m × Fin (n + 1) × G)} :
+-    IsQuantumSamplingAccess 𝒟 i₀ g₀ O_B ↔
+-      ∃ φ : Fin m → Fin (n + 1) → EuclideanSpace ℂ G,
+-        (∀ i j, ‖φ i j‖ = 1) ∧
+-        (∀ i j l, j ≠ l → inner ℂ (φ i j) (φ i l) = 0) ∧
+-        O_B (ket (i₀, (0 : Fin (n + 1)), g₀)) =
+-          ∑ i : Fin m, ((1 / Real.sqrt (m : ℝ) : ℝ) : ℂ) •
+-            ∑ j : Fin (n + 1), ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) •
+-              prodState (ket i) (prodState (ket j) (φ i j)) := by
+-  rfl
+-
+-/-- Measuring register 2 of `O_A |i, 0, g₀⟩` yields the distribution `𝒟 i`. -/
+-theorem measure_quantumQueryAccess_reg2 {m n : ℕ} {G : Type*} [Fintype G] [DecidableEq G]
+-    {𝒟 : Fin m → PMF (Fin (n + 1))} {g₀ : G}
+-    {O_A : EuclideanSpace ℂ (Fin m × Fin (n + 1) × G) ≃ₗᵢ[ℂ]
+-      EuclideanSpace ℂ (Fin m × Fin (n + 1) × G)}
+-    (hO : IsQuantumQueryAccess 𝒟 g₀ O_A) (i : Fin m) :
+-    have hnorm : ‖O_A (ket (i, (0 : Fin (n + 1)), g₀))‖ = 1 := by
+-      rw [LinearIsometryEquiv.norm_map, norm_ket]
+-    (Cslib.Quantum.measure (O_A (ket (i, (0 : Fin (n + 1)), g₀))) hnorm).map
+-      (fun p ↦ p.2.1) = 𝒟 i := by
+-  classical
+-  obtain ⟨φ, hφ_norm, _, hOA⟩ := hO
+-  intro hnorm
+-  ext j
+-  rw [PMF.map_apply, tsum_fintype]
+-  have hcoeff : ∀ (i' : Fin m) (j' : Fin (n + 1)) (g : G),
+-      (O_A (ket (i, (0 : Fin (n + 1)), g₀))).ofLp (i', j', g) =
+-      if i' = i then ((Real.sqrt (𝒟 i j').toReal : ℝ) : ℂ) * (φ i j').ofLp g else 0 := by
+-    intro i' j' g
+-    rw [hOA, ofLp_sum]
+-    rw [Finset.sum_eq_single j']
+-    · simp only [ofLp_smul, prodState_apply, ket_apply, ite_true, one_mul]
+-      by_cases hi : i' = i <;> simp [hi]
+-    · intro k _ hkj
+-      simp [prodState_apply, ket_apply, hkj.symm]
+-    · intro h; exact absurd (Finset.mem_univ _) h
+-  have hstep1 : ∑ p : Fin m × Fin (n + 1) × G,
+-        (if j = p.2.1 then Cslib.Quantum.measure (O_A (ket (i, (0 : Fin (n + 1)), g₀))) hnorm p
+-         else 0) =
+-      ∑ g : G, ENNReal.ofReal
+-        (‖((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) * (φ i j).ofLp g‖ ^ 2) := by
+-    rw [Fintype.sum_prod_type, Finset.sum_eq_single i]
+-    · rw [Fintype.sum_prod_type, Finset.sum_eq_single j]
+-      · refine Finset.sum_congr rfl fun g _ ↦ ?_
+-        simp [Cslib.Quantum.measure_apply, hcoeff]
+-      · intro j' _ hj'
+-        apply Finset.sum_eq_zero
+-        intro g _
+-        simp [hj'.symm]
+-      · intro h; exact absurd (Finset.mem_univ _) h
+-    · intro i' _ hi'
+-      apply Finset.sum_eq_zero
+-      intro p _
+-      by_cases hj : j = p.1
+-      · simp [hj, Cslib.Quantum.measure_apply, hcoeff, hi']
+-      · simp [hj]
+-    · intro h; exact absurd (Finset.mem_univ _) h
+-  calc _ = ∑ g : G, ENNReal.ofReal
+-          (‖((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) * (φ i j).ofLp g‖ ^ 2) := by
+-        convert hstep1 using 2
+-        split_ifs <;> rfl
+-    _ = ENNReal.ofReal (∑ g : G, (𝒟 i j).toReal * ‖(φ i j).ofLp g‖ ^ 2) := by
+-        rw [← ENNReal.ofReal_sum_of_nonneg (fun g _ ↦ sq_nonneg _)]
+-        congr 1
+-        refine Finset.sum_congr rfl fun g _ ↦ ?_
+-        rw [norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs,
+-          sq_abs, Real.sq_sqrt ENNReal.toReal_nonneg]
+-    _ = ENNReal.ofReal (𝒟 i j).toReal := by
+-        rw [← Finset.mul_sum]
+-        have h1 : ∑ g : G, ‖(φ i j).ofLp g‖ ^ 2 = 1 := by
+-          have hnm := hφ_norm i j
+-          rw [EuclideanSpace.norm_eq] at hnm
+-          have hsq := congrArg (· ^ 2) hnm
+-          rwa [Real.sq_sqrt (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _), one_pow] at hsq
+-        rw [h1, mul_one]
+-    _ = 𝒟 i j := ENNReal.ofReal_toReal (PMF.apply_ne_top (𝒟 i) j)
+-
+-/-- Existence of a canonical purified oracle for any distribution `p : PMF ι`. -/
+-theorem exists_purifiedOracle {ι G : Type*} [Fintype ι] [DecidableEq ι]
+-    [Fintype G] [DecidableEq G] (p : PMF ι) (init : ι × G) :
+-    ∃ U : EuclideanSpace ℂ (ι × G) ≃ₗᵢ[ℂ] EuclideanSpace ℂ (ι × G),
+-      IsPurifiedOracle p init U := by
+-  let ψ : EuclideanSpace ℂ (ι × G) :=
+-    ∑ j : ι, ((Real.sqrt (p j).toReal : ℝ) : ℂ) • prodState (ket j) (ket init.2)
+-  have hψ_norm : ‖ψ‖ = 1 := by
+-    have hcoord : ∀ a : ι, ∀ g : G,
+-        ψ.ofLp (a, g) = if g = init.2 then ((Real.sqrt (p a).toReal : ℝ) : ℂ) else 0 := by
+-      intro a g
+-      simp only [ψ, ofLp_sum]
+-      rw [Finset.sum_eq_single a]
+-      · simp only [ofLp_smul, prodState_apply, ket_apply, ite_true, one_mul]
+-        by_cases hg : g = init.2 <;> simp [hg]
+-      · intro j _ hja
+-        simp [prodState_apply, ket_apply, hja.symm]
+-      · intro h; exact absurd (Finset.mem_univ _) h
+-    rw [EuclideanSpace.norm_eq]
+-    have hsum : ∑ x : ι × G, ‖ψ.ofLp x‖ ^ 2 = 1 := by
+-      rw [Fintype.sum_prod_type]
+-      calc ∑ a : ι, ∑ g : G, ‖ψ.ofLp (a, g)‖ ^ 2
+-          = ∑ a : ι, (p a).toReal := by
+-            refine Finset.sum_congr rfl fun a _ ↦ ?_
+-            rw [Finset.sum_eq_single init.2]
+-            · simp [hcoord, Real.sq_sqrt ENNReal.toReal_nonneg]
+-            · intro g _ hg; simp [hcoord, hg]
+-            · intro h; exact absurd (Finset.mem_univ _) h
+-        _ = 1 := Cslib.Probability.PMF.sum_toReal p
+-    rw [hsum, Real.sqrt_one]
+-  obtain ⟨U, hU⟩ := exists_unitary_map_unit (ket init) ψ (norm_ket init) hψ_norm
+-  exact ⟨U, fun _ ↦ ket init.2, fun _ ↦ norm_ket init.2, hU⟩
+-
+-/-- Existence of a quantum query access oracle `O_A` for any collection `𝒟` when
+-`G = Fin (n + 1)`. -/
+-theorem exists_quantumQueryAccess {m n : ℕ} (𝒟 : Fin m → PMF (Fin (n + 1))) :
+-    ∃ O_A : EuclideanSpace ℂ (Fin m × Fin (n + 1) × Fin (n + 1)) ≃ₗᵢ[ℂ]
+-      EuclideanSpace ℂ (Fin m × Fin (n + 1) × Fin (n + 1)),
+-      IsQuantumQueryAccess 𝒟 (0 : Fin (n + 1)) O_A := by
+-  have hslice : ∀ i : Fin m,
+-      ∃ U : EuclideanSpace ℂ (Fin (n + 1) × Fin (n + 1)) ≃ₗᵢ[ℂ]
+-        EuclideanSpace ℂ (Fin (n + 1) × Fin (n + 1)),
+-        U (ket ((0 : Fin (n + 1)), (0 : Fin (n + 1)))) =
+-          ∑ j : Fin (n + 1), ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) •
+-            prodState (ket j) (ket j) := by
+-    intro i
+-    let ψ : EuclideanSpace ℂ (Fin (n + 1) × Fin (n + 1)) :=
+-      ∑ j : Fin (n + 1), ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) • prodState (ket j) (ket j)
+-    have hψ : ‖ψ‖ = 1 := by
+-      have hcoord : ∀ j g : Fin (n + 1),
+-          ψ.ofLp (j, g) = if g = j then ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) else 0 := by
+-        intro j g
+-        simp only [ψ, ofLp_sum]
+-        rw [Finset.sum_eq_single j]
+-        · simp only [ofLp_smul, prodState_apply, ket_apply, ite_true, one_mul]
+-          by_cases hg : g = j <;> simp [hg]
+-        · intro k _ hkj; simp [prodState_apply, ket_apply, hkj.symm]
+-        · intro h; exact absurd (Finset.mem_univ _) h
+-      rw [EuclideanSpace.norm_eq]
+-      have hsum : ∑ p : Fin (n + 1) × Fin (n + 1), ‖ψ.ofLp p‖ ^ 2 = 1 := by
+-        rw [Fintype.sum_prod_type]
+-        calc ∑ j : Fin (n + 1), ∑ g : Fin (n + 1), ‖ψ.ofLp (j, g)‖ ^ 2
+-            = ∑ j : Fin (n + 1), (𝒟 i j).toReal := by
+-              refine Finset.sum_congr rfl fun j _ ↦ ?_
+-              rw [Finset.sum_eq_single j]
+-              · simp [hcoord, Real.sq_sqrt ENNReal.toReal_nonneg]
+-              · intro g _ hg; simp [hcoord, hg]
+-              · intro h; exact absurd (Finset.mem_univ _) h
+-          _ = 1 := Cslib.Probability.PMF.sum_toReal (𝒟 i)
+-      rw [hsum, Real.sqrt_one]
+-    exact exists_unitary_map_unit (ket (0, 0)) ψ (norm_ket _) hψ
+-  choose U hU using hslice
+-  refine ⟨ctrlUnitary U, fun _ j ↦ ket j, fun _ j ↦ norm_ket j, ?_, fun i ↦ ?_⟩
+-  · intro _ j l hjl
+-    rw [EuclideanSpace.inner_eq_star_dotProduct]
+-    change ∑ k : Fin (n + 1), (ket l).ofLp k * star ((ket j).ofLp k) = 0
+-    apply Finset.sum_eq_zero
+-    intro k _
+-    by_cases h1 : k = l
+-    · subst h1; simp [ket_apply, hjl.symm]
+-    · simp [ket_apply, h1]
+-  · rw [← prodState_ket, ctrlUnitary_prodState_ket, hU i]
+-    ext ⟨i', j', g⟩
+-    simp only [prodState_apply, ofLp_sum, ofLp_smul]
+-    rw [Finset.mul_sum]
+-    refine Finset.sum_congr rfl fun k _ ↦ by ring
+-
+-/-- Existence of a quantum sampling access oracle `O_B` for any collection `𝒟` (with `m > 0`) when
+-`G = Fin (n + 1)`. -/
+-theorem exists_quantumSamplingAccess {m n : ℕ} [NeZero m] (𝒟 : Fin m → PMF (Fin (n + 1))) :
+-    ∃ O_B : EuclideanSpace ℂ (Fin m × Fin (n + 1) × Fin (n + 1)) ≃ₗᵢ[ℂ]
+-      EuclideanSpace ℂ (Fin m × Fin (n + 1) × Fin (n + 1)),
+-      IsQuantumSamplingAccess 𝒟 (0 : Fin m) (0 : Fin (n + 1)) O_B := by
+-  let ψ : EuclideanSpace ℂ (Fin m × Fin (n + 1) × Fin (n + 1)) :=
+-    ∑ i : Fin m, ((1 / Real.sqrt (m : ℝ) : ℝ) : ℂ) •
+-      ∑ j : Fin (n + 1), ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ) •
+-        prodState (ket i) (prodState (ket j) (ket j))
+-  have hm : (0 : ℝ) < m := Nat.cast_pos.mpr (NeZero.pos m)
+-  have hψ : ‖ψ‖ = 1 := by
+-    have hcoord : ∀ (i : Fin m) (j g : Fin (n + 1)),
+-        ψ.ofLp (i, j, g) =
+-          if g = j then ((1 / Real.sqrt (m : ℝ) : ℝ) : ℂ) * ((Real.sqrt (𝒟 i j).toReal : ℝ) : ℂ)
+-          else 0 := by
+-      intro i j g
+-      simp only [ψ, ofLp_sum, ofLp_smul]
+-      rw [Finset.sum_eq_single i]
+-      · rw [Finset.sum_eq_single j]
+-        · simp only [prodState_apply, ket_apply, ite_true, one_mul]
+-          by_cases hg : g = j <;> simp [hg]
+-        · intro k _ hkj; simp [prodState_apply, ket_apply, hkj.symm]
+-        · intro h; exact absurd (Finset.mem_univ _) h
+-      · intro i' _ hi'
+-        have hz : ∑ k : Fin (n + 1), ((Real.sqrt (𝒟 i' k).toReal : ℝ) : ℂ) *
+-            ((prodState (ket i') (prodState (ket k) (ket k))).ofLp (i, j, g)) = 0 :=
+-          Finset.sum_eq_zero fun k _ ↦ by simp [prodState_apply, ket_apply, hi'.symm]
+-        rw [hz, mul_zero]
+-      · intro h; exact absurd (Finset.mem_univ _) h
+-    rw [EuclideanSpace.norm_eq]
+-    have hsum : ∑ p : Fin m × Fin (n + 1) × Fin (n + 1), ‖ψ.ofLp p‖ ^ 2 = 1 := by
+-      rw [Fintype.sum_prod_type]
+-      calc ∑ i : Fin m, ∑ p : Fin (n + 1) × Fin (n + 1), ‖ψ.ofLp (i, p)‖ ^ 2
+-          = ∑ i : Fin m, (1 / (m : ℝ)) * ∑ j : Fin (n + 1), (𝒟 i j).toReal := by
+-            refine Finset.sum_congr rfl fun i _ ↦ ?_
+-            rw [Fintype.sum_prod_type, Finset.mul_sum]
+-            refine Finset.sum_congr rfl fun j _ ↦ ?_
+-            rw [Finset.sum_eq_single j]
+-            · simp only [hcoord, ite_true, norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs,
+-                sq_abs, div_pow, one_pow, Real.sq_sqrt hm.le, Real.sq_sqrt ENNReal.toReal_nonneg]
+-            · intro g _ hg; simp [hcoord, hg]
+-            · intro h; exact absurd (Finset.mem_univ _) h
+-        _ = ∑ _i : Fin m, (1 / (m : ℝ)) := by
+-            refine Finset.sum_congr rfl fun i _ ↦ ?_
+-            rw [Cslib.Probability.PMF.sum_toReal (𝒟 i), mul_one]
+-        _ = 1 := by simp [hm.ne']
+-    rw [hsum, Real.sqrt_one]
+-  obtain ⟨U, hU⟩ := exists_unitary_map_unit (ket (0, 0, 0)) ψ (norm_ket _) hψ
+-  refine ⟨U, fun _ j ↦ ket j, fun _ j ↦ norm_ket j, ?_, hU⟩
+-  intro _ j l hjl
+-  rw [EuclideanSpace.inner_eq_star_dotProduct]
+-  change ∑ k : Fin (n + 1), (ket l).ofLp k * star ((ket j).ofLp k) = 0
+-  apply Finset.sum_eq_zero
+-  intro k _
+-  by_cases h1 : k = l
+-  · subst h1; simp [ket_apply, hjl.symm]
+-  · simp [ket_apply, h1]
++/- Distribution-access models omitted; this extract retains the genuine generic oracle circuit and its composition/replication proofs. -/
+ 
+ /-! ### Coherent Quantum Oracle Circuits (`QuantumOracleCircuit`) -/
+ 
+@@ -1105,87 +805,6 @@
+       simp [hne]
+     · intro h; exact absurd (Finset.mem_univ _) h
+ 
+-/-! ### Decision Problem Interfaces (Query, Sampling, and Uniformity Testing) -/
+-
+-/-- A quantum query-access tester for $\gamma$-similar means with proximity parameter $\epsilon$:
+-accepts with probability $\ge 2/3$ on every collection with $\gamma$-similar means and rejects
+-with probability $\ge 2/3$ (accepts with probability $\le 1/3$) on every collection $\epsilon$-far
+-from $\gamma$-similar means, for every valid quantum query access oracle $O_A$. -/
+-def IsQuantumQueryTester {m n : ℕ} {G W : Type*} [Fintype G] [DecidableEq G]
+-    [Fintype W] (γ ε : ℝ) (g₀ : G)
+-    (C : QuantumOracleCircuit (Fin m × Fin (n + 1) × G) W)
+-    (acc : Finset ((Fin m × Fin (n + 1) × G) × OracleMode × W)) : Prop :=
+-  (∀ (𝒟 : Fin m → PMF (Fin (n + 1))) (O_A : _),
+-    IsQuantumQueryAccess 𝒟 g₀ O_A → HasSimilarMeans γ 𝒟 → (2 / 3 : ℝ) ≤ C.acceptProb acc O_A) ∧
+-  (∀ (𝒟 : Fin m → PMF (Fin (n + 1))) (O_A : _),
+-    IsQuantumQueryAccess 𝒟 g₀ O_A → IsFarFromSimilarMeans γ ε 𝒟 →
+-      C.acceptProb acc O_A ≤ (1 / 3 : ℝ))
+-
+-/-- A quantum sampling-access tester for $\gamma$-similar means with proximity parameter $\epsilon$:
+-accepts with probability $\ge 2/3$ on every collection with $\gamma$-similar means and accepts
+-with probability $\le 1/3$ on every collection $\epsilon$-far from $\gamma$-similar means, for
+-every valid quantum sampling access oracle $O_B$. -/
+-def IsQuantumSamplingTester {m n : ℕ} {G W : Type*} [Fintype G] [DecidableEq G]
+-    [Fintype W] (γ ε : ℝ) (i₀ : Fin m) (g₀ : G)
+-    (C : QuantumOracleCircuit (Fin m × Fin (n + 1) × G) W)
+-    (acc : Finset ((Fin m × Fin (n + 1) × G) × OracleMode × W)) : Prop :=
+-  (∀ (𝒟 : Fin m → PMF (Fin (n + 1))) (O_B : _),
+-    IsQuantumSamplingAccess 𝒟 i₀ g₀ O_B → HasSimilarMeans γ 𝒟 →
+-      (2 / 3 : ℝ) ≤ C.acceptProb acc O_B) ∧
+-  (∀ (𝒟 : Fin m → PMF (Fin (n + 1))) (O_B : _),
+-    IsQuantumSamplingAccess 𝒟 i₀ g₀ O_B → IsFarFromSimilarMeans γ ε 𝒟 →
+-      C.acceptProb acc O_B ≤ (1 / 3 : ℝ))
+-
+-/-- A purified quantum uniformity tester over `Fin n` with $\ell_1$ proximity parameter $\epsilon$
+-(Lemma 4.3, `chen2025listlemma`, of `arXiv:2608.00741`). -/
+-def IsPurifiedUniformityTester {n : ℕ} [NeZero n] {G W : Type*} [Fintype G] [DecidableEq G]
+-    [Fintype W] (ε : ℝ) (init : Fin n × G)
+-    (C : QuantumOracleCircuit (Fin n × G) W)
+-    (acc : Finset ((Fin n × G) × OracleMode × W)) : Prop :=
+-  (∀ U, IsPurifiedOracle (uniformOfFintype (Fin n)) init U → (2 / 3 : ℝ) ≤ C.acceptProb acc U) ∧
+-  (∀ (p : PMF (Fin n)) U, IsPurifiedOracle p init U →
+-    (∑ j : Fin n, |(p j).toReal - (uniformOfFintype (Fin n) j).toReal|) ≥ ε →
+-    C.acceptProb acc U ≤ (1 / 3 : ℝ))
+-
+-/-- Unfolded characterization of `IsQuantumQueryTester`. -/
+-theorem isQuantumQueryTester_iff {m n : ℕ} {G W : Type*} [Fintype G] [DecidableEq G]
+-    [Fintype W] {γ ε : ℝ} {g₀ : G}
+-    {C : QuantumOracleCircuit (Fin m × Fin (n + 1) × G) W}
+-    {acc : Finset ((Fin m × Fin (n + 1) × G) × OracleMode × W)} :
+-    IsQuantumQueryTester γ ε g₀ C acc ↔
+-      (∀ (𝒟 : Fin m → PMF (Fin (n + 1))) (O_A : _),
+-        IsQuantumQueryAccess 𝒟 g₀ O_A → HasSimilarMeans γ 𝒟 → (2 / 3 : ℝ) ≤ C.acceptProb acc O_A) ∧
+-      (∀ (𝒟 : Fin m → PMF (Fin (n + 1))) (O_A : _),
+-        IsQuantumQueryAccess 𝒟 g₀ O_A → IsFarFromSimilarMeans γ ε 𝒟 →
+-          C.acceptProb acc O_A ≤ (1 / 3 : ℝ)) := by
+-  rfl
+-
+-/-- Unfolded characterization of `IsQuantumSamplingTester`. -/
+-theorem isQuantumSamplingTester_iff {m n : ℕ} {G W : Type*} [Fintype G] [DecidableEq G]
+-    [Fintype W] {γ ε : ℝ} {i₀ : Fin m} {g₀ : G}
+-    {C : QuantumOracleCircuit (Fin m × Fin (n + 1) × G) W}
+-    {acc : Finset ((Fin m × Fin (n + 1) × G) × OracleMode × W)} :
+-    IsQuantumSamplingTester γ ε i₀ g₀ C acc ↔
+-      (∀ (𝒟 : Fin m → PMF (Fin (n + 1))) (O_B : _),
+-        IsQuantumSamplingAccess 𝒟 i₀ g₀ O_B → HasSimilarMeans γ 𝒟 →
+-          (2 / 3 : ℝ) ≤ C.acceptProb acc O_B) ∧
+-      (∀ (𝒟 : Fin m → PMF (Fin (n + 1))) (O_B : _),
+-        IsQuantumSamplingAccess 𝒟 i₀ g₀ O_B → IsFarFromSimilarMeans γ ε 𝒟 →
+-          C.acceptProb acc O_B ≤ (1 / 3 : ℝ)) := by
+-  rfl
+-
+-/-- Unfolded characterization of `IsPurifiedUniformityTester`. -/
+-theorem isPurifiedUniformityTester_iff {n : ℕ} [NeZero n] {G W : Type*} [Fintype G] [DecidableEq G]
+-    [Fintype W] {ε : ℝ} {init : Fin n × G}
+-    {C : QuantumOracleCircuit (Fin n × G) W}
+-    {acc : Finset ((Fin n × G) × OracleMode × W)} :
+-    IsPurifiedUniformityTester ε init C acc ↔
+-      (∀ U, IsPurifiedOracle (uniformOfFintype (Fin n)) init U →
+-        (2 / 3 : ℝ) ≤ C.acceptProb acc U) ∧
+-      (∀ (p : PMF (Fin n)) U, IsPurifiedOracle p init U →
+-        (∑ j : Fin n, |(p j).toReal - (uniformOfFintype (Fin n) j).toReal|) ≥ ε →
+-        C.acceptProb acc U ≤ (1 / 3 : ℝ)) := by
+-  rfl
+ 
+ end Papers.arxiv_2608_00741
+ 
+--- upstream/Papers/arxiv_2608_00741/UnitaryGadgets.lean
++++ ported/Papers/arxiv_2608_00741/UnitaryGadgets.lean
+@@ -10,8 +10,8 @@
+    authors is implied. See README.md.
+ -/
+ 
+-public import CslibFrontier.Foundations.Quantum.Measurement
+-public import CslibFrontier.Foundations.Quantum.Bipartite
++public import AiMath.QuantumAGZVendor.CslibFrontier.Foundations.Quantum.Measurement
++public import AiMath.QuantumAEVendor.CslibFrontier.Foundations.Quantum.Bipartite
+ 
+ import Mathlib.Analysis.InnerProductSpace.PiL2
+ import Mathlib.Tactic.Linarith

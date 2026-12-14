@@ -1,0 +1,194 @@
+{
+  "status": "All7 vendor modules compiled; standalone527 and combined3459 standard-three-axiom audits passed. Exact-T physical transport and2T common-layer ReadoutAlgorithm transport are proved; actual fixed union amplification and capped_recovery_readout individually GREEN/std3. Public release graph unchanged.",
+  "repository": "google-deepmind/formal-papers",
+  "revision": "6fbdced1be1cb1154052f19f5ca64052e32dc819",
+  "license": "Apache-2.0",
+  "upstream_lean": "v4.36.0",
+  "upstream_mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "target_lean": "v4.35.0-rc2",
+  "target_mathlib": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "modules": {
+    "PaperLib/Computability/QuantumQuery/Adaptive.lean": {
+      "original_sha256": "2bb4dbae35c43f08ee76773bf815b39901660822f9fe2931d604c92b41c7e7e3",
+      "original_git_blob_sha1": "6b94da07b7567c683efa5baaac5e2d8b5f866d7c",
+      "ported_sha256": "02099db1945b47f67a0fb2128028583b6f962b8a6d9329f78a860506e693ffa9",
+      "original_lines": 744,
+      "ported_lines": 744
+    },
+    "PaperLib/Computability/QuantumQuery/AdaptiveLasVegas.lean": {
+      "original_sha256": "9b2b06a734181024d5cd0b11e22da00ebae0689b75572d1eff8b35f3b63072a0",
+      "original_git_blob_sha1": "94da34e6c68f2c2707b5ff36e82c4ff7dbed20dd",
+      "ported_sha256": "39c049a89c03331fd11f197c6eb5344b109df71b1b3450904f167f1ec5dd892a",
+      "original_lines": 1477,
+      "ported_lines": 1368
+    },
+    "PaperLib/Computability/QuantumQuery/Basic.lean": {
+      "original_sha256": "9f4be39d84f2512ebd23e8d278c37d4908a829feb0537202ac05fd10a3e1da29",
+      "original_git_blob_sha1": "963366df9b9c65aaf12141ce245dd63c19f2d938",
+      "ported_sha256": "9f4be39d84f2512ebd23e8d278c37d4908a829feb0537202ac05fd10a3e1da29",
+      "original_lines": 1466,
+      "ported_lines": 1466
+    },
+    "PaperLib/Computability/QuantumQuery/Composition.lean": {
+      "original_sha256": "0837a7258de86a7019649fc56c7df901d0d8918d257f32eee11de9c1756a4660",
+      "original_git_blob_sha1": "3dc25f73f5af26c1dc79e1805869ca0123b30032",
+      "ported_sha256": "2798b3c786930d0dc553f5b714ddaebd014c121e2c8cf2d98214b605c7883691",
+      "original_lines": 1485,
+      "ported_lines": 1485
+    },
+    "PaperLib/Computability/QuantumQuery/ControlledGrover.lean": {
+      "original_sha256": "34250f05748837cf698674e53f433fc819ba285a95d1a9ed68f1fabc3b9d42d1",
+      "original_git_blob_sha1": "c640a3ca3b80b4620caeb3b90388cac9f1fea3df",
+      "ported_sha256": "4f3fa9aae5f25e22c9c870be0250e3c17f84454561fe101c7fc70d5f8a0931d5",
+      "original_lines": 1020,
+      "ported_lines": 1020
+    },
+    "PaperLib/Computability/QuantumQuery/Grover.lean": {
+      "original_sha256": "9bc4b4e5f8947fcaf552b805d1d0d98c4a92cc4c2b0cc5b513d73d74b8b29606",
+      "original_git_blob_sha1": "17eb3e3eba19f299bd8b7ba505437182599b35cd",
+      "ported_sha256": "9f0f9f948c9c966057bb5483d3e604d327d8a9bb7f41b6ddffe6a00e9acac51d",
+      "original_lines": 1432,
+      "ported_lines": 1432
+    },
+    "PaperLib/Computability/QuantumQuery/PhaseEstimation.lean": {
+      "original_sha256": "3164a646b4e8ca04be3a9dd340463730c884549f8494ebdfcd2bc7fc4bde1b92",
+      "original_git_blob_sha1": "1b555933e71b4f6db9a31ca3a09e553ad169f440",
+      "ported_sha256": "08cc5f1c91bf732a46f92ef0eb6c0ff3ed8d1552792c170c41fe8ba5d114a0ac",
+      "original_lines": 1210,
+      "ported_lines": 1210
+    }
+  },
+  "new_modules": 7,
+  "non_mathlib_dependencies": [],
+  "import_path_check": "All Mathlib source import paths present in current pinned dependency.",
+  "changes": [
+    "Relocated all seven PaperLib imports to AiMath.QuantumQueryVendor.",
+    "AdaptiveLasVegas: omitted only unused ofDTree and ofRandDTree compiler theorem blocks and their RelationalYao import, retaining all quantum definitions and proofs needed by adaptive truncation. This avoids unrelated game-theory/Kakutani dependencies.",
+    "No compatibility proof/API changes were required; all seven modules compiled on their first attempt."
+  ],
+  "root_integration": "None; public393proofgraph, manifests and toolchain untouched.",
+  "axiom_audit_theorems": 527,
+  "compatibility_proof_changes": [],
+  "build_log": "build.log",
+  "combined_import_audit": {
+    "result": "PASS",
+    "theorems_checked": 3459,
+    "log": "../backend-transport.log",
+    "scope": "full core roots plus completed common-layer compilers; later counter and recovery wrappers individually checked, combined refresh pending"
+  },
+  "standard_bit_transport": {
+    "status": "All five initial transport modules plus QuantumQueryBackendReadout GREEN/std3; actual finite common-layer compiler with complete output-event Born law proved.",
+    "modules": [
+      "AiMath.QuantumQueryBackendEmbedding",
+      "AiMath.QuantumQueryBackendDynamics",
+      "AiMath.QuantumQueryBackendPhysical",
+      "AiMath.QuantumQueryBackendError",
+      "AiMath.QuantumQueryBackendStandard"
+    ],
+    "endpoint": "AiMath.Quantum.quantumError_le_queryBackend",
+    "queries": "exact same A.numQueries; no multiplicative simulation overhead",
+    "hypotheses": "A.query equals ancilla-extended canonical stdBitQuery; arbitrary known route D\u2192Fin n; actual bad-event Born bound"
+  },
+  "authored_green_modules": {
+    "QuantumQueryBackendEmbedding": {
+      "path": "AiMath/QuantumQueryBackendEmbedding.lean",
+      "sha256": "bd16de3d427363692b12b369d5a8afb1179fc6a4812a47ddd3984fafd147fcef"
+    },
+    "QuantumQueryBackendDynamics": {
+      "path": "AiMath/QuantumQueryBackendDynamics.lean",
+      "sha256": "915d63bb6c68d463ac865445ddaf3679001046535a8cbc1bae40d9fabafdbb60"
+    },
+    "QuantumQueryBackendPhysical": {
+      "path": "AiMath/QuantumQueryBackendPhysical.lean",
+      "sha256": "4f20d364d5cd23ce491a5acc1d33c730b29fefc2f6ebbe84a46a89d615c788da"
+    },
+    "QuantumQueryBackendError": {
+      "path": "AiMath/QuantumQueryBackendError.lean",
+      "sha256": "d64f9cbf449c5774e76960486a5ff59ef70b6b13f73192af0cb0b63f02313b13"
+    },
+    "QuantumQueryBackendStandard": {
+      "path": "AiMath/QuantumQueryBackendStandard.lean",
+      "sha256": "9047e4b1ef2da8dc0191f5e64e8ca4fc93a7ec7b7e1bbe5d111d805c23fc0db3"
+    },
+    "QuantumQueryBackendReadout": {
+      "path": "AiMath/QuantumQueryBackendReadout.lean",
+      "sha256": "9ca9983d6a691b55ebc873406538ffadaca1379efab4789c87362b2f8a595a67"
+    },
+    "QuantumSuffixModAddOracle": {
+      "path": "AiMath/QuantumSuffixModAddOracle.lean",
+      "sha256": "d9d25600f293f95977d790380f94fa5375d432a3e70615b913ce9220dd261f75"
+    },
+    "QuantumSuffixModAddDynamics": {
+      "path": "AiMath/QuantumSuffixModAddDynamics.lean",
+      "sha256": "4b3c8d953c3650b073cf81d0a12b3eaa3311a784175c062685ed70ac0d7ef014"
+    },
+    "QuantumSuffixReadout": {
+      "path": "AiMath/QuantumSuffixReadout.lean",
+      "sha256": "bd6aef3929ff299538320e6be63997ff5eb8b8a8241b6c6552ac84869eb349e1"
+    },
+    "QuantumSuffixReadoutMass": {
+      "path": "AiMath/QuantumSuffixReadoutMass.lean",
+      "sha256": "bd3bb492675269b7f60b76b9c89e3e44c2497584bbeee3d14ffe0c94e6888e81"
+    },
+    "QuantumRecoveryProbability": {
+      "path": "AiMath/QuantumRecoveryProbability.lean",
+      "sha256": "ad3854c65ae5b9f0e6d287834e4dd24f446a3f20a57cba73e2bb92f15065b55e"
+    },
+    "QuantumRecoveryUnion": {
+      "path": "AiMath/QuantumRecoveryUnion.lean",
+      "sha256": "9cd2594e96e3cbc40bcf09f2c3f15c290f8cbefc79145d5e3ca18f298e1b7255"
+    },
+    "QuantumRecoveryAmplification": {
+      "path": "AiMath/QuantumRecoveryAmplification.lean",
+      "sha256": "c3e01a4cbdc22b6fd5cd7ae19c14cc1c431a27b6b3c5ed1bf99cab3f4f4bea05"
+    },
+    "QuantumRecoveryCapped": {
+      "path": "AiMath/QuantumRecoveryCapped.lean",
+      "sha256": "10acdb5c6805f5b7a9b5d0857d3473cdf2163159d7fb4d6f104ad849e7c8fd5b"
+    },
+    "QuantumRecoveryColors": {
+      "path": "AiMath/QuantumRecoveryColors.lean",
+      "sha256": "3d78f5262858f24411235dcb3ec79187ef9ddbd405ec022ac370535a7bff6830"
+    },
+    "QuantumRecoveryProduct": {
+      "path": "AiMath/QuantumRecoveryProduct.lean",
+      "sha256": "f79d77737f2e222c73ce3e6b949005252c07320ae3f71502d48640af851ec26a"
+    },
+    "QuantumRecoveryReadoutHelpers": {
+      "path": "AiMath/QuantumRecoveryReadoutHelpers.lean",
+      "sha256": "a087df928200e2df953461183714cafedaf50945931785d54e8e6920edbb39f9"
+    },
+    "QuantumRecoveryChildren": {
+      "path": "AiMath/QuantumRecoveryChildren.lean",
+      "sha256": "84b0ac8ace9a86e483ae51dd8aee5a1f11004d3a655deba91cc1f2a085ab443d"
+    },
+    "QuantumRecoveryCost": {
+      "path": "AiMath/QuantumRecoveryCost.lean",
+      "sha256": "7440246b85246a201fb8862a79a1ce38e63e83d85cdbc124c633c73dc7ab87cb"
+    },
+    "QuantumRecoveryExactCount": {
+      "path": "AiMath/QuantumRecoveryExactCount.lean",
+      "sha256": "9d03f1830130facca7de611ca2b6d2397e2f348713ce0ef6958bc8d87217c333"
+    },
+    "QuantumRecoverySkip": {
+      "path": "AiMath/QuantumRecoverySkip.lean",
+      "sha256": "069315d95e5d1c7de0ad3b7afcfe7926b1004f853a9aaf05f331f641159bf5b8"
+    },
+    "QuantumRecoveryMatching": {
+      "path": "AiMath/QuantumRecoveryMatching.lean",
+      "sha256": "e1ade758768f8501e69ed15f75fd61daaeaa6fd8352a264d8624515f360d0908"
+    },
+    "QuantumRecoveryMatchingBind": {
+      "path": "AiMath/QuantumRecoveryMatchingBind.lean",
+      "sha256": "ea6598aceaf8ff2f8c4e61ec7510ef283b5995def549b21ac866659230f7882a"
+    },
+    "QuantumRecoverySkipReadout": {
+      "path": "AiMath/QuantumRecoverySkipReadout.lean",
+      "sha256": "c9796a938651b8624f87233a4f365e97d7369d39f0f61aae35cb685d53842319"
+    },
+    "QuantumRecoveryCoarseBind": {
+      "path": "AiMath/QuantumRecoveryCoarseBind.lean",
+      "sha256": "3034939e7736f9fc04f0a7178c47ced8605e46f35b00f921817477068b22108f"
+    }
+  }
+}

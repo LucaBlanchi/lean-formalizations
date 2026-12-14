@@ -1,0 +1,10 @@
+{
+  "vendor_revision": "e79540e23d591907eed55268f1ada10340d1de69",
+  "mathlib_revision": "065356127b1dc0016f66b7283ce0ce2c4055aa55",
+  "coverage": "all-inventoried-mathematical-claims-proved",
+  "formal_papers_revision": "6fbdced1be1cb1154052f19f5ca64052e32dc819",
+  "tauceti_revision": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
+  "gsw_source_revision": "704d409a167f1834d9c4b31e8c03bba27373ed83",
+  "cslib_revision": "22b39634cb3dc80d829683ad1f65c5680b722309",
+  "cslib_frontier_revision": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+}

@@ -1,0 +1,115 @@
+{
+  "status": "All24 port modules compiled on the unchanged Quantum pin. Constructive binary-readout classification and physical maximum are proved by the bundled AiMath wrappers; no classification axiom is imported.",
+  "pins": {
+    "PaperLib": {
+      "repository": "google-deepmind/formal-papers",
+      "revision": "6fbdced1be1cb1154052f19f5ca64052e32dc819"
+    },
+    "CslibFrontier": {
+      "repository": "cslib-community/cslib-frontier",
+      "revision": "3edaa3ebf95cb6efbcf06b44c874b0aa74d90b6c"
+    },
+    "Cslib": {
+      "repository": "leanprover/cslib",
+      "revision": "22b39634cb3dc80d829683ad1f65c5680b722309"
+    }
+  },
+  "files": {
+    "Cslib/Foundations/Data/BitString.lean": {
+      "sha256": "39dcfa9154b5bffe271882da3f222063b9a7579a5d108d6e7cfa61fec7fe9ce5",
+      "lines": 28
+    },
+    "Cslib/Foundations/Lint/Basic.lean": {
+      "sha256": "4353d13d18960c8509b71750b8790d7ab66e9acac931b406ddcabae7fb58d680",
+      "lines": 37
+    },
+    "Cslib/Init.lean": {
+      "sha256": "56c1ea5e6ca61cf6cf94d8b67107de572d06010d625429a5c8e22e83830466c6",
+      "lines": 24
+    },
+    "Cslib/Tactic/GrindAttrs.lean": {
+      "sha256": "b90b639417cd4f7129c10e9d6f82ada8c4f6b309ea2e7281237e3b98d009e70b",
+      "lines": 27
+    },
+    "Cslib/Tactic/Membership.lean": {
+      "sha256": "3b62931c46ae6c952fd2b7d3dc07af165c1a1ff892d8cdb1e2559eda91ef153d",
+      "lines": 28
+    },
+    "CslibFrontier/Computability/QueryComplexity/Quantum/Search.lean": {
+      "sha256": "73af1cd9946b3b9ffadd03d32290d609da0d17d48bdc5eeeef2a7126f16a15ff",
+      "lines": 321
+    },
+    "CslibFrontier/Computability/QueryComplexity/Quantum/ValueQuery.lean": {
+      "sha256": "d411153121cf0f2592791a4e761d1f5cf0231e0f2465405e83c1dad025217411",
+      "lines": 1168
+    },
+    "CslibFrontier/Foundations/Analysis/InnerProductSpace/PiL2.lean": {
+      "sha256": "e56350da321e74ce07b4c9c6eb94e2db59e7b6637b5faa9035a63621ac928732",
+      "lines": 71
+    },
+    "CslibFrontier/Foundations/BooleanAnalysis/LowDegree.lean": {
+      "sha256": "5bc126bd317742b0fcd83165201df0e8aa08d0570f11003ab46f1ecc8cc2e144",
+      "lines": 274
+    },
+    "CslibFrontier/Foundations/BooleanAnalysis/Symmetrization.lean": {
+      "sha256": "bad3bb4c196b9ee0bfe3db805c76e59ce8d3ce8e23f30e6374f7f82c75ca0638",
+      "lines": 187
+    },
+    "CslibFrontier/Foundations/Data/BitString/Neg.lean": {
+      "sha256": "2dd7ebfac8d06be7b0193b406dc80be3c52fabd902bfa229052956ab02e6321d",
+      "lines": 43
+    },
+    "CslibFrontier/Foundations/Data/BitString/Sign.lean": {
+      "sha256": "50207a084943b877985f97a175222da2b2e1d109bcb8568b55ca985510dae8e9",
+      "lines": 153
+    },
+    "CslibFrontier/Foundations/Data/BitString/Weight.lean": {
+      "sha256": "a1dcb56f1b2efbd6928158b6f6b05d8d566a3ed1017904caec2a9cc593816808",
+      "lines": 286
+    },
+    "CslibFrontier/Foundations/Data/Nat/Choose/Sum.lean": {
+      "sha256": "48969bf0b0868744322344b4b2b695718994e92b3f96dc343cdee1b72b389ec2",
+      "lines": 89
+    },
+    "CslibFrontier/Foundations/LinearAlgebra/UnitarySpectrum.lean": {
+      "sha256": "8d6dca94fcdfbc6b845c398c0841c93cb7dca7adb96dd647212bd4369a9de482",
+      "lines": 108
+    },
+    "CslibFrontier/Foundations/Quantum/Fourier.lean": {
+      "sha256": "43bb464d689478372df86372cb4d762679d9ec563e6579eab8369e7de7a8f748",
+      "lines": 120
+    },
+    "CslibFrontier/Foundations/Quantum/Measurement/Basis.lean": {
+      "sha256": "6839d735883e8f1a391e9f3fe53187b349f9b9a2f3ae7d8a2f3c3205136ca7b0",
+      "lines": 31
+    },
+    "CslibFrontier/Foundations/Quantum/Measurement/Readout.lean": {
+      "sha256": "1032bfcca89fbb2f46739833a2ee4d03cb76e2066953a05f8ca3d607acb3a74c",
+      "lines": 89
+    },
+    "CslibFrontier/Foundations/Quantum/Measurement.lean": {
+      "sha256": "cfb209459395363cf627f1e0ef192d7a7e3e87985682e64094ef02a541914d51",
+      "lines": 180
+    },
+    "CslibFrontier/Foundations/Quantum/POVM.lean": {
+      "sha256": "81ab3d7508a579ac31720d571905cb78f9e75f13831ec8ce95406c554919a3a1",
+      "lines": 316
+    },
+    "CslibFrontier/Init.lean": {
+      "sha256": "d09e86824224cd4ce88dd488b8118dd82fe13edf8bdc08507df6b7c9d4910089",
+      "lines": 20
+    },
+    "PaperLib/Computability/QueryComplexity/ExactQuantumComposition.lean": {
+      "sha256": "6a75e5a02dcd565cdee0b1165c539faa8ff25cc3ad63d2762a0f9d186370b1ef",
+      "lines": 1338
+    },
+    "PaperLib/Computability/QueryComplexity/ExactQuantumQuery.lean": {
+      "sha256": "bbebe42285c4010178b84228b106b38b9b787644df2b3e1f4741ace5edb4e3d1",
+      "lines": 902
+    },
+    "PaperLib/Computability/QueryComplexity/SymmetricExactQuery.lean": {
+      "sha256": "daebe66b5a0e6019f704fa23d766e6f35574adc153cd255eadf25c50ea278e20",
+      "lines": 1106
+    }
+  }
+}

@@ -1,0 +1,8 @@
+[
+  "Cslib/Tactic/Membership.lean",
+  "CslibFrontier/Computability/QueryComplexity/Quantum/ValueQuery.lean",
+  "CslibFrontier/Foundations/Data/BitString/Sign.lean",
+  "CslibFrontier/Foundations/Data/BitString/Weight.lean",
+  "PaperLib/Computability/QueryComplexity/ExactQuantumComposition.lean",
+  "PaperLib/Computability/QueryComplexity/SymmetricExactQuery.lean"
+]
