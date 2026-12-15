@@ -1,0 +1,92 @@
+version: v0.4
+project:
+  name: Counting Integer Matrices with Prescribed Characteristic Polynomial
+  description: For a prescribed monic characteristic polynomial we prove a uniform upper bound for the
+    number of integral matrices of bounded height. We refine the estimate by Jordan type and count matrices
+    with repeated eigenvalues and non-diagonalizable matrices.
+  authors:
+  - Luca Blanchi
+  responsible_maintainers:
+  - Luca Blanchi
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11C20
+  - 11F72
+  - 11H06
+sources:
+- title: Counting Integer Matrices with Prescribed Characteristic Polynomial
+  type: preprint
+  authors:
+  - Luca Blanchi
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/prescribed-characteristic-polynomial.typ
+  location: https://lucablanchi.it/ai-math/prescribed-characteristic-polynomial.html
+  author_endorsement: participated
+  note: The numbering follows the pinned manuscript. COVERAGE.md maps the results to the proof modules.
+related_formalizations:
+- id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/prescribed-characteristic-polynomial-lean.zip
+  relationship: adapts
+  note: Original Lean supplement. This port uses Lean modules and separates statements from proofs.
+status:
+  scope: Four comparison targets cover the uniform upper bound, the refined estimate of Theorem 1, both
+    counts of Corollary 2 and the rational conjugacy class estimate. Only Challenge contains intentional
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4, Lake, Mathlib and Python scripts for verification and porting
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Port the proof archive to Lean modules, isolate the principal mathematical results
+      and verify their statements and dependencies.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. AI systems developed, wrote and reviewed the mathematics and
+    Lean development. The model entry records the present port. A complete log of models for the earlier
+    development is unavailable.
+fidelity:
+  divergences: The proofs use additive lattice averages and finite Euler products in place of exact volume
+    identities. The conjugacy-class estimate is proved inside the project. See COVERAGE.md and PROOF-DIFFERENCES.md.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Automated source, axiom and statement checks. No human mathematical review or registry approval
+    is claimed.
+alignment:
+  namespace: PrescribedCounting
+  statements:
+  - source: Introduction
+    lean: PrescribedCounting.uniform
+    module: Solution
+    status: proved
+    note: Uniform estimate for a monic polynomial of degree n.
+  - source: Theorem 1
+    lean: PrescribedCounting.columns
+    module: Solution
+    status: proved
+    note: Refinement by Jordan columns and order indices.
+  - source: Corollary 2
+    lean: PrescribedCounting.multiplicities
+    module: Solution
+    status: proved
+    note: Counts with repeated eigenvalues and failure of diagonalizability.
+  - source: Introduction
+    lean: PrescribedCounting.conjugacy
+    module: Solution
+    status: proved
+    note: Upper bound for a single rational conjugacy class.
+acknowledgements: We thank the Lean and Mathlib contributors.

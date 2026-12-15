@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MatrixCounting.reducible",
+    "MatrixCounting.without_integer_root",
+    "MatrixCounting.factor_degrees",
+    "MatrixCounting.pure_powers",
+    "MatrixCounting.quadratic_ball",
+    "MatrixCounting.unique_line",
+    "MatrixCounting.exceptional",
+    "MatrixCounting.quartic",
+    "MatrixCounting.cubic",
+    "MatrixCounting.higher"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
