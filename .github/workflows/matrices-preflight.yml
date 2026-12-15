@@ -1,0 +1,27 @@
+name: Matrix papers Palomar preflight
+on:
+  push:
+    branches: [codex/palomar-matrices-988e7017]
+permissions:
+  contents: read
+jobs:
+  prescribed-characteristic-polynomial:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 988e7017af9bb9220f1280615f702847ea463ec3
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: prescribed01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"prescribed-characteristic-polynomial","comparator_config_path":"prescribed-characteristic-polynomial/comparator.json","formalization_metadata_path":"prescribed-characteristic-polynomial/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  reducible-integer-matrices:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 988e7017af9bb9220f1280615f702847ea463ec3
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: reducible001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"reducible-integer-matrices","comparator_config_path":"reducible-integer-matrices/comparator.json","formalization_metadata_path":"reducible-integer-matrices/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
