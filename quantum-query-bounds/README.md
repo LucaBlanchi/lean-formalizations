@@ -1,6 +1,6 @@
 # Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error
 
-[Manuscript](paper/main.tex) · [Hexagon 2612.02306v1](https://hexagonmath.org/abs/2612.02306v1) · [Original proof archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/public/ai-math/checks/quantum-query-bounds-lean.zip)
+[Manuscript](paper/main.tex) · [Hexagon 2612.02306v1](https://hexagonmath.org/abs/2612.02306v1)
 
 Let γ be the fraction of subsets of an n-element set of size greater than q.
 A parallel algorithm chooses one batch of q queries, followed by a measurement.
@@ -98,3 +98,7 @@ public recursion equation for the modular oracle,
 the finite sum for Hamming weight and the coordinate rule for product states.
 The probability and compression proofs import their Mathlib dependencies
 explicitly. No estimate or query budget was changed.
+
+## History
+
+The [original site archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/public/ai-math/checks/quantum-query-bounds-lean.zip) preserves the earlier development and its Typst manuscript. To reproduce this version, use the files in this directory and the [bundled manuscript](paper/main.tex). The historical ZIP is not required.

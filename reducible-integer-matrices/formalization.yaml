@@ -41,7 +41,7 @@ sources:
 related_formalizations:
 - id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/reducible-integer-matrices-lean.zip
   relationship: adapts
-  note: Original Lean supplement. This port uses Lean modules and separates statements from proofs.
+  note: Historical site archive. This port uses Lean modules and separates statements from proofs.
 status:
   scope: Ten comparison targets cover the two asymptotics of Theorem 1, Theorem 2, Lemma 4, the ball constant
     in Theorem 6, uniqueness in Section 7 and the main asymptotic and degree-specific orders in Theorem

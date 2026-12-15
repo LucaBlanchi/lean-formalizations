@@ -1,6 +1,6 @@
 # Counting Integer Matrices with Prescribed Characteristic Polynomial
 
-[Manuscript](paper/main.tex) · [Original proof archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/prescribed-characteristic-polynomial-lean.zip)
+[Manuscript](paper/main.tex)
 
 For a prescribed monic characteristic polynomial we prove a uniform upper bound for the number of integral matrices of bounded height. We refine the estimate by Jordan type and count matrices with repeated eigenvalues and non-diagonalizable matrices. The companion paper on reducibility uses the uniform bound proved here.
 
@@ -34,3 +34,7 @@ On Linux with bubblewrap and user namespaces enabled, run `./compare.sh` for Lak
 ## Provenance
 
 Luca Blanchi directed the research. AI systems developed and reviewed the mathematics and the formalization. No human has reviewed the mathematics. This port makes module boundaries, imports and visibility explicit and separates the comparison statements from their proofs. The project code is licensed under Apache-2.0.
+
+## History
+
+The [original site archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/prescribed-characteristic-polynomial-lean.zip) preserves the earlier development and its Typst manuscript. To reproduce this version, use the files in this directory and the [bundled manuscript](paper/main.tex). The historical ZIP is not required.

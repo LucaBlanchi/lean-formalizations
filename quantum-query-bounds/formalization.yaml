@@ -100,7 +100,7 @@ sources:
 related_formalizations:
 - id: https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/public/ai-math/checks/quantum-query-bounds-lean.zip
   relationship: adapts
-  note: Earlier proof archive for the same preprint. This project ports its import closure and adds
+  note: Historical site archive for the same preprint. This project ports its import closure and adds
     a separate statement file and a circuit-level separation theorem.
 - id: https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819
   relationship: builds-on

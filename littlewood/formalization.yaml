@@ -50,7 +50,7 @@ related_formalizations:
     note: Kogler treats binary coefficients. The present results concern signs and integer competitors.
   - id: https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/public/ai-math/checks/irreducibility-random-littlewood-polynomials-lean.zip
     relationship: adapts
-    note: Earlier Littlewood development with the same mathematical targets.
+    note: Historical site archive of the Littlewood development. The current proof is self-contained in this project.
 status:
   scope: >-
     Five compared statements cover the main results of the preprint.

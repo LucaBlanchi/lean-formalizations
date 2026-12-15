@@ -46,6 +46,8 @@ The original code uses the [Apache-2.0 licence](../LICENSE). The project formali
 
 Luca Blanchi directed the research. AI systems developed, wrote and reviewed the mathematics and proof code. No human has reviewed the mathematics.
 
-The [earlier Lean supplement](https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/public/ai-math/checks/irreducibility-random-littlewood-polynomials-lean.zip) supplies the proof development. This edition ports it to the module system and gives the results a separate Mathlib-only statement file.
-
 The proof adapts the method of [Constantin Kogler](https://arxiv.org/abs/2609.26771v2) to sign coefficients and arbitrary integer competitors. It reuses parts of his [Odlyzko–Poonen library](https://github.com/ckkogler/odlyzko-poonen-lean/tree/e79540e23d591907eed55268f1ada10340d1de69). The [vendored subset](vendor/odlyzko-poonen-lean) contains only imported modules, with public imports and exposed definitions for Lean's module system. That code retains its [0BSD licence](vendor/odlyzko-poonen-lean/LICENSE). Kogler is credited for his work and has no responsibility for this adaptation.
+
+## History
+
+The [original site archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/public/ai-math/checks/irreducibility-random-littlewood-polynomials-lean.zip) preserves the earlier development and its Typst manuscript. To reproduce this version, use the files in this directory and the [bundled manuscript](paper/main.tex). The historical ZIP is not required.

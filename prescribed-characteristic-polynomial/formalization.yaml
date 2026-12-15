@@ -28,7 +28,7 @@ sources:
 related_formalizations:
 - id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/prescribed-characteristic-polynomial-lean.zip
   relationship: adapts
-  note: Original Lean supplement. This port uses Lean modules and separates statements from proofs.
+  note: Historical site archive. This port uses Lean modules and separates statements from proofs.
 status:
   scope: Four comparison targets cover the uniform upper bound, the refined estimate of Theorem 1, both
     counts of Corollary 2 and the rational conjugacy class estimate. Only Challenge contains intentional

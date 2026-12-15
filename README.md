@@ -13,7 +13,7 @@ The statement files contain intentional proof holes for comparison. The proof fi
 
 Each project title links to the standalone LaTeX source. Run pdflatex on main.tex
 inside the paper directory until references settle. The source and checksums
-travel with the proofs. Earlier Palomar submissions retain their original
+travel with the proofs. Links to earlier site archives document provenance only. Use the project directories here for reproduction. Earlier Palomar submissions retain their original
 commit and manuscript references.
 
 The Littlewood and Quantum manuscripts are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
