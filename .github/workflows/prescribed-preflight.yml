@@ -1,0 +1,17 @@
+name: Prescribed polynomial Palomar preflight
+on:
+  push:
+    branches: [codex/palomar-prescribed-f7b087cf]
+permissions:
+  contents: read
+jobs:
+  prescribed-characteristic-polynomial:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: f7b087cf2f97806c90f1d7caecb1556c0106ffde
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: prescribed02
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"prescribed-characteristic-polynomial","comparator_config_path":"prescribed-characteristic-polynomial/comparator.json","formalization_metadata_path":"prescribed-characteristic-polynomial/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
