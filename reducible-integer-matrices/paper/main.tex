@@ -1,0 +1,545 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Counting Integer Matrices with Reducible Characteristic Polynomial}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\title[Integer matrices with reducible characteristic polynomial]{Counting Integer Matrices with Reducible Characteristic Polynomial}
+\author{Luca Blanchi}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 11H06; Secondary 11C20, 11R32}
+\keywords{Integer matrices, characteristic polynomials, geometry of numbers, Galois groups}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $n\ge3$ be fixed. We prove that the number of $n\times n$ integer matrices with entries of absolute value at most $T$ and reducible characteristic polynomial over $\mathbb Q$ is asymptotic to $c_n T^{n^2-n+1}\log T$. This proves Rivin's conjecture on the order of growth. Almost all these matrices have an integer eigenvalue. For $n\ge4$ the number with no integer eigenvalue is asymptotic to $c'_n T^{n^2-2n+4}\log T$. We determine both constants for the box and the Frobenius ball. More generally, we give the order of growth for squarefree characteristic polynomials with prescribed irreducible factor degrees. In this family the Galois group is almost always the full product of the corresponding symmetric groups. The count of matrices with Galois group smaller than $S_n$ has the same main term as the reducible count. In degree four the irreducible exceptions have order of growth $T^{13}$ and almost all have dihedral group of order eight.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In dimensions two and three an integer matrix has reducible characteristic polynomial if and only if it has an integer eigenvalue. In dimension four the polynomial can also split into two irreducible quadratics. How often does this happen?
+
+Let \(K\) be the entrywise unit cube or the Frobenius unit ball in \(M_{n}({\mathbb{R}})\). For \(A \in TK \cap M_{n}({\mathbb{Z}})\) write \(\chi_{A}\) for its characteristic polynomial. Let \(R_{n}(T)\) count the matrices for which \(\chi_{A}\) is reducible over \(\mathbb{Q}\), and \(E_{n}(T)\) those with an integer eigenvalue. All factorizations below are over \(\mathbb{Q}\). Rivin conjectured the order of growth of \(R_{n}(T)\) in the box \cite[Conjecture 12]{ref6}.
+
+\begin{theorem}
+Fix \(n \geq 3\) and put \(D = n^{2} - n + 1\). As \(T \rightarrow \infty\),
+\[
+R_{n}(T) = c_{K}T^{D}\log T + O_{n}\left( T^{D} \right).
+\]
+For all but \(O_{n}\left( T^{D} \right)\) of these matrices, \(\chi_{A}\) has a linear factor and an irreducible factor of degree \(n - 1\) with Galois group \(S_{n - 1}\).
+
+For \(n \geq 4\),
+\[
+R_{n}(T) - E_{n}(T) \sim c_{K,2}T^{n^{2} - 2n + 4}\log T.
+\]
+For almost all matrices counted by \(R_n(T)-E_n(T)\), the characteristic polynomial is a product of two distinct irreducibles of degrees \(2\) and \(n-2\), with Galois group \(S_2 \times S_{n-2}\).
+\end{theorem}
+
+Both constants are positive. If \(V_{K}(u)\) denotes the \(D\)-volume of the section of \(K\) defined by \(Au \in {\mathbb{R}}u\), then
+\[
+c_{K} = \frac{n - 1}{2\zeta(n)}\int_{\mathbb{S}^{n - 1}}V_{K}(u)d\sigma(u),
+\]
+where \(\sigma\) is surface area. For the ball this gives \(n(n - 1)v_{n}\frac{v_{D}}{2\zeta(n)}\), with \(v_{j}\) the volume of the unit \(j\)-ball. We give \(c_{K,2}\) in \S6.
+
+\begin{theorem}
+Let \(k_{1} + \ldots + k_{r} = n\) with \(r \geq 2\) and \(k_{i} \geq 1\). Put \(b = \sum_{i < j}k_{i}k_{j}\). The number of matrices in \(TK \cap M_{n}({\mathbb{Z}})\) for which \(\chi_{A}\) is a product of \(r\) distinct monic irreducibles of degrees \(k_{1},\ldots,k_{r}\) is of order
+\[
+T^{n^{2} - b}\left( \log T \right)^{r - 1}.
+\]
+The same estimate holds for pairwise coprime monic factors of these degrees. In either family the proportion with Galois group \(\prod_{i}S_{k_{i}}\) acting on the respective sets of roots tends to one.
+\end{theorem}
+
+\noindent\textbf{Previous work.} Katznelson's counts of singular matrices and matrices of fixed rank \cite{ref3,ref4} give the order of \(E_{n}(T)\) (see also \cite[Theorem 2.1]{ref1}). Martin and Wong \cite{ref5} obtained asymptotic formulas in dimension two. Anderson and O'Dorney \cite[Theorem 1.5]{ref1} proved the upper bound \(O\left( T^{D}\log T \right)\) for matrices preserving a rational \(k\)-space \(W\), \(k \leq \frac{n}{2}\), under two assumptions. The restriction to \(W\) has irreducible characteristic polynomial, and \(W^{\perp} \cap {\mathbb{Z}}^{n}\) is generated by vectors of length at most \(T\). For \(k = 2\) their argument in \S5 already gives the exponent \(n^{2} - 2(n - 2)\) under these assumptions.
+
+For bounds when one prescribes only a single irreducible factor degree, see \cite[Theorem 1.4]{ref1} and \cite[Theorem 1.2]{ref2}. The conjecture of Anderson and O'Dorney \cite[Conjecture 1.2]{ref1} asks for the order of the larger exceptional set where the Galois group is smaller than $S_n$. In \S\S8--9 we prove that its count has the same leading term and error as $R_n(T)$ (Theorem~8). We combine a uniform estimate for a single characteristic polynomial \cite{ref12} with a sieve in a weighted coefficient box. In degree four the main irreducible contribution comes from a family counted by singular alternating matrices of size six.
+
+\noindent\textbf{Proof outline.} An invariant flag puts \(A\) in block upper triangular form. Long basis vectors can make a lattice point estimate for the off-diagonal blocks inaccurate. We use the averaging over shears of Luo, Song and Zeng \cite[\S3.1]{ref18}. They fix the characteristic polynomial. Here the diagonal blocks vary, and we must sum over reduced bases without a short-vector hypothesis. For coprime factors the average is a volume (\S\S2--3). For powers of one irreducible, changing one diagonal entry reduces the noncyclic case to two coprime factors. In the cyclic case a single orbit gives the short vectors needed to bound the remaining lattice sum (\S4).
+
+To find the leading constants we count incidences with invariant lines and planes. A matrix with two distinct irreducible quadratic factors has two invariant rational planes. At least one has covolume \(O\left( T^{2} \right)\). Counting both planes below this cutoff would overcount some matrices. We show that the excess is negligible. For the Frobenius ball this gives (\S\S5--6)
+\[
+R_{4}(T) - E_{4}(T) \sim \frac{60v_{12}}{\zeta(3)}T^{12}\log T.
+\]
+We count the matrices with an integer eigenvalue in \S7.
+
+The Lean~4 supplement \cite{Lean} covers all numbered results, the constants and the two height distributions. The formal proof counts flags in rational charts and derives the weighted plane count by reduction of binary lattices and M\"obius inversion. The correspondence is given in \texttt{COVERAGE.md}.
+
+\section{Averaging over adapted bases}
+
+Write \(n=k+\ell\), with \(k,\ell\ge1\). All implied constants may depend on \(n\). Write \(H(W)\) for the covolume of \(\Lambda_{W} = W \cap {\mathbb{Z}}^{n}\) in a rational subspace \(W\). Consider a family \(\mathcal{A}\) of pairs \((A,W)\) with \(A\) in our region and \(W\) an invariant rational \(k\)-space of height \(H(W) \ll T^{k\ell }\). In every unimodular basis \(\gamma\) beginning with a basis of \(\Lambda_{W}\), suppose
+\[
+M = \gamma^{- 1}A\gamma = \begin{pmatrix}
+B & Z \\
+0 & C
+\end{pmatrix} \in \mathcal{M},
+\]
+where \(\mathcal{M}\) is a fixed set of integral block matrices. We specify this set separately in each application.
+
+Take a small ball \(\Omega\) about the identity with compact closure in \(\operatorname{GL}_{n}({\mathbb{R}})\) such that \(\Omega^{- 1}\Omega \cap \operatorname{GL}_{n}({\mathbb{Z}}) = \{ I\}\). For each \(g \in \Omega\) choose \(\gamma\) so that
+\[
+h = g\gamma = U\begin{pmatrix}
+R & RX \\
+0 & S
+\end{pmatrix},\quad U \in \operatorname{O}(n),\quad X \in [0,1)^{k \times \ell}.
+\]
+Reduce bases in \(g\Lambda_{W}\) and in the orthogonal projection of \(g{\mathbb{Z}}^{n}\) modulo \(gW\). Since \(\Lambda_{W}\) is primitive, lifts of the projected basis complete the first basis. Adding integral combinations of the first vectors puts \(X\) in the indicated cube.
+
+In orthonormal coordinates each reduced basis \(R,S\) is upper triangular, of the form \(\operatorname{diag}(a_{i})u\) with \(u\) upper unitriangular and bounded, \(0 < a_{i} \ll a_{i + 1}\) within each block. Indeed, take a shortest vector, reduce recursively in its orthogonal projection and lift with coefficients of absolute value at most \(\frac{1}{2}\) along the first vector. The next projected length is at least \(\frac{\sqrt{3}}{2}\) times the first by minimality.
+
+The successive minima satisfy \(\lambda_{i} \asymp a_{i}\) within each block. The first \(i\) vectors have lengths \(O\left( a_{i} \right)\), and any vector outside the span of the first \(i - 1\) has length at least \(a_{j}\) for some \(j \geq i\), by its last nonzero coordinate. Thus \(\prod_{i}\lambda_{i} \asymp \det\Lambda\) for any lattice \(\Lambda\) of bounded rank.
+
+Number the diagonal entries consecutively and put \(t_{i} = \log a_{i}\). Then \(|t_{i}| \ll \log T\). In fact the two covolumes are comparable to \(H(W)\) and \(\frac{1}{H(W)}\). The shortest length in the first lattice is bounded below. That in the second is \(\gg \frac{1}{H(W)}\), since wedging a lift with a basis of \(g\Lambda_{W}\) gives the image under \(g\) of a nonzero integral exterior vector. The bounds on the products and adjacent ratios now suffice.
+
+Let \(\mathcal{D}\) impose the bounds on the triangular coordinates, the full cube for \(X\), and \(|\det h| \asymp 1\). Put \(L = cT\) with \(c\) large enough that \(\left\| {gAg^{- 1}} \right\|_{F} \leq L\), and set
+\[
+N(h) = \#\{ M \in \mathcal{M}:\left\| {hMh^{- 1}} \right\|_{F} \leq L\}.
+\]
+For each \(g\), every incidence supplies at least one pair \((\gamma,M)\), which recovers \(A\) by conjugation and \(W\) from the first \(k\) columns of \(\gamma\). Hence
+\[
+|\Omega|\#\mathcal{A} \leq \int_{\Omega}\sum_{\gamma}\mathbf{1}_{\mathcal{D}}(g\gamma)N(g\gamma)dg \leq \int_{\mathcal{D}}N(h)dh.
+\]
+Indeed the translates \(\Omega\gamma\) are disjoint and right multiplication by \(\gamma\) preserves Lebesgue measure. Enlarging their union inside \(\mathcal{D}\) allows integration over the full cube of lifts.
+
+\noindent\textbf{Volume element.} Put
+\[
+J_{R} = \prod_{i < j \leq k}\frac{a_{i}}{a_{j}},\quad J_{S} = \prod_{k < i < j}\frac{a_{i}}{a_{j}},\quad J_{X} = \prod_{i \leq k < j}\frac{a_{i}}{a_{j}}.
+\]
+Up to a constant the density in \(U,u_{R},u_{S},X,t\) is \(|\det h|^{n}J_{R}J_{S}J_{X}\). Resolving each column along the previous columns and using polar coordinates in their orthogonal complement gives \(\prod_{i}a_{i}^{n - i}\). Passing to unitriangular coordinates gives the same factor again, and logarithmic coordinates contribute \(\prod_{i}a_{i}\). The upper right unitriangular block is \(u_{R}X\), a change of determinant one.
+
+\noindent\textbf{Diagonal blocks.} The three blocks of \(hMh^{- 1}\) before orthogonal conjugation are
+\[
+RBR^{- 1},\quad SCS^{- 1},\quad R(Z + XC - BX)S^{- 1}.
+\]
+Bound each Frobenius norm by \(L\). The first bound implies \(|B_{ij}| \ll T\frac{a_{j}}{a_{i}}\), since undoing the unitriangular conjugation uses only entries with indices \(p \geq i,q \leq j\), for which \(\frac{a_{q}}{a_{p}} \ll \frac{a_{j}}{a_{i}}\). For \(i < j\) put \(b = \frac{a_{i}}{a_{j}} \ll 1\). Pairing opposite entries gives
+\[
+b\left( 1 + \frac{T}{b} \right)(1 + Tb) \ll T^{2}\max(T^{- 1},b).
+\]
+Thus the number of choices of \(B\) times \(J_{R}\) is at most a constant times
+\[
+T^{k^{2}}\prod_{i < j \leq k}\max(T^{- 1},\frac{a_{i}}{a_{j}}).
+\]
+The same estimates hold for \(C\).
+
+The products have bounded integrals in the internal adjacent differences \(v = t_{i + 1} - t_{i}\). Keep just the adjacent factors, since the others are bounded, and use
+\[
+\int_{- c_{1}}^{c_{2}\log T}\max(T^{- 1},e^{- v})dv = O(1).
+\]
+Complete these linear coordinates by \(\sum_{i}t_{i}\) and \(\sum_{i \leq k}t_{i}\). The first varies over a bounded interval and the second over one of length \(O\left( \log T \right)\). Once the upper right block cancels \(J_{X}\), only the range of \(\log\det R\) contributes a logarithm.
+
+\subsection{Averaging the upper right block}
+
+The variable \(X\) enters only through \(Z + F(X)\), where \(F(X) = XC - BX\). Averaging over \(X\) accounts for all directions in the image of \(F\). We still have to sum over the projection of the integer lattice onto the quotient.
+
+Give \(V = M_{k,\ell}({\mathbb{R}})\) the norm \(|Y| = \left\| {RYS^{- 1}} \right\|_{F}\). In this metric \(\Gamma = M_{k,\ell}({\mathbb{Z}})\) has covolume \(J_{X}\). Put \(P = F(V)\) and \(r_{F} = \dim P\). The image \(\Lambda\) of \(\Gamma\) in \(V/P\) is a lattice since \(P\) is rational. We use the quotient norm on \(V/P\) and denote the projection by \(\pi\).
+
+\begin{lemma}
+For each \(y \in \Lambda\),
+\[
+\int_{[0,1)^{k\ell}}\sum_{\substack{Z\in\Gamma\\\pi(Z)=y}}\mathbf{1}_{|Z + F(X)| \leq L}dX \ll L^{r_{F}}\mathbf{1}_{|y| \leq L}\frac{\det\Lambda}{J_{X}}.
+\]
+\end{lemma}
+
+\begin{proof} The map \(V/\Gamma \rightarrow P/(P \cap \Gamma)\) induced by \(F\) is a surjective homomorphism, so it preserves Haar probability. The lifts of \(y\) form one coset of \(P \cap \Gamma\). Summing over them gives the volume of the slice of the ball over \(y\), divided by \(\det(P \cap \Gamma)\). This slice is empty for \(|y| > L\) and otherwise has volume \(O\left( L^{r_{F}} \right)\). Finally \(\det(P \cap \Gamma)\det\Lambda = J_{X}\).
+\end{proof}
+
+\section{Coprime factors}
+
+Write \(d = n^{2} - b\) and \(s_{i} = k_{1} + \ldots + k_{i}\). A factorization \(\chi_{A} = f_{1}\ldots f_{r}\) as in the coprime case of Theorem 2 gives an invariant flag
+\[
+W_{i} = \ker\left( f_{1}\ldots f_{i} \right)(A) = \operatorname{im}\left( f_{i + 1}\ldots f_{r} \right)(A),\quad\dim W_{i} = s_{i}
+\]
+by primary decomposition. The roots are \(O(T)\), so the matrix on the right has entries \(O\left( T^{n - s_{i}} \right)\). Taking \(s_{i}\) independent integral columns gives \(H\left( W_{i} \right) \ll T^{s_{i}\left( n - s_{i} \right)}\).
+
+\subsection{Upper bound}
+
+Apply \S2 to the whole flag. Its members are recovered from the first \(s_{i}\) basis vectors, so the averaging inequality is unchanged. In \(h = U\operatorname{diag}(R_{1},\ldots,R_{r})(I + X)\) reduce each successive projected lattice of \(g\Lambda_{W_{i}}\) modulo \(gW_{i - 1}\), starting with \(W_{0} = 0\). Each inclusion is primitive. The determinant of \(R_{i}\) is comparable to \(\frac{H\left( W_{i} \right)}{H\left( W_{i - 1} \right)}\), with \(H(0) = 1\). Wedging with a basis of the preceding lattice bounds the shortest projected length below by a constant times \(\frac{1}{H\left( W_{i - 1} \right)}\). Thus again \(|t_{j}| \ll \log T\). Right multiplication of \(I + X\) by integral block unitriangular matrices puts all strictly upper blocks \(X_{ij}\) in unit cubes. Reduce in increasing order of \(j - i\), since changing one block affects only blocks farther from the diagonal.
+
+Write \(B_{i},Z_{ij}\) for the diagonal and upper blocks of \(M\). Allow all integral upper blocks and require the \(\chi_{B_{i}}\) to be pairwise coprime. In \((I + X)M(I + X)^{-1}\) the \((i,j)\) block for \(i < j\) is
+\[
+Z_{ij} + X_{ij}B_{j} - B_{i}X_{ij} + P_{ij},
+\]
+where \(P_{ij}\) uses only diagonal blocks and blocks of smaller positive separation. This follows by multiplying back by \(I + X\) on the right.
+
+As in \cite[(3.1)]{ref18}, sum over \(Z_{ij}\) and integrate over \(X_{ij}\) in \emph{decreasing} order of separation. At each step the remaining bounds are independent of these two variables. The integral linear map \(X_{ij} \mapsto X_{ij}B_{j} - B_{i}X_{ij}\) is invertible by Bézout and Cayley--Hamilton. It induces a surjection on the torus and hence preserves Haar probability, as does translation by \(P_{ij}\). Thus the average for this block equals
+\[
+\frac{v_{k_{i}k_{j}}L^{k_{i}k_{j}}}{J_{ij}},\quad J_{ij} = \left( \det R_{i} \right)^{k_{j}}\left( \det R_{j} \right)^{- k_{i}},
+\]
+since the norm is \(Y \mapsto \left\| {R_{i}YR_{j}^{- 1}} \right\|_{F}\). Each denominator cancels the corresponding cross factor in the volume element of \S2. Indeed the change from \(X_{ij}\) to the corresponding unitriangular block multiplies it on the left by the unitriangular part of \(R_{i}\).
+
+The diagonal blocks contribute \(O\left( T^{\sum_{i}k_{i}^{2}} \right)\) after integration over internal gaps. Of the \(r\) block logarithmic determinants, the sum is bounded and each ranges over an interval of length \(O\left( \log T \right)\). This gives the upper bound \(O\left( T^{d}\left( \log T \right)^{r - 1} \right)\).
+
+\subsection{Counting matrices on a fixed flag}
+
+Let \(\mathcal{L}\) be the lattice of integral matrices preserving the flag. Its rank is \(d\) and its covolume is
+\[
+D = \prod_{i < r}{H\left( W_{i} \right)}^{k_{i} + k_{i + 1}}.
+\]
+Indeed, conjugate all integral block upper triangular matrices by a unimodular adapted basis. In its orthogonal triangular decomposition the orthogonal and unitriangular parts preserve volume on the corresponding spaces. The block diagonal part contributes \(\prod_{i < j}J_{ij}\), since conjugation on each diagonal block has determinant one. Substituting \(\det R_{i} = \frac{H\left( W_{i} \right)}{H\left( W_{i - 1} \right)}\) gives the formula. For a single subspace \(W\) we write \(\mathcal{L}_{W}\) for this lattice, of covolume \({H(W)}^{n}\).
+
+We recall the counting estimates used here and below. A rank-\(d\) lattice \(\Delta\) with last minimum \(M\) has a cell of diameter \(O(M)\), since \(d\) independent vectors of length at most \(M\) bound its covering radius. For \(qM \ll T\) a union of classes modulo \(q\Delta\) of proportion \(\theta\) contributes
+\[
+\theta\frac{T^{d}\operatorname{vol}_{d}\left( K \cap \operatorname{span}\Delta \right)}{\det\Delta} + O\left( \frac{T^{d - 1}qM}{\det\Delta} \right)
+\]
+points in \(TK\). Apply the cell estimate to each class. Only cells meeting a boundary layer of thickness \(O(qM)\) matter, and each section contains a unit ball and has bounded diameter. We also use the ball bound \(\#\left( \Delta \cap B_{T} \right) \ll \prod_{i}\max(1,\frac{T}{\lambda_{i}})\), since in a reduced basis one can choose the integral coordinates from last to first, with \(O\left( 1 + T/a_{i} \right)\) choices at step \(i\).
+
+\noindent\textbf{Lower bound.} By \S2 the last minimum of \(\mathcal{L}\) is \(O(D)\) since every nonzero vector has length at least one. Restrict to \(D \leq \sqrt{T}\). Modulo a fixed sufficiently large prime prescribe distinct monic irreducible characteristic polynomials of the required degrees on the diagonal blocks. This selects a fixed positive proportion of classes, since the blocks range freely in the adapted basis. The cell estimate gives \(\gg \frac{T^{d}}{D}\) matrices per flag. Each has at most \(r!\) such flags, as its rational module is a sum of \(r\) pairwise nonisomorphic simple modules.
+
+The covolume \(D\) is the anticanonical height of the flag. By Horesh and Karasik \cite[Theorem 1.2]{ref11} the number of these rational flags with \(D \leq Y\) is of order \(Y\left( \log Y \right)^{r - 2}\) as \(Y \rightarrow \infty\). Partial summation gives \(\sum_{D \leq \sqrt{T}}\frac{1}{D} \asymp \left( \log T \right)^{r - 1}\) over flags, proving the lower bound.
+
+\subsection{Galois groups}
+
+Among the ordered coprime factorizations above, those for which the product has a repeated root or the Galois group is smaller than \(\prod_{i}S_{k_{i}}\) contribute
+\[
+O\left( T^{d}\left( \log T \right)^{r - 1}\exp( - c\sqrt{\log T}) \right)
+\]
+for some \(c > 0\). We test for conjugacy classes in \(\prod_{i}S_{k_{i}}\) by reducing all blocks at the same prime.
+
+At a large prime \(p\), any prescribed tuple of squarefree factorization types occurs for a positive proportion of block tuples, uniformly in \(p\). In size \(j\) there are \(\gg p^{j}\) monic polynomials of the required type by counting irreducibles. Each gives a conjugacy class with invertible centralizer of order at most \(p^{j}\). We may insist on pairwise coprimality since each resultant vanishes on only an \(O(1/p)\) fraction of all tuples. Such a reduction supplies the corresponding Frobenius class in the product. A subgroup meeting every conjugacy class is the full group. Indeed, in the action on its cosets every element would fix a point, but the average number of fixed points is one and the identity fixes every coset.
+
+In the upper bound discard any internal gap exceeding \(\frac{\log T}{4n}\). Its contribution saves a factor \(O\left( T^{- \frac{1}{4n}} + T^{- 1}\log T \right)\) by the gap integral. On the remaining region every side of the entry boxes for the diagonal blocks has length \(\gg T^{3/4}\).
+
+Choose \(s \asymp \sqrt{\log T}\) primes in successive dyadic intervals above a fixed threshold with product \(q \leq T^{1/4}\), possible by Bertrand's postulate with a sufficiently small implied constant. By the Chinese remainder theorem the fraction of residue tuples missing some class is \(O\left( \exp( - cs) \right)\). Each residue occurs at most a constant times its average frequency in the entry boxes. The off-diagonal averages are uniform in the coprime tuples. This proves the claimed estimate and completes the proof of Theorem 2.
+
+\section{Powers of an irreducible}
+
+\begin{lemma}
+Suppose \(n = km\) with \(k,m \geq 2\). The number of matrices with \(\chi_{A} = f^{m}\) for some monic irreducible \(f\) of degree \(k\) is
+\[
+O\left( T^{n^{2} - 2n + 3}\log T \right).
+\]
+\end{lemma}
+
+\begin{proof} We distinguish the two cases according to the minimal polynomial of \(A\).
+
+\noindent\textbf{Noncyclic matrices.} If the minimal polynomial is \(f^{s}\) with \(s < m\), then \(f(x)^s(xI - A)^{- 1}\) is polynomial by the difference of powers identity applied to \(f(x)^sI - f(A)^s\). Thus \(f^{m - s}\) divides every entry of \(\operatorname{adj}(xI - A)\). Write the first diagonal cofactor as \(f^{a}h\) with \(f\) coprime to \(h\). It is monic of degree \(n - 1\), so \(1 \leq a < m\). For \(1 \leq t \leq T\) integral,
+\[
+\chi_{A + tE_{11}} = f^{a}\left( f^{m - a} - th \right).
+\]
+These factors are coprime and both degrees are at least two.
+
+The map \((A,t) \mapsto A + tE_{11}\) is injective on these pairs. Along the whole line the characteristic polynomial is divisible by \(f\), so the only possible pure power of a monic irreducible is \(f^{m}\). The coefficient of \(x^{n - 1}\) then fixes the trace and hence the first diagonal entry. The images lie in \(2TK\). The two degrees have product at least \(2(n - 2)\), so Theorem 2 gives the asserted bound on dividing by \(\left\lfloor T \right\rfloor\).
+
+\noindent\textbf{Cyclic matrices.} Now \({\mathbb{Q}}^{n}\) is the \({\mathbb{Q}}[x]\)-module \({\mathbb{Q}}[x]/\left( f^{m} \right)\). Use \S2 with \(W = \ker f(A)\), of dimension \(k\), and \(\ell = n - k\). Taking \(\ell\) independent rows of \(f(A)\) of length \(O\left( T^{k} \right)\) gives \(H(W) \ll T^{k\ell }\) by equality of the covolumes of primitive orthogonal lattices. In the adapted basis the modules of \(B,C\) are \(E = {\mathbb{Q}}[x]/(f)\) and \({\mathbb{Q}}[x]/\left( f^{m - 1} \right)\), respectively.
+
+Fixing \(B\) determines \(\chi_{C}\) and saves a factor \(T^{\ell}\) in the count of \(C\). This is the finiteness assertion in the additive inverse eigenvalue problem \cite{ref10}. Here is a direct proof. Fix the off-diagonal entries of \(C\) and write \(x\) for its diagonal. Comparing characteristic coefficients expresses each elementary symmetric polynomial \(e_{i}(x)\) on the solution set as a polynomial of degree less than \(i\). Expand \(\prod_{j}\left( x_{s} - x_{j} \right) = 0\) and substitute these expressions. This reduces \(x_{s}^{\ell}\) to terms of lower degree for every \(s\). Hence the polynomial functions on the solutions are spanned by the \(\ell^{\ell}\) monomials with each exponent less than \(\ell\). Interpolation on any finite subset bounds its size by \(\ell^{\ell}\).
+
+We bound the remaining sum in Lemma 3. The kernel of \(F\) over \(\mathbb{Q}\) consists of module maps from the second block to the first, freely specified by the image of the generator. Hence \(\dim(V/P) = k\). Left multiplication by \(B\) preserves \(\Gamma\) and \(P\) since \(BF(X) = F(BX)\). It makes the rational quotient an \(E\)-line and has operator norm at most \(L\) on the real quotient by the bound on \(RBR^{- 1}\).
+
+For any \(Z\) giving a cyclic matrix, \(y = \pi(Z)\) is nonzero. Otherwise \(Z = F(X)\) for a rational \(X\), and the graph of \(X\) splits off the second block, contradicting the minimal polynomial \(f^{m}\). Unless some such \(y\) has \(|y| \leq L\), Lemma 3 gives zero. For one such \(y\), \(y,By,\ldots,B^{k - 1}y\) are independent lattice vectors of lengths at most \(L,L^{2},\ldots,L^{k}\). For the successive minima \(\lambda_{i}\) of \(\Lambda\), \S\S2--3 give
+\[
+\det\Lambda \cdot \#\left( \Lambda \cap B_{L} \right) \ll \prod_{i = 1}^{k}\max(L,\lambda_{i}) \ll L^{k + \tau},\quad\tau = \frac{k(k - 1)}{2}.
+\]
+Thus Lemma 3, with \(r_{F} = k\ell - k\), costs \(O\left( T^{k\ell + \tau}/J_{X} \right)\) after summing. The diagonal block estimates of \S2 retain all their gap factors, since the saving for \(C\) concerns only diagonal entries. Integration gives
+\[
+O\left( T^{n^{2} - k\ell - \ell + \tau}\log T \right).
+\]
+Finally \(\ell \geq k\) gives \(k\ell + \ell - \tau - 2n + 3 \geq \tau - 2k + 3 = (k - 2)\frac{k - 3}{2} \geq 0\).
+\end{proof}
+
+\noindent\textbf{Reduction to the quadratic case.} A reducible polynomial without linear factors is either a power covered by Lemma 4 or admits a coprime split with \(2 \leq k \leq \ell\). If \(k > 2\) then \(k\ell > 2(n - 2)\). If \(k = 2\), the sieve in \S3 shows that the two factors are almost always irreducible with joint group \(S_{2} \times S_{\ell}\). Thus up to \(o\left( T^{n^{2} - 2n + 4}\log T \right)\) exceptions we need only count a quadratic and an irreducible complement.
+
+\section{Heights of complementary invariant subspaces}
+
+Assume \(2 \leq k \leq \ell\), put \(m = k\ell \), \(d = n^{2} - m\), and count only products of two distinct irreducibles of these degrees. For an invariant \(k\)-space \(W\) write \(W'\) for its invariant complement. The two spaces are the simple summands. We shall use
+\[
+H(W)H(W') \ll T^{m}.
+\]
+Indeed if \(f_{2}\) is the characteristic polynomial on \(W'\), then \(f_{2}(A)\) has image \(W\) and kernel \(W'\). Its \(k\)th exterior power has rank one. Its column and row lines are spanned by the primitive exterior vectors of \(W\) and \((W')^{\perp}\). It is an integral multiple of their outer product, of norm at least \(H(W)H(W')\) and at most \(O\left( T^{m} \right)\).
+
+To prove the reverse inequality up to a factor \(T^{\varepsilon}\) outside a negligible set, we first record two consequences of \S\S2--3. Imposing \(a \leq \log H(W) \leq b\) costs at most \(O\left( T^{d}(1 + b - a) \right)\) incidences, since \(\sum_{i \leq k}t_{i} = \log H(W) + O(1)\).
+
+Call a lattice balanced at level \(U\) if the ratio of its last to first minimum is at most \(U\). The incidences where either \(\Lambda_{W}\) or \(\Lambda_{W^{\perp}}\) fails this condition contribute
+\[
+o_{U}(1)T^{d}\log T,
+\]
+where the coefficient tends to zero as \(U \rightarrow \infty\) after taking the upper limit in \(T\). Indeed the projected lattice with basis \(S\) is dual to \(g^{- T}\Lambda_{W^{\perp}}\), where \(g^{- T}\) denotes inverse transpose of the perturbation in \S2. Bounded internal gaps give bounded condition numbers for \(R,S\) and their dual bases, and \(g,g^{- 1}\) are bounded. The tail of each gap integral beyond \(v_{0}\) is \(O\left( e^{- v_{0}} + T^{- 1}\log T \right)\).
+
+\begin{lemma}
+For every fixed \(\varepsilon > 0\), only \(o\left( T^{d}\log T \right)\) incidences satisfy
+\[
+H(W)H(W') \leq T^{m - \varepsilon}.
+\]
+\end{lemma}
+
+\begin{proof} In the adapted integral coordinates of \S2 the complement is the graph of \(Y = F^{- 1}Z\), since \(BY + Z = YC\). Thus
+\[
+\operatorname{ord}([Z]) \leq \left[{\mathbb{Z}}^{n}:\Lambda_{W} + \Lambda_{W'} \right] \leq H(W)H(W'),\quad[Z] \in \Gamma/F(\Gamma).
+\]
+Indeed the index is that of \(\{ v \in {\mathbb{Z}}^{\ell}:Yv \in {\mathbb{Z}}^{k}\}\) in \({\mathbb{Z}}^{\ell}\), and the order is the least positive integer clearing the denominators of \(Y\). The last inequality follows by orthogonal projection.
+
+We can therefore bound these incidences by imposing only the order condition \(\operatorname{ord}([Z]) \leq T^{m - \varepsilon}\) in the integral of \S2. Write \(D_{F} = |\det F|\). For each class \(z + F(\Gamma)\) the cubes translated by \(\Gamma\) tile \(V\), so
+\[
+\begin{aligned}&\int_{[0,1)^m}\sum_{Z \in z + F(\Gamma)}\mathbf{1}_{|Z + F(X)| \leq L}dX\\&\qquad = \int_{V}\mathbf{1}_{|z + F(X)| \leq L}dX = \frac{v_{m}L^{m}}{J_{X}D_{F}}.\end{aligned}
+\]
+Truncate the internal gaps at a fixed level. Then \(B,C\) and the representatives \(Z \in F([0,1)^{m}) \cap \Gamma\) have entries \(O(T)\). Write \(C = C_{0} + tI\) with \(\left( C_{0} \right)_{11} = 0\), so \(P(t) = \det F\) is monic of degree \(m\). For \(D_{F} < \eta T^{m}\), \(t\) lies within \(\eta^{1/m}T\) of a root of \(P\). Each pair costs \(O\left( T^{m} \right)\) after summing all classes and cancelling \(J_{X}\), so these pairs contribute \(O\left( \left( \eta^{1/m} + T^{- 1} \right)T^{d}\log T \right)\).
+
+\noindent\textbf{Large common divisors.} For the remaining pairs a class of order at most \(T^{m - \varepsilon}\) satisfies
+\[
+\gcd(P(t),G(t)) \geq \eta T^{\varepsilon},\quad G(t) = \sum_{i}\left( \operatorname{adj}(F)Z \right)_{i},
+\]
+since the gcd of \(P(t)\) and all coordinates of \(\operatorname{adj}(F)Z\) is \(D_{F}/\operatorname{ord}([Z])\). The resultant \(R\) of \(P,G\) in \(t\) is not identically zero. For diagonal \(B,C_{0}\) with distinct cross differences and \(Z\) the all-ones vector, \(G = P'\) and \(P\) is squarefree.
+
+Here is a direct sieve (compare \cite[Lemma 5.1]{ref8}). Fix all variables except \(t\), discarding the negligible zero set of \(R\). The gcd divides \(|R| \ll T^{O(1)}\), which has \(T^{o(1)}\) divisors. For each divisor \(q \geq \eta T^{\varepsilon}\), any \(m + 1\) distinct solutions of \(q \mid P(t)\) satisfy \(q \mid \prod_{i < j}\left( t_{j} - t_{i} \right)\) by replacing the last column of the Vandermonde matrix by the values of \(P\). Thus any interval shorter than \(q^{1/\binom{m + 1}{2}}\) contains at most \(m\) solutions. Summing gives \(o(T)\) choices for \(t\) uniformly for fixed \(\eta,\varepsilon\).
+
+Only \(o\left( T^{d} \right)\) triples remain, each costing \(O\left( T^{m}/D_{F} \right) = O(1/\eta)\) after cancellation. Integration costs \(O\left( \log T \right)\). Let \(\eta\) tend to zero and then remove the truncation.
+\end{proof}
+
+\section{A quadratic factor and its irreducible complement}
+
+Set \(k = 2\), \(\ell = n - 2 \geq 2\), \(d = n^{2} - 2\ell\). Let \(Q_{n}(T)\) count matrices for which \(\chi_{A}\) is a product of two distinct irreducibles of degrees \(2,\ell\). For a real plane \(W\) let \(V(W)\) be the \(d\)-volume of \(\{ A \in K:AW \subset W\}\). Write \(\overline{V}\) for its mean under invariant probability on the Grassmannian. Put
+\[
+b_{n} = \frac{1}{n}\binom{n}{2}\frac{v_{n - 1}v_{n}\zeta(2)}{v_{1}v_{2}\zeta(n - 1)\zeta(n)}.
+\]
+
+
+\begin{theorem}
+For either body,
+\[
+Q_{n}(T) \sim \frac{2}{1 + \mathbf{1}_{\ell = 2}}n\ell b_{n}\overline{V}T^{d}\log T.
+\]
+For the ball \(\overline{V} = v_{d}\). By \S4 the same asymptotic holds for \(R_{n}(T) - E_{n}(T)\), giving \(c_{K,2}\) in Theorem 1. In dimension four \(b_{4} = 15/\left( 2\zeta(3) \right)\).
+\end{theorem}
+
+\begin{proof} Count incidences with \(H(W) \leq CT^{\ell}\) for any fixed \(C > 0\). We first show that their number is asymptotic to
+\[
+n\ell b_{n}\overline{V}T^{d}\log T.
+\]
+
+
+\noindent\textbf{Counting on a plane.} Restrict both \(\Lambda_{W}\) and \(\Lambda_{W^{\perp}}\) to be balanced at a fixed level \(U\), and take \(H \leq T^{\ell - \delta}\) with \(0 < \delta < \ell\). The key gain over \S3 is that the last minimum of \(\mathcal{L}_{W}\) is \(O_{U}\left( H^{1/\ell} \right)\). Indeed the kernel of restriction to \(\Lambda_{W}\) consists of matrices with rows in \(\Lambda_{W^{\perp}}\), so has a basis of this size by balance and \S2. In a reduced basis of \(\Lambda_{W}\) the elementary endomorphisms have bounded operator norm by balance. Each extends integrally by primitivity and also extends over the reals by zero on \(W^{\perp}\). Reduce the difference of these lifts modulo the kernel lattice, whose covering radius is \(O_{U}\left( H^{1/\ell} \right)\). The resulting integral lifts together with the kernel basis give the claim.
+
+The cell estimate therefore gives, uniformly in this range,
+\[
+\left( V(W) + o(1) \right)T^{d}/H^{n}
+\]
+matrices with the required block polynomials. Fix \(s\) distinct primes above a fixed threshold and write \(q\) for their product. By \S3 and the Chinese remainder theorem, a proportion \(O\left( (1 - c)^{s} \right)\) of residue classes fail to give distinct irreducible reductions at any of the primes, for some \(c > 0\). The relative boundary error is \(O_{U}\left( qT^{- \delta/\ell} \right)\). Let the number of primes tend to infinity after taking the limit in \(T\).
+
+\noindent\textbf{Summing over planes.} Schmidt's count \cite{ref7} and equidistribution of directions \cite[Theorem 1.1]{ref9} give, by partial summation over all unoriented rational planes,
+\[
+\sum_{H \leq X}\frac{V(W)}{H^{n}} = \left( nb_{n}\overline{V} + o(1) \right)\log X.
+\]
+The weight is continuous by rotation as in \S7. Unbalanced planes contribute \(o_{U}(1)\log X\). Indeed at scale \(S = X^{2n}\) each plane gives \(\gg S^{d}/H^{n}\) incidences by \S3 since \(H^{n} \leq \sqrt{S}\). Apply \S5 at scale \(S\) and use boundedness of \(V\).
+
+Taking \(X = T^{\ell - \delta}\) gives the coefficient \(n(\ell - \delta)b_{n}\overline{V}\) up to \(o_{U}(1)\). At scale \(T\) the omitted height range costs \(O\left( \left( 1 + \delta\log T \right)T^{d} \right)\) and \S5 again bounds the unbalanced tail. Let \(\delta\) tend to zero and \(U\) to infinity.
+
+\noindent\textbf{Removing the overlap.} By \S5, \(H(W)H(W') \ll T^{2\ell}\), so a sufficiently large \(C\) includes at least one summand below the cutoff. The overlap is negligible. If both heights are below the cutoff, either their product is at most \(T^{2\ell - \delta}\) or \(H(W) \geq T^{\ell - \delta}/C\). Lemma 5 and the height interval estimate bound these contributions by \(o\left( T^{d}\log T \right)\) and \(O\left( \left( 1 + \delta\log T \right)T^{d} \right)\) respectively, and \(\delta\) is arbitrary.
+
+For \(\ell = 2\) both summands are planes, so a single incidence count suffices. For \(\ell > 2\) count also the complementary summand by applying the same plane count to \(A^{T}\) and \((W')^{\perp}\), of height \(H(W')\). Transposition preserves \(K\), giving the factor two.
+\end{proof}
+
+\noindent\textbf{Height distribution.} Choose a matrix uniformly from those counted by \(Q_{n}(T)\) and let \(W\) be its quadratic plane. For \(n = 4\) choose between the two planes with equal probability. Then
+\[
+\frac{\log H(W)}{\log T}\overset{d}{\rightarrow}\operatorname{Unif}[0,2\ell].
+\]
+Indeed, for \(0 < x < \ell\) the same sum up to \(T^{x}\) replaces \(\ell\) by \(x\) in the incidence coefficient. After normalization this gives \(x/(2\ell)\) in both cases. The two heights have the same distribution by transposition and orthogonal complementation (or by the random choice when \(\ell = 2\)). By Lemma 5 the two normalized logarithms sum to \(2\ell + o(1)\) in probability, giving the upper half of the distribution.
+
+\section{Matrices with an integer eigenvalue}
+
+For a primitive vector \(v\) taken up to sign put \(H = \left\| v \right\|\) and \(M(v) = \lambda_{n - 1}\left( \Lambda_{v^{\perp}} \right)\). The lattice preserving its line has rank \(D\), determinant \(H^{n}\) and last minimum \(O\left( M(v) \right)\). Indeed, subtracting the integral eigenvalue times \(I\) leaves a matrix with rows in \(\Lambda_{v^{\perp}}\).
+
+\begin{lemma}
+On a shell \(R \leq H < 2R\), put \(\rho = R^{\frac{1}{n - 1}}\) and \(a = \frac{n - 1}{n - 2}\). For \(s \geq 1\),
+\[
+\#\{[v]:M(v) > s\rho\} \ll R^{n}s^{- a},\quad\sum_{[v]}M(v) \ll R^{n}\rho.
+\]
+\end{lemma}
+
+\begin{proof} If \(M(v) > s\rho\), the product bound in \S2 supplies a primitive \(w\) orthogonal to \(v\) of length at most \(r = c\rho s^{- \frac{1}{n - 2}}\). For \(r < 1\) there are none. Otherwise the orthogonal lattice of each such \(w\) has determinant \(\left\| w \right\|\) and last minimum \(O\left( \left\| w \right\| \right) = O(R)\). It contains \(O\left( \frac{R^{n - 1}}{\left\| w \right\|} \right)\) candidates for \(v\). Summing gives \(O\left( R^{n - 1}r^{n - 1} \right)\), and integration gives the second bound since \(a > 1\).
+\end{proof}
+
+\noindent\textbf{Counting lines.} For any integer eigenvalue \(\lambda\), choose a basis of the row space of \(A - \lambda I\) from its rows. Adjoin coordinate vectors until there are \(n - 1\) independent vectors. Their common perpendicular is an eigenline \({\mathbb{R}}v\). Since \(|\lambda| \leq nT\), the vectors have length \(O(T)\) and their exterior product bounds \(H\). Thus every matrix counted by \(E_{n}(T)\) occurs among the incidences \(\left( A,[v] \right)\) subject to
+\[
+M(v) \leq cT,\quad H \leq Y = cT^{n - 1}
+\]
+for a sufficiently large fixed \(c\). On each dyadic shell the boundary error from \S3 is \(O\left( T^{D - 1}\rho \right)\) by Lemma 7. Restoring the omitted volume terms for \(M(v) > cT\) costs at most the same, by majorizing their indicator by \(\frac{M(v)}{cT}\). Summing geometrically, the incidence count is
+\[
+T^{D}\sum_{H \leq Y}\frac{V_{K}(v/H)}{H^{n}} + O\left( T^{D} \right).
+\]
+
+
+The angular weight is even and Lipschitz. Conjugating by a rotation through angle \(\theta\) identifies the sections up to dilations \(1 \pm O(\theta)\). On integer vectors of length in \((0,x]\), comparison with the integral costs \(O\left( x^{n - 1} \right)\) by variation \(O\left( \frac{1}{H} \right)\) on unit cubes and the boundary cube count. Möbius inversion preserves this error for \(n \geq 3\). Halving for signs and summing by parts gives
+\[
+\sum_{H \leq Y}\frac{V_{K}(v/H)}{H^{n}} = \frac{\log Y}{2\zeta(n)}\int_{\mathbb{S}^{n - 1}}V_{K}(u)d\sigma(u) + O(1).
+\]
+Since \(\log Y = (n - 1)\log T + O(1)\), this gives the stated constant.
+
+\noindent\textbf{Multiplicity.} An irreducible quotient of degree \(d = n - 1\) ensures a unique rational eigenline. Put \(S = \frac{T}{\rho}\). Shells with bounded \(S\) cost \(O\left( T^{D} \right)\) altogether by \S3 and the cutoffs. For large \(S\), lines with \(M(v) > \rho\sqrt{S}\) cost \(O\left( T^{D}S^{- \frac{a}{2}} \right)\) per shell by Lemma 7.
+
+Take \(s=\lfloor c_0\sqrt{\log S}\rfloor\) primes, one in each of \(s\) successive dyadic intervals above a fixed threshold. By Bertrand's postulate we can do this with \(\log q=O(s^2)\), where \(q\) is their product. Choosing \(c_0>0\) small gives \(q\le S^{1/4}\). The quotient block ranges freely modulo \(q\) as in \S3.
+
+As in \S3, requiring every squarefree factorization type at some prime ensures that the quotient has group \(S_{d}\). By the Chinese remainder theorem the fraction missing a required type is \(O\left( \exp( - c_{1}s) \right)\). Since \(q\frac{M(v)}{T} \leq S^{- \frac{1}{4}}\), \S3 bounds the exceptional incidences on the shell by
+\[
+O\left( T^{D}\left( S^{- \frac{a}{2}} + S^{- \frac{1}{4}} + \exp( - c_{2}\sqrt{\log S}) \right) \right).
+\]
+This sums to \(O\left( T^{D} \right)\) since \(S\) varies geometrically. Each incidence with Galois group \(S_{d}\) on the quotient counts a distinct matrix. Every other matrix counted by \(E_{n}(T)\) contributes at least one exceptional incidence. This proves the formula for \(E_{n}(T)\) and hence Theorem 1 by \S\S3--6.
+
+\noindent\textbf{Height distribution.} Choose a matrix uniformly from those counted by \(R_{n}(T)\). With probability tending to one it has a unique rational eigenline. For its height \(H\) we have
+\[
+\frac{\log H}{\log T}\overset{d}{\rightarrow}\operatorname{Unif}[0,n - 1].
+\]
+Indeed, truncating the volume sum at \(T^{x}\) for \(0 < x < n - 1\) replaces \(n - 1\) by \(x\) in the leading coefficient. The exceptional incidences still contribute \(O\left( T^{D} \right)\).
+
+\section{Exceptional Galois groups}
+
+Let \(M_{n}(T)\) count matrices in the same region whose characteristic polynomial does not have \(n\) distinct roots with Galois group \(S_{n}\) in its natural action. Thus \(M_{n}(T) - R_{n}(T)\) counts irreducible polynomials with smaller group, with their matrix multiplicities.
+
+\begin{theorem} For \(n \geq 3\),
+\[
+M_{n}(T) = c_{K}T^{D}\log T + O_{n}\left( T^{D} \right).
+\]
+More precisely, for every \(\varepsilon > 0\),
+\[
+M_{n}(T) - R_{n}(T)\ll_{n,\varepsilon}\begin{cases}
+T^{6 + \varepsilon} & n = 3 \\
+T^{13} & n = 4 \\
+T^{D - 1/2 + \varepsilon}\quad & n \geq 5
+\end{cases}.
+\]
+In dimension four the difference is of order \(T^{13}\). Apart from \(O_{\varepsilon}\left( T^{12 + \varepsilon} \right)\) exceptions, the characteristic polynomials of these matrices are even after translation to trace zero and have dihedral group of order eight.
+\end{theorem}
+
+By Theorem 1 it suffices to prove the assertions about the difference. Put \(b = \frac{n(n - 1)}{2}\). We use the uniform bound \(O_{n,\varepsilon}\left( T^{b + \varepsilon} \right)\) for the number of matrices with any given characteristic polynomial \cite[Theorem 1]{ref12}. For \(n = 3\) this also follows from Habegger \cite{ref13}. The roots have size \(O_{n}(T)\), so the coefficient of \(x^{n - j}\) has size \(O_{n}\left( T^{j} \right)\). In degrees at least five we shall count at most \(T^{b + 1/2 + o(1)}\) exceptional polynomials in this weighted box.
+
+\noindent\textbf{Imprimitive groups.} The field of a root has an intermediate field \(F\) of degree \(d\) and relative degree \(m\), with \(dm = n\) and \(d,m \geq 2\). The relative minimal polynomial has coefficients \(b_{j}\) of conjugate size \(O_{n}\left( T^{j} \right)\). Together they generate \(F\), by the degree of the root. Some
+\[
+\theta = b_{m} + \sum_{j < m}c_{j}b_{j},\quad c_{j} \in {\mathbb{Z}},\quad\left| c_{j} \right|\ll_{n}1,
+\]
+generates \(F\). Each pair of embeddings forbids at most one proper hyperplane, so a fixed grid suffices. Counting minimal polynomials and their roots costs \(O_{n}\left( T^{md(d + 1)/2} \right)\) choices for \(\theta\). In a fixed embedded field the number of integers of conjugate size at most \(Y \geq 1\) is \(O_{n}\left( Y^{d} \right)\) uniformly, by packing since a nonzero difference has absolute norm at least one. Choose \(b_{1},\ldots,b_{m - 1}\), recover \(b_{m}\) and take the polynomial norm. The total exponent is \(\frac{n(d + m)}{2} \leq \frac{n^{2}}{4} + n \leq b\) for \(n \geq 6\). Degree five is prime.
+
+\noindent\textbf{Primitive groups.} Put \(m = n - 1\). We first count monic irreducibles
+\[
+f(x) = g(x) + a_{n} = x^{n} + \sum_{j = 2}^{n}a_{j}x^{n - j},\quad g(0) = 0,
+\]
+of trace zero in the weighted box, with primitive proper group and absolute field discriminant \(\Delta\gg_{n}T^{2m}\). We claim that there are at most \(T^{b - 1/2 + o(1)}\) such polynomials. We remove the discriminant restriction below by passing to a shortest generator.
+
+\noindent\textbf{Ramified primes.} We adapt the discriminant sieve of \cite[\S6]{ref1} and \cite[Case II]{ref14}. For each ramified prime \(\ell > n\), the tame different formula gives \(k = v_{\ell}(\Delta)\) as \(n\) minus the number of cycles of an inertia generator. A primitive proper group contains no transposition, since the graph of its conjugates would be connected and its edges would generate \(S_{n}\). Thus \(2 \leq k \leq m\). Let \(q_{k}\) be the product of the primes \(\ell > n\) of index \(k\), and \(C = \prod_{k}q_{k}\). The primes at most \(n\) contribute a bounded factor to \(\Delta\) by local finiteness in bounded degree, so
+\[
+\prod_{k}q_{k}^{k}\gg_{n}T^{2m}.
+\]
+
+
+Put \(P(t) = \operatorname{disc}_{x\left( g(x) + t \right)}\) and \(Q = \operatorname{disc}_{t}P\). Each inertia orbit reduces to a single root, so modulo \(\ell\) the polynomial \(f\) has at most \(n - k\) distinct roots, even if the order is nonmaximal. A root of multiplicity \(u\) contributes \(u - 1\) to the multiplicity of \(a_{n}\) in \(P\) by the resultant with \(g'\). Hence \(C \mid Q\).
+
+\noindent\textbf{Sieving the constant term.} Suppose \(Q \neq 0\). Once the \(q_{k}\) are fixed, \(P\left( a_{n} \right)\) lies in one of \(O_{n}(1)\) square classes. Indeed it is the signed field discriminant times the square of the index, and only the sign and the parities at primes at most \(n\) remain to be chosen. For each signed squarefree representative \(d\) we require \(dP\left( a_{n} \right)\) to be a square. Every prime divisor of \(d\) divides \(n!C\).
+
+In any progression \(a_{n} = a + Cu\) with \(u\) in an interval of \(H\) consecutive integers in the box, this leaves
+\[
+\ll_{n}\sqrt{H}\log^{O_{n}(1)}(2T)
+\]
+choices. Outside the \(O_{n}\left( \log T \right)\) primes dividing \(2nCdQ\), the polynomial \(dP(a + Cu)\) is squarefree of degree \(m\), since \(P\) has leading coefficient \(\pm n^{n}\). By the Weil bound for quadratic character sums, at most \(\frac{\ell}{2} + O_{n}\left( \sqrt{\ell} \right)\) residues give squares modulo such a prime \(\ell\). If \(B\) parameters survive, Parseval and Cauchy give a sum of squared exponential sums over the nonzero frequencies \(\frac{j}{\ell}\) of at least \(c_{n}B^{2}\) per sufficiently large good prime. The additive large sieve up to \(\sqrt{H}\) bounds the total by \(O(HB)\). For \(H \geq \log^{6}(2T)\) there are \(\gg_{n}\sqrt{H}/\log(2H)\) usable primes. For smaller \(H\) the trivial bound suffices.
+
+\noindent\textbf{Small radicals.} For \(C \leq T^{m}\) fix the \(q_{k}\) first. At a prime of index \(k\), the first \(n - k\) coefficients below the leading one allow only \(O_{n}(1)\) completions modulo that prime. Indeed, for \(r \leq n - k\) distinct roots and given multiplicities, Newton's identities prescribe the first \(r\) weighted power sums. Their Jacobian is a Vandermonde determinant times \(r!\) and the product of the multiplicities. It is nonzero since \(\ell > n\), so Bézout bounds the number of such isolated solutions.
+
+Choose \(a_{2},\ldots,a_{m}\) in order. At step \(j\) the preceding coefficients leave \(T^{o(1)}\) residue classes modulo \(C_{j} = \prod_{k \geq n - j + 1}q_{k}\) by the Chinese remainder theorem and the divisor bound. Relative to the full ranges we save a factor
+\[
+\prod_{j = 2}^{m}\min(T^{j},C_{j}) \geq \prod_{j = 2}^{m}C_{j}^{\frac{j}{m}} \geq \prod_{k}q_{k}^{\frac{k}{2}}\gg_{n}T^{m}.
+\]
+Indeed \(C_{j} \leq T^{m}\) and \(2\sum_{j = n - k + 1}^{m}j = (2n - k)(k - 1) \geq km\). Since \(\sum_{j = 2}^{m}j = b - 1\), this leaves at most \(T^{b - 1 - m + o(1)}\) choices for \(g\). For each \(C\) there are \(T^{o(1)}\) assignments of its primes to the \(q_{k}\). For each admissible \(g\) there are also \(T^{o(1)}\) roots of \(P\) modulo \(C\), since \(C\) is squarefree and coprime to \(n\). Sieving each progression gives a total of at most
+\[
+T^{b - 1 - m + o(1)}\sum_{C \leq T^{m}}\left( \frac{T^{n}}{C} \right)^{\frac{1}{2}}\ll_{n}T^{b - 1/2 + o(1)}.
+\]
+
+
+\noindent\textbf{Large radicals.} For \(C > T^{m}\) fix \(g\) first, at a cost of \(O_{n}\left( T^{b - 1} \right)\). Since \(C \mid Q \neq 0\) and \(Q\) has polynomial size, there are \(T^{o(1)}\) choices for \(C\), the \(q_{k}\) and the roots of \(P\) modulo \(C\). Each progression has length \(O_{n}\left( 1 + \frac{T^{n}}{C} \right) = O_{n}(T)\). The same sieve now costs \(T^{1/2 + o(1)}\) per progression.
+
+\noindent\textbf{Coincident critical values.} It remains to treat \(Q = 0\). We show that this condition alone saves a factor \(T^{n}\) in the trace-zero box, even leaving \(a_{n}\) free. The roots of \(P\) are the negatives of the critical values of \(g\), counted with the multiplicities of the corresponding roots of \(g'\).
+
+If the only degeneracy is one double root \(u\) of \(g'\), it is rational by uniqueness. Since \(nu\) is integral and \(|u|\ll_{n}T\), there are \(O_{n}(T)\) choices. The equations \(g'(u) = g''(u) = 0\) determine the coefficients of \(x,x^{2}\), saving the exponent \(2n - 4\). If the only degeneracy is one pair of distinct simple critical points with equal value, the unordered pair is Galois invariant. Its sum and product have bounded denominators and sizes \(O_{n}(T)\) and \(O_{n}\left( T^{2} \right)\). For each pair the two derivative conditions and equality of values determine the coefficients of \(x,x^{2},x^{3}\). Indeed a polynomial of degree at most three taking the same stationary value at two distinct points is constant. This saves \(3n - 9\).
+
+Otherwise let \(u_{i}\) be the distinct roots of \(g'\) of multiplicities \(s_{i}\). Use the equations \(g^{\left( s_{i} \right)}\left( u_{i} \right) = 0\), whose Jacobian in the points is diagonal and invertible. We can add two equations whose derivatives in the points vanish and whose rows in the coefficients of \(x,x^{2},x^{3}\) are independent. At a root of multiplicity at least three take \(g' = g'' = 0\). Otherwise a double root \(u\) gives \(g'(u) = 0\), and a pair \(u \neq v\) with equal values gives \(\frac{g(u) - g(v)}{u - v} = 0\). Their rows are
+\[
+\left( 1,2u,3u^{2} \right),\quad\left( 1,u + v,u^{2} + uv + v^{2} \right),
+\]
+respectively. The second formula includes the first at \(v = u\) and determines the unordered pair, since \(uv = (u + v)^{2} - \left( u^{2} + uv + v^{2} \right)\). Thus any two distinct such conditions suffice.
+
+Choose two coefficient columns with nonzero minor. Fixing the other coefficients leaves a square system with nonsingular Jacobian at the solutions under consideration. Bézout gives \(O_{n}(1)\) choices for each multiplicity pattern and choice of conditions. The saving is at least \((n - 2) + (n - 3) = 2n - 5\). All three savings are at least \(n\) for \(n \geq 5\).
+
+\noindent\textbf{Removing the discriminant restriction.} In a primitive field the shortest nonzero trace-zero integer in maximum conjugate norm generates the field. Its length \(\lambda\) is \(O_{n}\left( \Delta^{1/(2m)} \right)\) by Minkowski, since the trace-zero lattice has covolume comparable with \(\sqrt{\Delta}\) (the trace image contains \(n{\mathbb{Z}}\)). For \(X \leq \lambda < 2X\) we have \(\Delta\gg_{n}X^{2m}\), so the count just proved at scale \(2X\) gives at most \(X^{b - 1/2 + o(1)}\) fields for large \(X\). Bounded \(X\) gives finitely many fields. Any generator \(\alpha\) in our box gives \(\lambda\ll_{n}T\) by taking \(n\alpha - \operatorname{Tr}(\alpha)\). For each of \(O_{n}(T)\) traces packing gives \(O_{n}\left( (1 + T/X)^{m} \right)\) choices. Since \(b - \frac{1}{2} > m\), summing dyadically gives \(T^{b + 1/2 + o(1)}\) polynomials, proving Theorem 8 for \(n \geq 5\).
+
+\section{Cubics and quartics}
+
+For a cubic replace each root \(\alpha\) by \(3\alpha - \operatorname{Tr}(\alpha)\). A proper transitive group forces the discriminant of the centered cubic \(x^{3} + Px + Q\) to be a square, so \(s^{2} + 27Q^{2} = - 4P^{3}\). For fixed nonzero \(P\) this gives \(T^{o(1)}\) possibilities by factoring in the Eisenstein integers. The \(O\left( T^{2} \right)\) choices of \(P\) and \(O(T)\) traces give the cubic bound by \S8.
+
+A proper transitive subgroup of \(S_{4}\) lies in \(A_{4}\) or preserves a partition into pairs. We use the quartic invariants and resolvent identities of Chow and Dietmann \cite[\S1.4 and (3.3)]{ref15} in the weighted box. Center by \(4\alpha - \operatorname{Tr}(\alpha)\) and write the polynomial as \(x^{4} + bx^{2} + cx + d\). Its resolvent
+\[
+y^{3} - by^{2} - 4dy + 4bd - c^{2}
+\]
+has the same discriminant. For group contained in \(A_{4}\), replacing \(y\) by the coordinate \(z = 3y - b\) gives a monic cubic of square discriminant with
+\[
+P = - 36d - 3b^{2},\quad Q = - 8b^{3} - 2bP - 27c^{2}.
+\]
+As above there are \(T^{4 + o(1)}\) pairs \((P,Q)\). For each pair the equation in \(b,c\) is absolutely irreducible since a cubic is not a square. Bombieri--Pila \cite{ref16} in a box of side \(O\left( T^{3} \right)\) gives \(T^{1 + o(1)}\) points, and \(d\) is determined. Including the trace gives at most \(T^{6 + o(1)}\) polynomials.
+
+For an invariant pairing the resolvent has an integral root \(y = O\left( T^{2} \right)\), with
+\[
+(b - y)\left( 4d - y^{2} \right) = c^{2}.
+\]
+If \(b \neq y\), write \(\left| {b - y} \right| = rs^{2}\) with \(r\) squarefree. Then \(rs \mid c\), leaving \(O\left( 1 + T^{3}/(rs) \right)\) choices for \(c\) and determining \(d\). Summing over \(rs^{2} \ll T^{2}\), \(y\) and the trace gives \(O\left( T^{6}\log^{2}(2T) \right)\) polynomials. Thus these two cases together contribute at most \(T^{12 + o(1)}\) matrices.
+
+\noindent\textbf{Even quartics.} The remaining case \(b = y\) gives \(c = 0\). Conversely a separable even quartic has the invariant pairing of opposite roots. Here we count matrices directly. Identify the fourth exterior power of \({\mathbb{Q}}^{4}\) with \(\mathbb{Q}\) by the standard volume form, and let \(J\) be the symmetric wedge pairing on the second exterior power. For traceless \(B\) put
+\[
+\rho(B)(u \wedge v) = Bu \wedge v + u \wedge Bv.
+\]
+Then \(B \mapsto J\rho(B)\) is an integral linear map to alternating matrices of size six, by the derivation rule on the fourth exterior power. It is injective since the images of basis wedges determine all off-diagonal entries and all pairwise diagonal sums. Both dimensions are 15. Triangularization shows that \(\rho(B)\) is singular exactly when two eigenvalues sum to zero, equivalently when the characteristic polynomial is even.
+
+By Park, Poonen, Voight and Wood \cite[Theorem 9.1.2]{ref17}, the number of integral alternating matrices of size six and rank four in a ball of radius \(T\) is of order \(T^{12}\), and smaller ranks contribute \(O\left( T^{6} \right)\). Apply this to \(B = 4A - \operatorname{tr}(A)I\) and count traces for the upper bound \(O\left( T^{13} \right)\). Conversely the image lattice has finite index. Multiplying all rank-four matrices of norm at most \(c_{0}T\) by that index gives distinct images of integral traceless \(B\) of norm at most \(\frac{T}{2}\) for small \(c_{0}\). Taking \(A = B + tI\) with \(|t| \leq c_{1}T\) for small \(c_{1}\) gives \(\gg T^{13}\) distinct matrices in either region, as the trace recovers \(t\).
+
+Repeated roots cost \(T^{10 + o(1)}\) by \cite[Corollary 2]{ref12}. A separable reducible even quartic splits into two coprime quadratics, since a rational root brings its opposite. This factorization survives the inverse affine change. Theorem 2 bounds these matrices by \(O\left( T^{12}\log T \right)\), proving the lower bound for irreducibles.
+
+The Klein group lies in \(A_{4}\). In the cyclic case write the roots as \(\pm u, \pm w\). A generator exchanges the pairs and negates both \(uw\) and \(u^{2} - w^{2}\). Thus \(z = uw\left( u^{2} - w^{2} \right)\) is an integer and
+\[
+\left( 8d - b^{2} \right)^{2} + 16z^{2} = b^{4}.
+\]
+Here \(b = 0\) would force \(d = 0\). Gaussian factorization gives \(T^{o(1)}\) choices of \(d\) per \(b\), hence at most \(T^{3 + o(1)}\) polynomials with the trace restored. This leaves the dihedral group of order eight outside the stated error and completes the proof of Theorem~8.\qed
+
+\begin{thebibliography}{99}
+\bibitem{ref1} T. C. Anderson and E. M. O'Dorney. \href{https://arxiv.org/abs/2506.06463}{Galois groups of random integer matrices}. \emph{Math. Proc. Cambridge Philos. Soc.} (2026).
+
+\bibitem{ref2} T. Browning, F. Gundlach and W. Sawin. \href{https://arxiv.org/abs/2610.18226}{Counting matrices with given characteristic polynomial} (2026).
+
+\bibitem{ref3} Y. R. Katznelson. Singular matrices and a uniform bound for congruence groups of $\mathrm{SL}_n(\mathbb Z)$. \emph{Duke Math. J.} \textbf{69} (1993), 121--136.
+
+\bibitem{ref4} Y. R. Katznelson. Integral matrices of fixed rank. \emph{Proc. Amer. Math. Soc.} \textbf{120} (1994), 667--675.
+
+\bibitem{ref5} G. Martin and E. B. Wong. \href{https://msp.org/ant/2008/2-8/ant-v2-n8-p05-s.pdf}{The number of $2\times 2$ integer matrices having a prescribed integer eigenvalue}. \emph{Algebra Number Theory} \textbf{2} (2008), 979--1000.
+
+\bibitem{ref6} I. Rivin. \href{https://arxiv.org/abs/math/0604489}{Counting reducible matrices, polynomials, and surface and free group automorphisms} (2006).
+
+\bibitem{ref7} W. M. Schmidt. Asymptotic formulae for point lattices of bounded determinant and subspaces of bounded height. \emph{Duke Math. J.} \textbf{35} (1968), 327--339.
+
+\bibitem{ref8} B. Poonen. \href{https://arxiv.org/abs/math/0203292}{Squarefree values of multivariable polynomials}. \emph{Duke Math. J.} \textbf{118} (2003), 353--373.
+
+\bibitem{ref9} T. Horesh and Y. Karasik. \href{https://arxiv.org/abs/2012.04508}{Equidistribution of primitive lattices in $\mathbb R^n$}. \emph{Q. J. Math.} \textbf{74} (2023), 1253--1294.
+
+\bibitem{ref10} S. Friedland. \href{https://doi.org/10.1016/0024-3795(77)90039-8}{Inverse eigenvalue problems}. \emph{Linear Algebra Appl.} \textbf{17} (1977), 15--51.
+
+\bibitem{ref11} T. Horesh and Y. Karasik. \href{https://arxiv.org/abs/2202.12724}{Counting flags of primitive lattices} (2022).
+
+
+\bibitem{ref12} L. Blanchi. \href{https://lucablanchi.it/ai-math/prescribed-characteristic-polynomial.html}{Counting integer matrices with prescribed characteristic polynomial} (2026).
+
+\bibitem{ref13} P. Habegger. \href{https://arxiv.org/abs/2610.34973}{Counting integral matrices with given cubic characteristic polynomial} (2026).
+
+\bibitem{ref14} M. Bhargava. \href{https://arxiv.org/abs/2410.03792}{A proof of van der Waerden's conjecture on random Galois groups of polynomials} (2024).
+
+\bibitem{ref15} S. Chow and R. Dietmann. \href{https://arxiv.org/abs/1807.05820}{Enumerative Galois theory for cubics and quartics}. \emph{Adv. Math.} \textbf{372} (2020), 107282.
+
+\bibitem{ref16} E. Bombieri and J. Pila. The number of integral points on arcs and ovals. \emph{Duke Math. J.} \textbf{59} (1989), 337--357.
+
+\bibitem{ref17} J. Park, B. Poonen, J. Voight and M. M. Wood. \href{https://arxiv.org/abs/1602.01431}{A heuristic for boundedness of ranks of elliptic curves}. \emph{J. Eur. Math. Soc.} \textbf{21} (2019), 2859--2903.
+
+\bibitem{ref18} C. Luo, X. Song and Y. Zeng. \href{https://arxiv.org/abs/2611.23031}{Invariant flags and integral matrices with prescribed characteristic polynomial} (2026).
+
+\bibitem{Lean} L. Blanchi. Lean~4 formalization of \emph{Counting Integer Matrices with Reducible Characteristic Polynomial}. \href{https://github.com/LucaBlanchi/lean-formalizations/tree/988e7017af9bb9220f1280615f702847ea463ec3/reducible-integer-matrices}{Source at revision \texttt{988e7017af}}.
+\end{thebibliography}
+\end{document}

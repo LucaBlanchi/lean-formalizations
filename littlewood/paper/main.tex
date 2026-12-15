@@ -1,0 +1,352 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Irreducibility of Random Littlewood Polynomials}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\title[Random Littlewood polynomials]{Irreducibility of Random Littlewood Polynomials}
+\author{Luca Blanchi}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 11R09; Secondary 11C08, 60C05}
+\keywords{Littlewood polynomials, irreducibility, aperiodic autocorrelation, cyclotomic factors}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We prove unconditionally that a uniformly random monic Littlewood polynomial of degree $n$ is irreducible over $\mathbb Q$ with probability tending to one. With probability $1-O(\exp(-cn/(\log n)^4))$ it has exactly one noncyclotomic irreducible factor, counted with multiplicity. We determine the terms of orders $n^{-1/2}$ and $n^{-1}$ in the reducibility probability and show how they depend on divisibility of $n+1$ by $2$ and $3$. Answering a question of Katz, Rahman and Ward, we show that the aperiodic autocorrelations of a random sign sequence determine it up to reversal and overall sign, even among integer sequences of the same length, except with exponentially small probability.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $P_n$ be uniform on the set of monic Littlewood polynomials
+\[
+  \mathcal L_n=\Bigl\{x^n+\sum_{j=0}^{n-1}p_jx^j : p_j\in\{-1,1\}\Bigr\}.
+\]
+Does the probability that $P_n$ is irreducible over $\mathbb Q$ tend to one?
+Breuillard and Varj\'u \cite{BV19} proved this under the Riemann hypothesis for Dedekind zeta functions. Unconditionally, Bary-Soroker, Koukoulopoulos and Kozma \cite{BKK23} bounded the probability of irreducibility away from zero and excluded nonconstant factors of degree at most $\theta n$ with high probability for some $\theta>0$. Bary-Soroker, Hokken, Kozma and Poonen \cite{BHKP25} showed that the limit superior is one.
+
+We answer the question affirmatively. First we control the noncyclotomic part.
+
+\begin{theorem}\label{th:1.1}
+Let $C_n$ be the product of the cyclotomic factors of $P_n$, counted with multiplicity. There are absolute constants $c,C>0$ such that, for $n\ge2$,
+\[
+  \mathbb P(P_n/C_n\text{ is not irreducible})\le C\exp\left(-\frac{cn}{(\log n)^4}\right).
+\]
+Moreover, $\mathbb P(\deg C_n\ge L)\le Ce^{-cL}$ for $1\le L\le n$.
+\end{theorem}
+
+Modulo two, $P_n$ reduces to $(x^{n+1}-1)/(x-1)$. This restricts the orders of its cyclotomic divisors and explains why the answer depends on $n+1$.
+
+\begin{corollary}\label{th:1.2}
+Put $N = n + 1$. As $n \to \infty$,
+\[
+  \mathbb{P}(P_{n}\text{ is reducible}) = 2\sqrt{\frac{2}{\pi N}}\,\mathbf{1}_{2 \mid N} + \frac{4\sqrt{3}}{\pi N}\,\mathbf{1}_{3 \mid N} + O(N^{-3/2}).
+\]
+
+If $N$ is odd, the error is $O(N^{-2})$. More generally, for each fixed odd prime $\ell$, as $N$ tends to infinity through odd integers with least prime divisor $\ell$,
+\[
+  \mathbb{P}(P_{N - 1}\text{ is reducible}) \sim \frac{2}{\sqrt{\ell}}\left( \frac{2\ell}{\pi N} \right)^{(\ell - 1)/2}.
+\]
+\end{corollary}
+
+\subsection*{Autocorrelations}
+For a polynomial $F$ of degree $h$ with $F(0)\ne0$, set $F^*(x)=x^h F(x^{-1})$. When $F$ is monic with constant term $\pm1$, its monic reversal $F^\dagger=F(0)F^*$ has the same constant term. In particular $(FG)^\dagger=F^\dagger G^\dagger$ for such polynomials.
+
+For $F=\sum_{j=0}^h f_jx^j$, the coefficient of $x^{h-k}$ in $FF^*$ is the aperiodic autocorrelation $\sum_{j=0}^{h-k}f_jf_{j+k}$ at lag $k$, for $0\le k\le h$. Reversing any one factor preserves this product. We bound the probability that a second integer polynomial gives the same product.
+
+\begin{theorem}\label{th:1.3}
+There exist absolute constants $c,C > 0$ such that
+\[
+  \mathbb P\!\left(\begin{gathered}\exists\text{ monic }Q\in\mathbb Z[x],\ \deg Q=n,\\ QQ^*=P_nP_n^*,\quad Q\notin\{P_n,P_n^\dagger\}\end{gathered}\right)\le Ce^{-cn}.
+\]
+\end{theorem}
+
+The autocorrelation at lag $n$ forces the two endpoints of any integer competitor to be signs. After normalizing its leading coefficient we can therefore apply Theorem~\ref{th:1.3}. Up to reversal and overall sign, a random sign sequence is determined among all integer sequences of the same length except with exponentially small probability. Katz, Rahman and Ward \cite[Open Problem 1.8]{KRW} asked whether the exceptional proportion tends to zero among sign sequences.
+
+\subsection*{Method}
+The use of reciprocal products in irreducibility questions goes back to Ljunggren \cite{Lju60} and Filaseta \cite{Fil99}. Kogler \cite{Kog26} proved the Odlyzko--Poonen conjecture for random binary polynomials with both endpoints equal to one. In that setting, if $QQ^*=PP^*$ and $Q(1)=P(1)$, comparison of the sums and squared norms gives $\sum_j q_j(q_j-1)=0$. Integrality forces every $q_j$ to be zero or one.
+
+For signs the same argument gives no such restriction. We use the squared norm to bound the number of exceptional coefficients, then test congruences modulo eight at opposite ends of a factor. Sections~2.4 and~2.5 adapt the exposure argument in Kogler's proof of Proposition~2.1 \cite{Kog26}. For a short factor the congruence tests may yield too little information. In that case a long factor divides a sparse polynomial, and a divisor count completes the argument. Section~3 combines Theorem~\ref{th:1.3} with a variant of \cite[Proposition 3.2]{Kog26}. Section~4 counts the cyclotomic factors.
+
+\section{Equality of reciprocal products}
+We first count possible long divisors of sparse polynomials. We then sample factorizations modulo four and separate the cases according to how many coefficients of the competing polynomial are even.
+
+Throughout this section, $P$ is uniform on $\mathcal{L}_{n}$. For a polynomial $F = \sum f_{j}x^{j}$, write $\lVert  F\rVert_2^2 = \sum_{j}|f_{j}|^{2}$, and write $\overline{F}$ for its reduction modulo two. Constants implicit in $O$ and $\ll$ in this section are absolute.
+
+\subsection{Two counting estimates}
+For a fixed monic integral polynomial $H$ of degree $h \leq n$,
+\begin{equation}\label{eq:2.1}
+  \mathbb{P}(H \mid P) \leq 2^{-h}.
+\end{equation}
+
+Indeed, after fixing the coefficients at indices $h,\ldots,n$, the negative of the remainder of their sum modulo $H$ is the only possible polynomial of degree less than $h$ that completes $P$ to a multiple of $H$ (cf.~\cite[Lemma 39]{BV19}).
+
+We will use two elementary consequences of factor counts. First, every polynomial of degree $n$ over $\mathbb{F}_{2}$ has at most $\exp(O(n/\log n))$ monic divisors. To see this, separate its irreducible factors into those of degree at most $\lfloor(\log_{2}n)/2\rfloor$ and those of larger degree. There are $O(\sqrt{n})$ possible irreducibles of the first kind, each with multiplicity at most $n$. The sum of the multiplicities of factors of the second kind is $O(n/\log n)$. The stated bound follows.
+
+Second, uniformly over nonzero $D \in \mathbb{Z}[x]$ of degree at most $n$ with $\lVert  D\rVert_2 \leq 2\sqrt{n + 1}$, the number of its monic integral divisors is $\exp(o(n))$. For this, let $M(D)$ denote the Mahler measure. Jensen's inequality and Parseval's identity give $M(D) \leq \lVert  D\rVert_2$. By Dobrowolski's theorem \cite{Dob79}, every monic noncyclotomic irreducible factor of degree at most $n$, other than $x$, has logarithmic Mahler measure $\gg (\log n)^{-3}$. By multiplicativity of Mahler measure, there are $O((\log n)^{4})$ such factors, counted with multiplicity. Their contributions to the number of divisors are bounded by $\exp(O((\log n)^{4}))$.
+
+For the cyclotomic factors of $D$, take $L = \lfloor n^{1/3}\rfloor$. The inequality $\varphi(k) \geq \sqrt{k/2}$ shows that only $O(L^{2})$ cyclotomic polynomials have degree at most $L$. Each has multiplicity at most $n$. The sum of the multiplicities of the remaining cyclotomic factors is at most $n/L$. Including the factor $x$ gives a total bound of $\exp(O(n^{2/3}\log n + (\log n)^{4}))$. This proves the assertion. The same count, with total degree $h$ in place of $n$, shows that the number of monic products of cyclotomic polynomials of degree $h$ is $\exp(o(h))$: for factors of degree greater than $h^{1/3}$, one now chooses at most $h^{2/3}$ factors from the $O(h^{2})$ cyclotomic polynomials of degree at most $h$.
+
+We apply the divisor bound to sparse polynomials of small Euclidean norm.
+
+\begin{lemma}\label{th:2.1}
+There exist absolute constants $\sigma,c > 0$ such that the probability that some nonzero $D \in \mathbb{Z}[x]$ satisfies
+\[
+  \deg D \leq n,\quad \lVert  D\rVert_2 \leq 2\sqrt{n + 1},\quad\#\left\{ j:D_{j} \neq 0 \right\} \leq \sigma n
+\]
+and has a monic divisor $H$ of degree at least $n/2$ that also divides $P$ is $O(e^{-cn})$.
+\end{lemma}
+
+\begin{proof} If $D$ has $s$ nonzero coefficients, then $\sum_{j}|D_{j}| \leq 2\sqrt{(n + 1)s}$. Choosing their positions, signs and positive magnitudes gives at most
+\[
+  \sum_{1 \leq s \leq \sigma n}\binom{n + 1}{s}2^{s}\binom{\lfloor 2\sqrt{(n + 1)s}\rfloor}{s} \leq \exp(O(\sigma\log(1/\sigma)n) + o(n))
+\]
+possibilities for $D$, for fixed sufficiently small $\sigma > 0$. Each has $\exp(o(n))$ monic divisors by the preceding estimate, and each eligible divisor divides $P$ with probability at most $2^{-n/2}$ by \eqref{eq:2.1}. A union bound proves the lemma on choosing $\sigma$ small enough.
+\end{proof}
+
+\subsection{Factorizations modulo four}
+The greatest common divisor argument in Section~2.6 reduces every nontrivial competitor to the following construction.
+Suppose $P = AB$, where $A,B \in \mathbb{Z}[x]$ are monic with positive degrees $d,e$, respectively, and $d + e = n$. The polynomial
+\[
+  Q = AB^{\dagger}
+\]
+satisfies
+\begin{equation}\label{eq:2.2}
+  QQ^* = PP^*,\quad Q(0) = P(0),\quad \lVert  Q\rVert_2^2 = n + 1.
+\end{equation}
+
+Also,
+\begin{equation}\label{eq:2.3}
+  Q = P \Leftrightarrow B = B^{\dagger},\quad Q = P^{\dagger} \Leftrightarrow A = A^{\dagger}.
+\end{equation}
+
+Replacing $Q$ by $Q^{\dagger}$ interchanges the roles of the factors, so it suffices to study $1 \leq d \leq e$.
+
+All members of $\mathcal{L}_{n}$ have the same reduction
+\[
+  J = 1 + x + \cdots + x^{n} \in \mathbb{F}_{2}[x].
+\]
+
+Fix a monic factorization $J = ab$ with $\deg a = d$ and $\deg b = e$. Both factors have constant coefficient one. Sample independently and uniformly monic lifts $A,B$ of $a,b$ over $\mathbb{Z}/4\mathbb{Z}$, of degrees $d,e$. There are $2^{n}$ such pairs. Their product specifies a unique $P \in \mathcal{L}_{n}$, since each coefficient of the product is odd and $1$ and $- 1$ represent the two odd residues modulo four.
+
+This map from pairs to Littlewood polynomials need not be injective. Nevertheless, for any set of lift pairs the fraction of $\mathcal{L}_{n}$ in its image is at most the fraction of pairs in that set. We will apply this observation to necessary conditions on lifts of actual integral factorizations. In this sampling argument, $Q\bmod 4$ is always defined by $AB^{\dagger}\bmod 4$; the existence of an integral lift satisfying \eqref{eq:2.2} is not presumed.
+
+Let $E$ be the number of zero coefficients of $ab^*$ over $\mathbb{F}_{2}$, among indices $0,\ldots,n$. This number depends only on $a,b$. Any integral $Q$ as in \eqref{eq:2.2} has exactly $E$ even coefficients. Its norm gives
+\begin{equation}\label{eq:2.4}
+  \#\left\{ j:Q_{j} \equiv 2\pmod{4} \right\} \leq E/4,\quad\#\left\{ j:Q_{j} \notin \{-1,1\} \right\} \leq 9E/8.
+\end{equation}
+
+For the first inequality, the odd coefficients already contribute at least $n + 1 - E$ to the squared norm, and every coefficient congruent to two modulo four contributes at least four. For the second, each odd coefficient outside $\{-1,1\}$ contributes at least eight more than the minimum of one.
+
+\subsection{Many even coefficients}
+The transformation $B \mapsto B^{\dagger}$ is a bijection from the monic lifts of $b$ modulo four to those of $b^*$. Write $g = \gcd(a,b^*)$ and $t = \deg g$. As $A,B$ range independently over their lifts, the random part of $Q\bmod 4$, after subtracting a fixed lift of $ab^*$ and dividing by two, is uniform on a translate of the image of
+\[
+  (\alpha,\beta) \mapsto b^*\alpha + a\beta,\quad\deg\alpha < d,\quad\deg\beta < e,
+\]
+over $\mathbb{F}_{2}$. This image is $g\mathbb{F}_{2}[x]_{< n - t}$. Indeed, it is contained in that space and its kernel has dimension $t$, as is seen by dividing $a,b^*$ by their greatest common divisor.
+
+Since $g$ is monic with constant coefficient one, the projections onto the first and onto the last $n - t$ coefficients (within indices $0,\ldots,n - 1$) are both bijective: multiplication by $g$ gives triangular systems with diagonal entries one. Each of these two blocks of coefficients therefore consists of independent fair bits, although the blocks need not be independent of one another. As $t \leq n/2$, we can partition the indices $0,\ldots,n - 1$ into two blocks, each contained in one of these sets of coefficients. Let $E_{i}$ be the number of even coefficients of $Q$ in block $i$, and let $X_{i}$ count those whose coefficient is two modulo four. Thus $X_{i}$ has the binomial distribution with parameters $E_{i},1/2$, although the two variables need not be independent. The leading coefficient of $Q$ is one, so $E_{1} + E_{2} = E$.
+
+If $X_{1} + X_{2} \leq E/4$, then $X_{i} \leq E_{i}/2 - E/8$ for at least one $i$. Hoeffding's inequality gives
+\begin{equation}\label{eq:2.5}
+  \mathbb{P}(X_{1} + X_{2} \leq E/4) \leq 2e^{-E/32}.
+\end{equation}
+
+Consequently, for any fixed $\delta > 0$, whenever $E \geq \delta n$ the fraction of lift pairs that can arise from an integral factorization is $O(e^{-\delta n/32})$.
+
+\subsection{Congruences at opposite ends of the factors}
+Now suppose $E < \delta n$, where $\delta$ will be chosen sufficiently small. Put $\eta = 9\delta/8$. By \eqref{eq:2.4}, an integral $Q$ as in \eqref{eq:2.2} has at most $\eta n$ coefficients outside $\{-1,1\}$.
+
+Since $Q$ is monic and $Q(0)=P(0)=\pm1$, neither endpoint is exceptional. Fix a set $T \subseteq \{1,\ldots,n-1\}$ with $|T| \leq \eta n$ and prescribe a residue modulo eight for each coefficient $Q_{j}$ with $j \in T$. We count lift pairs compatible with an integral $Q$ having these prescribed residues and with $Q_{j} \in \{-1,1\}$ for $j \notin T$. The prescription is fixed before sampling the lifts; no conditioning on its validity is used. It suffices to consider sets $T$ containing every index $j$ at which the coefficient of $x^j$ in $ab^*$ vanishes over $\mathbb F_2$. The total number of prescriptions is at most
+\begin{equation}\label{eq:2.6}
+  \sum_{k \leq \eta n}\binom{n + 1}{k}8^{k} \leq \exp(n[H(\eta) + \eta\log 8 + o(1)]),
+\end{equation}
+where $H(u) = - u\log u - (1 - u)\log(1 - u)$ and $0 < \eta < 1/2$.
+
+For any monic $F$ with $F(0) \in \{-1,1\}$ write $F_{L} = F(0)F$ and $F_{H} = F^*$. These polynomials have constant coefficient one. For the integral factorization under consideration,
+\[
+  P_{L} = A_{L}B_{L},\quad P_{H} = A_{H}B_{H},\quad Q_{L} = A_{L}B_{H},\quad Q_{H} = A_{H}B_{L}.
+\]
+
+In particular, $P_{L}P_{H} = Q_{L}Q_{H}$. Comparing coefficients of $x^{j}$, for $j \geq 1$, gives
+\begin{samepage}
+\begin{equation}\label{eq:2.7}
+  [P_{L}]_{j} + [P_{H}]_{j} - [Q_{L}]_{j} - [Q_{H}]_{j} = K_{j},
+\end{equation}
+where $[F]_{j}$ denotes the coefficient of $x^{j}$ in $F$, and
+\[
+  K_{j} = \sum_{i = 1}^{j - 1}([Q_{L}]_{i}[Q_{H}]_{j - i} - [P_{L}]_{i}[P_{H}]_{j - i}).
+\]
+
+\end{samepage}
+
+Fix the constant signs of both factors. Decode each coefficient of $P$ as the unique sign in its residue class modulo four. For $Q$ use this rule outside $T$ and the prescribed residues modulo eight on $T$, even if they disagree with the lift modulo four. For every lift, compatible or not, multiply the decoded coefficients by $s=A(0)B(0)$ to form $Q_L$ and reverse the original decoded coefficients in degree $n$ to form $Q_H$. The right side of \eqref{eq:2.7} modulo eight then depends only on the prescription and the coefficients revealed through step $j - 1$. These rules define tests on the full sample space of lifts. Every compatible integral factorization passes them. Call $j$ exceptional if $j \in T$ or $n - j \in T$. At most $|T|$ of the disjoint pairs below the midpoint are exceptional.
+
+First consider $d \geq \alpha n$, for some fixed $\alpha > 0$. Reveal the coefficients of $A$ and $B$ simultaneously from both ends, stopping at $m = \lfloor(d - 1)/2\rfloor$. At step $j \leq m$ there are four fresh independent fair bits $u,v,w,z$, corresponding to the coefficients of $A_{L},A_{H},B_{L},B_{H}$ at index $j$. For a nonexceptional $j$, the four coefficients on the left of \eqref{eq:2.7} are signs. Their bits modulo four are affine functions of the fresh bits, with linear part
+\[
+  (u,v,w,z) \mapsto (u + w,v + z,u + z,v + w).
+\]
+
+The image is the even-parity subspace of $\mathbb{F}_{2}^{4}$. Thus the four signs are uniform on one of the two parity classes. The difference of their two pairwise sums, modulo eight, has maximum atom at most $3/4$: in the even class its multiplicities among the eight quadruples are six at zero and two at four, while in the odd class there are four at each of two and minus two.
+
+It follows that, conditional on the preceding steps, \eqref{eq:2.7} holds at each nonexceptional step with probability at most $3/4$. We impose no condition at exceptional steps. For a fixed prescription the fraction of lift pairs satisfying all these necessary conditions is at most
+\begin{equation}\label{eq:2.8}
+  (3/4)^{m - |T|}.
+\end{equation}
+
+After summing over \eqref{eq:2.6}, this is exponentially small for $\eta$ sufficiently small in terms of $\alpha$.
+
+\subsection{A factor of small degree}
+It remains to consider $d < \alpha n$, with $E < \delta n$. Fix the entire lift of $A$ modulo four, as well as $B(0)$. Reveal $B$ from its two ends up to $m = \lfloor(e - 1)/2\rfloor$. At each step $j \leq m$ there are two fresh independent fair bits, one in each of $B_{L},B_{H}$. The coefficients at indices $j$ and $e - j$ of $B$ are distinct throughout this range, and multiplication by the fixed constant sign $B(0)$ preserves their uniform distributions modulo four.
+
+At a nonexceptional step the two signs $[P_{L}]_{j},[Q_{H}]_{j}$ both change sign when the bit in $B_{L}$ is flipped, whereas the other two signs in \eqref{eq:2.7} do not change. Similarly, flipping the bit in $B_{H}$ changes the signs $[P_{H}]_{j},[Q_{L}]_{j}$ and leaves the other two unchanged. These observations follow from the product formulae above, since all four factors have constant coefficient one.
+
+Call a nonexceptional index $j$ active if
+\[
+  [P_{L}]_{j} \neq [Q_{H}]_{j}\quad\text{or}\quad[P_{H}]_{j} \neq [Q_{L}]_{j}.
+\]
+
+Whether an index is active is determined by the previously revealed bits, since flipping a fresh bit simultaneously changes both signs in its pair. At an active step, the left side of \eqref{eq:2.7} changes by four modulo eight when a suitable fresh bit is flipped. Hence \eqref{eq:2.7} holds with conditional probability at most $1/2$.
+
+For a fixed prescription and fixed $A\bmod 4,B(0)$, the probability that all nonexceptional equations \eqref{eq:2.7} hold and at least $r$ indices are active is at most $2^{-r}$. To justify the bound for a random set of active indices, let $R_{j}$ count active indices through step $j$, and let $Z_{j}$ be the indicator that the equations imposed through that step hold. The conditional expectation of $Z_{j}2^{R_{j}}$ given the previous steps is at most $Z_{j - 1}2^{R_{j - 1}}$. The bound follows on taking expectations at the final step. It is uniform in $A\bmod 4,B(0)$ and therefore also holds without fixing them.
+
+Summing over the prescriptions in \eqref{eq:2.6}, we obtain an exponentially small bound for the event that some prescription satisfies all imposed congruences and has at least $r = \lceil\tau n\rceil$ active indices, provided $\eta$ is sufficiently small in terms of $\tau > 0$.
+
+Suppose instead that an actual integral factorization gives fewer than $r$ active steps, and $Q \notin \left\{ P,P^{\dagger} \right\}$. At any nonexceptional inactive step, the defining equalities of inactivity imply
+\[
+  Q_{j} = (P^{\dagger})_{j},\quad Q_{n - j} = (P^{\dagger})_{n - j}.
+\]
+
+At these indices the signs decoded modulo four equal the actual integral coefficients. Indeed, $Q(0) = P(0)$, $[P_{L}]_{j} = P(0)P_{j}$ and $[Q_{H}]_{j} = Q_{n - j}$, and the other equality is similar. Thus the polynomial
+\[
+  D = Q - P^{\dagger} = (A - A^{\dagger})B^{\dagger}
+\]
+is nonzero, has degree at most $n$ and, by \eqref{eq:2.2}, has $\lVert  D\rVert_2 \leq 2\sqrt{n + 1}$. Its support has size at most
+\[
+  n + 1 - 2m + 2|T| + 2r \leq (\alpha + 2\eta + 2\tau)n + 5.
+\]
+
+Although $B^{\dagger}$ need not divide $P$, reversing the last displayed factorization of $D$ shows that the polynomial
+\[
+  \tilde{D}(x) = x^{n}D(x^{-1})
+\]
+is divisible by $B$. Here the reversal is taken with the ambient degree $n = d + e$, so it respects the displayed product even if $D$ has degree less than $n$. The polynomial $\tilde{D}$ is nonzero and has the same norm and support size as $D$. Since $B \mid P$ and $e \geq n/2$, Lemma~\ref{th:2.1} bounds the probability of this event by $O(e^{-cn})$, once $\alpha + 2\eta + 2\tau < \sigma$.
+
+\subsection{Proof of Theorem~\ref{th:1.3}}
+Fix $\sigma$ as in Lemma~\ref{th:2.1}. Choose $\alpha,\tau > 0$ with $\alpha + 2\tau < \sigma/2$, and then choose $\delta > 0$ so small that $\eta = 9\delta/8$ satisfies $\alpha + 2\tau + 2\eta < \sigma$ and
+\[
+  H(\eta) + \eta\log 8 < \min\left\{ (\alpha/2 - \eta)\log(4/3),\:\tau\log 2 \right\}.
+\]
+
+For each $J = ab$, \eqref{eq:2.5} treats the case of many even coefficients. Otherwise \eqref{eq:2.6} and \eqref{eq:2.8} treat $d \geq \alpha n$. For $d < \alpha n$, \S~2.5 gives the same exponential bound for compatible lifts with at least $r$ active steps. In each case the fraction of polynomials in the image is at most the fraction of lifts counted. There are $\exp(o(n))$ choices for $a$, so the union still has probability $O\left( \exp(-cn) \right)$. For the remaining factorizations with fewer than $r$ active steps and $Q\notin\{P,P^\dagger\}$, Section~2.5 gives a nonzero sparse polynomial divisible by $B$. Lemma~\ref{th:2.1} bounds their total probability.
+
+It remains to reduce an arbitrary competitor to the form $Q = AB^{\dagger}$. Let $Q$ be monic of degree $n$ satisfying $QQ^* = PP^*$. The leading coefficient of this identity gives $Q(0) = P(0) \in \{-1,1\}$. Let $A$ be the monic greatest common divisor of $P$ and $Q$ in $\mathbb{Z}[x]$, and write $P = AB$ and $Q = AC$. Cancelling $AA^*$ gives $BB^* = CC^*$. Since $B,C$ are coprime and have the same degree, $B$ divides $C^*$ and hence $C = B^{\dagger}$. If either $A$ or $B$ has degree zero, then $Q$ is $P^{\dagger}$ or $P$, respectively. Otherwise the preceding estimate applies, possibly after replacing $Q$ by $Q^{\dagger}$ to arrange $d \leq e$. Enlarging the constant to cover finitely many small degrees completes the proof. \qed
+
+\section{Reciprocal factors and the noncyclotomic part}
+Write $P=P_n$ throughout this section. A monic integral polynomial $F$ with constant coefficient $\pm 1$ will be called reciprocal here if $F = F^{\dagger}$. This includes the usual reciprocal and antireciprocal polynomials. We need the following variant of \cite[Proposition 3.2]{Kog26}.
+
+\begin{lemma}\label{th:3.1}
+The probability that $P$ has a reciprocal divisor with at least one noncyclotomic irreducible factor is $O(\exp(-cn/(\log n)^{4}))$, for an absolute $c > 0$.
+\end{lemma}
+
+\begin{proof} We use the separation lemma in \cite[Lemma 3.3]{Kog26}, based on \cite[Lemmas 26 and 40]{BV19} and Dobrowolski's bound. For sufficiently large $n$, put $T_{0} = (\log n)^{4}$. For each monic irreducible noncyclotomic $F \neq x$ of degree at most $n$, there exists a prime $q \in (T_{0},2T_{0}]$ such that no nonzero polynomial of degree at most $n$, supported on a single residue class modulo $q$ and with coefficients in $\left\{ - 1,0,1 \right\}$, is divisible by $F$.
+
+Write $s = P(0)$ and $S = P + P^{\dagger}$. Every reciprocal divisor of $P$ divides $S$, which has degree $n$ and leading coefficient two. Conditional on $s$ and $S$, the pairs $(p_{i},p_{n - i})$ for $1 \leq i \leq \lfloor(n - 1)/2\rfloor$ are independent. If $p_{i} + sp_{n - i} = 0$, the pair has two equiprobable possibilities; otherwise it is determined. Before conditioning on $S$, the indicators of these two-choice pairs are independent fair bits conditional on $s$.
+
+For each prime $q \in (T_{0},2T_{0}]$, consider the pairs whose index $i$ satisfies $2i \equiv n\pmod{q}$. Both indices of such a pair lie in the same residue class modulo $q$. There are $\gg n/T_{0}$ such pairs for each $q$. A binomial lower-tail bound and a union bound over $q$ show that, except on an event of probability $O(\exp(-cn/T_{0}))$, every such prime has at least $c'n/T_{0}$ pairs with two choices. This event is determined by $s,S$.
+
+Fix $s,S$ satisfying this lower bound for every such $q$. There are at most $n$ monic irreducible divisors of $S$. For each noncyclotomic such divisor $F \neq x$, choose $q$ from the separation lemma. Fix all signs except for the two-choice pairs with $2i \equiv n\pmod{q}$. At most one assignment of these pairs can make $P$ divisible by $F$: otherwise the difference of two distinct assignments, divided by two, would be a nonzero polynomial divisible by $F$, with coefficients in $\left\{ - 1,0,1 \right\}$ and supported on a single residue class modulo $q$. This contradicts the separation lemma.
+
+The conditional probability of divisibility by $F$ is therefore at most $2^{-c'n/T_{0}}$. Summing over the at most $n$ possible irreducible factors of $S$ and including the exceptional event proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:1.1}] Write $P=P_n=\Phi I$ with $\Phi=C_n$. By Theorem~\ref{th:1.3} and Lemma~\ref{th:3.1}, outside a set of probability $O(\exp(-cn/(\log n)^{4}))$, the polynomial $P$ admits no nontrivial $Q$ of Theorem~\ref{th:1.3} and no reciprocal divisor that contains a noncyclotomic factor.
+
+On this event, if $I$ were a product $AB$ of two nonconstant monic polynomials, neither $A$ nor $\Phi B$ could be reciprocal. Applying \eqref{eq:2.3} to $P = A(\Phi B)$ would give a nontrivial polynomial with the same reciprocal product, a contradiction. Hence $I$ is either irreducible or one.
+
+As observed in Section 2.1, there are $\exp(o(h))$ products of cyclotomic polynomials of degree $h$. By \eqref{eq:2.1} the probability that any such product of degree at least $L$ divides $P$ is at most
+\[
+  \sum_{h = L}^{n}\exp(o(h))2^{-h} \leq Ce^{-cL},
+\]
+uniformly for $1 \leq L \leq n$. Taking $L = n$ also excludes $I = 1$ with exponentially small probability. This proves both assertions.
+\end{proof}
+
+\section{The probability of reducibility}
+\noindent\emph{Proof of Corollary~\ref{th:1.2}.}
+We first record that, for each fixed positive integer $r$,
+\begin{equation}\label{eq:4.1}
+  \mathbb{P}(\exists k:\Phi_{k} \mid P,\:\varphi(k) \geq r) = O_{r}(n^{-r/2}),
+\end{equation}
+where $\Phi_{k}$ denotes the $k$th cyclotomic polynomial. Breuillard and Varjú derive this estimate in \cite[Section 9.2]{BV19} using Lemmas 39 and 45, before invoking their conditional irreducibility theorem. We apply it to independent fair signs, randomizing the leading sign without changing divisibility. Together with Theorem~\ref{th:1.1} it reduces the probability of reducibility, to any fixed polynomial order of accuracy, to finitely many cyclotomic divisibility events. A cyclotomic polynomial of degree $n$ cannot itself make $P$ reducible, but this distinction contributes at most an exponentially small error by the last estimate in the proof of Theorem~\ref{th:1.1}.
+
+We also use the following elementary bound for intersections. If $F$ is a fixed product of distinct cyclotomic polynomials of total degree $h$, then $\mathbb{P}(F \mid P) = O_{F}(n^{-h/2})$. Indeed, choose a fixed $k$ with $F \mid x^{k} - 1$, and reduce $P$ modulo $x^{k} - 1$. Its coefficients are independent sums of signs in residue classes modulo $k$, each having maximum atom $O_{k}(n^{-1/2})$. Conditioning on the coefficients at indices at least $h$, divisibility by $F$ determines the remaining $h$ coefficients. We may again take every coefficient of $P$ to be an independent fair sign, since normalization of the leading sign does not affect divisibility.
+
+Put $N = n + 1$. The reductions modulo two of the cyclotomic polynomials of degree at most two, and the identity $\overline{P} = (x^{N} - 1)/(x - 1)$, show that
+\[
+  \begin{array}{c@{\qquad}c}\text{Factor}&\text{Necessary condition}\\\hline \Phi_1,\Phi_2&2\mid N\\ \Phi_4&4\mid N\\ \Phi_3,\Phi_6&3\mid N\end{array}
+\]
+
+For $N$ even, Stirling's formula gives
+\begin{equation}\label{eq:4.2}
+  \mathbb{P}(P(1) = 0) = \mathbb{P}(P(-1) = 0) = 2^{-N}\binom{N}{N/2} = \sqrt{\frac{2}{\pi N}} + O(N^{-3/2}).
+\end{equation}
+
+The joint event $P(1) = P(-1) = 0$ requires the sums of signs at even and odd indices separately to vanish. When $4 \mid N$, its probability is $[2^{-N/2}\binom{N/2}{N/4}]^{2}$; when $N \equiv 2\pmod{4}$ it is impossible. The event $\Phi_{4} \mid P$ has exactly the same probability: evaluating at $i$ gives an alternating sum of the signs at even indices and another at odd indices, with the same respective distributions. The contribution of $\Phi_{4}$ therefore cancels the intersection term for $\Phi_{1}$ and $\Phi_{2}$ in inclusion--exclusion to the order in question.
+
+For an odd prime $\ell \mid N$, set $m = N/\ell$. Let $S_{0},\ldots,S_{\ell - 1}$ be the independent sums of the $m$ signs in the respective residue classes modulo $\ell$. Then $\Phi_{\ell} \mid P$ if and only if $S_{0} = \cdots = S_{\ell - 1}$, so, writing $b_{m}(t) = \mathbb{P}(S_{0} = t)$,
+\[
+  \mathbb{P}(\Phi_{\ell} \mid P) = \sum_{t}b_{m}(t)^{\ell}.
+\]
+
+Stirling's formula and the Gaussian sum on the lattice of spacing two give, for fixed $\ell$,
+\begin{equation}\label{eq:4.3}
+  \sum_{t}b_{m}(t)^{\ell} = \frac{1}{\sqrt{\ell}}\left( \frac{2}{\pi m} \right)^{(\ell - 1)/2}(1 + O_{\ell}(m^{-1})).
+\end{equation}
+
+Here one may use the uniform estimate $b_{m}(t) = \sqrt{2/(\pi m)}e^{-t^{2}/(2m)}(1 + O(m^{-1}(1 + |t|^{4}/m^{2})))$ for $t \equiv m\pmod{2}$ and $|t| \leq m^{1/2 + 1/16}$. The binomial tail bound gives a total contribution $O(\exp(-c m^{1/8}))$ outside this range. Under the Gaussian weights $e^{-\ell t^2/(2m)}$, the fourth moment of $t/\sqrt m$ is bounded uniformly in $m$, so the relative error after summation is $O_\ell(m^{-1})$. The Gaussian sum differs from its integral divided by two by an exponentially small error, by Poisson summation. The same probability holds for $\Phi_{2\ell}$ by replacing $x$ with $- x$.
+
+Taking $\ell = 3$ in \eqref{eq:4.3} gives $2\sqrt{3}/(\pi N) + O(N^{-2})$ for each of $\Phi_{3},\Phi_{6}$, when $3 \mid N$. All intersections among distinct events for the factors of degree at most two, other than the intersection of the two linear factors already considered, have total degree at least three. They contribute $O(N^{-3/2})$, and $O(N^{-2})$ when $N$ is odd. All other cyclotomic factors have degree at least four and contribute $O(N^{-2})$ by \eqref{eq:4.1}. Combining these facts with \eqref{eq:4.2} proves the first assertion of Corollary~\ref{th:1.2}.
+
+Finally suppose $N$ is odd with least prime divisor $\ell$. The polynomial $\overline{P}$ is squarefree and not divisible by $x - 1$. If $k = 2^{a}u$ with $u$ odd, the reduction of $\Phi_{k}$ modulo two is $\overline{\Phi_{u}}$ for $a = 0,1$ and ${\overline{\Phi_{u}}}^{\, 2^{a - 1}}$ for $a \geq 2$. For $\Phi_{k}$ to divide $P$ we must therefore have $a \leq 1$ and $u > 1$ dividing $N$. The least possible degree is $\ell - 1$, attained only by $k = \ell,2\ell$; every other possible degree is at least $\ell + 1$. By \eqref{eq:4.1}, all other cyclotomic factors have total probability $O_{\ell}(N^{-(\ell + 1)/2})$. The intersection of the events for $\Phi_{\ell}$ and $\Phi_{2\ell}$ has probability $O_{\ell}(N^{-(\ell - 1)})$ by the intersection bound. Formula \eqref{eq:4.3} now yields the claimed asymptotic equivalent. \qed
+
+\section{Formal verification}
+
+The Lean~4 formalization \cite{Bla26} covers Theorems~\ref{th:1.1} and~\ref{th:1.3}, Corollary~\ref{th:1.2}, the irreducibility limit and the autocorrelation result for integer competitors. The five statements are given in \texttt{Challenge.lean} and proved in \texttt{Solution.lean} using Mathlib and Kogler's Odlyzko--Poonen library \cite{KogLean}. Some intermediate arguments differ. In particular, the formal proof of the binomial collision estimate uses Fourier analysis and a lattice sum.
+
+\begin{thebibliography}{KogLean}
+\raggedright
+
+\bibitem[BHKP25]{BHKP25} L. Bary-Soroker, D. Hokken, G. Kozma and B. Poonen, \emph{Irreducibility of Littlewood polynomials of special degrees}, International Mathematics Research Notices 2025 (2025), no. 21, rnaf326. \href{https://doi.org/10.1093/imrn/rnaf326}{doi:10.1093/imrn/rnaf326}.
+
+\bibitem[BKK23]{BKK23} L. Bary-Soroker, D. Koukoulopoulos and G. Kozma, \emph{Irreducibility of random polynomials: general measures}, Inventiones Mathematicae 233 (2023), 1041--1120. \href{https://doi.org/10.1007/s00222-023-01193-6}{doi:10.1007/s00222-023-01193-6}.
+
+\bibitem[Bla26]{Bla26} L. Blanchi, \emph{Irreducibility of random Littlewood polynomials}, Lean~4 formalization, 2026. \href{https://github.com/LucaBlanchi/lean-formalizations/tree/d8712463ab14a832c8043adfdc46b47dc73172ef/littlewood}{GitHub, revision \texttt{d871246}}.
+
+\bibitem[BV19]{BV19} E. Breuillard and P. P. Varjú, \emph{Irreducibility of random polynomials of large degree}, Acta Mathematica 223 (2019), 195--249. \href{https://doi.org/10.4310/ACTA.2019.v223.n2.a1}{doi:10.4310/ACTA.2019.v223.n2.a1}.
+
+\bibitem[Dob79]{Dob79} E. Dobrowolski, \emph{On a question of Lehmer and the number of irreducible factors of a polynomial}, Acta Arithmetica 34 (1979), 391--401. \href{https://doi.org/10.4064/aa-34-4-391-401}{doi:10.4064/aa-34-4-391-401}.
+
+\bibitem[Fil99]{Fil99} M. Filaseta, \emph{On the factorization of polynomials with small Euclidean norm}, in K. Győry, H. Iwaniec and J. Urbanowicz (eds.), Number Theory in Progress, Vol. 1, de Gruyter, Berlin, 1999, 143--164. \href{https://doi.org/10.1515/9783110285581.143}{doi:10.1515/9783110285581.143}.
+
+\bibitem[KRW]{KRW} D. J. Katz, A. Rahman and M. J. Ward, \href{https://arxiv.org/abs/2308.07467}{Sequences with identical autocorrelation functions}, arXiv:2308.07467.
+
+\bibitem[Kog26]{Kog26} C. Kogler, \emph{The Odlyzko--Poonen conjecture on irreducibility of random polynomials}, preprint, \href{https://arxiv.org/abs/2609.26771v2}{arXiv:2609.26771v2}, first posted 22 September 2026, revised 14 October 2026 (v2).
+
+\bibitem[KogLean]{KogLean} C. Kogler (maintainer), \emph{Odlyzko--Poonen Lean formalization}, \href{https://github.com/ckkogler/odlyzko-poonen-lean/tree/e79540e23d591907eed55268f1ada10340d1de69}{source code}, revision \texttt{e79540e23d59}.
+
+\bibitem[Lju60]{Lju60} W. Ljunggren, \emph{On the irreducibility of certain trinomials and quadrinomials}, Mathematica Scandinavica 8 (1960), 65--70.
+\end{thebibliography}
+\end{document}

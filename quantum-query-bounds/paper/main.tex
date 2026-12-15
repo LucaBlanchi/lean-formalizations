@@ -1,0 +1,333 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newtheorem*{proposition}{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\parq}{\mathrm{par}}
+\newcommand{\sos}{\mathrm{SOS}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+\title[Quantum queries at small error]{Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error}
+\author{Luca Blanchi}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 68Q17; Secondary 81P68, 68Q12}
+\keywords{Quantum query complexity, Boolean functions, nonadaptive algorithms, sums of squares}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+How many quantum queries are needed to compute a single Boolean output with error at most $\varepsilon$? For every fixed $0<\varepsilon_0<1/10$, the maximum over total $n$-bit Boolean functions is $n/2+\Theta(\min\{n,\sqrt{n\log(1/\varepsilon)}\})$, uniformly for $0<\varepsilon\le\varepsilon_0$. For $q$ parallel queries, put $\gamma=\Pr[\operatorname{Bin}(n,1/2)>q]$. As $\gamma\to0$ with $q<n$, the maximum over functions of the optimal worst-input error is asymptotic to $\gamma/2$. Almost every function attains this asymptotic even on uniform inputs. The same holds for some functions computable exactly with $o(n)$ adaptive queries. We also show that for almost every function both level sets have indicators that are sums of squares of polynomials of degree at most $n/2+O(\sqrt{n\log n})$.
+\end{abstract}
+\maketitle
+
+\section{Unrestricted queries}\label{sec:adaptive}
+Van Dam \cite{vD98} showed that $n/2+O(\sqrt n)$ quantum queries suffice to recover an entire $n$-bit input at fixed positive error. For a single output bit, parity requires $\lceil n/2\rceil$ queries \cite{FGGS98}. How much more can a Boolean function require? Deng et al.\ \cite[\S1.1]{DHLLMSW26} obtained an excess of order $n^{1/3}$ for symmetric functions and asked whether the worst-case excess can be of order $\sqrt n$. See also \cite[Question 5]{Aar14}.
+
+For a total Boolean function $f$ let $e_q(f)$ be the infimum of the worst-input error probabilities of algorithms using at most $q$ bit-oracle queries. Put
+\[
+ E(n,q)=\max_f e_q(f),\qquad M(n,\varepsilon)=\min\{q:E(n,q)\le\varepsilon\}.
+\]
+\begin{theorem}\label{th:main}
+Fix $0<\varepsilon_0<1/10$. For all sufficiently large $n$, uniformly for $0<\varepsilon\le\varepsilon_0$,
+\[
+ M(n,\varepsilon)=n/2+\Theta_{\varepsilon_0}\bigl(\min\{n,\sqrt{n\log(1/\varepsilon)}\}\bigr).
+\]
+\end{theorem}
+
+Two comparisons help locate the source of the lower bound. Issuing all queries in parallel restricts the possible final states. Keeping only the sum-of-squares constraints on the two output probabilities relaxes the model. We determine the leading error for parallel queries in Section~\ref{sec:parallel} and the order of the relaxed error in Section~\ref{sec:sos}. Section~\ref{sec:limits} compares the resulting query thresholds. All logarithms are natural unless a base is indicated.
+
+\subsection*{Compression}
+Write $N=2^n$, $Z\sim\operatorname{Bin}(n,1/2)$, $\gamma=\Pr[Z>q]$ and $\alpha=1-\gamma$. Let $V$ be the span of the characters $\chi_S(x)=(-1)^{\sum_{i\in S}x_i}$ with $|S|\le q$. Its orthogonal projection $P$ in counting measure has rank $N\alpha$ and constant diagonal $\alpha$. Set $R=I-P$.
+
+Both output probabilities are sums of squared moduli of functions in $V$. Indeed, in the phase basis a bit query multiplies each amplitude by $1$ or by a coordinate character. Input-independent operations, including the square root of a measurement effect, take linear combinations of amplitudes \cite{BBCMW01,ABSW13}.
+
+\begin{lemma}
+If the principal submatrix $P[A]$ has norm at most $\beta<1$ on a set of density $t>0$, then
+\[
+ e_q(\one_A)\ge\frac{(1-\beta)t}{(1-\beta)t+\beta(1-t)}.
+\]
+\end{lemma}
+\begin{proof}
+Restriction from $V$ to $A$ has squared norm $\norm{P[A]}$. Summing over the accepting amplitudes gives $\sum_A p\le\beta\sum_x p(x)$ for the acceptance probability $p$. At error $e$ we have $\sum_A p\ge Nt(1-e)$ and $\sum_{A^c}p\le N(1-t)e$. Rearranging gives the bound.
+\end{proof}
+
+\subsection*{Tail bounds}
+We first show that for $0\le q\le n$,
+\begin{equation}\label{eq:tail}
+ \gamma^2/32\le E(n,q)\le\gamma.
+\end{equation}
+For $N\gamma\ge4$, apply restricted invertibility \cite[Theorem 2]{SS12} to the columns of $R$ with parameter $1/2$. The stable rank is $N\gamma$, the mean squared column norm is $\gamma$ and the Gram matrix is $R$. We obtain $|A|\ge\lfloor N\gamma/4\rfloor\ge N\gamma/8$ and $R[A]\succeq(\gamma/4)I$. Compression gives at least $(1-\beta)t\ge\gamma^2/32$. For $1\le N\gamma<4$, a singleton gives $(1-\beta)t=\gamma/N\ge\gamma^2/3$.
+
+For the upper bound, query in parallel the uniform superposition over subsets of size at most $q$, padding each list with inactive queries. After the phases $\chi_S(x)$ are applied, a Hadamard transform gives the correct input $x$ with probability $\alpha$ \cite{vD98}. This includes exact recovery for $\gamma=0$.
+
+\subsection*{Restriction to even parity}
+On the even-parity inputs $H$, complementary characters agree. One normalized restriction per complement pair forms an orthonormal basis. If $q\ge\lfloor n/2\rfloor$, every pair is represented and
+\[
+ P[H]=(I+B)/2,\qquad B_{xx}=\theta=2\alpha-1,
+\]
+where $B$ projects onto the doubly represented pairs. Write $B=UU^*$ with orthonormal columns. The frame partition theorem \cite[Corollary 1.5]{MSS15} partitions the rows of $U$ into two sets on either of which the Gram matrix has norm at most $(1/\sqrt2+\sqrt\theta)^2$. The larger set has density at least $1/4$ in the full cube. With $\beta=(1+(1/\sqrt2+\sqrt\theta)^2)/2$, compression yields
+\[
+ E(n,q)\ge (1-\beta)/(1+2\beta)\qquad(\beta<1).
+\]
+At $\theta=0$ the bound is $1/10$. For $q=\lfloor n/2+c\sqrt n\rfloor$ the central limit theorem gives $\theta\to2\Phi(2c)-1$, where $\Phi$ is the standard normal distribution function. Choosing $c>0$ small gives $M(n,\varepsilon_0)>q$ for all large $n$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Put $L=\log(1/\varepsilon)$ and $I(s)=s\log(2s)+(1-s)\log(2(1-s))$, with $I(1)=\log 2$. For $q\ge n/2$, Chernoff's bound gives $\gamma\le\exp(-nI(q/n))$, where $I(s)\ge2(s-1/2)^2$. Hence $\min(n,\lceil n/2+\sqrt{nL/2}\rceil)$ queries suffice.
+
+For a lower bound on $\gamma$, tilt to $p=(q+1)/n+1/\sqrt n$ whenever $p<1$. The interval $|Z-np|\le\sqrt n$ lies above $q$ and has tilted probability at least $3/4$ by Chebyshev's inequality. On it the likelihood ratio gives
+\[
+ \gamma\ge\tfrac34\exp\bigl(-nI(p)-\sqrt n\log(p/(1-p))\bigr).
+\]
+For $n/2\le q\le5n/8$ and large $n$, $p\le3/4$. Taylor expansion at $1/2$ bounds $-\log\gamma$ by $C(1+(q-n/2)^2/n)$. Taking $q=\lfloor n/2+c\min(n,\sqrt{nL})\rfloor$ with $c>0$ sufficiently small gives $\gamma^2/32>\varepsilon$ for large $L$. Apply \eqref{eq:tail}. For bounded $L$ use the parity restriction above.
+\end{proof}
+
+\section{Parallel queries}\label{sec:parallel}
+Let $B=\{S\subseteq[n]:|S|\le q\}$ and $C=B^c$. Write $F=(-1)^f$. A parallel algorithm may choose both its initial state and its final measurement to suit $f$. Denote the optimal errors on the worst input and on a uniform input by $e_q^{\parq}(f)$ and $\bar e_q^{\parq}(f)$, respectively.
+
+\begin{theorem}\label{th:par}
+For $0\le q\le n$,
+\[
+ E^{\parq}(n,q):=\max_f e_q^{\parq}(f)\le\min\{1/2,\gamma/(2\alpha)\}.
+\]
+For every sequence $q<n$ with $\gamma\to0$, a uniformly random Boolean function satisfies, with probability tending to one,
+\[
+ \bar e_q^{\parq}(f)=(1+o(1))\gamma/2,\qquad
+ e_q^{\parq}(f)=(1+o(1))\gamma/2.
+\]
+In particular $E^{\parq}(n,q)\sim\gamma/2$.
+\end{theorem}
+
+\subsection*{The measurement}
+After the Hadamard transform, van Dam's interrogation state on input $x$ is $\psi_x=Pe_x/\sqrt\alpha$. Regard $F$ as a diagonal sign matrix on inputs and set $A=PFP$ on $V$. Measure the effects
+\[
+ G_\pm=(I\pm A)^2\bigl(2(I+A^2)\bigr)^{-1}.
+\]
+They are positive and sum to the identity. For $s=F(x)$ we have $(I-sA)Pe_x=sPFRe_x$. The probability of reporting the wrong sign is thus at most $\norm{PFRe_x}^2/(2\alpha)\le\gamma/(2\alpha)$. A fair coin gives the other bound.
+
+\subsection*{Optimal measurement}
+Write $\widehat F(S)=N^{-1}\sum_x F(x)\chi_S(x)$. In the Fourier basis multiplication by $F$ is the real symmetric involution $U_{ST}=\widehat F(S\triangle T)$. Set $K_{ST}=U_{ST}^2$ entrywise and $r=\lambda_{\max}(K[B])$. We claim that
+\begin{equation}\label{eq:fixed}
+ (1-\sqrt r)/2\le\bar e_q^{\parq}(f)\le(1-r)/2.
+\end{equation}
+
+Before the measurement a parallel algorithm has states $\sum_{S\in B}\chi_S(x)v_S$ with mutually orthogonal $v_S$. Group the phase-query basis vectors by the indices queried an odd number of times \cite{Mon10}. Conversely, any weights $u_S=\norm{v_S}\ge0$ of squared sum one on $B$ are realized by querying the corresponding superposition of subsets. Extend $u$ by zero and put $D=\diag(u)$. In the normalized directions of the $v_S$, the difference of the two prior-weighted density matrices under uniform inputs is $DUD$. Measuring its sign minimizes the error, giving $(1-\norm{DUD}_1)/2$, where the subscript denotes trace norm.
+
+For these weights,
+\begin{equation}\label{eq:trace}
+ u^TKu\le\norm{DUD}_1\le\sqrt{u^TKu}.
+\end{equation}
+The lower bound follows by testing the trace norm against $U$. For the upper bound test against the real orthogonal sign matrix $W$ of $DUD$, completed on its kernel. Weighted Cauchy--Schwarz bounds the trace by the product of $\sqrt{u^TKu}$ and $(\sum_{S,T}u_Su_TW_{ST}^2)^{1/2}$. The latter is at most one by $2u_Su_T\le u_S^2+u_T^2$ and orthogonality. Since $K[B]$ has nonnegative entries, a nonnegative unit vector attains its largest eigenvalue. Optimizing gives \eqref{eq:fixed}.
+
+\subsection*{The leading constant}
+The characters diagonalize the convolution matrix $K$. Its eigenvalue at $z$ is the autocorrelation $a_z=N^{-1}\sum_x F(x)F(x\oplus z)$, by Fourier inversion. Put
+\[
+ \rho=\max_{z\ne0}|a_z|,\quad \delta=1-\rho,\quad
+ \tau=\frac{\norm{K\one_C}_2}{\sqrt{|C|}}.
+\]
+We show that $\delta>0$ and $\tau=o(\sqrt\delta)$ suffice for both error asymptotics in Theorem~\ref{th:par} when $q<n$ and $\gamma\to0$. In particular $\rho=o(1)$ suffices, since resolving $\one_C$ along the constants and their orthogonal complement gives $\tau^2\le\gamma+(1-\gamma)\rho^2$.
+
+Let $u$ minimize the uniform-input error and set $u_0=\one_B/\sqrt{|B|}$. Our measurement gives $\norm{DUD}_1\ge1-O(\gamma)$, so \eqref{eq:trace} gives $u^TKu\ge1-O(\gamma)$. The constant unit vector has eigenvalue one and inner product $\sqrt\alpha\,u^Tu_0$ with $u$. Thus
+\[
+ 1-u^TKu\ge\delta\bigl(1-\alpha(u^Tu_0)^2\bigr),\qquad
+ \norm{u-u_0}=O(\sqrt{\gamma/\delta}).
+\]
+
+To recover the leading constant, set $J=U[B]$, $H=U[C]$ and let $X$ be the off-diagonal block between them. Since $U^2=I$, we have $I-J^2=XX^*$ and $I-H^2=X^*X$. The products have the same nonzero eigenvalues. Applying $t\mapsto1-\sqrt{1-t}$ and taking traces gives
+\[
+ \Tr(I-|J|)=|C|-\Tr|H|.
+\]
+Here $|J|$ denotes the operator absolute value. Also $\norm H_F^2=\one_C^TK\one_C\le|C|\tau$ by Cauchy--Schwarz, so $\Tr|H|\le|C|\sqrt\tau$.
+
+Let $b_S=(I-|J|)_{SS}$ on $B$. The positive and negative parts of $J$ give $\norm{DUD}_1\le\sum_{S\in B}u_S^2|J|_{SS}$. Thus twice the error is at least $\sum_{S\in B}b_Su_S^2$. The uniform weights give exactly $\Tr(I-|J|)/|B|$ in this sum. To control the loss from changing weights, use $0\preceq I-|J|\preceq XX^*$, whence $0\le b_S\le\sum_{T\in C}K_{ST}$. It follows that $\norm b_2\le\sqrt{|C|}\tau$. Expanding around $u_0$ and retaining the constant and linear terms yields
+\[
+ 2\bar e_q^{\parq}(f)\ge
+ \frac{|C|}{|B|}(1-\sqrt\tau)-
+ \frac{2\norm b_2\norm{u-u_0}}{\sqrt{|B|}}
+ =\gamma(1-o(1)).
+\]
+For independent random signs $F(x)$ each $a_z$ with $z\ne0$ is an average of $N/2$ independent signs indexed by pairs $\{x,x\oplus z\}$. Hoeffding's inequality and a union bound give $\rho=O(\sqrt{(\log N)/N})$ with high probability. Since $\bar e_q^{\parq}(f)\le e_q^{\parq}(f)$, this proves Theorem~\ref{th:par}.\qed
+
+\subsection*{Universal algorithms}
+Suppose only the final measurement may depend on $f$. The optimal worst-case error over all functions and inputs is asymptotic to $\gamma/2$ under the same hypotheses, even with adaptive queries. The upper bound uses a common interrogation state. Conversely, purify any such algorithm with states $\psi_x$ and prepare
+\[
+ \phi_x=N^{-1/2}\sum_a |a\rangle\otimes\psi_{x\oplus a}.
+\]
+Known flips implement the translation at each query. Conditional on $a$, use the original measurement for $z\mapsto f(z\oplus a)$. This preserves the error guarantee. Writing $\psi_x=\sum_{S\in B}\chi_S(x)w_S$, the new coefficient vectors are the tensor products of the orthonormal Fourier basis on the translation register with $w_S$. They are mutually orthogonal, so the family is realizable in parallel. The lower bound follows from Theorem~\ref{th:par}.
+
+\subsection*{Addressed parities}
+For each sequence of budgets in Theorem~\ref{th:par} let $L=\log(1/\gamma)$. There are functions with polynomial-size descriptions attaining both error asymptotics of that theorem and computable exactly with
+\[
+ O(n(\log L)/L+\log n)=o(n)
+\]
+adaptive queries. In particular $O(\log n)$ suffice when $L$ has order $n$.
+
+\begin{proof}
+Take $m=\lceil9\log_2 n\rceil$ address bits and $k=n-m$ data bits. Independently for each address $a$, form $S_a\subseteq[k]$ by including each index independently with probability $p=100(\log L)/L$, eventually below $1/4$. Return the parity on $S_a$. Reading the address and the selected bits suffices.
+
+Put $M=2^m$. The collision probability is at most $M^2(1-2p(1-p))^k$. An exponential moment bound at parameter one gives
+$\Pr[|S_a|\ge3kp+20\log n]\le n^{-20}$.
+By Hoeffding's inequality the probability that any of the $2^k$ empirical character means differs from its expectation by at least $n^{-3}$ is at most $2^{k+1}\exp(-Mn^{-6}/8)$. Here $n^9\le M\le2n^9$ and $kp\ge20\log n$ eventually, since $L\le n\log2$ and $(\log L)/L$ decreases for large $L$. The three bounds, including the factor $M$ for the size test, sum to less than one for all large $n$. Fix a table with none of these failures.
+
+For distinct sets, averaging first over data bits gives $\widehat F(T,S_a)=2^{-m}\chi_T(a)$ for every address frequency $T$, with all other coefficients zero. Thus $K$ averages the address frequencies and convolves the data frequencies with the empirical law of the sets. Replacing that law by its expectation gives the Boolean noise operator of correlation $s=1-2p$ on the data, preceded by address averaging. The expected character means are $s^j$ at degree $j$, so the operator norm of the difference is at most $n^{-3}$.
+
+The nonconstant eigenvalues of the expected operator are zero or powers $s^j$ with $j\ge1$, so $\delta\ge p$ eventually. In uniform probability norms address averaging is contractive, and the Bonami--Beckner inequality \cite[Ch.~9]{OD14} bounds the noise operator from $L^{1+s^2}$ to $L^2$ by one. Applying this to $\one_C$ gives
+\[
+ \tau\le\gamma^{1/(1+s^2)-1/2}+n^{-3}
+ \le\exp(-pL/2)+n^{-3}=o(\sqrt\delta),
+\]
+since $(1-s^2)/(2(1+s^2))\ge p/2$. The spectral criterion applies.
+\end{proof}
+
+\subsection*{A symmetric example}
+For even $n$ take $f(x)=\binom{|x|}{2}\bmod 2$. Its polar form has matrix $I+\one\one^T$ over $\mathbb F_2$, invertible since $n$ is even. Each nonzero derivative is balanced, so $a_z=0$ for $z\ne0$. Fourier inversion gives $\widehat F(S)^2=1/N$ for every $S$, the defining property of a bent function \cite{Rot76}. Thus $\rho=0$ and the same function attains the small-tail asymptotic in Theorem~\ref{th:par}.
+
+Since $K$ has all entries $1/N$, the eigenvalue $r$ in \eqref{eq:fixed} equals $\alpha$ at every budget. For $q=\lfloor n/2+n^{5/12}\rfloor$ the parallel lower bound $(1-\sqrt\alpha)/2$ tends to $(1-1/\sqrt2)/2$. Yet the unrestricted error tends to zero. Indeed, the function depends only on Hamming weight, which Deng et al.\ \cite[Theorem 1.1]{DHLLMSW26} recover at each fixed error $0<\varepsilon<1/2$ with $n/2+O_\varepsilon(n^{1/3})$ queries.
+
+\begin{proposition}[One missing character]
+For $n\ge1$,
+\[
+ E(n,n-1)=\frac{1}{1+(N-1)^2},\qquad
+ e_{n-1}^{\parq}(f)=\frac{1}{2(N+1)}\quad\text{for bent }f.
+\]
+\end{proposition}
+\begin{proof}
+Multiply each parallel interrogation state by the unobservable full-parity phase. The resulting states $\phi_x$ form a regular simplex, with inner product $-1/(N-1)$ for distinct inputs by character orthogonality. Let $A,B$ be the two nonempty level sets of sizes $a,b$. The within-class difference spaces are orthogonal. Their common complement in the simplex span is the line through
+$s=\sum_{x\in A}\phi_x=-\sum_{y\in B}\phi_y$.
+Each state is its class mean ($s/a$ or $-s/b$) plus a within-class difference vector. Since $\norm s^2=ab/(N-1)$, the squared masses on the common line are $c_A=b/(a(N-1))$ and $c_B=a/(b(N-1))$. Output the class on each difference space, and on the line output $A$ with probability $c_A/(c_A+c_B)$. Both errors equal
+\[
+ \frac{c_Ac_B}{c_A+c_B}=\frac{ab}{(N-1)(a^2+b^2)}.
+\]
+
+For a singleton $A=\{x_0\}$ the accepting amplitude vector $g(x)$ has vanishing full-parity coefficient. Isolating $g(x_0)$ gives $\sqrt{1-e}\le(N-1)\sqrt e$, with equality attained by the simplex measurement. Singletons and their complements are the only functions requiring $n$ exact queries \cite[Theorem~6 in print, Theorem~14 in the preprint]{AGZ15} (for $n\le2$ this follows by inspection). This proves the first formula.
+
+For a bent function $|a-b|=\sqrt N$. For any parallel algorithm let
+\[
+ w=\sum_{x\in A}\chi_{[n]}(x)\psi_x=-\sum_{y\in B}\chi_{[n]}(y)\psi_y.
+\]
+Take $A$ to be the positive sign class. For each proper $S$ the coefficient of $v_S$ in $w$ is $N\widehat F(S\triangle[n])/2$ since $\one_A=(1+F)/2$. Hence $\norm w^2=N/4$. If effect $G$ detects $A$ with error at most $e$, the two expressions for $w$ give $\norm{G^{1/2}w}\le b\sqrt e$ and $\norm{(I-G)^{1/2}w}\le a\sqrt e$. Adding squares gives $e\ge N/(4(a^2+b^2))=1/(2(N+1))$. The simplex attains equality since $ab=N(N-1)/4$.
+\end{proof}
+For even $n\ge2$ the worst parallel error at this budget therefore lies between $1/(2(N+1))$ and $1/(2(N-1))$. The unrestricted maximum has order $N^{-2}$.
+
+\section{Sums of squares}\label{sec:sos}
+Let $\mathcal C$ be the cone of sums of squared moduli from $V$. Write $E_{\sos}(n,q)$ for the maximum over Boolean $f$ of the least possible $\max_x|p(x)-f(x)|$ subject to $p,1-p\in\mathcal C$. The cone consists of diagonals of positive semidefinite matrices $K=PKP$. It is closed since bounded diagonals bound the trace. Testing individual squares gives
+\[
+ \mathcal C^*=\{\lambda\in\mathbb R^N:P\diag(\lambda)P\succeq0\}.
+\]
+\begin{theorem}\label{th:sos}
+With $\lambda_-(x)=\max(0,-\lambda(x))$,
+\[
+ E_{\sos}(n,q)=\max_{\lambda\in\mathcal C^*,\,\norm\lambda_1=1}\norm{\lambda_-}_1,\qquad
+ \frac{\gamma^2}{32}\le E_{\sos}(n,q)\le
+ \min\left\{\frac12,\frac{\gamma^2}{\gamma^2+\alpha^2}\right\}.
+\]
+\end{theorem}
+\begin{proof}
+Call the maximum $d$. Since $\one\in\mathcal C$, $d\le1/2$. For a maximizing dual vector, approximate the indicator of its negative set by $p$ with error $e$. Then $0\le\langle\lambda,p\rangle\le e-d$. Conversely every vector with entries in $[d,1-d]$ pairs nonnegatively with every normalized dual vector and therefore belongs to $\mathcal C$. Both $d+(1-2d)f$ and its complement lie in this box. This proves equality. The compression argument in Section~\ref{sec:adaptive} uses only the accepting sum of squares and supplies the lower bound.
+
+For $\gamma>0$, let $A$ be the negative set of any normalized dual vector and $L$ its negative mass. Apply the Gram--Schmidt walk to the unit vectors $Re_x/\sqrt\gamma$, $x\in A$. The resulting signed sum has mean zero and covariance bounded by the projection onto their span \cite[supplement, Theorem 6.3*, (S29)]{HSSZ24}. Extending the signs $z$ by zero off $A$ gives
+\[
+ \EE[Rzz^TR]\preceq\gamma R,\qquad \EE|(Rz)_x|^2\le\gamma^2.
+\]
+Off $A$ this bounds $\EE|(Pz)_x|^2$ from above. On $A$, $|z_x|=1$ and the reverse triangle inequality in $L^2$ bounds it from below by $(1-\gamma)^2$. Testing on $Pz$ and averaging yields $0\le\gamma^2(1-L)-\alpha^2L$. For $q=n$ every nonnegative function is a square.
+\end{proof}
+
+At $q=n-1$ the relaxation is tight in the worst case. Take $\lambda(x_0)=-1/(N-1)$ and one elsewhere. Vanishing of the full-parity coefficient gives $|g(x_0)|^2\le(N-1)\sum_{x\ne x_0}|g(x)|^2$ for every $g\in V$. This dual vector attains the unrestricted value in Section~\ref{sec:parallel} after normalization.
+
+\subsection*{Exact representations of random functions}
+With probability tending to one, a uniformly random Boolean function and its complement belong to $\mathcal C$ already at
+\[
+ q=\left\lceil n/2+\sqrt{n\log(100n)/2}\right\rceil.
+\]
+Exact parallel computation, by contrast, requires $n$ queries with high probability. Indeed a fixed nonzero translation preserves the function with probability $2^{-N/2}$. In the absence of such symmetries every nonzero difference occurs between opposite outputs. Parallel state inner products depend only on this difference, so all $N$ states must be orthogonal, forcing $\dim V=N$.
+
+To prove the first assertion, put $A_x=Re_xe_x^TR$. These matrices satisfy $\sum_x A_x^2=\gamma R\preceq\gamma I$. For independent uniform signs $\epsilon_x$ encoding the two level sets, put $X=\sum_x\epsilon_x A_x$. On the range of $R$ the frame sums over the two sets are $(I+X)/2$ and $(I-X)/2$. We first show that $\norm X\le1/2$ with high probability.
+
+For real symmetric matrices $H,J$ and integers $r\ge0$,
+\[
+ \Tr\bigl((H-J)(H^{2r+1}-J^{2r+1})\bigr)
+ \le\frac{2r+1}{2}\Tr\bigl((H-J)^2(H^{2r}+J^{2r})\bigr).
+\]
+Diagonalize $H$ and $J$ separately and expand using squared overlaps of their eigenvectors. The scalar inequality follows by integrating $(2r+1)t^{2r}$ between the two eigenvalues and using convexity. Let $X_x$ be $X$ with the sign at $x$ flipped. By symmetry,
+\begin{align*}
+ \EE\Tr X^{2r+2}
+ &=\tfrac14\sum_x\EE\Tr\bigl((X-X_x)(X^{2r+1}-X_x^{2r+1})\bigr)\\
+ &\le(2r+1)\sum_x\EE\Tr(A_x^2 X^{2r})
+ \le(2r+1)\gamma\,\EE\Tr X^{2r}.
+\end{align*}
+Induction gives $\EE\Tr X^{2r}\le N(2r\gamma)^r$. Taking $r=n$ in Markov's inequality and using Hoeffding's bound $\gamma\le1/(100n)$ gives
+\[
+ \Pr[\norm X>1/2]\le N(8n\gamma)^n\le(4/25)^n.
+\]
+
+For either level set let $W$ have columns $Re_x$ indexed by that set, viewed in the range of $R$. On this range $WW^*\succeq I/4$. On the coordinates of the level set the projection onto vectors whose zero extension belongs to $V$ is $T=I-W^*(WW^*)^{-1}W$. Its diagonal entries $t_x$ are at least $1-4\gamma$. Put $J_{xy}=T_{xy}^2$. Since $T$ is a real orthogonal projection, the absolute row sum of $I-J$ is
+\[
+ 1-t_x^2+t_x-t_x^2=(1-t_x)(1+2t_x)\le12\gamma.
+\]
+The Neumann series gives $\norm{J^{-1}\one-\one}_\infty\le12\gamma/(1-12\gamma)<1$. Hence $w=J^{-1}\one$ is positive and $T\diag(w)T$ has unit diagonal. Extending by zero gives the required positive semidefinite matrix for each indicator. If $\gamma=0$ the assertion is immediate.\qed
+
+\section{Thresholds at vanishing error}\label{sec:limits}
+
+Let $L=\log(1/\varepsilon_n)\to\infty$ and let $r$ be the inverse of $I$ on $[1/2,1]$, extended by one above $\log 2$. For each model let $M$ be the least budget at which all functions have error at most $\varepsilon_n$. The entries below are limits, except that intervals enclose all subsequential limits.
+\[
+\begin{array}{lcc}
+ & (M-n/2)/\sqrt{nL},\quad L=o(n) & M/n,\quad L/n\to a>0\\[3pt]
+ \hline
+ \text{Unrestricted} & [1/2,1/\sqrt2] & [r(a/2),r(a)]\\
+ \text{Parallel} & 1/\sqrt2 & r(a)\\
+ \text{Sums of squares} & 1/2 & r(a/2)
+\end{array}
+\]
+Indeed, at $q=n/2+b\sqrt{nL}+O(1)$ for fixed $b>0$ and $L=o(n)$ the two binomial estimates of Section~\ref{sec:adaptive} give $\log\gamma=-(2b^2+o(1))L$. At $q=sn+O(1)$ for $1/2<s<1$ they give $\log\gamma=-nI(s)+o(n)$. The powers of $\gamma$ in the lower and upper error bounds are respectively $(2,1)$, $(1,1)$ and $(2,2)$ by \eqref{eq:tail} and Theorems~\ref{th:par} and~\ref{th:sos}. Testing slopes just below and above the corresponding endpoints brackets the threshold, with exact recovery at $n$ giving the saturated upper bound.
+
+Our argument leaves open whether some functions require $n/2+\Omega(\sqrt n)$ unrestricted queries at error $1/3$.
+
+\section{Formal verification}
+
+The Lean~4 supplement \cite{Lean} contains proofs of Theorems~\ref{th:main}--\ref{th:sos} and the threshold bounds in Section~\ref{sec:limits}. It also covers the spectral criterion, universal algorithms, addressed parities, the symmetric example, the one-missing-character proposition and the exact parallel and sum-of-squares results for random functions. The formalization constructs an adaptive Hamming-weight algorithm for the symmetric example. For the random sum-of-squares result it uses duality in place of the Neumann series. The file \texttt{STATEMENTS.md} maps the results to Lean declarations.
+
+\begin{thebibliography}{DHLLMSW26}
+\raggedright
+
+\bibitem[Aar14]{Aar14} S. Aaronson. The NEW Ten Most Annoying Questions in Quantum Computing. \emph{Shtetl-Optimized}, 13 May 2014. \href{https://scottaaronson.blog/?p=1792}{Question 5}.
+
+\bibitem[ABSW13]{ABSW13} A. Ambainis, A. Ba\v ckurs, J. Smotrovs, and R. de Wolf. \href{https://doi.org/10.4230/LIPIcs.STACS.2013.446}{Optimal quantum query bounds for almost all Boolean functions}. In \emph{STACS 2013}, LIPIcs 20, pp. 446--453, 2013.
+
+\bibitem[AGZ15]{AGZ15} A. Ambainis, J. Gruska, and S. Zheng. Exact quantum algorithms have advantage for almost all Boolean functions. \emph{Quantum Inf. Comput.}, 15(5--6):435--452, 2015. \href{https://arxiv.org/abs/1404.1684v3}{arXiv:1404.1684v3}.
+
+\bibitem[BBCMW01]{BBCMW01} R. Beals, H. Buhrman, R. Cleve, M. Mosca, and R. de Wolf. \href{https://doi.org/10.1145/502090.502097}{Quantum lower bounds by polynomials}. \emph{J. ACM}, 48(4):778--797, 2001.
+
+\bibitem[Bla26]{Lean} L. Blanchi. \emph{Worst-case quantum query complexity of total Boolean functions at small error}. Lean~4 supplement, 2026. \href{https://github.com/LucaBlanchi/lean-formalizations/tree/8dbe727d76b6e0b18e957963598755e56175a8fa/quantum-query-bounds}{GitHub, commit \texttt{8dbe727}}.
+
+\bibitem[DHLLMSW26]{DHLLMSW26} Y. Deng, Z. Hao, H. Lin, Q. Liu, V. Mirrokni, J. Shao, and D. P. Woodruff. Beyond the $n / 2$ threshold: Quantum query complexity for computing Hamming weight and symmetric functions. \href{https://arxiv.org/abs/2611.09809v1}{arXiv:2611.09809v1}.
+
+\bibitem[FGGS98]{FGGS98} E. Farhi, J. Goldstone, S. Gutmann, and M. Sipser. \href{https://doi.org/10.1103/PhysRevLett.81.5442}{Limit on the speed of quantum computation in determining parity}. \emph{Phys. Rev. Lett.}, 81:5442--5444, 1998.
+
+\bibitem[HSSZ24]{HSSZ24} C. Harshaw, F. Sävje, D. A. Spielman, and P. Zhang. Balancing covariates in randomized experiments with the Gram--Schmidt Walk design. \emph{J. Amer. Statist. Assoc.}, 119(548):2934--2946, 2024. \href{https://arxiv.org/html/1911.03071v8}{arXiv:1911.03071v8}.
+
+\bibitem[Mon10]{Mon10} A. Montanaro. \href{https://doi.org/10.1016/j.ipl.2010.09.009}{Nonadaptive quantum query complexity}. \emph{Inform. Process. Lett.}, 110(24):1110--1113, 2010.
+
+\bibitem[MSS15]{MSS15} A. W. Marcus, D. A. Spielman, and N. Srivastava. \href{https://doi.org/10.4007/annals.2015.182.1.8}{Interlacing families II: Mixed characteristic polynomials and the Kadison--Singer problem}. \emph{Ann. of Math.}, 182(1):327--350, 2015.
+
+\bibitem[OD14]{OD14} R. O'Donnell. \href{https://doi.org/10.1017/CBO9781139814782}{\emph{Analysis of Boolean Functions}}. Cambridge University Press, 2014.
+
+\bibitem[Rot76]{Rot76} O. S. Rothaus. \href{https://doi.org/10.1016/0097-3165(76)90024-8}{On ``bent'' functions}. \emph{J. Combin. Theory Ser. A}, 20(3):300--305, 1976.
+
+\bibitem[SS12]{SS12} D. A. Spielman and N. Srivastava. \href{https://doi.org/10.1007/s11856-011-0194-2}{An elementary proof of the restricted invertibility theorem}. \emph{Israel J. Math.}, 190:83--91, 2012.
+
+\bibitem[vD98]{vD98} W. van Dam. \href{https://doi.org/10.1109/SFCS.1998.743486}{Quantum oracle interrogation: Getting all information for almost half the price}. In \emph{FOCS 1998}, pp. 362--367, 1998.
+\end{thebibliography}
+\end{document}
