@@ -1,0 +1,17 @@
+name: Quantum Palomar preflight
+on:
+  push:
+    branches: [codex/palomar-quantum-8dbe727]
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 8dbe727d76b6e0b18e957963598755e56175a8fa
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: quantum00123
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"quantum-query-bounds","comparator_config_path":"quantum-query-bounds/comparator.json","formalization_metadata_path":"quantum-query-bounds/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
