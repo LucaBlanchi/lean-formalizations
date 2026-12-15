@@ -1,0 +1,17 @@
+name: Reducible matrices Palomar preflight
+on:
+  push:
+    branches: [codex/palomar-reducible-cc6dcbe7]
+permissions:
+  contents: read
+jobs:
+  reducible-integer-matrices:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: cc6dcbe7bd8f269b654b4bb90e1b1c8d92e22e6e
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: reducible002
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"reducible-integer-matrices","comparator_config_path":"reducible-integer-matrices/comparator.json","formalization_metadata_path":"reducible-integer-matrices/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
