@@ -10,9 +10,6 @@ noncomputable section
 set_option maxHeartbeats 1500000
 variable {n r : ℕ} {A B : Mat n}
 
-def RationalConjugate (A B : Mat n) :=
-  ∃ e : (Fin n → ℚ) ≃ₗ[ℚ] (Fin n → ℚ),e.conj A.toLin' = B.toLin'
-
 theorem RationalConjugate.charpoly (h : RationalConjugate A B) : B.charpoly = A.charpoly := by
   obtain ⟨e,he⟩ := h
   rw [← Matrix.charpoly_toLin',← Matrix.charpoly_toLin',← he,e.charpoly_conj]
@@ -37,8 +34,6 @@ theorem RationalConjugate.profile (h : RationalConjugate A B) (F : Factors n r) 
   unfold Factors.profile
   rw [primaryColumn_difference _ (F.monic i) (F.irred i),
     primaryColumn_difference _ (F.monic i) (F.irred i),h.ker_dim,h.ker_dim]
-
-def classCount (A : Mat n) (T : ℝ) := (family .box T (RationalConjugate A)).card
 
 theorem classCount_le (F : Factors n r) (ha : A.charpoly = F.poly) (T : ℝ) :
     classCount A T ≤ typeCount F (F.profile A) T := by

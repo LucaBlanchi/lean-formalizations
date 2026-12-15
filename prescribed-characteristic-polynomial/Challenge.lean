@@ -78,15 +78,20 @@ abbrev IntSquare (n : ℕ) := Matrix (Fin n) (Fin n) ℤ
 def IntEntryBound {n : ℕ} (T : ℝ) (A : IntSquare n) : Prop :=
   ∀ i j, |(A i j : ℝ)| ≤ T
 
-theorem intEntryBound_finite (n : ℕ) (T : ℝ) :
-    {A : IntSquare n | IntEntryBound T A}.Finite := by
-  have hr := Set.Finite.pi (fun _ : Fin n => (Set.finite_Icc (-⌊T⌋) ⌊T⌋))
+def intInterval (R : ℝ) : Finset ℤ := Finset.Icc (-⌊R⌋) ⌊R⌋
+
+@[simp] theorem mem_intInterval {R : ℝ} {a : ℤ} :
+    a ∈ intInterval R ↔ |(a : ℝ)| ≤ R := by
+  rw [intInterval, Finset.mem_Icc, abs_le, _root_.neg_le, Int.le_floor, Int.cast_neg,
+    Int.le_floor, _root_.neg_le]
+
+theorem intEntryBound_finite (n : ℕ) (R : ℝ) :
+    {A : IntSquare n | IntEntryBound R A}.Finite := by
+  have hr : (Set.univ.pi (fun _ : Fin n => (intInterval R : Set ℤ))).Finite :=
+    Set.Finite.pi fun _ => Finset.finite_toSet _
   have hm := Set.Finite.pi (fun _ : Fin n => hr)
   refine (hm.image Matrix.of).subset ?_
-  intro A h
-  refine ⟨fun i j => A i j,fun i _ j _ => ?_, rfl⟩
-  exact ⟨_root_.neg_le.mp (Int.le_floor.mpr (by rw [Int.cast_neg]; exact (neg_le_abs _).trans (h i j)))
-    , Int.le_floor.mpr (le_trans (le_abs_self _) (h i j))⟩
+  exact fun A h => ⟨fun i j => A i j,fun i _ j _ => mem_intInterval.mpr (h i j), rfl⟩
 
 namespace Prescribed
 

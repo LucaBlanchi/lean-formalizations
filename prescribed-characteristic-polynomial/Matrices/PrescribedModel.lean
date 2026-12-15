@@ -81,6 +81,11 @@ def centralizerDegree (F : Factors n r) (w : Columns n r) :=
 def exponent (F : Factors n r) (w : Columns n r) :=
   (n^2 - centralizerDegree F w)/2
 
+def RationalConjugate (A B : Mat n) :=
+  ∃ e : (Fin n → ℚ) ≃ₗ[ℚ] (Fin n → ℚ),e.conj A.toLin' = B.toLin'
+
+def classCount (A : Mat n) (T : ℝ) := (family .box T (RationalConjugate A)).card
+
 def TypeBound (n : ℕ) : Prop :=
   ∃ (C : ℝ) (b : ℕ), 0 < C ∧ ∀ {r : ℕ} (F : Factors n r) (w : Columns n r)
     {T : ℝ}, 2 ≤ T → (typeCount F w T : ℝ) ≤
