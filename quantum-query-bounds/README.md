@@ -1,6 +1,6 @@
 # Worst-Case Quantum Query Complexity of Total Boolean Functions at Small Error
 
-[Preprint](https://lucablanchi.it/ai-math/quantum-query-bounds.html) · [Pinned text](https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/src/content/ai-math/quantum-query-bounds.typ) · [Original proof archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/public/ai-math/checks/quantum-query-bounds-lean.zip)
+[Manuscript](paper/main.tex) · [Hexagon 2612.02306v1](https://hexagonmath.org/abs/2612.02306v1) · [Original proof archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/public/ai-math/checks/quantum-query-bounds-lean.zip)
 
 Let γ be the fraction of subsets of an n-element set of size greater than q.
 A parallel algorithm chooses one batch of q queries, followed by a measurement.

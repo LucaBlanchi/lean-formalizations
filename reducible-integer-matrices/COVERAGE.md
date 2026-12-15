@@ -1,6 +1,6 @@
 # Formal coverage of Counting Integer Matrices with Reducible Characteristic Polynomial
 
-All statements and numbering, including §§8–9, refer to the [manuscript at `f37b0385521029e15fbc8e8356efa709004d95bc`](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/reducible-integer-matrices.typ). Import `Complete` to inspect the results. Declarations below are in `Matrices` unless noted otherwise.
+All statements and numbering follow the [bundled manuscript](paper/main.tex). Import `Complete` to inspect the results. Declarations below are in `Matrices` unless noted otherwise.
 
 ## Sections 1–7
 
@@ -39,7 +39,7 @@ For the line coefficient the sphere measure is surface area. The target `quadrat
 
 For n ≥ 5, `weightedIntegral` bounds every coefficient of index k by (2n)ⁿT^(n−k) and requires an integral monic polynomial of degree n. `ExceptionalPrimitiveBound` treats the primitive branch and `ExceptionalBound` treats its full complement. The selected trace-zero exponent is n(n−1)/2 − 1/2 + ε. Returning to all traces gives n(n−1)/2 + 1/2 + ε. In `ExceptionalTransfer` the polynomial bound and the multiplicity bound each use ε/2. Their exponents add to n²−n+1/2+ε, exactly D−1/2+ε. The halves are in ℝ. The final asymptotic uses ε=1/2, a valid positive choice. The hypothesis on the body is only `b : Body`, as the transfer bounds its multiplicities by those for the entry box.
 
-The [companion paper](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/prescribed-characteristic-polynomial.typ) supplies the uniform estimate of its Theorem 1. In `Matrices/PrescribedResults.lean`, the orbital estimate gives `type_bound`, from which `Matrices.Prescribed.uniform_bound` follows by summing over types. In `Matrices/UpdatedResults.lean` we apply it for n = 3, n = 4 and n ≥ 5 to bound the number of matrices per exceptional characteristic polynomial. Summing over the exceptional polynomials gives the matrix bounds of §§8–9. The final statements require no prescribed-polynomial estimate as a hypothesis.
+The [companion paper](../prescribed-characteristic-polynomial/paper/main.tex) supplies the uniform estimate of its Theorem 1. In `Matrices/PrescribedResults.lean`, the orbital estimate gives `type_bound`, from which `Matrices.Prescribed.uniform_bound` follows by summing over types. In `Matrices/UpdatedResults.lean` we apply it for n = 3, n = 4 and n ≥ 5 to bound the number of matrices per exceptional characteristic polynomial. Summing over the exceptional polynomials gives the matrix bounds of §§8–9. The final statements require no prescribed-polynomial estimate as a hypothesis.
 
 ## Proof choices
 

@@ -1,6 +1,6 @@
 # Formal coverage of Counting Integer Matrices with Prescribed Characteristic Polynomial
 
-The reference is the mathematical text of `prescribed-characteristic-polynomial.typ` at website commit `d539305`. Import `PrescribedProof` to inspect the statements. File names below are relative to `Matrices/` and omit the `.lean` extension. Unless otherwise stated, declarations are in `Matrices.Prescribed`.
+All statements and numbering follow the [bundled manuscript](paper/main.tex). Import `PrescribedProof` to inspect the statements. File names below are relative to `Matrices/` and omit the `.lean` extension. Unless otherwise stated, declarations are in `Matrices.Prescribed`.
 
 ## Results
 

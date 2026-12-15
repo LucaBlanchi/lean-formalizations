@@ -1,6 +1,6 @@
 # Irreducibility of random Littlewood polynomials
 
-[Preprint](https://lucablanchi.it/ai-math/irreducibility-random-littlewood-polynomials.html) · [Source revision](https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/src/content/ai-math/irreducibility-random-littlewood-polynomials.typ) · [Formal statements](Challenge.lean) · [Proofs](Solution.lean) · [Proof map](STATEMENTS.md)
+[Manuscript](paper/main.tex) · [Hexagon 2612.02151v1](https://hexagonmath.org/abs/2612.02151v1) · [Formal statements](Challenge.lean) · [Proofs](Solution.lean) · [Proof map](STATEMENTS.md)
 
 A monic polynomial of degree *n* has *n* independent fair signs below its leading term. All factorizations in the irreducibility statements are over the rationals. The number of coefficients is *N = n + 1*.
 

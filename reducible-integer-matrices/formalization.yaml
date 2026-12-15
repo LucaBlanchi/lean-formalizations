@@ -23,18 +23,16 @@ sources:
   authors:
   - Luca Blanchi
   relationship: formalizes
-  id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/reducible-integer-matrices.typ
-  location: https://lucablanchi.it/ai-math/reducible-integer-matrices.html
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/0b59b652b8723b068017a2887889b31104a73283/reducible-integer-matrices/paper/main.tex
   author_endorsement: participated
-  note: The pinned revision f37b0385521029e15fbc8e8356efa709004d95bc governs all statements
+  note: The bundled paper/main.tex governs all statements
     and numbering in COVERAGE.md, including Sections 8 and 9.
 - title: Counting Integer Matrices with Prescribed Characteristic Polynomial
   type: preprint
   authors:
   - Luca Blanchi
   relationship: background
-  id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/prescribed-characteristic-polynomial.typ
-  location: https://lucablanchi.it/ai-math/prescribed-characteristic-polynomial.html
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/0b59b652b8723b068017a2887889b31104a73283/prescribed-characteristic-polynomial/paper/main.tex
   author_endorsement: participated
   note: Theorem 1 gives the uniform bound. In Matrices/PrescribedResults.lean the orbital estimate
     yields the bound by type and hence Matrices.Prescribed.uniform_bound. Matrices/UpdatedResults.lean

@@ -1,6 +1,6 @@
 # Counting Integer Matrices with Reducible Characteristic Polynomial
 
-[Preprint](https://lucablanchi.it/ai-math/reducible-integer-matrices.html) · [Pinned text](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/reducible-integer-matrices.typ) · [Original proof archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/reducible-integer-matrices-lean.zip)
+[Manuscript](paper/main.tex) · [Original proof archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/reducible-integer-matrices-lean.zip)
 
 For integral matrices in a box or a Frobenius ball we count reducible characteristic polynomials, with and without linear factors. We also obtain the order of growth and the generic Galois action for prescribed factor degrees. The same leading term counts matrices whose Galois group is smaller than the symmetric group. This project includes the modules of the companion paper on prescribed characteristic polynomials. Section 8 uses its uniform bound. No external version of that project is needed.
 

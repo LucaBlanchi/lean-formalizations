@@ -1,6 +1,6 @@
 # Proof map for the Littlewood development
 
-These names refer to the implementation. The five public comparison targets are listed in the [project README](README.md).
+The numbering follows the [bundled manuscript](paper/main.tex). These names refer to the implementation. The five public comparison targets are listed in the [project README](README.md).
 
 ## Main theorem entry points
 

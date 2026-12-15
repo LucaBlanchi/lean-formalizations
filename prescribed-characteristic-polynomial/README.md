@@ -1,6 +1,6 @@
 # Counting Integer Matrices with Prescribed Characteristic Polynomial
 
-[Preprint](https://lucablanchi.it/ai-math/prescribed-characteristic-polynomial.html) · [Pinned text](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/prescribed-characteristic-polynomial.typ) · [Original proof archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/prescribed-characteristic-polynomial-lean.zip)
+[Manuscript](paper/main.tex) · [Original proof archive](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/prescribed-characteristic-polynomial-lean.zip)
 
 For a prescribed monic characteristic polynomial we prove a uniform upper bound for the number of integral matrices of bounded height. We refine the estimate by Jordan type and count matrices with repeated eigenvalues and non-diagonalizable matrices. The companion paper on reducibility uses the uniform bound proved here.
 

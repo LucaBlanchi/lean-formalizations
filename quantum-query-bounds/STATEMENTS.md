@@ -11,8 +11,7 @@ not literal transcription of every prose proof step. Some formal proofs use
 different arguments. Bibliographic history and originality are not certified
 by Lean.
 
-The pinned [manuscript](https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/src/content/ai-math/quantum-query-bounds.typ)
-is identified in coverage.json by the original archive filename and SHA-256.
+The numbering follows the [bundled manuscript](paper/main.tex).
 The target list and build instructions are in [README.md](README.md).
 
 ## Scope of the additional results

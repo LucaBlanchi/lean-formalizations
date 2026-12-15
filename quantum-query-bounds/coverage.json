@@ -1,6 +1,6 @@
 {
-  "manuscript": "manuscript.typ",
-  "sha256": "50f8d4b5c735631883d521c0f63110fa756ecd29a6402331b3cdeaf349ecb43f",
+  "manuscript": "paper/main.tex",
+  "sha256": "c04029852cc1e8965e0efc6b9a31b0fe3170f12ac742fe2ac08f1306f54e1cdc",
   "scope": "Quantum only",
   "claims": [
     {

@@ -22,8 +22,7 @@ sources:
   authors:
   - Luca Blanchi
   relationship: formalizes
-  id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/prescribed-characteristic-polynomial.typ
-  location: https://lucablanchi.it/ai-math/prescribed-characteristic-polynomial.html
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/0b59b652b8723b068017a2887889b31104a73283/prescribed-characteristic-polynomial/paper/main.tex
   author_endorsement: participated
   note: The numbering follows the pinned manuscript. COVERAGE.md maps the results to the proof modules.
 related_formalizations:

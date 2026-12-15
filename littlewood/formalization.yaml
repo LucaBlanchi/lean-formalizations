@@ -18,8 +18,9 @@ sources:
     type: preprint
     authors: [Luca Blanchi]
     relationship: formalizes
-    location: https://lucablanchi.it/ai-math/irreducibility-random-littlewood-polynomials.html
-    id: https://github.com/LucaBlanchi/lucablanchi.it/blob/a6118fdf9db9d2b44f2d2faed93d311bbc5f5d55/src/content/ai-math/irreducibility-random-littlewood-polynomials.typ
+    location: https://hexagonmath.org/abs/2612.02151v1
+    license: CC BY 4.0
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/0b59b652b8723b068017a2887889b31104a73283/littlewood/paper/main.tex
     note: The theorem numbers refer to the preprint. The development adapts the earlier Lean supplement by the same contributor.
     author_endorsement: participated
   - title: The Odlyzko–Poonen Conjecture on Irreducibility of Random Polynomials

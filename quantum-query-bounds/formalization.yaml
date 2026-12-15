@@ -28,8 +28,9 @@ sources:
   authors:
   - Luca Blanchi
   relationship: formalizes
-  id: https://github.com/LucaBlanchi/lucablanchi.it/blob/dfe4b14e3db0980ee98b5e2bc146d114bfcbaf7c/src/content/ai-math/quantum-query-bounds.typ
-  location: https://lucablanchi.it/ai-math/quantum-query-bounds.html
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/0b59b652b8723b068017a2887889b31104a73283/quantum-query-bounds/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.02306v1
+  license: CC BY 4.0
   author_endorsement: participated
   note: The numbers refer to the three theorems in the linked manuscript. The complete statement
     correspondence is in STATEMENTS.md.

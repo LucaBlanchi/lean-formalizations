@@ -1,4 +1,5 @@
 """Fast local checks. This does not run Lake, Comparator or validate the YAML schema."""
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -21,7 +22,18 @@ for path in root.rglob('*.lean'):
         errors.append(f'Check module header {path}')
 
 for folder in [root/s for s in sys.argv[1:]] or sorted(p.parent for p in root.glob('*/lakefile.toml')):
-    for name in ['lean-toolchain','lake-manifest.json','formalization.yaml','comparator.json','README.md']:
+    paper = folder / 'paper'
+    snapshot = paper / 'snapshot.json'
+    if snapshot.is_file():
+        hashes = json.loads(snapshot.read_text())['sha256']
+        if 'main.tex' not in hashes:
+            errors.append(f'Missing manuscript checksum in {snapshot}')
+        for name, sha in hashes.items():
+            file = paper / name
+            if (not file.resolve().is_relative_to(paper.resolve()) or not file.is_file()
+                    or hashlib.sha256(file.read_bytes()).hexdigest() != sha):
+                errors.append(f'Missing or changed snapshot file {file}')
+    for name in ['paper/snapshot.json','lean-toolchain','lake-manifest.json','formalization.yaml','comparator.json','README.md']:
         if not (folder/name).is_file():
             errors.append(f'Missing {folder/name}')
     if not (folder/'comparator.json').is_file():
