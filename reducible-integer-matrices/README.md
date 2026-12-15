@@ -14,7 +14,7 @@ For integral matrices in a box or a Frobenius ball we count reducible characteri
 | `without_integer_root` | Theorem 1 | Removing matrices with an integer eigenvalue. |
 | `factor_degrees` | Theorem 2 | Both factorization conventions and the full product Galois action. |
 | `pure_powers` | Lemma 4 | Powers of a single irreducible. |
-| `quadratic_ball` | Theorem 6 | The explicit constant for a quadratic factor in the Frobenius ball. |
+| `quadratic_ball` | Theorem 6 | The Frobenius ball constant for characteristic polynomials factoring over ℚ into two distinct monic irreducibles of degrees 2 and n−2. |
 | `unique_line` | Section 7 | A typical reducible matrix has exactly one rational eigenline. |
 | `exceptional` | Theorem 8 | The same main term for reducibility and the exceptional Galois count. |
 | `quartic` | Theorem 8 | Order of the irreducible contribution in degree four. |

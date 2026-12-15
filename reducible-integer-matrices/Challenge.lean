@@ -202,7 +202,7 @@ theorem pure_powers {n k m : ℕ} (hk : 2 ≤ k) (hm : 2 ≤ m)
       (fun T : ℝ => T^(n^2-2*n+3)*log T) :=
   by sorry
 
-/-- Theorem 6. The explicit constant for a quadratic factor in the Frobenius ball. -/
+/-- Theorem 6. The Frobenius ball constant for characteristic polynomials factoring over ℚ into two distinct monic irreducibles of degrees 2 and n−2. -/
 theorem quadratic_ball {l : ℕ} (hl : 2 ≤ l) :
     let n := 2+l
     Tendsto (fun T => (patternCount n ![2,l] .ball T true : ℝ) /

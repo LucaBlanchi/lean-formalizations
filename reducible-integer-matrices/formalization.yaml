@@ -26,7 +26,20 @@ sources:
   id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/reducible-integer-matrices.typ
   location: https://lucablanchi.it/ai-math/reducible-integer-matrices.html
   author_endorsement: participated
-  note: The numbering follows the pinned manuscript. COVERAGE.md maps the results to the proof modules.
+  note: The pinned revision f37b0385521029e15fbc8e8356efa709004d95bc governs all statements
+    and numbering in COVERAGE.md, including Sections 8 and 9.
+- title: Counting Integer Matrices with Prescribed Characteristic Polynomial
+  type: preprint
+  authors:
+  - Luca Blanchi
+  relationship: background
+  id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/prescribed-characteristic-polynomial.typ
+  location: https://lucablanchi.it/ai-math/prescribed-characteristic-polynomial.html
+  author_endorsement: participated
+  note: Theorem 1 gives the uniform bound. In Matrices/PrescribedResults.lean the orbital estimate
+    yields the bound by type and hence Matrices.Prescribed.uniform_bound. Matrices/UpdatedResults.lean
+    applies this estimate per polynomial to transfer exceptional Galois counts to matrix counts
+    in Sections 8 and 9.
 related_formalizations:
 - id: https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/public/ai-math/checks/reducible-integer-matrices-lean.zip
   relationship: adapts
@@ -95,7 +108,7 @@ alignment:
     lean: MatrixCounting.quadratic_ball
     module: Solution
     status: proved
-    note: Theorem 6. The explicit constant for a quadratic factor in the Frobenius ball.
+    note: Theorem 6. The Frobenius ball constant for characteristic polynomials factoring over ℚ into two distinct monic irreducibles of degrees 2 and n−2.
   - source: Section 7
     lean: MatrixCounting.unique_line
     module: Solution

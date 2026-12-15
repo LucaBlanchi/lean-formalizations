@@ -1,6 +1,6 @@
 # Formal coverage of Counting Integer Matrices with Reducible Characteristic Polynomial
 
-The reference is the mathematical text of `reducible-integer-matrices.typ` at website commit `d539305`. The verification metadata in that snapshot predates the extension to §§8–9. Import `Complete` to inspect the results. Declarations below are in `Matrices` unless noted otherwise.
+All statements and numbering, including §§8–9, refer to the [manuscript at `f37b0385521029e15fbc8e8356efa709004d95bc`](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/reducible-integer-matrices.typ). Import `Complete` to inspect the results. Declarations below are in `Matrices` unless noted otherwise.
 
 ## Sections 1–7
 
@@ -19,7 +19,7 @@ Write D = n²−n+1. The entry box and Frobenius ball are encoded in `Region`. T
 
 Theorem 2 counts a matrix once regardless of how its factors can be ordered. The two cases prescribe distinct irreducibles or arbitrary pairwise coprime monic factors. Theorem 1 also gives the limiting full-product proportion for the quadratic and complementary factors after excluding integer eigenvalues.
 
-For the line coefficient the sphere measure is surface area. For the quadratic coefficient the mean over the Grassmannian is taken with respect to invariant probability. The formulas for the ball use the Euclidean unit-ball volumes. The special four-dimensional count is also stated directly in `quadratic_remainder_ball_four`.
+For the line coefficient the sphere measure is surface area. The target `quadratic_ball` counts matrices whose characteristic polynomial is the product of two distinct monic irreducibles over ℚ of degrees 2 and n−2. When n = 4, each matrix is counted once. For the quadratic coefficient the mean over the Grassmannian is taken with respect to invariant probability. The formulas for the ball use the Euclidean unit-ball volumes. The special four-dimensional count is also stated directly in `quadratic_remainder_ball_four`.
 
 ## Theorem 8 and the exceptional set
 
@@ -39,7 +39,7 @@ For the line coefficient the sphere measure is surface area. For the quadratic c
 
 For n ≥ 5, `weightedIntegral` bounds every coefficient of index k by (2n)ⁿT^(n−k) and requires an integral monic polynomial of degree n. `ExceptionalPrimitiveBound` treats the primitive branch and `ExceptionalBound` treats its full complement. The selected trace-zero exponent is n(n−1)/2 − 1/2 + ε. Returning to all traces gives n(n−1)/2 + 1/2 + ε. In `ExceptionalTransfer` the polynomial bound and the multiplicity bound each use ε/2. Their exponents add to n²−n+1/2+ε, exactly D−1/2+ε. The halves are in ℝ. The final asymptotic uses ε=1/2, a valid positive choice. The hypothesis on the body is only `b : Body`, as the transfer bounds its multiplicities by those for the entry box.
 
-The proof of `Matrices.Prescribed.uniform_bound` is part of this package. The three degree ranges instantiate it in `UpdatedResults`. The final statements require no prescribed-polynomial estimate as a hypothesis.
+The [companion paper](https://github.com/LucaBlanchi/lucablanchi.it/blob/f37b0385521029e15fbc8e8356efa709004d95bc/src/content/ai-math/prescribed-characteristic-polynomial.typ) supplies the uniform estimate of its Theorem 1. In `Matrices/PrescribedResults.lean`, the orbital estimate gives `type_bound`, from which `Matrices.Prescribed.uniform_bound` follows by summing over types. In `Matrices/UpdatedResults.lean` we apply it for n = 3, n = 4 and n ≥ 5 to bound the number of matrices per exceptional characteristic polynomial. Summing over the exceptional polynomials gives the matrix bounds of §§8–9. The final statements require no prescribed-polynomial estimate as a hypothesis.
 
 ## Proof choices
 
