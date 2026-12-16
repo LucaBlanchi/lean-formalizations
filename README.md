@@ -16,8 +16,8 @@ inside the paper directory until references settle. The source and checksums
 travel with the proofs. Links to earlier site archives document provenance only. Use the project directories here for reproduction. Earlier Palomar submissions retain their original
 commit and manuscript references.
 
-The Littlewood and Quantum manuscripts are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Their project READMEs link to the published Hexagon versions.
+The Littlewood, Quantum and two matrix manuscripts are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Project READMEs link to Hexagon records when public.
 
 Original code is distributed under [Apache-2.0](LICENSE). Third-party code retains its own licence and attribution.
 

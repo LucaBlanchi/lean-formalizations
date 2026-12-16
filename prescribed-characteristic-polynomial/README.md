@@ -1,6 +1,6 @@
 # Counting Integer Matrices with Prescribed Characteristic Polynomial
 
-[Manuscript](paper/main.tex)
+[Manuscript](paper/main.tex) · [Hexagon 2612.02606v1](https://hexagonmath.org/abs/2612.02606v1)
 
 For a prescribed monic characteristic polynomial we prove a uniform upper bound for the number of integral matrices of bounded height. We refine the estimate by Jordan type and count matrices with repeated eigenvalues and non-diagonalizable matrices. The companion paper on reducibility uses the uniform bound proved here.
 
