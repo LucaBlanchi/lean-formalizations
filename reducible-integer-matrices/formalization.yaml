@@ -24,6 +24,7 @@ sources:
   - Luca Blanchi
   relationship: formalizes
   id: https://github.com/LucaBlanchi/lean-formalizations/blob/efbc4fb1d0cd1964733ee71d3034c46b6d77b4fa/reducible-integer-matrices/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.02648v1
   license: CC BY 4.0
   author_endorsement: participated
   note: The bundled paper/main.tex governs all statements

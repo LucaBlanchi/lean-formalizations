@@ -1,6 +1,6 @@
 # Counting Integer Matrices with Reducible Characteristic Polynomial
 
-[Manuscript](paper/main.tex)
+[Manuscript](paper/main.tex) · [Hexagon 2612.02648v1](https://hexagonmath.org/abs/2612.02648v1)
 
 For integral matrices in a box or a Frobenius ball we count reducible characteristic polynomials, with and without linear factors. We also obtain the order of growth and the generic Galois action for prescribed factor degrees. The same leading term counts matrices whose Galois group is smaller than the symmetric group. This project includes the modules of the companion paper on prescribed characteristic polynomials. Section 8 uses its uniform bound. No external version of that project is needed.
 
