@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/reducible-integer-matrices.tex",
-  "site_commit": "25994e4125bc53d9bc5b3d24c9b778a9be552993",
+  "site_commit": "1e6488163a0c09e4aec2f8c801193c1f5a18effa",
   "sha256": {
-    "main.tex": "aa4b8781a472d8d0d9936a9bc388f6b24ecd32515a96dd6d09bed935abd40cc7"
+    "main.tex": "f7fa270aa45f993ca9bbe6d1363025a33e7af9d01734931bf457fa170f33ebb8"
   }
 }
