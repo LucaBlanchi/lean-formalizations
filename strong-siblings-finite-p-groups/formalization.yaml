@@ -20,7 +20,7 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    The complete quantitative existence theorem, including sharp family size in coprime dimensions, and unboundedness.
+    The quantitative existence theorem and unboundedness for every prime. The exact count in the coprime case concerns the Witt vector family. Its identification with the companion matrix construction and the Pfaffian criterion are outside the formalization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]

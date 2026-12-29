@@ -4,7 +4,7 @@
 
 [Paper](paper/main.tex) · [Proof guide and scope](COVERAGE.md)
 
-The main target `Gleason.hilbertFifth` constructs a compatible smooth Lie group structure on any Hausdorff topological group with an atlas modelled on a finite real coordinate space. The target `Gleason.hilbertDimension` includes the dimension equality. The proof also gives the Gleason–Yamabe theorem. Several steps use arguments different from the accompanying paper.
+The main target `Gleason.hilbertFifth` constructs a compatible smooth Lie group structure on any Hausdorff topological group with an atlas modelled on a finite real coordinate space. The target `Gleason.hilbertDimension` includes the dimension equality. The project also proves Gleason–Yamabe, constructs Lie group structures for locally compact Hausdorff groups with no small subgroups, and separates points of compact groups by real orthogonal representations. Automatic smoothness of continuous homomorphisms is outside the formalization. Several proofs differ from the paper.
 
 With the pinned toolchain in this directory run
 

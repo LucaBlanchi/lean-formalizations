@@ -20,7 +20,7 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    The full main theorem, the existence of Lie quotients for locally compact groups, the Lie structure assertion of the NSS theorem and selected intermediate estimates. Automatic smoothness of homomorphisms is not a comparison target.
+    The full main theorem, the existence of Lie quotients for locally compact groups, the Lie structure assertion of the NSS theorem and separation by real orthogonal representations of compact groups. Automatic smoothness of continuous homomorphisms is outside the formalization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]

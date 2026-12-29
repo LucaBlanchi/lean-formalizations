@@ -20,4 +20,4 @@ Theorem 4 uses a length function L rather than carrying a family of chains. Admi
 
 Blocks separates consecutive blocks by using every other block and bounds the type from above using deletion. Binary and Initial prove the lower bound internally. For an ordinary stable integer attaining the binary bound, sufficiently long doublings followed by adding 1 preserve both properties. These witnesses have identical lengths and stability in every admissible family. Recursion gives the lexicographic blocks of type ω^k.
 
-The compact-set reformulation, the one-based ordinal enumeration formula and the historical discussion are outside the comparison targets. The formalized identities concern the actual topological derived sets and order types. No external addition-chain theorem is assumed.
+The identity 2K′ = K for the compact set K and the one-based enumeration formula F(ωʲα) = F(α) + j are outside the comparison targets. The formalized identities concern the actual topological derived sets and order types. No external addition-chain theorem is assumed.

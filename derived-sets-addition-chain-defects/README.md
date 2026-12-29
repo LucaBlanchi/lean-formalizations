@@ -2,9 +2,9 @@
 
 [Manuscript](paper/main.tex) · [Hexagon 2612.03038v1](https://hexagonmath.org/abs/2612.03038v1)
 
-The four numbered statements are formalized. For ordinary and star chains the limit points of the defects are the closure translated by one. For every admissible length function the defects through an integer k, with or without the stability condition, have order type ω^k.
+The formalization covers all four numbered statements, the iterated derived sets and the global order type. For ordinary and star chains the limit points of the defects are the closure translated by one. For every admissible length function the defects through an integer k, with or without the stability condition, have order type ω^k.
 
-[Challenge.lean](Challenge.lean) contains the definitions and seven comparison statements. [Solution.lean](Solution.lean) proves them from Mathlib and the local [proof modules](Proofs). The solution never imports Challenge. The [statement map](COVERAGE.md) details the correspondence, proof changes and omissions.
+[Challenge.lean](Challenge.lean) contains the definitions and seven comparison statements. [Solution.lean](Solution.lean) proves them from Mathlib and the local [proof modules](Proofs). The solution never imports Challenge. The compact-set reformulation and the formula for ordinal enumeration starting at one are omitted. See the [statement map](COVERAGE.md) for proof differences.
 
 ## Reproduction
 

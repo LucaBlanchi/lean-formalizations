@@ -4,7 +4,7 @@ Theorem 1 is `StrongSiblings.quantitative`. For every prime p and every n ≥ 3 
 
     p^(n−3) ≤ m gcd(n, p(p²−1)),     m ≤ p^(n−3).
 
-Thus m is exactly p^(n−3) in the coprime case. This is the size of the constructed family. It is not asserted to be maximal among all such families. `StrongSiblings.arbitrary_families` gives the unboundedness asked for by Eick and Schanze, including p = 2.
+When gcd(n, p(p²−1)) = 1, the Witt vector family has exactly p^(n−3) isomorphism types. In [Count.lean](Proofs/Count.lean), Family D is the quotient of the entire parameter field by group isomorphism. The bounds apply to its cardinality. They do not assert maximality among all families of strong siblings. `StrongSiblings.arbitrary_families` gives the unboundedness asked for by Eick and Schanze, including p = 2.
 
 ## Definitions
 
@@ -21,4 +21,4 @@ Thus m is exactly p^(n−3) in the coprime case. This is the size of the constru
 4. Cut, Fit, Assemble and Proper pair subgroups with fixed projection and central intersection, preserving normalizer size. Partition, Orbit and Match turn these counts into a bijection of whole conjugacy classes. Kernel and Quotients construct the independent quotient matching.
 5. Schur and Chars use the nontrivial kernel of every irreducible representation to reuse the quotient correction. The character vanishes off the Frattini subgroup when the correction is needed. Power checks powers separately, including the case of a primitive vector killed by the exponent.
 
-The development proves the main conclusions by this route. It does not formalize the Pfaffian classification as a separate proposition, the class-algebra argument or the alternative odd-prime deduction in §6.
+The proof does not identify this family with the companion matrix construction of §2. The Pfaffian classification, the class-algebra argument and the alternative odd-prime deduction in §6 are outside the formalization.

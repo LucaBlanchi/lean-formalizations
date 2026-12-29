@@ -4,7 +4,7 @@
 
 [Paper](paper/main.tex) · [Theorem statements](Challenge.lean) · [Proof guide](COVERAGE.md)
 
-The main theorem and the answer to Eick and Schanze are formalized for every prime. The proof uses length-two Witt vectors and an explicit semilinear action. No classification of finite p-groups is assumed.
+The main theorem and the answer to Eick and Schanze are formalized for every prime. The proof counts isomorphism types in a family built from length-two Witt vectors, with an exact count in the coprime case. The identification with the companion matrix construction and the Pfaffian criterion are outside the formalization.
 
 With the pinned toolchain in this directory run
 
