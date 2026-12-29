@@ -1,0 +1,182 @@
+version: v0.4
+project:
+  name: Addition–Multiplication Chains for Integers and Their Squares
+  description: >-
+    Order types, the polynomial criterion for ordinary length, savings
+    under squaring, recurring stabilization gains, unbounded stabilization
+    time, the uniform asymptotic upper bound, a divergent subtraction gap
+    and linear simulation of signed programs at bounded excess.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11Y16, 68Q17]
+sources:
+- title: Addition–Multiplication Chains for Integers and Their Squares
+  type: preprint
+  authors: [Luca Blanchi]
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/squaring-and-subtraction/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.08738v2
+  license: CC BY 4.0
+  author_endorsement: participated
+  note: The author directed the formalization. Numbering follows paper/main.tex in the project.
+related_formalizations: []
+status:
+  scope: >-
+    Theorem 1.1, ordinary length and finite horizons in Theorem 1.2,
+    Theorem 1.3 except for the lower rate, and the qualitative parts of
+    Theorem 1.4, including simulation at bounded excess. Also the single
+    subtraction bound and a non-effective separation at stable cost.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6]
+    framework: OpenAI Codex
+    tool_setup: Local Lean 4, Lake, Mathlib and Python checks
+    cost:
+      wall_time: about 72 minutes
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Formalize the main results, verify the statements and audit axioms.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
+fidelity:
+  divergences: >-
+    The ordinary polynomial criterion uses a compactness argument and
+    dyadic alignment, avoiding Matveev. The seven-bit example uses the
+    monic reciprocal of F. A ring of simultaneously simulable integer
+    families gives a slope of three for signed programs. The intercept
+    is existential. See COVERAGE.md.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean checks and agent statement review. No human mathematical review or registry approval claimed.
+alignment:
+  namespace: AMC
+  statements:
+  - source: Section 1
+    lean: AMC.stable_minima
+    module: Solution
+    status: proved
+    note: Minimum defects along squaring orbits.
+  - source: Section 2
+    lean: AMC.deletion
+    module: Solution
+    status: proved
+    note: First derived set of padded defects.
+  - source: Theorem 1.1
+    lean: AMC.closure_identity
+    module: Solution
+    status: proved
+    note: Closure, disjoint decomposition and derived set.
+  - source: Section 2
+    lean: AMC.stable_extension
+    module: Solution
+    status: proved
+    note: Stability and optimality after adding one.
+  - source: Theorem 1.1
+    lean: AMC.initial_segments
+    module: Solution
+    status: proved
+    note: Initial segments of all three sets.
+  - source: Theorem 1.1
+    lean: AMC.global_type
+    module: Solution
+    status: proved
+    note: Full order types of all three sets.
+  - source: Section 1
+    lean: AMC.stable_length
+    module: Solution
+    status: proved
+    note: Permanent attainment of the minimum.
+  - source: Section 5
+    lean: AMC.quartic_separation
+    module: Solution
+    status: proved
+    note: The introduction quartic and the reciprocal of F.
+  - source: Section 5
+    lean: AMC.seven_ones
+    module: Solution
+    status: proved
+    note: Unbounded squaring savings with seven binary ones.
+  - source: Theorem 1.3
+    lean: AMC.persistent_gains
+    module: Solution
+    status: proved
+    note: Unbounded set of infinitely recurring gains.
+  - source: Theorem 1.4
+    lean: AMC.subtraction_gap
+    module: Solution
+    status: proved
+    note: Divergence without the explicit rate.
+  - source: Theorem 1.2
+    lean: AMC.polynomial_dichotomy
+    module: Solution
+    status: proved
+    note: Ordinary cost only.
+  - source: Section 5
+    lean: AMC.first_bounded_offset
+    module: Solution
+    status: proved
+    note: Any positive squaring step can be the first bounded offset.
+  - source: Theorem 1.3
+    lean: AMC.unbounded_horizon
+    module: Solution
+    status: proved
+    note: Unbounded stabilization time.
+  - source: Theorem 1.2
+    lean: AMC.finite_horizon
+    module: Solution
+    status: proved
+    note: Attainment at each finite horizon if the terminal power has nonnegative coefficients.
+  - source: Theorem 1.2
+    lean: AMC.stabilizing_index
+    module: Solution
+    status: proved
+    note: Lower bound on the first stabilizing index when a dyadic power has nonnegative coefficients.
+  - source: Section 8
+    lean: AMC.stable_separation
+    module: Solution
+    status: proved
+    note: Separation below powers for stable cost, without effectivity.
+  - source: Theorem 1.2
+    lean: AMC.below_leading
+    module: Solution
+    status: proved
+    note: Stable divergence for values below the leading term.
+  - source: Theorem 1.3
+    lean: AMC.strict_gain
+    module: Solution
+    status: proved
+    note: Strict pointwise inequality between one-step saving and stabilization gain.
+  - source: Theorem 1.3
+    lean: AMC.uniform_upper
+    module: Solution
+    status: proved
+    note: Uniform upper bound with leading coefficient one for the entire length.
+  - source: Theorem 1.4
+    lean: AMC.bounded_simulation
+    module: Solution
+    status: proved
+    note: Linear simulation at bounded excess with slope three and unspecified intercept.
+  - source: Section 7
+    lean: AMC.selected_outputs
+    module: Solution
+    status: proved
+    note: Simultaneous variant for selected registers.
+  - source: Section 7
+    lean: AMC.polynomial_upper
+    module: Solution
+    status: proved
+    note: Evaluation cost for the absolute value of every fixed integer polynomial at the tower.
+  - source: Section 7
+    lean: AMC.single_subtraction
+    module: Solution
+    status: proved
+    note: Explicit bound for one subtraction.
+acknowledgements: We thank the Lean and Mathlib contributors.

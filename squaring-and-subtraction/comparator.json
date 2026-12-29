@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AMC.stable_minima",
+    "AMC.deletion",
+    "AMC.closure_identity",
+    "AMC.stable_extension",
+    "AMC.initial_segments",
+    "AMC.global_type",
+    "AMC.stable_length",
+    "AMC.quartic_separation",
+    "AMC.seven_ones",
+    "AMC.persistent_gains",
+    "AMC.subtraction_gap",
+    "AMC.polynomial_dichotomy",
+    "AMC.first_bounded_offset",
+    "AMC.unbounded_horizon",
+    "AMC.finite_horizon",
+    "AMC.stabilizing_index",
+    "AMC.stable_separation",
+    "AMC.below_leading",
+    "AMC.strict_gain",
+    "AMC.uniform_upper",
+    "AMC.bounded_simulation",
+    "AMC.selected_outputs",
+    "AMC.polynomial_upper",
+    "AMC.single_subtraction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
