@@ -28,6 +28,7 @@ theorem catalogue_range (L : Code.Levels) : range L.element = catalogue L genera
     rw [Blocks.record L.width b,Blocks.row_encode L.width k b]
     rfl
 
+attribute [local instance] SpectralRadii.letterCount in
 /-- The two concrete markings are specified by their actions on the 65 labels.
 For the ordinary case only the six named labels are used. -/
 def layout {P : Type} [Group P] (cyclic : Bool) (C : Columns P) (r : Color → P) : Prop :=

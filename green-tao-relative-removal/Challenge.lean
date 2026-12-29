@@ -38,6 +38,8 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 @[expose] public section
 open MeasureTheory MeasurableSpace Set Filter
+theorem SimplexRemoval.realCharZero : CharZero ℝ := by infer_instance
+
 namespace SimplexRemoval
 section
 variable {Ω I J : Type*} {m : MeasurableSpace Ω}
@@ -102,16 +104,19 @@ def Test (k : J) (g : (J → R) → ℝ) :=
 noncomputable def slice (c : J → R) (f : R → ℝ) (x : J → R) :=
   if total x = 0 then (Fintype.card R : ℝ) * f (coord c x) else 0
 
+attribute [local instance] SimplexRemoval.realCharZero in
 noncomputable def density (c : J → R) (f : R → ℝ) (x : J → R) :=
   slice c f x / (𝔼 a, f a)
 
 def OnFaces (c : J → R) (A : Set R) (q : (J → R) → ℝ) : Prop :=
   ∀ x, q x ≠ 0 → ∀ i, form c i x ∈ A
 
+attribute [local instance] SimplexRemoval.realCharZero in
 def Marginals (c : J → R) (ν : R → ℝ) (M : ℝ) (q : (J → R) → ℝ) : Prop :=
   ∀ k, ∀ g : (J → R) → ℝ, Test k g → (∀ x, 0 ≤ g x) →
     (𝔼 x, q x * g x) ≤ M * 𝔼 x, ν (form c k x) * g x
 
+attribute [local instance] SimplexRemoval.realCharZero in
 def Removal (c : J → R) (ν : R → ℝ) (M γ : ℝ) : Prop :=
   ∀ (A : Set R) (q : (J → R) → ℝ), (∀ x, 0 ≤ q x) → (𝔼 x, q x) = 1 →
     OnFaces c A q → Marginals c ν M q →
@@ -157,8 +162,10 @@ def copies (P : Pattern J) (f : Family J X) (i : J) (p : Pair J X) :=
   ∏ S ∈ P i, f i (mix p S)
 def many (P : Pattern J) (f : Family J X) (p : Pair J X) := ∏ i, copies P f i p
 
+attribute [local instance] SimplexRemoval.realCharZero in
 def val (P : Pattern J) (f : Family J X) := 𝔼 p, many P f p
 def Bit (g : (J → X) → ℝ) := ∀ x, g x = 0 ∨ g x = 1
+attribute [local instance] SimplexRemoval.realCharZero in
 def observe (m : Family J X) (a : (J → X) → ℝ) := 𝔼 x, (∏ j, m j x) * a x
 section
 variable {Y : ℕ → Type} [∀ n, Fintype (Y n)]

@@ -153,6 +153,7 @@ theorem hidden_toggle {t u : Letter} {s : Letter → P} (T : TreeMarking s) (hu 
 namespace Columns
 variable (C : Columns P)
 
+attribute [local instance] SpectralRadii.letterCount in
 /-- Off the distinguished column, either the toggle disappears or all
 moving letters disappear. Identical columns allow the ordinary marking. -/
 def Isolated (a : List Letter) : Prop :=

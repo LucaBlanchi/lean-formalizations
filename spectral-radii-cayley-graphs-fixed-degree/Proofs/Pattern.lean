@@ -10,6 +10,10 @@ namespace SpectralRadii
 
 abbrev Letter := Fin 65
 
+/-- The alphabet has positive size. -/
+theorem letterCount : NeZero 65 := ⟨by decide⟩
+
+
 /-- A fixed pattern in a cyclic word can be sought by rotating the pattern
 rather than the word. Thus the loss is its length k, independent of l. -/
 theorem move_cut {w v : List Letter} {k : ℕ} (hv : v.length = k) (hk : 0 < k)

@@ -1,4 +1,5 @@
 module
+public import Proofs.RealAverage
 public import Proofs.Slice
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 
@@ -8,6 +9,7 @@ open scoped BigOperators
 namespace SimplexRemoval.AP
 variable {J R : Type*} [Fintype J] [DecidableEq J] [CommRing R] [Fintype R] [DecidableEq R]
 
+attribute [local instance] SimplexRemoval.realCharZero in
 def Removal (c : J → R) (ν : R → ℝ) (M γ : ℝ) : Prop :=
   ∀ (A : Set R) (q : (J → R) → ℝ), (∀ x, 0 ≤ q x) → (𝔼 x, q x) = 1 →
     OnFaces c A q → Marginals c ν M q →

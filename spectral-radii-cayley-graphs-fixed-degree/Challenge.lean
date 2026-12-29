@@ -31,6 +31,10 @@ def Minimum (a : Bits → ℕ → ℝ) (d c : ℝ) (B : ℝ → ℝ) (m : Bits �
 
 abbrev Letter := Fin 65
 
+/-- The alphabet has positive size. -/
+theorem letterCount : NeZero 65 := ⟨by decide⟩
+
+
 abbrev Color := Fin 5
 def place (i : Color) : Letter := (2 : Letter) ^ i.val
 
@@ -59,7 +63,7 @@ structure Levels where
 end Code
 
 section
-variable {P : Type*} [Group P] {X : Type*}
+variable {P : Type*} [Group P]
 
 def disp (s : Letter → P) (w : List Letter) := (w.map s).prod
 
@@ -76,6 +80,10 @@ structure TreeMarking (s : Letter → P) : Prop where
 
 def edge (E : Set P) (x y : P) := x⁻¹*y ∈ E ∨ y⁻¹*x ∈ E
 
+end
+
+section
+variable {X : Type*}
 inductive Erases (R : X → X → Prop) : List X → Prop
   | empty : Erases R []
   | cancel (a b c : List X) (x : X) (h : ∀ y ∈ b, R x y)
@@ -104,6 +112,7 @@ noncomputable def words (E : Bits → Set P) : Words := by
   classical
   exact fun x l => Finset.univ.filter fun w : Fin l → Letter => C.closes (E x) (ofFn w)
 
+attribute [local instance] SpectralRadii.letterCount in
 def Isolated (a : List Letter) : Prop :=
   C.u 0 ∈ C.allowed ∧ (∀ i ∈ a, i ∈ C.allowed) ∧ Reduced (C.s 0) a ∧
   ∀ j, (C.s j = C.s 0 ∧ C.u j = C.u 0) ∨
@@ -120,6 +129,7 @@ def catalogue {P : Type} [Group P] (L : Code.Levels) (r : Color → P) : Set P :
   {v | ∃ k, ∃ b : Fin (L.N + k - 2*L.q k) → Bool,
     ((Code.word (L.q k) (List.ofFn b)).map r).prod = v}
 
+attribute [local instance] SpectralRadii.letterCount in
 def layout {P : Type} [Group P] (cyclic : Bool) (C : Columns P) (r : Color → P) : Prop :=
   Injective r ∧ (∀ i, r i ≠ 1) ∧ C.allowed = (if cyclic then Set.univ else insert 32 (range place)) ∧
   ∀ j, let k := if cyclic then j else (0 : Letter)

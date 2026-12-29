@@ -1,4 +1,5 @@
 module
+public import Proofs.RealAverage
 public import Proofs.Forms
 public import Mathlib.Tactic.Linarith
 
@@ -48,6 +49,7 @@ theorem mass {c : J → R} {i j : J} (hc : c j = c i + 1) (f : R → ℝ) :
   simpa using h.trans (by simpa using form_uniform hc i f :
     (𝔼 x, f (form c i x) * 1) = 𝔼 a, f a)
 
+attribute [local instance] SimplexRemoval.realCharZero in
 noncomputable def density (c : J → R) (f : R → ℝ) (x : J → R) :=
   slice c f x / (𝔼 a, f a)
 
@@ -55,6 +57,7 @@ omit [Fintype R] [DecidableEq R] in
 def OnFaces (c : J → R) (A : Set R) (q : (J → R) → ℝ) : Prop :=
   ∀ x, q x ≠ 0 → ∀ i, form c i x ∈ A
 
+attribute [local instance] SimplexRemoval.realCharZero in
 def Marginals (c : J → R) (ν : R → ℝ) (M : ℝ) (q : (J → R) → ℝ) : Prop :=
   ∀ k, ∀ g : (J → R) → ℝ, Test k g → (∀ x, 0 ≤ g x) →
     (𝔼 x, q x * g x) ≤ M * 𝔼 x, ν (form c k x) * g x

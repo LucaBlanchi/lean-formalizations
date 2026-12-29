@@ -1,4 +1,5 @@
 module
+public import Proofs.RealAverage
 public import Proofs.Dense
 @[expose] public section
 noncomputable section
@@ -18,6 +19,7 @@ def Factors (S : Finset J) (a : (J → X) → ℝ) :=
 
 def Light (a : (J → X) → ℝ) := ∀ i, Factors (univ.erase i) a
 
+attribute [local instance] SimplexRemoval.realCharZero in
 def observe (m : Family J X) (a : (J → X) → ℝ) := 𝔼 x, (∏ j, m j x) * a x
 
 omit [Fintype X] [Nonempty X]

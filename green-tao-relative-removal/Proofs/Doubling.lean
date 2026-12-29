@@ -1,4 +1,5 @@
 module
+public import Proofs.RealAverage
 public import Proofs.Copies
 @[expose] public section
 noncomputable section
@@ -66,6 +67,7 @@ theorem step_eq (a : Fresh P j) (m f : Family J X) (p : Pair J X) :
   exact prod_congr rfl fun S hs => congrArg (f i) (switch_mix p (a i S hs)).symm
 end
 
+attribute [local instance] SimplexRemoval.realCharZero in
 def val (P : Pattern J) (f : Family J X) := 𝔼 p, many P f p
 
 theorem cs_step (s : Valid P) (a : Fresh P j) (t : Face j (f j))

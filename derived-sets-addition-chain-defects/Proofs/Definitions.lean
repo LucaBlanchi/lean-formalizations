@@ -41,4 +41,9 @@ def increasingDefects (star : Bool) : Set ℝ :=
   {x | ∃ (a : ℕ → ℕ) (r : ℕ), Chain star a r ∧
     (∀ i < r, a i < a (i+1)) ∧ x = (r:ℝ) - Real.logb 2 (a r)}
 
+/-- Defects up to k. The flag selects either all defects or just stable ones. -/
+def segment (L : ℕ → ℕ) (stable : Bool) (k : ℕ) : Set ℝ :=
+  {x | x ∈ Set.Icc (0:ℝ) k ∧ ∃ n : ℕ, 0 < n ∧
+    (stable = true → ∀ j : ℕ, L (2^j * n) = L n + j) ∧ x = (L n:ℝ) - Real.logb 2 n}
+
 end AdditionDefects

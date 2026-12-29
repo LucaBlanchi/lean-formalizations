@@ -8,6 +8,9 @@ namespace SpectralRadii
 def firstChild (i : ℕ) (u : Bits) : Bits := cut (i+1) (Function.update u i true) false
 def secondChild (i : ℕ) (u : Bits) : Bits := cut (i+1) (Function.update u i false) true
 
+abbrev Window (d : ℝ) := Icc (1/(4*√d)) (10/√d)
+abbrev Domain (d : ℝ) := Icc (1/(8*√d)) (10/√d)
+
 /-- Return series estimates with n the current length and q the marker
 parameter at length n+1. The tail child includes every word of that next level. -/
 def Gains (a : Bits → ℕ → ℝ) (d K : ℝ) : Prop :=
@@ -28,9 +31,6 @@ theorem overlap {a : Bits → ℕ → ℝ} {d K : ℝ}
     (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 8/5) (Nat.le_succ n)).trans (level_size _ q hq)
   exact (sub_lt_sub_iff_right _).mp (((H t ht).1.trans_lt
     (next_gain hd hk hlarge ht.1 hn hm)).trans_le (H t ht).2)
-
-abbrev Window (d : ℝ) := Icc (1/(4*√d)) (10/√d)
-abbrev Domain (d : ℝ) := Icc (1/(8*√d)) (10/√d)
 
 /-- m is the minimum over the inverse window of the background R-transform
 plus a positive multiplicity of the variable reciprocal inverse. -/
