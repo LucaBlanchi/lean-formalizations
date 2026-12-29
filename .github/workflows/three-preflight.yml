@@ -1,0 +1,37 @@
+name: Three Palomar comparator preflights
+on:
+  push:
+    branches: [codex/palomar-three-167577dd]
+permissions:
+  contents: read
+jobs:
+  derived-sets-addition-chain-defects:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 167577ddfc0c8af8c49ed12a17f53d70266c50ed
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 4e0c770f779b
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "derived-sets-addition-chain-defects", "comparator_config_path": "derived-sets-addition-chain-defects/comparator.json", "formalization_metadata_path": "derived-sets-addition-chain-defects/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  green-tao-relative-removal:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 167577ddfc0c8af8c49ed12a17f53d70266c50ed
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: e933f588eb0c
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "green-tao-relative-removal", "comparator_config_path": "green-tao-relative-removal/comparator.json", "formalization_metadata_path": "green-tao-relative-removal/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  spectral-radii-cayley-graphs-fixed-degree:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 167577ddfc0c8af8c49ed12a17f53d70266c50ed
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: d172f450f0a0
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "spectral-radii-cayley-graphs-fixed-degree", "comparator_config_path": "spectral-radii-cayley-graphs-fixed-degree/comparator.json", "formalization_metadata_path": "spectral-radii-cayley-graphs-fixed-degree/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
