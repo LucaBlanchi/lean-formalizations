@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ProductVolume.euclidean_bound",
+    "ProductVolume.simplex_bound",
+    "ProductVolume.tournament_bound",
+    "ProductVolume.tournament_attainment",
+    "ProductVolume.square_bound",
+    "ProductVolume.square_local",
+    "ProductVolume.square_example",
+    "ProductVolume.many_cups",
+    "ProductVolume.many_products",
+    "ProductVolume.cup_bound",
+    "ProductVolume.cross_pairing",
+    "ProductVolume.one_vanishes",
+    "ProductVolume.shuffle_closed",
+    "ProductVolume.lower_cycles",
+    "ProductVolume.lower_homology",
+    "ProductVolume.gluing",
+    "ProductVolume.upper_homology"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

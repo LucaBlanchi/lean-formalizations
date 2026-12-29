@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ParityComposition.extraction",
+    "ParityComposition.cancellation",
+    "ParityComposition.costs",
+    "ParityComposition.threshold",
+    "ParityComposition.xor_inequalities",
+    "ParityComposition.parity_costs",
+    "ParityComposition.parity_errors",
+    "ParityComposition.additive_phase_block",
+    "ParityComposition.additive_block",
+    "ParityComposition.approximate_bound",
+    "ParityComposition.transitive_case",
+    "ParityComposition.phase_limit",
+    "ParityComposition.exact_separation",
+    "ParityComposition.fourier_stable",
+    "ParityComposition.fourier_sharp",
+    "ParityComposition.balanced_squares",
+    "ParityComposition.code_bounds",
+    "ParityComposition.leakage_bound",
+    "ParityComposition.code_gap",
+    "ParityComposition.error_exponent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

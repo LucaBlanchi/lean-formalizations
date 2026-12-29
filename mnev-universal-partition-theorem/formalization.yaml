@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: A Short Proof of Mnëv's Universal Partition Theorem
+  description: >-
+    Universality of sign partitions of integer polynomial families. One
+    disjoint triple per polynomial controls rank-three planar orientations.
+    The normalized realization spaces admit a simultaneous stable equivalence
+    and a common real analytic semialgebraic parametrization with rational inverse.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.MG, math.CO]
+  msc2020: [52C40, 14P10, 52C35]
+sources:
+  - title: A Short Proof of Mnëv's Universal Partition Theorem
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/mnev-universal-partition-theorem/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.07349v2
+    relationship: formalizes
+    note: The alignment uses the local manuscript pinned by paper/snapshot.json.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Theorem 1 with all sign strata, explicit rational readout, local
+    realizability on six labels, stable equivalence and the common Nash
+    embedding. Includes the extra determinant and examples from section 2.
+    Excludes the table complexity remark and the historical interpretation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 55 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Select and verify high-impact mathematical results in the collection.
+  spend_usd: not tracked
+  notes: Luca Blanchi selected the research direction. Codex wrote the statements and proofs and performed local checks.
+fidelity:
+  divergences: >-
+    Simple acyclic chirotopes are certified geometrically by positive basis,
+    pair extensions and realizability on every six labels. The construction
+    uses extra base translations and adjoins the slope ratio before the
+    anchor. Thus the number of auxiliary coordinates need not match the
+    example construction. Stable projections use rational coefficients
+    without poles, equivalent to polynomial ones by clearing squared denominators.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and statement comparison to the local manuscript. No human review claimed.
+alignment:
+  namespace: Mnev
+  statements:
+    - source: Theorem 1
+      lean: Mnev.universal_partition
+      module: Solution
+      status: proved
+      note: Direct simultaneous geometric formulation, with any finite sets of variables and polynomials.
+    - source: Section 2, orientation of y14 and the two intersection points
+      lean: Mnev.extra_collinearity
+      module: Solution
+      status: proved
+      note: The determinant and its three evaluations for arbitrary anchor scale.
+acknowledgements: Lean, Mathlib and the Palomar project template.

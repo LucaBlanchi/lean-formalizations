@@ -1,0 +1,140 @@
+version: v0.4
+project:
+  name: Addition–Multiplication Chains for Polynomial Values and Powers
+  description: >-
+    Joint chain length gaps for powers, monomials in several bases and
+    partial orders, polynomial substitution and both criteria for rational functions. The proof realizes every numerical semigroup as the
+    exponent set of a monic polynomial, and gives a qualitative joint
+    saving on arbitrarily long intervals for integer polynomials.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11Y16, 11C08, 20M14, 68Q17]
+sources:
+  - title: Addition–Multiplication Chains for Polynomial Values and Powers
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/comparing-polynomial-values/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.10533v1
+    relationship: formalizes
+    note: The alignment uses the local manuscript pinned by paper/snapshot.json.
+    license: CC BY 4.0
+  - title: Addition–Multiplication Chains for Integers and Their Squares
+    authors: [Luca Blanchi]
+    id: https://hexagonmath.org/abs/2612.08738v2
+    type: preprint
+    relationship: background
+    note: Quiet cuts and the coefficient test for monic polynomial values.
+related_formalizations:
+  - id: https://github.com/LucaBlanchi/lean-formalizations/tree/12b82d858d56bb791b02099b0ead897123668549/squaring-and-subtraction
+    relationship: adapts
+    note: Common local development of the AMC foundations. See README for the modules adapted.
+status:
+  scope: >-
+    Theorems 1.1, 1.2 and 4.1, the equivalence in Corollary 5.1 and the partial
+    orders and several bases extensions. Proposition 2.2 for monic integral
+    polynomials with nonnegative coefficients. A qualitative version of
+    Theorem 6.2 for integral polynomials and both equivalences of Theorem 6.1
+    for arbitrary rational functions. No claim for rates, typical savings or all of section 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately one hour and forty minutes, excluding shared chain foundations
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Select and verify high-impact mathematical results in the collection.
+  spend_usd: not tracked
+  notes: Luca Blanchi selected the research direction. Codex wrote the statements and proofs and performed local checks.
+fidelity:
+  divergences: >-
+    The exponent semigroup proof uses a signed integral test and finite
+    second moments. Monic completion and an additive lift of the constant
+    term avoid a quantitative nonmonic recovery estimate. The monomial
+    construction gives monic parametrizations and eventual equality. The
+    interval argument uses root scaling with one fixed scale for each
+    finite family and width, without a prescribed rate. The general
+    polynomial comparison samples a nonresonant sequence of chain lengths,
+    then uses integer rounding at a quiet cut and finite inverse jets.
+    The reverse rational criterion uses Theorem 1.2. See README.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local builds, axiom checks and statement comparison to the manuscript. No human review claimed.
+alignment:
+  namespace: PolyPowers
+  statements:
+    - source: Theorem 1.1
+      lean: PolyPowers.power_order
+      module: Solution
+      status: proved
+      note: The iff also allows lists with repeated exponents.
+    - source: Theorem 1.1, second assertion
+      lean: PolyPowers.eventual_power_gaps
+      module: Solution
+      status: proved
+      note: Arbitrary residue, eventual exact gaps and monic parametrization.
+    - source: Theorem 4.1
+      lean: PolyPowers.exponent_semigroup
+      module: Solution
+      status: proved
+      note: Prescribed divisibility on all nonconstant coefficients.
+    - source: Theorem 4.1, modulus one
+      lean: PolyPowers.monic_exponent_semigroup
+      module: Solution
+      status: proved
+      note: Stronger monic conclusion with a positive linear coefficient.
+    - source: Corollary 5.1
+      lean: PolyPowers.joint_power_comparison
+      module: Solution
+      status: partial
+      note: The full equivalence without the lower rate.
+    - source: Proposition 2.2
+      lean: PolyPowers.family_stabilization
+      module: Solution
+      status: partial
+      note: Joint stabilization for monic nonconstant integral polynomials with nonnegative coefficients.
+    - source: Section 5, several bases
+      lean: PolyPowers.vector_order
+      module: Solution
+      status: proved
+      note: The monomial criterion in arbitrary finite dimension.
+    - source: Section 5, several bases and residues
+      lean: PolyPowers.eventual_vector_gaps
+      module: Solution
+      status: proved
+      note: Simultaneous growth, independent residues and eventual exact gaps.
+    - source: Section 5, partial orders
+      lean: PolyPowers.poset_orders
+      module: Solution
+      status: proved
+      note: One assignment works for every ordered sublist.
+    - source: Theorem 6.2
+      lean: PolyPowers.joint_intervals
+      module: Solution
+      status: partial
+      note: Arbitrary fixed interval width and integral polynomials, with unbounded joint saving.
+    - source: Theorem 6.1
+      lean: PolyPowers.monic_comparison
+      module: Solution
+      status: partial
+      note: Both criteria for monic integral polynomials without the lower rate.
+    - source: Theorem 1.2
+      lean: PolyPowers.polynomial_comparison
+      module: Solution
+      status: proved
+      note: Rational composition, integral descent for a primitive nonconstant part and the nonnegative criterion.
+    - source: Theorem 6.1
+      lean: PolyPowers.rational_function_comparison
+      module: Solution
+      status: partial
+      note: Both equivalences for all rational functions without the quantitative excess estimate.
+acknowledgements: Lean, Mathlib and the Palomar project template. The AMC foundation is shared with the companion formalization by Luca Blanchi.

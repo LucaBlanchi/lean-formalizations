@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectralRadii.single_edge",
+    "SpectralRadii.many_edges",
+    "SpectralRadii.interval",
+    "SpectralRadii.full_interval",
+    "SpectralRadii.prescribed_radius",
+    "SpectralRadii.compact_radii",
+    "SpectralRadii.near_full_interval",
+    "SpectralRadii.fixed_degree_range"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

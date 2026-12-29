@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DirectProduct.hard_distribution",
+    "DirectProduct.search_limit",
+    "DirectProduct.marginal_min",
+    "DirectProduct.search_formula",
+    "DirectProduct.search_minimum",
+    "DirectProduct.inverse_formula",
+    "DirectProduct.xor_distributional",
+    "DirectProduct.xor_transitive",
+    "DirectProduct.signed_measurement",
+    "DirectProduct.restrict_support",
+    "DirectProduct.complementary_price",
+    "DirectProduct.complementary_adversary",
+    "DirectProduct.complementary_xor",
+    "DirectProduct.subcritical_xor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

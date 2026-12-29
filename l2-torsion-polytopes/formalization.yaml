@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Realization of L²-Torsion Polytopes in Low Dimensions — prescribing a Fox derivative
+  description: >-
+    A single relator prescribes the projected support of its Fox derivative
+    over the integral group ring of the quotient. The proof gives an explicit
+    small-cancellation bound, the abelianization and the presentation size.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.GT]
+  msc2020: [20F06, 57Q10]
+sources:
+  - title: Realization of L²-Torsion Polytopes in Low Dimensions
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/l2-torsion-polytopes/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03372v1
+    relationship: formalizes
+    note: The alignment uses the local manuscript pinned by paper/snapshot.json.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Algebraic part of Lemma 2 in section 3 and the group-ring observation
+    following Lemma 3. Excludes geometric group theory, the identification
+    with cellular chains, division closures, the topology of handle
+    attachments and the manifold realization theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 19 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Select and verify substantive high-impact parts of the manuscript.
+  spend_usd: not tracked
+  notes: Luca Blanchi selected the research direction. Codex wrote the statements and proofs and performed local checks.
+fidelity:
+  divergences: >-
+    Finite avoidance along powers of a commutator replaces length separation
+    in the Bass–Serre tree. An affine action certifies infinite order.
+    Weak overlaps are tested on both cyclic orientations with an arbitrary
+    initial split, dropping the final syllable of the candidate piece.
+    No theorem identifying weakly cyclically reduced conjugates is formalized.
+    The support theorem works directly with finite lattice sets.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and statement comparison to the local manuscript. No human review claimed.
+alignment:
+  namespace: FoxPolytopes
+  statements:
+    - source: Section 3, choice of lifts and the relative differential
+      lean: FoxPolytopes.general_support
+      module: Solution
+      status: adapted
+      note: An abstract criterion under the existence of an infinite order element in the abelianization kernel.
+    - source: Lemma 2, the relator and the relative differential
+      lean: FoxPolytopes.prescribe_support
+      module: Solution
+      status: partial
+      note: All the stated algebraic conditions on the new relator and derivative for the concrete base group.
+    - source: Lemma 2, presentation size
+      lean: FoxPolytopes.presentation_bound
+      module: Solution
+      status: proved
+      note: A presentation with n+2 generators and at most n+1 relations.
+    - source: Section 4, the observation after Lemma 3
+      lean: FoxPolytopes.handle_coefficient
+      module: Solution
+      status: proved
+      note: Any nonempty finite projected support occurs with augmentation one.
+acknowledgements: Lean, Mathlib and the Palomar project template.

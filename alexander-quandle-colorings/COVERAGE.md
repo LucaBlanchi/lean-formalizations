@@ -1,0 +1,7 @@
+# Coverage
+
+* Alexander.criterion proves Theorem 1 in the Seifert matrix model. On each finite abelian group the parameter r and 1 − r must be bijections. The action t is recovered as 1 − r⁻¹. A module isomorphism here is an additive equivalence intertwining r. The mirror replaces r by 1 − r. On the adjoint of the mirror, characters are complex multiplicative characters of the finite additive group, with action by precomposition with 1 − r. Their values are roots of unity, the usual model of the torsion subgroup of the circle.
+* The tests range over all square integer matrices V with det(V − Vᵀ) = 1. The count is defined by equation (2). The proof of sufficiency uses a double character sum. Necessity uses V_X and a new auxiliary cycle for each additional linear equation. Its length is a common period of both doubled actions. One circuit around it imposes the desired equation and leaves one coordinate free. Applying this to the addition table, then excluding nonzero kernel elements by inclusion-exclusion, produces an intertwining injection of groups of the same size.
+* Alexander.example81 proves the numerical assertion in §3 and the failure of equivalence for this example. The four counts are reduced to predicates on pairs of group elements. They are checked by the Lean kernel independently of the Python verifier.
+
+The topological presentation of the coloring count, realization of the matrices by knots, exact genus, and the exclusion of smaller orders in Theorem 2 are outside the formalization.

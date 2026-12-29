@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FoxPolytopes.general_support",
+    "FoxPolytopes.prescribe_support",
+    "FoxPolytopes.presentation_bound",
+    "FoxPolytopes.handle_coefficient"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

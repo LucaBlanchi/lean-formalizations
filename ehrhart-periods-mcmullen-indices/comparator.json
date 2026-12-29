@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EhrhartCaps.period_cap",
+    "EhrhartCaps.cancelled_cap",
+    "EhrhartCaps.rational_ehrhart",
+    "EhrhartCaps.period_and_index_sequences",
+    "EhrhartCaps.optimal_denominator",
+    "EhrhartCaps.denominator_bound",
+    "EhrhartCaps.all_multiples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

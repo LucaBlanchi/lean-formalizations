@@ -1,0 +1,123 @@
+version: v0.4
+project:
+  name: Sharp Separations in Weakly Unbounded-Error Query Complexity
+  description: >-
+    Sharp leading constants for classical-to-quantum and bounded-space
+    parallel-to-adaptive query separations on total Boolean functions.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [cs.CC, quant-ph]
+  msc2020: [68Q12, 81P68]
+sources:
+- title: Sharp Separations in Weakly Unbounded-Error Query Complexity
+  type: preprint
+  authors: [Luca Blanchi]
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/weakly-unbounded-quantum-queries/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.03050v1
+  license: CC BY 4.0
+  author_endorsement: participated
+  note: The author directed the formalization. Numbering follows paper/main.tex in the project.
+related_formalizations: []
+status:
+  scope: >-
+    Theorems 1 to 3, including pure query-register algorithms and
+    uniform finite bounds for every intermediate split. Real phase-query
+    models and projective measurements. Excludes the fixed-partition example.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6]
+    framework: OpenAI Codex
+    tool_setup: Local Lean 4, Lake, Mathlib and Python checks
+    cost:
+      wall_time: about 57 minutes
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Formalize the query separations, verify the statements and audit axioms.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
+fidelity:
+  divergences: >-
+    The proof uses ordered paths, a two-branch measurement equivalence
+    and a different triangular witness for Theorems 1 and 2.
+    Theorem 3 uses the original witness, with a weighted count and
+    a direct dyadic Schur bound. The pure verifier compares
+    derivatives around a cycle. See COVERAGE.md for model conventions.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean checks and agent statement review. No human mathematical review or registry approval claimed.
+alignment:
+  namespace: WeakQueries
+  statements:
+  - source: Section 1
+    lean: WeakQueries.measurement_equivalence
+    module: Solution
+    status: proved
+    note: Projective measurements and interference at equal depth.
+  - source: Section 1
+    lean: WeakQueries.attainable
+    module: Solution
+    status: proved
+    note: Nonempty cost sets and positive denominators.
+  - source: Section 2
+    lean: WeakQueries.classical_upper
+    module: Solution
+    status: proved
+    note: Finite classical simulation bounds.
+  - source: Section 3
+    lean: WeakQueries.finite_family
+    module: Solution
+    status: proved
+    note: A total family on padded input lengths.
+  - source: Theorem 1
+    lean: WeakQueries.joint_separation
+    module: Solution
+    status: proved
+    note: The same function witnesses both ratios for every large n.
+  - source: Theorem 1
+    lean: WeakQueries.sharp_ratios
+    module: Solution
+    status: proved
+    note: Exact asymptotic constants.
+  - source: Section 1
+    lean: WeakQueries.classical_obstruction
+    module: Solution
+    status: proved
+    note: Negative answer to Montanaro, Nishimura and Raymond.
+  - source: Section 2
+    lean: WeakQueries.parallel_simulation
+    module: Solution
+    status: proved
+    note: Finite parallel simulation inequality.
+  - source: Theorem 2
+    lean: WeakQueries.adaptive_gap
+    module: Solution
+    status: proved
+    note: Unrestricted upper and lower bounds to leading order.
+  - source: Section 5
+    lean: WeakQueries.bounded_simulation
+    module: Solution
+    status: proved
+    note: Exact bias loss at dimension D.
+  - source: Section 1
+    lean: WeakQueries.register_attainable
+    module: Solution
+    status: proved
+    note: Finite budgets exist even in the pure query register.
+  - source: Theorem 2
+    lean: WeakQueries.sharp_space
+    module: Solution
+    status: proved
+    note: Both dimension-restricted and pure-register limits.
+  - source: Theorem 3
+    lean: WeakQueries.tradeoffs
+    module: Solution
+    status: proved
+    note: Uniform classical, adaptive and parallel costs at all intermediate splits.

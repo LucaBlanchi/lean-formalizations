@@ -1,0 +1,154 @@
+version: v0.4
+project:
+  name: Non-Archimedean volume and towers
+  description: >-
+    Horospherical contraction and straightening, local counting,
+    simultaneous support bounds and contrasting free-product towers.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GT, math.AT]
+  msc2020: [57K30, 55N10, 57K32, 20E26]
+sources:
+  - title: Non-Archimedean Simplicial Volume of Three-Manifolds and Approximation in Towers
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: adapts
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/stable-simplicial-volume-three-manifolds/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.05953v1
+    license: CC BY 4.0
+    note: The statement map follows paper/main.tex and its checksum in paper/snapshot.json.
+related_formalizations: []
+status:
+  scope: >-
+    Lemma 2.1, local prism construction for homogeneous lifts, tree
+    counting and the reduction of Theorem 1.1 to geometric data.
+    Lemma 4.2, simultaneous support bound and the tower limits
+    of Theorem 4.1 with transfer and cohomology inputs.
+    Excludes the manifold topology, deck descent and local homology.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python for local verification
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Apple silicon and remote model inference
+      prompting_notes: >-
+        Formalize high-impact results on simplicial volume in Lean with
+        maximal coverage and explicit dependencies.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records this formalization.
+fidelity:
+  divergences: >-
+    Homogeneous interpolation, sparse actions on coprime cycles and
+    a strict maximal-minor estimate replace the original proofs.
+    See PROOF-DIFFERENCES.md for all reductions.
+review:
+  status: Self-assessed
+  reviewers: []
+  notes: >-
+    The AI agent compared statements with paper/main.tex and checked the
+    proof modules locally. No human review or registry acceptance is claimed.
+alignment:
+  namespace: JSJLocal
+  statements:
+    - source: "Lemma 3.2"
+      lean: JSJLocal.tree_bound
+      module: Solution
+      status: adapted
+      note: "At most one affinely independent tetrahedron under the separation property of projections at cuts."
+    - source: "Theorem 1.2"
+      lean: JSJLocal.large_simplices
+      module: Solution
+      status: partial
+      note: "The sharp counting estimate for a normalized non-Archimedean ring seminorm. Straight supplies local degree, incidence, degeneracy and individual volume data."
+    - source: "Theorem 1.1, zero case"
+      lean: JSJLocal.vanishing
+      module: Solution
+      status: partial
+      note: "General coefficient lists, assuming the integral infimum is zero and coefficient change preserves admissibility."
+    - source: "Theorem 1.1, spherical case"
+      lean: JSJLocal.sphere_cover
+      module: Solution
+      status: partial
+      note: "Maximal degree, a one-simplex representative and integral orientation tests for the admissible lists are inputs."
+    - source: "Theorem 1.1, positive case"
+      lean: JSJLocal.positive_volume
+      module: Solution
+      status: partial
+      note: "Stable infimum from the integral approximation, coefficient change, scaling and local straightening data for the covers."
+    - source: "Section 1, cofinal towers"
+      lean: JSJLocal.cofinal_limit
+      module: Solution
+      status: adapted
+      note: "Convergence of normalized costs assuming transfer monotonicity and cofinal comparison."
+    - source: "Lemma 2.1"
+      lean: JSJLocal.horoball_basis
+      module: Solution
+      status: adapted
+      note: "The cusp neighbourhood filter at infinity has the stated basis. Convex hulls add no ideal points, also for infinite sets."
+    - source: "Lemma 2.1"
+      lean: JSJLocal.ideal_points
+      module: Solution
+      status: adapted
+      note: "The cusp neighbourhood filter at infinity has the stated basis. Convex hulls add no ideal points, also for infinite sets."
+    - source: "Lemma 2.1"
+      lean: JSJLocal.convex_homotopy
+      module: Solution
+      status: adapted
+      note: "Contractibility of every nonempty convex subset of the closed Klein ball with its cusp topology, and of the open ball with any ideal points adjoined."
+    - source: "Lemma 2.1"
+      lean: JSJLocal.cusp_homotopy
+      module: Solution
+      status: adapted
+      note: "Contractibility of every nonempty convex subset of the closed Klein ball with its cusp topology, and of the open ball with any ideal points adjoined."
+    - source: "Lemma 2.2, straightening before projection"
+      lean: JSJLocal.straightening
+      module: Solution
+      status: partial
+      note: "For simplices with continuous positive homogeneous lifts the prism is continuous, fixes vertices, is natural under every simplex map and linear transport, and preserves constant projections. No deck quotient construction."
+    - source: "Lemma 2.2, straightening before projection"
+      lean: JSJLocal.natural_faces
+      module: Solution
+      status: partial
+      note: "For simplices with continuous positive homogeneous lifts the prism is continuous, fixes vertices, is natural under every simplex map and linear transport, and preserves constant projections. No deck quotient construction."
+    - source: "Lemma 2.2, straightening before projection"
+      lean: JSJLocal.linear_transport
+      module: Solution
+      status: partial
+      note: "For simplices with continuous positive homogeneous lifts the prism is continuous, fixes vertices, is natural under every simplex map and linear transport, and preserves constant projections. No deck quotient construction."
+    - source: "Lemma 2.2, straightening before projection"
+      lean: JSJLocal.relative_prism
+      module: Solution
+      status: partial
+      note: "For simplices with continuous positive homogeneous lifts the prism is continuous, fixes vertices, is natural under every simplex map and linear transport, and preserves constant projections. No deck quotient construction."
+    - source: "Lemma 4.2"
+      lean: JSJLocal.fixed_tower
+      module: Solution
+      status: adapted
+      note: "For any finite group A in free product with the integers, with simultaneous strict fixed fraction and transitivity of the shift."
+    - source: "Section 4.1"
+      lean: JSJLocal.cofinal_tower
+      module: Solution
+      status: adapted
+      note: "A cofinal descending normal chain of finite index with trivial intersection for the same free products."
+    - source: "Theorem 4.1"
+      lean: JSJLocal.tower_separation
+      module: Solution
+      status: partial
+      note: "Both normalized limits with the printed constants under CoverCosts. The topological transfer, handle and lens data are inputs. The towers work independently of dimension."
+    - source: "Section 4.2, simultaneous support estimate"
+      lean: JSJLocal.support_estimate
+      module: Solution
+      status: adapted
+      note: "Strict exponential form for any simplicial set and arbitrary positive number of diagonal pairings, including p equal to two. The diagonal cohomology evaluations and integral torsion representatives are given."
+acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

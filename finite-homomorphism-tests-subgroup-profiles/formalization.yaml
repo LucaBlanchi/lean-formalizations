@@ -1,0 +1,65 @@
+version: v0.4
+project:
+  name: Binary subgroup profiles
+  description: >-
+    Sharp linear scale for the number of generators needed in distinguishing finite groups of order a power of two.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR]
+  msc2020: [20D15, 20E07]
+sources:
+  - title: Finite Homomorphism Tests for Group Extensions and Subgroup Profiles of p-Groups
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/finite-homomorphism-tests-subgroup-profiles/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03179v2
+    relationship: formalizes
+    note: See COVERAGE.md for correspondence and limitations.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Corollary 3 in full. Includes a bijection of all ordered tuples carrying their free-group kernels.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 18 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Prove the two-sided profile bounds for all binary orders in the paper.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    Direct construction using the inverse of Frobenius as a bilinear pairing, a primitive element and its inverse. Avoids using the stronger sibling theorem as an input.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: TwoProfiles
+  statements:
+    - source: Corollary 3, proof
+      lean: TwoProfiles.tuplePair
+      module: Solution
+      status: proved
+      note: Non-isomorphic groups at the last indistinguishable tuple length, with matching profiles and all word relations.
+    - source: Corollary 3, lower bound
+      lean: TwoProfiles.lower
+      module: Solution
+      status: proved
+      note: At any smaller test size than the stated threshold, the profile cannot classify all groups.
+    - source: Corollary 3, upper bound
+      lean: TwoProfiles.upper
+      module: Solution
+      status: proved
+      note: For groups of order two to the n, the n-profile determines the group.
+acknowledgements: Lean, Mathlib and the Palomar project template.

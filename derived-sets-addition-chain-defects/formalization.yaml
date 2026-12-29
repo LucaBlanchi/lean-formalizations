@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: Self-Similarity and Order Types of Addition Chain Defects
+  description: >-
+    The translation law for accumulation points of ordinary and star addition chain
+    defects, stability of long extensions and the order types of initial segments
+    for arbitrary admissible families.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11Y16, 06A05]
+sources:
+- title: Self-Similarity and Order Types of Addition Chain Defects
+  type: preprint
+  authors: [Luca Blanchi]
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/derived-sets-addition-chain-defects/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.03038v1
+  license: CC BY 4.0
+  author_endorsement: participated
+  note: The author directed the formalization. Numbering follows paper/main.tex in the project.
+related_formalizations: []
+status:
+  scope: >-
+    All numbered statements and the iterated derivative and global order type
+    conclusions. The compact reformulation and one-based indexing identity
+    are outside the targets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6]
+    framework: OpenAI Codex
+    tool_setup: Local Lean 4, Lake, Mathlib and Python checks
+    cost:
+      wall_time: about 30 minutes
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Formalize the main results, verify the statements and audit axioms.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
+fidelity:
+  divergences: >-
+    Prefix maxima and a finite-dimensional compactness argument implement deletion.
+    Theorem 4 uses the admissibility conditions on lengths and proves the lower
+    bound independently. See COVERAGE.md.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean checks and agent statement review. No human mathematical review or registry approval claimed.
+alignment:
+  namespace: AdditionDefects
+  statements:
+  - source: Lemma 2
+    lean: AdditionDefects.deletion
+    module: Solution
+    status: proved
+    note: Increasing chains in both classes.
+  - source: Theorem 1
+    lean: AdditionDefects.closure_identity
+    module: Solution
+    status: proved
+    note: The closures, stable decomposition and both first derivatives.
+  - source: Corollary 3
+    lean: AdditionDefects.stable_extension
+    module: Solution
+    status: proved
+    note: Stable extensions of the exact predicted length.
+  - source: Section 3
+    lean: AdditionDefects.admissibility
+    module: Solution
+    status: proved
+    note: Ordinary and star lengths satisfy both inequalities.
+  - source: Theorem 4
+    lean: AdditionDefects.initial_segments
+    module: Solution
+    status: proved
+    note: Order isomorphism for any admissible length function.
+  - source: Section 3
+    lean: AdditionDefects.iterated_derivative
+    module: Solution
+    status: proved
+    note: Translation by any natural number.
+  - source: Section 3
+    lean: AdditionDefects.global_type
+    module: Solution
+    status: proved
+    note: Order type of every set between stable defects and the closure.
+acknowledgements: We thank the Lean and Mathlib contributors.

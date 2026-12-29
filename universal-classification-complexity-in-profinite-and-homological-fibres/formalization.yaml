@@ -1,0 +1,77 @@
+version: v0.4
+project:
+  name: Universal Classification Complexity in Profinite and Homological Fibres — the free base
+  description: >-
+    The word problem of any finite presentation reduces to both isomorphism
+    and abstract commensurability among torsion-free residually finite groups
+    in one profinite genus. The action on a rank-four lattice admits a
+    primitive recursive evaluator on words.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.LO]
+  msc2020: [20F10, 20E18, 03D30]
+sources:
+  - title: Universal Classification Complexity in Profinite and Homological Fibres
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/universal-classification-complexity-in-profinite-and-homological-fibres/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.09651v1
+    relationship: formalizes
+    note: The alignment uses the local manuscript pinned by paper/snapshot.json.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Theorem A for equality of words in any fixed finite presentation.
+    This includes the algebraic reduction and primitive recursive evaluation
+    of the two integer matrix blocks. The external existence theorem on
+    universal computably enumerable word problems, the additional geometric
+    remarks and Theorems B through G are outside the scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 43 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Select and verify substantive high-impact parts of the manuscript.
+  spend_usd: not tracked
+  notes: Luca Blanchi selected the research direction. Codex wrote the statements and proofs and performed local checks.
+fidelity:
+  divergences: >-
+    We construct the invisible overgroup by amalgamating Higman groups.
+    Rational projective rigidity follows from descent on denominators.
+    A projection to the original quotient handles finite-index recognition.
+    An ultrafilter constructs actual isomorphisms of profinite completions.
+    The input is a finite presentation and words. The output encoding uses
+    the entries of the monodromy matrices on any fixed finite basis.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and statement comparison to the local manuscript. No human review claimed.
+alignment:
+  namespace: ProfiniteFibres
+  statements:
+    - source: Section 2, the free input
+      lean: ProfiniteFibres.invisible_overgroup
+      module: Solution
+      status: adapted
+      note: Includes a marker of order greater than two as needed for the word encoding.
+    - source: Section 3, rigidity lemma
+      lean: ProfiniteFibres.rigid_action
+      module: Solution
+      status: adapted
+      note: Rational rigidity in the exact intertwiner form used in the proof.
+    - source: Theorem A
+      lean: ProfiniteFibres.encode_words
+      module: Solution
+      status: adapted
+      note: Word version with primitive recursive matrix evaluation for each finite presentation.
+acknowledgements: Lean, Mathlib and the Palomar project template.

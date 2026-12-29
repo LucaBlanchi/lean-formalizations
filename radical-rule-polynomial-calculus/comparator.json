@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RadicalPC.no_bound",
+    "RadicalPC.sharp",
+    "RadicalPC.separation",
+    "RadicalPC.elimination",
+    "RadicalPC.substitution",
+    "RadicalPC.threshold",
+    "RadicalPC.square_obstruction",
+    "RadicalPC.square_degree",
+    "RadicalPC.radical_cost",
+    "RadicalPC.radical_count"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

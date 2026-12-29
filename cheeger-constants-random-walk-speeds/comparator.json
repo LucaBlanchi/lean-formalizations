@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Cheeger.degree_four",
+    "Cheeger.quantitative",
+    "Cheeger.compact_intervals",
+    "Cheeger.spectrum_iff",
+    "Cheeger.quotient_cheeger",
+    "Cheeger.Speed.quotient_speed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

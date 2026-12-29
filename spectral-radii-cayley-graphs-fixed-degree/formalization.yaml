@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: Prescribing spectral radii of Cayley graphs
+  description: >-
+    For all sufficiently large d, the simple random walk spectral radii
+    of infinite residually finite groups with d distinct nonidentity
+    symmetric generators form exactly the interval from 2 sqrt(d-1)/d to 1.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.PR]
+  msc2020: [60B15, 20F65, 05C81]
+sources:
+  - title: Spectral Radii of Cayley Graphs of Fixed Degree
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/spectral-radii-cayley-graphs-fixed-degree/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.10263v1
+    relationship: formalizes
+    note: Theorem 1 and the answer to Kassabov and Pak, Open Problem 7.1. See COVERAGE.md and paper/snapshot.json.
+    license: CC BY 4.0
+status:
+  scope: >-
+    The full conclusion of Theorem 1, using symmetric generating sets and
+    the even return limit, and the answer to Kassabov and Pak with the
+    stronger restriction to involutions. Selected intermediate lemmas.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately two hours
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Formalize the interpolation and comparisons, then close both endpoint strips.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    A stack action proves the normal form needed for the word calculation.
+    Rotating the forced subsequence replaces the loss from rotating whole words.
+    The minimum operation is defined by a constrained optimization problem.
+    We use a binary subfamily of the ternary reduced tails.
+    The passage to the group uses positive supersolutions and direct finite
+    approximations. The normalized radius is defined by the even return limit.
+    At the upper endpoint a two-switch walk, positive supersolutions and
+    finitely supported subsolutions replace the two-projection calculation.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: SpectralRadii
+  statements:
+    - source: Lemma 3, first inequality
+      lean: SpectralRadii.single_edge
+      module: Solution
+      status: proved
+      note: A single added edge in the return-word model. Explicit constant 20000.
+    - source: Lemma 3, second inequality
+      lean: SpectralRadii.many_edges
+      module: Solution
+      status: proved
+      note: Lower bound for every finite family with the stated isolation and freshness conditions.
+    - source: Lemma 4, interpolation step
+      lean: SpectralRadii.interval
+      module: Solution
+      status: proved
+      note: Both concrete markings, for the constrained minimum rather than the operator norm.
+    - source: Section 1, deduction from (1) and (2)
+      lean: SpectralRadii.full_interval
+      module: Solution
+      status: proved
+      note: Abstract sets of possible adjacency norms subject to the two endpoint and closure assumptions.
+    - source: Introduction, answer to Kassabov and Pak, Open Problem 7.1
+      lean: SpectralRadii.prescribed_radius
+      module: Solution
+      status: proved
+      note: All sufficiently large degrees for every positive radius up to one.
+    - source: Introduction, consequence of Theorem 1
+      lean: SpectralRadii.compact_radii
+      module: Solution
+      status: proved
+      note: Uniform version on compact subintervals of the open unit interval.
+    - source: Theorem 1, interior and endpoints
+      lean: SpectralRadii.near_full_interval
+      module: Solution
+      status: proved
+      note: Two strips of width C/d are excluded, apart from the two endpoints.
+    - source: Theorem 1
+      lean: SpectralRadii.fixed_degree_range
+      module: Solution
+      status: proved
+      note: Equality for all sufficiently large degrees, including both endpoint strips.

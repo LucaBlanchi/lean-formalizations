@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Gleason.separation",
+    "Gleason.hilbertFifth",
+    "Gleason.cyclic",
+    "Gleason.triangle",
+    "Gleason.finiteTrapping",
+    "Gleason.subgroupTrapping",
+    "Gleason.nssQuotient",
+    "Gleason.noSmallLie",
+    "Gleason.gleasonYamabe",
+    "Gleason.hilbertDimension"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

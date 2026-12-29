@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiagonalAmalgam.glue",
+    "DiagonalAmalgam.cost_preserved",
+    "DiagonalAmalgam.diagonal",
+    "DiagonalAmalgam.first_stage",
+    "DiagonalAmalgam.second_stage",
+    "DiagonalAmalgam.Lattice.any_dense",
+    "DiagonalAmalgam.Lattice.prescribed_values",
+    "DiagonalAmalgam.Two.two_generators",
+    "DiagonalAmalgam.Rot.finite_encoding",
+    "DiagonalAmalgam.Rot.translation_scl",
+    "DiagonalAmalgam.Rot.prescribe"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

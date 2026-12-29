@@ -1,0 +1,104 @@
+version: v0.4
+project:
+  name: Spectral Multiplicity Sets of Mixing Transformations — orbit, fibre and power calculations
+  description: >-
+    Construction of countable torsion groups with prescribed orbit counts.
+    Exact fibre dimensions under the stated algebraic and rank conditions.
+    Uniform transfer estimates and residual separation of powers under
+    finite-vector approximation hypotheses.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.DS, math.FA]
+  msc2020: [37A30, 37A15, 37A25]
+sources:
+  - title: Spectral Multiplicity Sets of Mixing Transformations
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/spectral-multiplicities-ergodic-transformations/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03847v4
+    relationship: formalizes
+    note: The alignment uses the local manuscript pinned by paper/snapshot.json.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Selected calculations in sections 2–7. The existence of the required
+    actions and their direct integral decompositions remains external.
+    Neither of the two main ergodic realization theorems is claimed in full.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 30 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Prioritize the orbit and fibre construction and spectral separation for powers.
+  spend_usd: not tracked
+  notes: Luca Blanchi selected the research direction. Codex wrote the statements and proofs and performed local checks.
+fidelity:
+  divergences: >-
+    Prime fields contain roots of the full block period and the scalar is
+    distributed over all entries of a shift. Linear independence and traces
+    replace simultaneous unitary diagonalization. A deterministic induction
+    replaces iid sampling. Finite-stage spectral approximation is formulated
+    with explicit hypotheses on weak continuity and dense test vectors.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and statement comparison to the local manuscript. No human review claimed.
+alignment:
+  namespace: SpectralMultiplicity
+  statements:
+    - source: Section 2, the auxiliary group and orbit counts
+      lean: SpectralMultiplicity.universal_orbits
+      module: Solution
+      status: proved
+      note: A common group and nested selection of subgroups for each base multiplicity.
+    - source: Section 5.1, the multiplicity formula
+      lean: SpectralMultiplicity.fibre_rank
+      module: Solution
+      status: proved
+      note: Exact dimension and rank from the fibrewise relations and upper bound.
+    - source: Sections 2 and 5.1, the retained multiplicities
+      lean: SpectralMultiplicity.rank_realization
+      module: Solution
+      status: proved
+      note: Realization in finite-dimensional algebraic models.
+    - source: Section 3.2, torus averaging step
+      lean: SpectralMultiplicity.simultaneous_averaging
+      module: Solution
+      status: proved
+      note: One sample controls all listed test vectors and every isometry.
+    - source: Section 3.2, separated arithmetic progression
+      lean: SpectralMultiplicity.separated_times
+      module: Solution
+      status: proved
+      note: Uniform correlation bound for the Bernoulli branch.
+    - source: Section 3.2, final correlation estimate
+      lean: SpectralMultiplicity.uniform_estimate
+      module: Solution
+      status: proved
+      note: The layout and the two input estimates imply the uniform bound.
+    - source: Sections 3.1 and 6, signed sums
+      lean: SpectralMultiplicity.signed_frequency
+      module: Solution
+      status: proved
+      note: Recover the positive power and signed tuple up to permutation.
+    - source: Sections 4.2, 6 and 7, separation of spectral types
+      lean: SpectralMultiplicity.residual_separation
+      module: Solution
+      status: proved
+      note: Conditional measure-theoretic theorem assuming finite-vector approximations.
+    - source: Section 7, reparametrization for all nonzero powers
+      lean: SpectralMultiplicity.factor_powers
+      module: Solution
+      status: proved
+      note: A common conull carrier, measurable inverses, and preservation of multiplicity laws.
+acknowledgements: Lean, Mathlib and the Palomar project template.

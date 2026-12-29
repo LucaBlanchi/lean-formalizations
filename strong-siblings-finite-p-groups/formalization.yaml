@@ -1,0 +1,60 @@
+version: v0.4
+project:
+  name: Strong siblings of finite p-groups
+  description: >-
+    Families with matching subgroups, quotients and irreducible characters with power maps, for every prime.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR]
+  msc2020: [20D15, 20C15]
+sources:
+  - title: Arbitrarily Large Strong Sibling Families of Finite p-Groups
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/strong-siblings-finite-p-groups/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03210v1
+    relationship: formalizes
+    note: See COVERAGE.md for correspondence and limitations.
+    license: CC BY 4.0
+status:
+  scope: >-
+    The complete quantitative existence theorem, including sharp family size in coprime dimensions, and unboundedness.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 40 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Prove the quantitative strong sibling theorem and the answer to Eick and Schanze.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    Length-two Witt vectors replace the companion matrices. A semilinear action bounds the identifications. Local corrections use differentiation and splitting. Schur and the quotient maps give the character comparison directly.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: StrongSiblings
+  statements:
+    - source: Theorem 1
+      lean: StrongSiblings.quantitative
+      module: Solution
+      status: proved
+      note: Class two, order p^(4n+4), with lower and upper bounds on the selected family size.
+    - source: Section 1
+      lean: StrongSiblings.arbitrary_families
+      module: Solution
+      status: proved
+      note: Families arbitrarily large for each prime, including two.
+acknowledgements: Lean, Mathlib and the Palomar project template.

@@ -1,0 +1,158 @@
+version: v0.4
+project:
+  name: Dual Polynomial Extraction and Exact Composition in Quantum Query Complexity
+  description: >-
+    Characterization of universally additive XOR blocks, dual polynomial
+    extraction, Fourier completely bounded norm stabilization, and
+    exact and vanishing-error separations from sums of squares.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [cs.CC, quant-ph]
+  msc2020: [68Q12, 81P68]
+sources:
+- title: Dual Polynomial Extraction and Exact Composition in Quantum Query Complexity
+  type: preprint
+  authors: [Luca Blanchi]
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/quantum-parity-composition/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.03026v1
+  license: CC BY 4.0
+  author_endorsement: participated
+  note: The author directed the formalization. Numbering follows paper/main.tex in the project.
+related_formalizations: []
+status:
+  scope: >-
+    Theorems 1 through 3, Corollary 4 and Propositions 5 and 8 in the
+    real phase-query model, plus the approximate-degree inequality and
+    worst-case phase cost. Theorems 7 and 11, and parts of Corollary 9
+    and Lemma 10. See COVERAGE.md for exclusions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6]
+    framework: OpenAI Codex
+    tool_setup: Local Lean 4, Lake, Mathlib and Python checks
+    cost:
+      wall_time: about 55 minutes
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Formalize the query composition results, verify the statements and audit axioms.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
+fidelity:
+  divergences: >-
+    Extraction uses a moving degree boundary. The transitive case is
+    proved by translating a dual witness. All circuit coordinates are real.
+    See COVERAGE.md for model conventions and proof differences.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean checks and agent statement review. No human mathematical review or registry approval claimed.
+alignment:
+  namespace: ParityComposition
+  statements:
+  - source: Theorem 2
+    lean: ParityComposition.extraction
+    module: Solution
+    status: proved
+    note: Compression by two fixed isometries.
+  - source: Theorem 2
+    lean: ParityComposition.cancellation
+    module: Solution
+    status: proved
+    note: Vanishing when fewer than d queries are used.
+  - source: Section 3
+    lean: ParityComposition.costs
+    module: Solution
+    status: proved
+    note: Attainment and the phase-to-decision formula.
+  - source: Section 3
+    lean: ParityComposition.threshold
+    module: Solution
+    status: proved
+    note: Threshold degree is the minimum amplitude cost.
+  - source: Theorem 3
+    lean: ParityComposition.xor_inequalities
+    module: Solution
+    status: proved
+    note: XOR lower and upper bounds.
+  - source: Corollary 4
+    lean: ParityComposition.parity_costs
+    module: Solution
+    status: proved
+    note: Phase and threshold costs for parity.
+  - source: Corollary 4
+    lean: ParityComposition.parity_errors
+    module: Solution
+    status: proved
+    note: Equal error curves after shifting the budget.
+  - source: Section 3
+    lean: ParityComposition.additive_phase_block
+    module: Solution
+    status: proved
+    note: Universal amplitude increments.
+  - source: Theorem 1
+    lean: ParityComposition.additive_block
+    module: Solution
+    status: proved
+    note: Universal increments in ordinary query cost.
+  - source: Section 3.1
+    lean: ParityComposition.approximate_bound
+    module: Solution
+    status: proved
+    note: Approximate degree in sign normalization.
+  - source: Proposition 5
+    lean: ParityComposition.transitive_case
+    module: Solution
+    status: proved
+    note: Transitive case.
+  - source: Proof of Theorem 7
+    lean: ParityComposition.phase_limit
+    module: Solution
+    status: proved
+    note: Sharp cost for exact phases only.
+  - source: Proposition 8
+    lean: ParityComposition.exact_separation
+    module: Solution
+    status: proved
+    note: Exact AND XOR parity separation.
+  - source: Theorem 7
+    lean: ParityComposition.fourier_stable
+    module: Solution
+    status: proved
+    note: Above and at the threshold, the Fourier tests give exactly the supremum norm.
+  - source: Theorem 7
+    lean: ParityComposition.fourier_sharp
+    module: Solution
+    status: proved
+    note: A sign distinguishes each pair of successive levels below stabilization.
+  - source: Proof of Corollary 9
+    lean: ParityComposition.balanced_squares
+    module: Solution
+    status: proved
+    note: The finite parity reduction for the balanced separation.
+  - source: Lemma 10
+    lean: ParityComposition.code_bounds
+    module: Solution
+    status: proved
+    note: Upper and lower bounds on unrestricted quantum error.
+  - source: Lemma 10
+    lean: ParityComposition.leakage_bound
+    module: Solution
+    status: proved
+    note: Lower bound for all accepting polynomial amplitudes.
+  - source: Proof of Theorem 11
+    lean: ParityComposition.code_gap
+    module: Solution
+    status: proved
+    note: Finite construction with explicit errors and a short description.
+  - source: Theorem 11
+    lean: ParityComposition.error_exponent
+    module: Solution
+    status: proved
+    note: The error exponent in the stated moderate deviation regime.

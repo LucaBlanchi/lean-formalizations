@@ -1,0 +1,204 @@
+version: v0.4
+project:
+  name: Diagonal Extension and Zero Seminorm in Bounded Cohomology
+  description: >-
+    We prove necessity in Theorem B in the integral bar model.
+    We prove the marked and isometric extension statements of Lemma 4.1
+    for the three-leaf amalgam in all degrees at least three.
+    In Section 7 we construct a two-generator overgroup of any countable
+    perfect group preserving homological injectivity and the real seminorm.
+    A countable group embeds in a two-generator group with a contracting cochain
+    extension preserving exactness in degree three. One geometric torus
+    filling bound gives a non-effective version of the distance obstruction.
+    We also construct the shift coding of Lemma 13.1, with a Boolean pattern test.
+    Under explicit geometric and external splitting assumptions we
+    establish the continuum lower bound for the dimension of the zero-seminorm
+    subspace of unreduced bounded cohomology and equality for countable groups.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.GT]
+  msc2020: [20J06, 20F65]
+sources:
+  - title: Universal Groups, Simplicial Seminorms and Bounded Cohomology
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: adapts
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/integral-homology-simplicial-seminorms/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.09284v2
+    license: CC BY 4.0
+    note: The statement map follows Theorem B and Sections 4, 7, 8, 13 and 21 of paper/main.tex and its checksum in paper/snapshot.json.
+related_formalizations: []
+status:
+  scope: >-
+    Necessity in Theorem B for all finitely presented groups. This includes
+    finite generation in the first two degrees, uniform computably enumerable
+    relations among cycles and primitive recursive upper approximations.
+    Cochain and bounded cohomology extension in Lemma 4.1, excluding the
+    assertions about scl and acyclicity. We also prove split injections over
+    commutative coefficients, isometry on real cycles in degree at least three and
+    finite presentation assuming perfectness and central splitting in Section 4.
+    Section 7 compression with homological injection over commutative rings,
+    isometry on real classes, splitting on bounded cohomology, and preservation of defect bounds and
+    dual evaluations on real chains, without
+    computability or finite presentation.
+    A non-effective Theorem D from one torus boundary of filling norm
+    above three. Neither the geometric example nor recursive presentability
+    of the two-generator source is verified.
+    An independent proof of Lemma 13.1 for arbitrary triangular row data,
+    including a verified Boolean test for arbitrary finite patterns.
+    We strengthen this to an exact coboundary criterion modulo every integer
+    for the system of shifts constructed from enumerable presentations.
+    Partial formalization of Theorem F. We prove the two-generator reduction,
+    bounded cochain extension, a finite-test section theorem, the analytic
+    construction of zero-seminorm classes and their independence. The conclusions
+    for actual group cohomology assume geometric integration and level data, a
+    contractive deflation for the relevant free group quotients and, for the
+    embedded case, a subgroup with the specified FPS input. None of these
+    external inputs is constructed. The full Theorems A, B, C and E are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python for local verification
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Apple silicon and remote model inference
+      prompting_notes: >-
+        Formalize as much of the original proof of Theorem F as possible,
+        keeping geometric data and external results as explicit hypotheses.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records this formalization.
+fidelity:
+  divergences: >-
+    The homogeneous bar model is unalternated. The proof uses two wreath
+    products and two invariant means instead of HNN extensions, smooth
+    profiles at two scales instead of a cut-off, coning instead of a prism
+    formula, and a linear splitting argument in exact cohomology.
+    A finite presentation splits sufficiently locally split extensions.
+    This supplies the proof of finite generation in degree two.
+    Shift coding uses slack on every interval and a finite-window extension.
+    See COVERAGE.md and PROOF-DIFFERENCES.md.
+review:
+  status: Self-assessed
+  reviewers: []
+  notes: >-
+    AI review of target statements, assumptions, proofs and axioms.
+    No human mathematical review or independent registry comparison.
+alignment:
+  namespace: ZeroSeminorm
+  statements:
+    - source: "Lemma 4.1, finite presentation"
+      lean: ZeroSeminorm.diagonal_presentation
+      module: Solution
+      status: partial
+      note: "Mathlib finite presentation of the actual three-fold pushout under finite generation of E, perfectness, splitting of central extensions of E, and finite presentation of the leaves. No restrictions on edge maps. The identification of the central extension criterion with homological superperfectness is external."
+    - source: "Lemma 4.1, integral splitting"
+      lean: ZeroSeminorm.diagonal_homology
+      module: Solution
+      status: partial
+      note: "Actual chain retraction of homogeneous coinvariant bar complexes in every degree over every commutative coefficient ring. Injective leaf maps suffice. No assumption on E."
+    - source: "Lemma 4.1 and §7, real seminorm"
+      lean: ZeroSeminorm.diagonal_real_cost
+      module: Solution
+      status: partial
+      note: "On every real bar cycle of degree at least three, its distance to boundaries equals that of its image. Here the leaf maps must also have almost malnormal image."
+    - source: "Lemma 4.1, cochain extension"
+      lean: ZeroSeminorm.diagonal_cocycles
+      module: Solution
+      status: partial
+      note: "Actual free product E * E, centre Q and three successive Mathlib amalgams. Contractive linear extension of alternating cocycles in every degree at least three, with exact restriction, preservation of marked vanishing and lifting of ordinary and bounded alternating primitives."
+    - source: "Lemma 4.1, cohomological section"
+      lean: ZeroSeminorm.diagonal_isometry
+      module: Solution
+      status: partial
+      note: "Isometric linear right inverse of restriction on unreduced bounded bar cohomology, with preservation of ordinary exactness. Both targets work for arbitrary E and arbitrary injective almost malnormal leaf maps. No acyclicity assumptions."
+    - source: "§7, periodic approximations"
+      lean: ZeroSeminorm.perfect_compression
+      module: Solution
+      status: partial
+      note: "Every countable perfect group embeds in a two-generator group preserving boundary detection over every commutative ring, the real simplicial seminorm and exactness of bounded classes under a linear isometric section in every positive degree. Also gives extension of homogeneous quasimorphisms at the same defect bound, and equality of the sets of dual evaluations on finite chains. No claim about computability or finite presentation."
+    - source: "§7, arbitrary countable groups"
+      lean: ZeroSeminorm.arbitrary_compression
+      module: Solution
+      status: partial
+      note: "Embedding into a two-generator group with a contracting cochain section in every positive degree, preserving exactness in degree three. No additional hypotheses on the group. No claim of effectivity or of exactness in higher degrees in this result."
+    - source: "Theorem D, §8"
+      lean: ZeroSeminorm.degree_three
+      module: Solution
+      status: partial
+      note: "Linear isometry of ℓ∞ into exact bounded cohomology in degree three of a two-generated group, with full distance from the pullback of every exact bounded class along every homomorphism to a finitely presented group. Conditional on one torus boundary of filling norm above three. Recursive presentability of the source is omitted."
+    - source: "Proposition 21.3, functional analysis"
+      lean: ZeroSeminorm.bounded_section
+      module: Solution
+      status: adapted
+      note: "Arbitrary normed chain spaces. A linear extension of primitives with bounded restriction error on boundaries, preserving bounded primitives and satisfying a finite-test estimate, gives a bounded linear right inverse on exact unreduced bounded cohomology."
+    - source: "Lemma 13.1, §13"
+      lean: ZeroSeminorm.shift_encoding
+      module: Solution
+      status: adapted
+      note: "Arbitrary integer transition rows and rational strips with triangular supports, on the box specified by integer bounds. Actual compact shift of bi-infinite arrays with bounded integer coordinates, transition differences, exact set of integrals over invariant Borel probabilities, and verified Boolean tests for windows and arbitrary finite lists of prescribed symbols. Oracle access to the data."
+    - source: "Lemma 13.1, §13"
+      lean: ZeroSeminorm.shift_occurrence
+      module: Solution
+      status: adapted
+      note: "Arbitrary integer transition rows and rational strips with triangular supports, on the box specified by integer bounds. Actual compact shift of bi-infinite arrays with bounded integer coordinates, transition differences, exact set of integrals over invariant Borel probabilities, and verified Boolean tests for windows and arbitrary finite lists of prescribed symbols. Oracle access to the data."
+    - source: "§7, commutator calculation used in Lemma 21.1"
+      lean: ZeroSeminorm.diagonal_embedding
+      module: Solution
+      status: adapted
+      note: "The double diagonal of every countable group lies in the range of a homomorphism from the free group on two generators to the iterated unrestricted wreath product by the integers."
+    - source: "Lemma 21.1, two-generator step"
+      lean: ZeroSeminorm.countable_retract
+      module: Solution
+      status: adapted
+      note: "An injective homomorphism into a two-generator group and a contractive cochain map back on bar cochains, inducing a right inverse to restriction in every positive degree. No external deflation or hyperbolicity input here."
+    - source: "Lemma 21.1"
+      lean: ZeroSeminorm.free_reduction
+      module: Solution
+      status: partial
+      note: "The countable group's bounded cohomology is a contractive linear retract of that of the rank-two free group, assuming the contractive left inverse to inflation from Monod and Zhou for the relevant quotients."
+    - source: "Proposition 21.2, construction and independence"
+      lean: ZeroSeminorm.cover_classes
+      module: Solution
+      status: partial
+      note: "From chain and integration data for a cyclic cover, constructs continuum many linearly independent exact bounded classes of seminorm zero. Includes the smooth profiles, approximation, period growth and largest exponent argument."
+    - source: "Proposition 21.2"
+      lean: ZeroSeminorm.orbit_dimension
+      module: Solution
+      status: partial
+      note: "From the geometric input on a free action of a countable group, obtains the exact continuum dimension and non-Hausdorffness for the ordinary homogeneous bar model. Includes the bounded homotopy used in passing to an orbit."
+    - source: "Proposition 21.3"
+      lean: ZeroSeminorm.section_fps
+      module: Solution
+      status: partial
+      note: "For actual bar complexes, the finite-test estimates of Frigerio, Pozzetti and Sisto after alternation yield the bounded section on exact unreduced cohomology. The estimates and averaging map are input."
+    - source: "Theorem F, quotient case"
+      lean: ZeroSeminorm.free_quotients
+      module: Solution
+      status: partial
+      note: "For every group surjecting onto the rank-two free group, deduces the lower bound, non-Hausdorffness and equality for countable groups given the geometric and deflation inputs."
+    - source: "Theorem F, embedded case"
+      lean: ZeroSeminorm.embedded_case
+      module: Solution
+      status: partial
+      note: "Same conclusion for every ambient group given the previous inputs and a homomorphism from a group surjecting onto the free group, supplied with the FPS data. Existence of this subgroup and extension for acylindrically hyperbolic groups is external."
+    - source: "Theorem B, necessity"
+      lean: ZeroSeminorm.computable_cost
+      module: Solution
+      status: partial
+      note: "The full necessary conditions for all finitely presented groups in the integral bar model. The realization direction is not claimed."
+    - source: "Lemma 13.1, application in Section 13"
+      lean: ZeroSeminorm.shift_faithful
+      module: Solution
+      status: adapted
+      note: "Prescribed seminorms as maximal integrals and a further divisibility criterion modulo torsion. Uniform oracle access to upper approximants."
+acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

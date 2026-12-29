@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SoficEntropy.matching_marginals",
+    "SoficEntropy.completion_count",
+    "SoficEntropy.class_repair",
+    "SoficEntropy.separated_colours",
+    "SoficEntropy.coupling_recovery",
+    "SoficEntropy.prefix_entropy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

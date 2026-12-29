@@ -1,0 +1,80 @@
+version: v0.4
+project:
+  name: Cheeger constants and invariant-preserving quotients
+  description: >-
+    The full individual Cheeger range on Cayley graphs and quotients preserving edge expansion and simple random walk speed with free kernels of ranks four and six respectively.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.PR]
+  msc2020: [60B15, 20F65, 05C81]
+sources:
+  - title: The Joint Range of Cheeger Constants and Random Walk Speeds on Cayley Graphs
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/cheeger-constants-random-walk-speeds/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03720v1
+    relationship: formalizes
+    note: See COVERAGE.md for correspondence and limitations.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Section 2 and the first-coordinate projection of Theorem 1, plus Theorem 2 in full. The joint range is outside the formalization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 40 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Formalize the individual Cheeger spectrum and both counterexamples using finite boundary counts and the actual simple walk.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    Left multiplication, conjugate to the right Cayley graph by inversion. Explicit permutation model, products with trees and direct moment bounds in place of almost sure convergence.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: Cheeger
+  statements:
+    - source: Section 2
+      lean: Cheeger.degree_four
+      module: Solution
+      status: proved
+      note: Distinct symmetric marks and normalized edge boundary.
+    - source: Theorem 1, Cheeger projection
+      lean: Cheeger.quantitative
+      module: Solution
+      status: proved
+      note: Explicit sufficient degree inequalities.
+    - source: Theorem 1, Cheeger projection
+      lean: Cheeger.compact_intervals
+      module: Solution
+      status: proved
+      note: Uniform over each compact interval inside the open unit interval.
+    - source: Theorem 1, Cheeger projection
+      lean: Cheeger.spectrum_iff
+      module: Solution
+      status: proved
+      note: Exactly the half-open interval from zero to one.
+    - source: Theorem 2, Cheeger assertion
+      lean: Cheeger.quotient_cheeger
+      module: Solution
+      status: proved
+      note: Finitely presented groups, degree four, common edge expansion one third and free kernel of rank four.
+    - source: Theorem 2, speed assertion
+      lean: Cheeger.Speed.quotient_speed
+      module: Solution
+      status: proved
+      note: Finitely presented groups, degree twenty, common speed one half and free kernel of rank six.
+acknowledgements: Lean, Mathlib and the Palomar project template.

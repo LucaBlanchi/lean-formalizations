@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ProfiniteFibres.invisible_overgroup",
+    "ProfiniteFibres.rigid_action",
+    "ProfiniteFibres.encode_words"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,115 @@
+version: v0.4
+project:
+  name: Diagonal amalgamation and lattice interpolation
+  description: >-
+    Extension of homogeneous quasimorphisms using the two-vertex adjustment
+    inequality, finite generation and presentation of the diagonal amalgams,
+    lattice interpolation and simultaneous realization of seminorms
+    in two-generator groups.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.GT]
+  msc2020: [20E06, 20F65, 52A20]
+sources:
+  - title: Universal Groups for Stable Commutator Length and Simplicial Volume
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/stable-commutator-length-simplicial-volume/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.07318v3
+    relationship: formalizes
+    note: Selected arguments from sections 2, 4, 5 and 7. See COVERAGE.md.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Partial. The gluing and two embedding stages assume the dual adjustment
+    formula and the specified lifting and group-theoretic inputs. The lattice
+    result covers the geometry and convergence, without computability.
+    The main classification and manifold realization theorems are outside the scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 50 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Formalize diagonal amalgamation and seminorm realization including the geometric part of the rank-five lemma from the preprint.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    Unquotiented finite chains tested against homogeneous functionals.
+    Two vertices only. The finite presentation allows an arbitrary finitely
+    presented source of the surjection. A Baire argument supplies a generic
+    dense projection in place of the specific algebraic one. A separate
+    two-generator construction gives simultaneous realization for arbitrary
+    countable families without finite presentation or effectiveness.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: DiagonalAmalgam
+  statements:
+    - source: Section 2
+      lean: DiagonalAmalgam.glue
+      module: Solution
+      status: proved
+      note: Two vertices, assuming the adjustment inequality.
+    - source: Section 2, duality
+      lean: DiagonalAmalgam.cost_preserved
+      module: Solution
+      status: proved
+      note: Equality of the sets of dual upper bounds.
+    - source: Section 4.1
+      lean: DiagonalAmalgam.diagonal
+      module: Solution
+      status: proved
+      note: Explicit central lifting and adjustment assumptions.
+    - source: Section 4.3, first stage
+      lean: DiagonalAmalgam.first_stage
+      module: Solution
+      status: proved
+      note: Given finite normal generation and the first ambient embedding.
+    - source: Section 4.3, second stage
+      lean: DiagonalAmalgam.second_stage
+      module: Solution
+      status: proved
+      note: Given a finite presentation and the second ambient embedding.
+    - source: Section 7, lattice
+      lean: DiagonalAmalgam.Lattice.any_dense
+      module: Solution
+      status: proved
+      note: For any dense projection, geometric content and finite approximation.
+    - source: Section 7, lattice
+      lean: DiagonalAmalgam.Lattice.prescribed_values
+      module: Solution
+      status: proved
+      note: Existence via Baire category without effectivity.
+    - source: Section 4.3, finite generation
+      lean: DiagonalAmalgam.Two.two_generators
+      module: Solution
+      status: proved
+      note: Alternate two-generator construction for countable perfect groups.
+    - source: Theorem B, auxiliary encoding
+      lean: DiagonalAmalgam.Rot.finite_encoding
+      module: Solution
+      status: proved
+      note: Finite generation for countable families of bounded tuples of lifts.
+    - source: Theorem B, scalar model
+      lean: DiagonalAmalgam.Rot.translation_scl
+      module: Solution
+      status: proved
+      note: Stable commutator length in the full group of lifts.
+    - source: Theorem B, finitely generated variant
+      lean: DiagonalAmalgam.Rot.prescribe
+      module: Solution
+      status: proved
+      note: Two generators, arbitrary countable family, no effective or finite presentation conclusion.

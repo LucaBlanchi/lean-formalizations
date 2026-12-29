@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: The Range of Sofic Measure Entropy — matching marginals and model counts
+  description: >-
+    Joint laws of coefficients and solutions to sparse binary systems agree on
+    small sets of coordinates, even as the numbers of completions differ
+    exponentially. Includes finite and nonatomic colour recovery and the
+    asymptotic fixed-resolution counting argument.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.DS, math.PR]
+  msc2020: [37A35, 37A15, 94B05]
+sources:
+  - title: The Range of Sofic Measure Entropy
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/sofic-measure-entropy/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03763v1
+    relationship: formalizes
+    note: The alignment uses the local manuscript pinned by paper/snapshot.json.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Sections 2 to 5, from the code parameters through deterministic counts,
+    recovery estimates and a conditional rate formula. Excludes Appendix A,
+    random permutation models, construction of actions, verification of the
+    asymptotic modelling hypotheses and the relabeling argument in section 6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 22 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Select and verify substantive high-impact parts of the manuscript.
+  spend_usd: not tracked
+  notes: Luca Blanchi selected the research direction. Codex wrote the statements and proofs and performed local checks.
+fidelity:
+  divergences: >-
+    Explicit finite estimates replace several asymptotic arguments. The
+    dual distance and filling constants are natural numbers. The coupling
+    argument starts with equality of the limiting endpoint measures.
+    The entropy formula concerns abstract families of finite names at a
+    fixed resolution satisfying the hypotheses in README.md.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and statement comparison to the local manuscript. No human review claimed.
+alignment:
+  namespace: SoficEntropy
+  statements:
+    - source: Section 2, matching marginals and recording coordinates
+      lean: SoficEntropy.matching_marginals
+      module: Solution
+      status: proved
+      note: Explicit threshold, exact joint probabilities and counts given the code parameters.
+    - source: Section 3.2, copies and colours
+      lean: SoficEntropy.completion_count
+      module: Solution
+      status: proved
+      note: Exact product count for all type assignments and prescribed bits.
+    - source: Sections 4 and 5, repair by expansion
+      lean: SoficEntropy.class_repair
+      module: Solution
+      status: proved
+      note: Quantitative finite estimate by disagreements.
+    - source: Section 4, identification by distinct masses
+      lean: SoficEntropy.separated_colours
+      module: Solution
+      status: proved
+      note: Quantitative finite estimate with allowance for rare classes.
+    - source: Section 5.2, rigidity of the limiting coupling
+      lean: SoficEntropy.coupling_recovery
+      module: Solution
+      status: proved
+      note: Equality almost everywhere follows from equal endpoint measures.
+    - source: Sections 4 and 5.3, upper and lower growth rates
+      lean: SoficEntropy.prefix_entropy
+      module: Solution
+      status: adapted
+      note: The fixed-resolution formula under explicit deterministic hypotheses on good names.
+acknowledgements: Lean, Mathlib and the Palomar project template.

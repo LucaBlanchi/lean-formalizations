@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: Bounded real classes outside the span of weakly bounded integral classes
+  description: >-
+    A two-generated torsion-free residually finite group with a continuum
+    of independent bounded classes modulo the span of weakly bounded
+    integral classes in ordinary degree-two cohomology.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.AT]
+  msc2020: [20J06, 20F65, 20E26]
+sources:
+  - title: Dense Spectra of Simplicial Volume with Fixed Fundamental Group
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: independently-proves
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/simplicial-volume-fixed-fundamental-group/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03371v1
+    license: CC BY 4.0
+    note: The statement map follows paper/main.tex and its checksum in paper/snapshot.json.
+related_formalizations: []
+status:
+  scope: >-
+    Theorem 3, second assertion only. A different construction also gives
+    two generators, torsion-freeness, residual finiteness and continuum many
+    independent classes in the quotient. Excludes type F, complex linearity,
+    the first assertion and the simplicial volume results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python for local verification
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Apple silicon and remote model inference
+      prompting_notes: >-
+        Formalize high-impact results related to simplicial volume with maximal
+        coverage and explicit dependencies.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records this formalization.
+fidelity:
+  divergences: >-
+    A free-by-cyclic group, two sections of a semidirect product, and a
+    finite-coordinate construction replace the geometric proof. See PROOF-DIFFERENCES.md.
+review:
+  status: Self-assessed
+  reviewers: []
+  notes: >-
+    The AI agent compared statements with paper/main.tex and checked the
+    proof modules locally. No human review or registry acceptance is claimed.
+alignment:
+  namespace: DenseSpectrum
+  statements:
+    - source: "Theorem 3, second assertion"
+      lean: DenseSpectrum.bounded_class
+      module: Solution
+      status: proved
+      note: "Full existence statement in Mathlib H² with trivial real coefficients. Weak boundedness and integrality may be witnessed by different cocycles."
+    - source: "Strengthening of Theorem 3, second assertion"
+      lean: DenseSpectrum.two_generated_family
+      module: Solution
+      status: adapted
+      note: "Two generators, no nonidentity element of finite order, residual finiteness, and continuum many independent bounded classes modulo the indicated span."
+    - source: "§6, integral representatives"
+      lean: DenseSpectrum.integrality
+      module: Solution
+      status: adapted
+      note: "An integral class with a weakly bounded real representative has a weakly bounded integral representative."
+    - source: "Extension of §6"
+      lean: DenseSpectrum.columns_eq_span
+      module: Solution
+      status: adapted
+      note: "For every finitely generated group, finite-column representatives characterize the span of classes with weakly bounded integral representatives."
+    - source: "Auxiliary lattice lemma"
+      lean: DenseSpectrum.fg_range
+      module: Solution
+      status: adapted
+      note: "The values of a real two-cocycle with finite columns on a finitely generated group lie in one finitely generated additive subgroup."
+    - source: "Theorem 3, second assertion, cochain version"
+      lean: DenseSpectrum.raw_example
+      module: Solution
+      status: adapted
+      note: "A uniformly bounded real two-cocycle such that no cohomologous representative has finite columns."
+acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

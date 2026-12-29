@@ -1,0 +1,75 @@
+version: v0.4
+project:
+  name: Word probabilities on finite groups
+  description: >-
+    Joint identity probabilities for r words characterize quotient multiplicities
+    for groups admitting a faithful sum of at most r irreducibles.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.RT]
+  msc2020: [20D60, 20C15]
+sources:
+  - title: Word Probabilities and Joint Distributions on Finite Groups
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/joint-word-distributions/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03211v2
+    relationship: independently-proves
+    note: Theorem A, recognition and Corollary 1.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Theorem A including the finite bound and recognition. Strict separation
+    in Corollary 1 with binary witnesses. Does not cover Theorem B.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 20 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Prove both directions of the quotient characterization and the finite variable cutoff.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    The proof uses normal subgroup averages and triangular inversion instead of
+    character expansions. Faithfulness is stated via the common kernel.
+    Corollary 1 uses binary groups, duality and a rank drop for a matrix
+    pencil instead of appealing to an external sibling construction.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: WordTests
+  statements:
+    - source: Theorem A
+      lean: WordTests.classification
+      module: Solution
+      status: proved
+      note: All word tuples, no common order assumption.
+    - source: Theorem A, finite bound
+      lean: WordTests.finite_classification
+      module: Solution
+      status: proved
+      note: Common order N, at most the number of positive divisors minus one variables.
+    - source: Section 1 after Theorem A
+      lean: WordTests.recognition
+      module: Solution
+      status: proved
+      note: Recognition by the bounded tests at fixed order.
+    - source: Corollary 1
+      lean: WordTests.hierarchy
+      module: Solution
+      status: proved
+      note: Two groups of order 2^(4r+5) with a distinguishing system of r+1 equations on r+2 variables.
+acknowledgements: Lean, Mathlib and the Palomar project template. The binary construction adapts code from finite-homomorphism-tests-subgroup-profiles in this repository.

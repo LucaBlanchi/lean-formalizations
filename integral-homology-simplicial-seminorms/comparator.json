@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZeroSeminorm.bounded_section",
+    "ZeroSeminorm.diagonal_embedding",
+    "ZeroSeminorm.countable_retract",
+    "ZeroSeminorm.free_reduction",
+    "ZeroSeminorm.cover_classes",
+    "ZeroSeminorm.orbit_dimension",
+    "ZeroSeminorm.section_fps",
+    "ZeroSeminorm.free_quotients",
+    "ZeroSeminorm.embedded_case",
+    "ZeroSeminorm.diagonal_cocycles",
+    "ZeroSeminorm.diagonal_isometry",
+    "ZeroSeminorm.perfect_compression",
+    "ZeroSeminorm.diagonal_presentation",
+    "ZeroSeminorm.diagonal_homology",
+    "ZeroSeminorm.diagonal_real_cost",
+    "ZeroSeminorm.arbitrary_compression",
+    "ZeroSeminorm.degree_three",
+    "ZeroSeminorm.shift_encoding",
+    "ZeroSeminorm.shift_occurrence",
+    "ZeroSeminorm.computable_cost",
+    "ZeroSeminorm.shift_faithful"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

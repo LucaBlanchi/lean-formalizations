@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "JSJLocal.tree_bound",
+    "JSJLocal.large_simplices",
+    "JSJLocal.vanishing",
+    "JSJLocal.sphere_cover",
+    "JSJLocal.positive_volume",
+    "JSJLocal.cofinal_limit",
+    "JSJLocal.horoball_basis",
+    "JSJLocal.ideal_points",
+    "JSJLocal.convex_homotopy",
+    "JSJLocal.cusp_homotopy",
+    "JSJLocal.straightening",
+    "JSJLocal.natural_faces",
+    "JSJLocal.linear_transport",
+    "JSJLocal.relative_prism",
+    "JSJLocal.fixed_tower",
+    "JSJLocal.cofinal_tower",
+    "JSJLocal.tower_separation",
+    "JSJLocal.support_estimate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

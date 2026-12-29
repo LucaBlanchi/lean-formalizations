@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ManovaMoments.alternating_moments",
+    "ManovaMoments.manova_unique",
+    "ManovaMoments.centered_moments",
+    "ManovaMoments.fourth_error",
+    "ManovaMoments.sharp_example",
+    "ManovaMoments.unique_benchmark",
+    "ManovaMoments.error_lower_bound",
+    "ManovaMoments.capacity_upper_bound",
+    "ManovaMoments.singular_rigidity",
+    "ManovaMoments.full_rigidity",
+    "ManovaMoments.uniform_rigidity",
+    "ManovaMoments.optimal_order",
+    "ManovaMoments.fixed_size",
+    "ManovaMoments.density_formula",
+    "ManovaMoments.power_reference",
+    "ManovaMoments.power_capacity",
+    "ManovaMoments.power_error",
+    "ManovaMoments.power_lower_rigidity",
+    "ManovaMoments.power_upper_rigidity",
+    "ManovaMoments.power_unbounded_rigidity",
+    "ManovaMoments.power_uniform_lower",
+    "ManovaMoments.power_uniform_upper",
+    "ManovaMoments.power_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

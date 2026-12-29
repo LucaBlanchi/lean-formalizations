@@ -1,0 +1,234 @@
+version: v0.4
+project:
+  name: Cap Products and Lower Bounds for Integral Simplicial Volume
+  description: >-
+    The minimum support of a relative homology class over a field bounds the sum
+    of the ranks of its cap products in either parity. We prove the underlying
+    filtration, establish local and measured estimates, formalize cap shortening,
+    and construct a nonzero binary class of exact support 2^n in degree 2n of
+    complex projective n-space.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.AT, math.GT]
+  msc2020: [57N65, 55N45, 55N10]
+sources:
+  - title: Cap Products and Lower Bounds for Integral Simplicial Volume
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: formalizes
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/cap-products-simplicial-volume/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.05952v1
+    license: CC BY 4.0
+    note: The statement map follows paper/main.tex and its checksum in paper/snapshot.json.
+related_formalizations: []
+status:
+  scope: >-
+    Theorem 1.1 on homology classes, additive lengths, local coefficients,
+    shortening, multiplication ranks, a direct singular cycle and cocycle
+    computation for complex projective space, the projective bundle inequalities
+    under fibre and cohomology hypotheses, and the algebraic and measured
+    estimates in Section 5 with dimension, trace and duality inputs explicit.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python for local verification
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Apple silicon and remote model inference
+      prompting_notes: >-
+        Formalize the central simultaneous cap estimate and its strongest feasible
+        applications. Verify the statements, proofs, dependencies and limitations.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records this formalization.
+fidelity:
+  divergences: >-
+    Explicit simplicial chains and cochains. Manifold duality, identification
+    of the top projective class as fundamental, the analytic crossed product
+    and comparison with L²-Betti numbers are external. Projective space is
+    treated by lifting simplices and evaluating cocycles directly. See
+    COVERAGE.md and PROOF-DIFFERENCES.md.
+review:
+  status: Self-assessed
+  reviewers: []
+  notes: >-
+    Local Lean compilation, project axiom audit and AI statement review.
+    No human mathematical review or independent registry comparison is claimed.
+alignment:
+  namespace: CapVolume
+  statements:
+    - source: "§§1–2, cap convention"
+      lean: CapVolume.cap_descends
+      module: Solution
+      status: proved
+      note: "On every relative class the front-face cap defines a linear map from absolute cohomology to relative homology, independent of both representatives. Its image under the inclusion of homology is exactly the submodule used in the rank estimates."
+    - source: "Lemma 2.1"
+      lean: CapVolume.ring_filtration
+      module: Solution
+      status: proved
+      note: "For any commutative ring, the layers are nested in the product of coefficient ideals and their successive quotients surject onto the cap images. The earlier degrees can be any set of the specified parity below the new one."
+    - source: "Lemma 2.1, equation (2.1)"
+      lean: CapVolume.ring_length
+      module: Solution
+      status: adapted
+      note: "Simultaneous sum inequality for Mathlib's composition length, including infinite values."
+    - source: "Lemma 2.1, equation (2.1)"
+      lean: CapVolume.additive_length
+      module: Solution
+      status: proved
+      note: "Arbitrary nonnegative extended real lengths additive on short exact sequences and zero on zero modules. Ring, chains and modules live in a common universe."
+    - source: "Theorem 1.1, first assertion"
+      lean: CapVolume.parity_bound
+      module: Solution
+      status: proved
+      note: "Every relative homology class over any field. The minimum ignores simplices in the subcomplex. Finite dimensionality of each cap image is proved separately within the statement."
+    - source: "Theorem 1.1, manifold consequence"
+      lean: CapVolume.singular_betti
+      module: Solution
+      status: adapted
+      note: "Singular simplicial set of a space and the image of the singular simplicial set of a subspace. Assumes injectivity of capping in degrees 0 through m. The numbers used are dimensions of absolute cohomology."
+    - source: "§2, universal coefficients over a field"
+      lean: CapVolume.evaluation_duality
+      module: Solution
+      status: proved
+      note: "Absolute cohomology is the algebraic dual of absolute homology via evaluation, including infinite-dimensional spaces."
+    - source: "§2, pairing after Theorem 1.1"
+      lean: CapVolume.pairing_rank
+      module: Solution
+      status: adapted
+      note: "Exact rank of the bilinear pairing with the dual of relative homology. Proves the evaluation formula on representatives and that every relative cocycle gives a functional."
+    - source: "Theorem 1.1, homological Betti numbers"
+      lean: CapVolume.betti_bound
+      module: Solution
+      status: adapted
+      note: "Under injectivity of capping with a relative class, the absolute homology groups in the indicated degrees are finite dimensional and each parity sum of their dimensions is bounded by the support."
+    - source: "Euler bound after Theorem 1.1"
+      lean: CapVolume.integral_euler
+      module: Solution
+      status: adapted
+      note: "Integral relative class whose coefficient change to a field induces injective caps. The bound uses the absolute value of the difference of the two cohomological parity sums through m."
+    - source: "Corollary 2.2"
+      lean: CapVolume.prime_bound
+      module: Solution
+      status: adapted
+      note: "Prime divisibility bound assuming cap injectivity modulo the prime. The sign and volume equalities use injectivity at every prime and the bound of the given support by each modular Betti maximum, the implication of the rational equality and universal coefficients used in the paper."
+    - source: "Corollary 2.2"
+      lean: CapVolume.extremal
+      module: Solution
+      status: adapted
+      note: "Prime divisibility bound assuming cap injectivity modulo the prime. The sign and volume equalities use injectivity at every prime and the bound of the given support by each modular Betti maximum, the implication of the rational equality and universal coefficients used in the paper."
+    - source: "Proposition 2.3"
+      lean: CapVolume.local_descends
+      module: Solution
+      status: proved
+      note: "For a free local system of constant finite rank, the twisted cap product descends to cohomology and relative homology."
+    - source: "Proposition 2.3"
+      lean: CapVolume.local_additive
+      module: Solution
+      status: proved
+      note: "Arbitrary additive length in one universe, and composition length in separate universes. No restriction to finite rings or positive rank is needed."
+    - source: "Proposition 2.3"
+      lean: CapVolume.local_length
+      module: Solution
+      status: proved
+      note: "Arbitrary additive length in one universe, and composition length in separate universes. No restriction to finite rings or positive rank is needed."
+    - source: "Proposition 2.3"
+      lean: CapVolume.local_field
+      module: Solution
+      status: proved
+      note: "The twisted cap image bound over any field is unconditional. The cohomological consequence assumes injectivity of the induced cap map."
+    - source: "Proposition 2.3"
+      lean: CapVolume.local_betti
+      module: Solution
+      status: adapted
+      note: "The twisted cap image bound over any field is unconditional. The cohomological consequence assumes injectivity of the induced cap map."
+    - source: "§3, iterated cap convention"
+      lean: CapVolume.cup_to_caps
+      module: Solution
+      status: proved
+      note: "A nonempty Alexander–Whitney product of positive even cocycles produces the successive caps used in the estimates. The degree constraint is explicit."
+    - source: "Proposition 3.1"
+      lean: CapVolume.averaging
+      module: Solution
+      status: adapted
+      note: "Arbitrary probability spaces and integrable absolute evaluations at each step. Only the resulting cap class must be fixed in a step. Each factor may use its own probability space."
+    - source: "Corollary 3.2, finite ring"
+      lean: CapVolume.finite_shortening
+      module: Solution
+      status: proved
+      note: "The inequality is cleared of denominators. A nonzero final class over a two-element ring gives the exponential support bound."
+    - source: "Corollary 3.2, finite ring"
+      lean: CapVolume.exponential
+      module: Solution
+      status: proved
+      note: "The inequality is cleared of denominators. A nonzero final class over a two-element ring gives the exponential support bound."
+    - source: "Corollary 3.2, p-adic rings"
+      lean: CapVolume.padic_integers
+      module: Solution
+      status: adapted
+      note: "Usual p-adic norms. Over the field, cochains are extensions of cocycles over the integers of that field."
+    - source: "Corollary 3.2, p-adic rings"
+      lean: CapVolume.padic_field
+      module: Solution
+      status: adapted
+      note: "Usual p-adic norms. Over the field, cochains are extensions of cocycles over the integers of that field."
+    - source: "Proposition 3.3"
+      lean: CapVolume.torsion_shortening
+      module: Solution
+      status: adapted
+      note: "Arbitrary normalized ring seminorms, and support. Integral degree-two cocycles are assumed killed in cohomology by a positive integer. Binary representatives are proved to exist."
+    - source: "Corollary 3.4"
+      lean: CapVolume.combined
+      module: Solution
+      status: adapted
+      note: "Finite field parity bound after successive caps and the stronger even rounding for positive even-dimensional absolute classes over the field of order two."
+    - source: "Corollary 3.4"
+      lean: CapVolume.even_rounding
+      module: Solution
+      status: proved
+      note: "Finite field parity bound after successive caps and the stronger even rounding for positive even-dimensional absolute classes over the field of order two."
+    - source: "Corollary 3.4, final assertion"
+      lean: CapVolume.multiplication_rank
+      module: Solution
+      status: adapted
+      note: "Under injectivity for the initial class, multiplication by the class of a cocycle has the same rank as capping with the resulting homology class. Both representatives may vary."
+    - source: "Proposition 4.1"
+      lean: CapVolume.projective_volume
+      module: Solution
+      status: adapted
+      note: "For each n ≥ 1 a nonzero singular class of complex projective n-space in degree 2n over the binary field has minimal support 2ⁿ. No input on cohomology or duality. The fundamental class identification is external."
+    - source: "Proposition 4.2"
+      lean: CapVolume.projective_bundle
+      module: Solution
+      status: adapted
+      note: "Both inequalities over any finite field for s = k−1. Assumes injective cap duality for the total class, evaluation of the fibre integral and independence of the Leray–Hirsch summands. Works for every positive even generator degree."
+    - source: "§5, crossed-product cap construction"
+      lean: CapVolume.crossed_descends
+      module: Solution
+      status: adapted
+      note: "The cap map on equivariant cochains descends and its ranks in each parity are bounded by the sum of the lengths of the principal left ideals. The source and target use different actions."
+    - source: "§5, crossed-product cap construction"
+      lean: CapVolume.crossed_rank
+      module: Solution
+      status: adapted
+      note: "The cap map on equivariant cochains descends and its ranks in each parity are bounded by the sum of the lengths of the principal left ideals. The source and target use different actions."
+    - source: "§5, arbitrary integral classes"
+      lean: CapVolume.measured_cap
+      module: Solution
+      status: adapted
+      note: "For any compatible crossed-product data, the measured support infimum bounds the rank sum. Requires an additive length and the support projection trace law."
+    - source: "Theorem 5.1"
+      lean: CapVolume.measured_betti
+      module: Solution
+      status: adapted
+      note: "For a probability action and an integral cycle downstairs, add injectivity of the cap product. The larger parity sum of dimensions of equivariant cohomology is bounded by the support infimum, then by the integral mass infimum and finally by the mass of the given integral cycle."
+acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AdditionDefects.deletion",
+    "AdditionDefects.closure_identity",
+    "AdditionDefects.stable_extension",
+    "AdditionDefects.admissibility",
+    "AdditionDefects.initial_segments",
+    "AdditionDefects.iterated_derivative",
+    "AdditionDefects.global_type"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

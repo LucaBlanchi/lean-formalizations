@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SpectralMultiplicity.universal_orbits",
+    "SpectralMultiplicity.fibre_rank",
+    "SpectralMultiplicity.rank_realization",
+    "SpectralMultiplicity.simultaneous_averaging",
+    "SpectralMultiplicity.separated_times",
+    "SpectralMultiplicity.uniform_estimate",
+    "SpectralMultiplicity.signed_frequency",
+    "SpectralMultiplicity.residual_separation",
+    "SpectralMultiplicity.factor_powers"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

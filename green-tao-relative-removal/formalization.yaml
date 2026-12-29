@@ -1,0 +1,105 @@
+version: v0.4
+project:
+  name: A Short Proof of the Green–Tao Theorem
+  description: >-
+    Green–Tao for subsets of the primes of positive upper relative density,
+    finite Szemerédi and relative simplex removal.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [05D10, 11B25]
+sources:
+  - title: A Short Proof of the Green–Tao Theorem
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/green-tao-relative-removal/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.07368v2
+    relationship: formalizes
+    note: Main theorem and supporting results. See COVERAGE.md.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Complete main theorem and finite Szemerédi. Relative simplex removal on a
+    common alphabet and the sieve estimates needed for the progression forms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 65 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Formalize the proof of Green–Tao via relative simplex removal.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    General finite families of faces, local absolute continuity and positivity
+    instead of full measure. The AP reduction uses finite commutative rings
+    and derives quantitative removal on a common alphabet via Stone spaces.
+    The sieve uses direct divisor pairs and random translations instead of
+    collected coefficients and a cell decomposition. See COVERAGE.md.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: SimplexRemoval
+  statements:
+    - source: Main theorem, Sections 1 and 5
+      lean: SimplexRemoval.Sieve.green_tao
+      module: Solution
+      status: proved
+      note: Positive upper relative density in the primes, all finite lengths.
+    - source: Section 3, Szemerédi theorem
+      lean: SimplexRemoval.Sieve.szemeredi
+      module: Solution
+      status: proved
+      note: Finite positive-density version.
+    - source: Section 2.4
+      lean: SimplexRemoval.positive_intersection
+      module: Solution
+      status: proved
+      note: Infinitary theorem for the given limiting fields.
+    - source: Section 2, corollary
+      lean: SimplexRemoval.dichotomy
+      module: Solution
+      status: proved
+      note: Finite packing alternative only.
+    - source: Section 3, slice
+      lean: SimplexRemoval.AP.hyperplane
+      module: Solution
+      status: proved
+      note: Construction and domination of the probability density.
+    - source: Section 3, truncation
+      lean: SimplexRemoval.AP.transfer
+      module: Solution
+      status: proved
+      note: Conditional on the finite removal estimate.
+    - source: Section 3, diagonal
+      lean: SimplexRemoval.AP.nonconstant
+      module: Solution
+      status: proved
+      note: Nonzero step when the diagonal contribution is small.
+    - source: Section 2, two-measure lemma
+      lean: SimplexRemoval.Stone.two_measures
+      module: Solution
+      status: proved
+      note: Uniform version on a common finite alphabet.
+    - source: Section 2, relative simplex removal
+      lean: SimplexRemoval.Stone.simplex_removal
+      module: Solution
+      status: proved
+      note: Arbitrary budget and uniform positive tolerance.
+    - source: Section 3, progressions in a majorant
+      lean: SimplexRemoval.AP.majorant_progressions
+      module: Solution
+      status: proved
+      note: Applied to finite commutative rings with two coefficients differing by one.

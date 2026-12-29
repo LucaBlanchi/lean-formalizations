@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ProductRigidity.inner_variations",
+    "ProductRigidity.piecewise_orbit",
+    "ProductRigidity.component_orbits",
+    "ProductRigidity.generator_lift",
+    "ProductRigidity.continuous_primitives",
+    "ProductRigidity.rigid_differential"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

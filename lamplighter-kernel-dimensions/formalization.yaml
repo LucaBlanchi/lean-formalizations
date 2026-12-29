@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: An Elementary Proof That Every Nonnegative Real Number Is an L²-Betti Number
+  description: >-
+    A fixed integral element of the group ring of F₃ realizes every kernel dimension
+    in [0,1/8] on central extensions of the double lamplighter. Diagonal matrices
+    realize all nonnegative reals. The quotients need three generators.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.OA]
+  msc2020: [20C07, 46L10, 20E22]
+sources:
+  - title: An Elementary Proof That Every Nonnegative Real Number Is an L²-Betti Number
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/lamplighter-kernel-dimensions/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.07312v2
+    relationship: formalizes
+    note: The alignment uses the local manuscript pinned by paper/snapshot.json.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Theorem 1 and both consequences in the next paragraph. The dimension is the
+    diagonal trace of the orthogonal projection onto the left convolution kernel
+    on complex ℓ². No geometric realization by a manifold or finite complex is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 30 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Formalize the scalar realization theorem and its consequences from the manuscript.
+  spend_usd: not tracked
+  notes: Luca Blanchi selected the topic. Codex wrote the Lean statements and proofs and performed local checks.
+fidelity:
+  divergences: >-
+    We use the orthogonality characterization of the projection of each basis vector.
+    The finite interval lifts omit the normalizing square root. Evaluating the trace
+    on projected point masses replaces the use of traciality in section 3.
+    See README.md for details.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and statement comparison to the local manuscript. No human review claimed.
+alignment:
+  namespace: LampKernel
+  statements:
+    - source: Theorem 1
+      lean: LampKernel.scalar_realization
+      module: Solution
+      status: proved
+      note: Fixed word, quotient, central extension and exact scalar kernel dimension.
+    - source: Section 1, paragraph following Theorem 1
+      lean: LampKernel.all_nonnegative
+      module: Solution
+      status: proved
+      note: Integral diagonal matrices with eight scalar entries and a zero block.
+    - source: Section 1, last sentence of the paragraph following Theorem 1
+      lean: LampKernel.need_three
+      module: Solution
+      status: proved
+      note: No two-generator free group surjects onto such an extension.
+acknowledgements: Lean, Mathlib and the Palomar project template.

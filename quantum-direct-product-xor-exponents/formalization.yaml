@@ -1,0 +1,129 @@
+version: v0.4
+project:
+  name: Direct Product and XOR Exponents in Quantum Query Complexity
+  description: >-
+    Exact limiting exponents for simultaneous search and XOR bias,
+    hard product distributions, inverse query budgets, explicit Hamming-layer prices and signed adversary bounds.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [cs.CC, quant-ph]
+  msc2020: [68Q12, 81P68]
+sources:
+- title: Direct Product and XOR Exponents in Quantum Query Complexity
+  type: preprint
+  authors: [Luca Blanchi]
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/quantum-direct-product-xor-exponents/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.05950v2
+  license: CC BY 4.0
+  author_endorsement: participated
+  note: The author directed the formalization. Numbering follows paper/main.tex in the project.
+related_formalizations: []
+status:
+  scope: >-
+    Theorems 1 through 3, the subcritical bound of Theorem 4, the general hard
+    marginal result and auxiliary model equivalences. The other regimes in
+    Theorem 4 and the cubic correction are outside scope. See COVERAGE.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6]
+    framework: OpenAI Codex
+    tool_setup: Local Lean 4, Lake, Mathlib and Python checks
+    cost:
+      wall_time: about 80 minutes over two sessions
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Formalize the main query exponents, verify the statements and audit axioms.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
+fidelity:
+  divergences: >-
+    Real phase-query model with explicit signed measurement equivalence.
+    The hard marginal argument uses compactness and sampling. The transfer
+    argument uses a squared-energy recurrence. The inverse cost is the
+    explicit logarithmic formula in the paper. Layer vectors are built from
+    disjoint differences. A quadratic perturbation proves subcritical decay.
+    See COVERAGE.md.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean checks and agent statement review. No human mathematical review or registry approval claimed.
+alignment:
+  namespace: DirectProduct
+  statements:
+  - source: §3
+    lean: DirectProduct.hard_distribution
+    module: Solution
+    status: proved
+    note: General minimax theorem for systems of bounded success scores closed under products, permutations and finite uniform mixing, with a positive exponential baseline.
+  - source: Theorem 1
+    lean: DirectProduct.search_limit
+    module: Solution
+    status: proved
+    note: Limits of the roots of optimal success under each i.i.d. prior and in the worst case.
+  - source: Theorem 1
+    lean: DirectProduct.marginal_min
+    module: Solution
+    status: proved
+    note: Some fixed marginal attains the worst-case exponent at the given rate.
+  - source: Theorem 1
+    lean: DirectProduct.search_formula
+    module: Solution
+    status: proved
+    note: The i.i.d. limit is the infimum of the one-letter quadratic price times the rate correction.
+  - source: Theorem 1
+    lean: DirectProduct.search_minimum
+    module: Solution
+    status: proved
+    note: The minimum of the explicit infimum formulas over priors equals the worst-case limiting exponent.
+  - source: Theorem 1
+    lean: DirectProduct.inverse_formula
+    module: Solution
+    status: proved
+    note: At every success target α in (0,1), least query costs divided by block size converge to the logarithmic quotient in (inverse) and its supremum over priors, respectively. Injective encoding is required here.
+  - source: Theorem 2
+    lean: DirectProduct.xor_distributional
+    module: Solution
+    status: proved
+    note: Exact i.i.d. bias exponent with the query count rounded up.
+  - source: Theorem 2
+    lean: DirectProduct.xor_transitive
+    module: Solution
+    status: proved
+    note: Transitivity gives equality of the entire finite-budget bias bounds and hence the same limit.
+  - source: §1 model
+    lean: DirectProduct.signed_measurement
+    module: Solution
+    status: proved
+    note: Interference is equivalent to measuring a sign after an ordinary circuit of the same query cost.
+  - source: §1 support convention
+    lean: DirectProduct.restrict_support
+    module: Solution
+    status: proved
+    note: Both matrix prices are unchanged when all zero-probability labels are removed.
+  - source: Theorem 3
+    lean: DirectProduct.complementary_price
+    module: Solution
+    status: proved
+    note: Injectivity and the exact complementary-layer price at every discount in (0,1].
+  - source: Theorem 3
+    lean: DirectProduct.complementary_adversary
+    module: Solution
+    status: proved
+    note: Exact signed adversary value (n+1)/(b+1) for imbalance b = n−2h.
+  - source: Theorem 3
+    lean: DirectProduct.complementary_xor
+    module: Solution
+    status: proved
+    note: Worst-case XOR limit, value zero below unit rate, b/n at unit rate and exact threshold for base one.
+  - source: Theorem 4
+    lean: DirectProduct.subcritical_xor
+    module: Solution
+    status: proved
+    note: Strictly subcritical rates give exponential worst-case XOR decay for every signed problem.

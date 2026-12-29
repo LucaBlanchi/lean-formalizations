@@ -1,0 +1,95 @@
+version: v0.4
+project:
+  name: Ehrhart Periods and McMullen Indices of Rational Polytopes
+  description: >-
+    Full-dimensional convex rational polytopes with prescribed Ehrhart
+    periods, McMullen indices and optimal denominators, including centrally
+    symmetric realizations.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: [52B20, 52C07]
+sources:
+- title: Ehrhart Periods and McMullen Indices of Rational Polytopes
+  type: preprint
+  authors: [Luca Blanchi]
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/ehrhart-periods-mcmullen-indices/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.03939v2
+  license: CC BY 4.0
+  author_endorsement: participated
+  note: The author directed the formalization. Numbering follows paper/main.tex in the project.
+related_formalizations: []
+status:
+  scope: >-
+    Theorem 1 in the constructive direction, Proposition 5 and the
+    denominator and realization statements of Corollary 6. Classical
+    necessity results for higher face indices and the polygon calculation
+    are outside scope. See COVERAGE.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6]
+    framework: OpenAI Codex
+    tool_setup: Local Lean 4, Lake, Mathlib and Python checks
+    cost:
+      wall_time: about 48 minutes
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Formalize the convex realization theorem, verify the statements and audit axioms.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
+fidelity:
+  divergences: >-
+    Exact real convex hulls with grid generators. Polynomiality on
+    progressions follows from finite differences. Formal series and
+    congruence sums replace the complex filter. Integral shears and a
+    centrally symmetric box are used for placement. See COVERAGE.md.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean checks and agent statement review. No human mathematical review or registry approval claimed.
+alignment:
+  namespace: EhrhartCaps
+  statements:
+  - source: Theorem 1
+    lean: EhrhartCaps.period_and_index_sequences
+    module: Solution
+    status: proved
+    note: Sufficiency of all stated conditions, with exact least periods, McMullen indices and the two lattice-count formulas.
+  - source: Proposition 5
+    lean: EhrhartCaps.period_cap
+    module: Solution
+    status: proved
+    note: Caps of maximum degree i isolating the prescribed fractional-part term.
+  - source: Proposition 5
+    lean: EhrhartCaps.cancelled_cap
+    module: Solution
+    status: proved
+    note: Caps of maximum degree i with polynomial total count in codimension at least two.
+  - source: §1
+    lean: EhrhartCaps.rational_ehrhart
+    module: Solution
+    status: proved
+    note: For a generating set on the 1/D grid, the count at nD+r is polynomial in n. No dimension or nonemptiness assumption.
+  - source: Corollary 6
+    lean: EhrhartCaps.optimal_denominator
+    module: Solution
+    status: proved
+    note: Full-dimensional convex realizations of every period sequence with all suffix lcms as indices.
+  - source: Corollary 6
+    lean: EhrhartCaps.denominator_bound
+    module: Solution
+    status: proved
+    note: For any given period profile, every positive denominator is divisible by the lcm of all the periods.
+  - source: Corollary 6
+    lean: EhrhartCaps.all_multiples
+    module: Solution
+    status: proved
+    note: In dimension at least two, every positive multiple of that lcm occurs as the exact denominator, keeping all higher indices at the suffix lcms.
+acknowledgements: Lean 4, Mathlib and their contributors.

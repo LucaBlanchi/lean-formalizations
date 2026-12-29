@@ -1,0 +1,103 @@
+version: v0.4
+project:
+  name: Integral and 2-adic bounds in the cyclic bar complex
+  description: >-
+    Exact minima of detected mod-two cycles, integral and 2-adic minima
+    for the group of order two and a 2-adic gap for cyclic groups of order
+    divisible by eight. The proofs include the mod-four obstruction.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GT, math.AT]
+  msc2020: [57N65, 55N10]
+sources:
+  - title: Integral and p-Adic Simplicial Volumes of Real Projective Spaces and Lens Spaces
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: adapts
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/simplicial-volumes-projective-lens-spaces/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03086v1
+    license: CC BY 4.0
+    note: The statement map follows paper/main.tex and its checksum in paper/snapshot.json.
+related_formalizations: []
+status:
+  scope: >-
+    Theorem 1 in the cyclic bar model, Lemma 11 and the mod-four obstruction.
+    No geometric comparison with fundamental classes, rational 2-adic bounds
+    or later growth and product results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python for local verification
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Apple silicon and remote model inference
+      prompting_notes: >-
+        Formalize high-impact results on simplicial volume in Lean with
+        maximal coverage and explicit dependencies.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records this formalization.
+fidelity:
+  divergences: >-
+    The cycle condition is dual, with list representatives and detection
+    by carry and parity. The integral upper bound uses a direct bar cycle.
+    See PROOF-DIFFERENCES.md.
+review:
+  status: Self-assessed
+  reviewers: []
+  notes: >-
+    The AI agent compared statements with paper/main.tex and checked the
+    proof modules locally. No human review or registry acceptance is claimed.
+alignment:
+  namespace: CyclicBar
+  statements:
+    - source: "Theorem 1, projective formula mod two"
+      lean: CyclicBar.even_minimum
+      module: Solution
+      status: partial
+      note: "Exact minimum list lengths for the group of order two in every positive degree, tested by carry and parity."
+    - source: "Theorem 1, projective formula mod two"
+      lean: CyclicBar.odd_minimum
+      module: Solution
+      status: partial
+      note: "Exact minimum list lengths for the group of order two in every positive degree, tested by carry and parity."
+    - source: "Theorem 1, lens formula mod two and Section 3"
+      lean: CyclicBar.lens_minimum
+      module: Solution
+      status: partial
+      note: "Exact minimum for each positive multiple m of four in degree 2k+3, including explicit cycles."
+    - source: "Theorem 1, projective integral formula"
+      lean: CyclicBar.integral_minimum
+      module: Solution
+      status: partial
+      note: "Minimum sum of absolute integer coefficients for cycles of odd detection, with integral representatives in every odd degree."
+    - source: "Theorem 1, projective 2-adic formula"
+      lean: CyclicBar.two_adic_minimum
+      module: Solution
+      status: partial
+      note: "Minimum sum of 2-adic norms with coefficients in the 2-adic integers, in every odd degree."
+    - source: "Theorem 1, 2-adic lower bound"
+      lean: CyclicBar.two_adic_lens_bound
+      module: Solution
+      status: partial
+      note: "Every detected cycle with 2-adic integer coefficients has mass at least 2^(k+2) in degree 2k+3 when eight divides m."
+    - source: "Lemma 5 and Appendix, precision four"
+      lean: CyclicBar.precision_bound
+      module: Solution
+      status: adapted
+      note: "The mod-four cost with weights 0,2,1,2 on residues 0,1,2,3 is at least 8·2^k in degree 2k+3. This includes the weighted cap argument."
+    - source: "Lemma 11"
+      lean: CyclicBar.three_word_classification
+      module: Solution
+      status: adapted
+      note: "Three detected mod-two words have, up to order, the specified pattern with a common nonzero element of order two."
+acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

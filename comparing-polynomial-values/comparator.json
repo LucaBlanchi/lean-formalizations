@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PolyPowers.power_order",
+    "PolyPowers.eventual_power_gaps",
+    "PolyPowers.exponent_semigroup",
+    "PolyPowers.monic_exponent_semigroup",
+    "PolyPowers.joint_power_comparison",
+    "PolyPowers.family_stabilization",
+    "PolyPowers.vector_order",
+    "PolyPowers.eventual_vector_gaps",
+    "PolyPowers.poset_orders",
+    "PolyPowers.joint_intervals",
+    "PolyPowers.monic_comparison",
+    "PolyPowers.polynomial_comparison",
+    "PolyPowers.rational_function_comparison"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

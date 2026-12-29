@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: Exceptional primes for simplicial volume
+  description: >-
+    The two uniform large-prime comparisons and the finite precision gap
+    for degree-one singular cycles, with a direct proof of the improved
+    determinant estimate in even dimension and an adjugate lifting argument.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GT, math.AT]
+  msc2020: [57N65, 55N10]
+sources:
+  - title: Torsion, Exceptional Primes and Stable Integral Simplicial Volume
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: adapts
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/torsion-arithmetic-simplicial-volume/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.05964v3
+    license: CC BY 4.0
+    note: The statement map follows paper/main.tex and its checksum in paper/snapshot.json.
+related_formalizations: []
+status:
+  scope: >-
+    Proposition 6.1 and the subsequent precision gap, for degree-one
+    singular cycles with a given integer-valued orientation test. Identifying
+    that test with the fundamental class on manifolds, the geometric
+    realization theorems and other sections are outside this development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python for local verification
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Apple silicon and remote model inference
+      prompting_notes: >-
+        Formalize high-impact results on simplicial volume in Lean with
+        maximal coverage and explicit dependencies.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records this formalization.
+fidelity:
+  divergences: >-
+    Singular chains are finite families with a degree test. Paired incidence
+    expansion and an adjugate correction replace graph analysis and Smith
+    normal form. See PROOF-DIFFERENCES.md.
+review:
+  status: Self-assessed
+  reviewers: []
+  notes: >-
+    The AI agent compared statements with paper/main.tex and checked the
+    proof modules locally. No human review or registry acceptance is claimed.
+alignment:
+  namespace: BoundaryMinors
+  statements:
+    - source: "Section 4, incidence minors"
+      lean: BoundaryMinors.unit_bound
+      module: Solution
+      status: adapted
+      note: "Matrices with at most one positive and one negative unit per row have determinant of absolute value at most one."
+    - source: "Proposition 6.1, determinant bound"
+      lean: BoundaryMinors.minor_bound
+      module: Solution
+      status: adapted
+      note: "For a compressed minor of positive order r the bound is P^r−J^r. Odd dimension uses J=0 and permits deletion of faces. Even dimension uses J=P−1 and retains all faces by grouping."
+    - source: "Proposition 6.1 and subsequent gap, algebraic lifting"
+      lean: BoundaryMinors.lift_mod_prime
+      module: Solution
+      status: adapted
+      note: "An integer combination of simplices with every boundary coefficient divisible by p^k lifts modulo p to an exact integer cycle if p^k exceeds the threshold. Faces may form an infinite set."
+    - source: "Proposition 6.1, alternating boundary"
+      lean: BoundaryMinors.alternating_structure
+      module: Solution
+      status: adapted
+      note: "Arbitrary face maps with n+1 alternating incidences satisfy the algebraic assumptions. No nondegeneracy or distinctness constraint is imposed."
+    - source: "Proposition 6.1, both thresholds"
+      lean: BoundaryMinors.singular_thresholds
+      module: Solution
+      status: adapted
+      note: "For degree-one singular cycles and dimension at least two the rational minimum bounds all three quantities below for p greater than D(V−1). For p greater than D(N) both p-adic minima are attained at N, at least V."
+    - source: "Paragraph following Proposition 6.1"
+      lean: BoundaryMinors.singular_gap
+      module: Solution
+      status: adapted
+      note: "For any k with p^(k+1)>D(N), the mod-p size lifts to p-adic integers or every p-adic integral cycle costs at least N+p^(−k). The latter lower bound also holds over the field if it does not exceed p."
+acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

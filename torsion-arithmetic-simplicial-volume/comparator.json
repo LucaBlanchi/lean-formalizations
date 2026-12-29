@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BoundaryMinors.unit_bound",
+    "BoundaryMinors.minor_bound",
+    "BoundaryMinors.lift_mod_prime",
+    "BoundaryMinors.alternating_structure",
+    "BoundaryMinors.singular_thresholds",
+    "BoundaryMinors.singular_gap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

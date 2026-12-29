@@ -1,0 +1,235 @@
+version: v0.4
+project:
+  name: p-Adic approximation of Betti numbers and torsion in non-normal towers
+  description: >-
+    The two main theorems in cellular form, all sharpness calculations and
+    the criterion on transitive actions. Quantitative convergence for
+    compact analytic targets, and a single pro-p completion with joint
+    spectrum the product of the p-adic integers and the principal units.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GR, math.AT]
+  msc2020: [20E18, 20J06]
+sources:
+  - title: p-Adic Approximation of Betti Numbers and Torsion in Non-Normal Towers
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/non-normal-towers-p-adic-approximation/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03378v1
+    relationship: formalizes
+    note: The alignment uses the local manuscript pinned by paper/snapshot.json.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Theorem 1 for arbitrary dense maps and integral cellular incidence data
+    under the stated uniform filtration hypotheses, with sharpness at all
+    depths. Section 3 on disjoint families of transitive actions and all
+    three cohomological invariants. Theorem 2 for the actual group and
+    completion with rational and localized cellular coefficients. Includes
+    the cellular criterion for asphericity. Excludes geometric CW realization,
+    singular comparison, Hurewicz and Whitehead, and the structural theory
+    of compact p-adic analytic groups.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 100 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Formalize the simultaneous limits and then extend the proof to both main theorems and the transitive criterion.
+  spend_usd: not tracked
+  notes: Luca Blanchi selected the research direction. Codex wrote the statements and proofs and performed local checks.
+fidelity:
+  divergences: >-
+    Direct p-group detectors give residual p. Explicit cocycles replace
+    extension via Kurosh. The integral differential replaces arguments by
+    abelianization and Euler characteristic. Finite-stage generation uses
+    the actual torsion units. Integral lattices modulo p+1 replace the
+    Dirichlet argument in Section 3. Transfer and existence of normal
+    limits are proved. See README.md for the cellular conventions.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean builds, axiom checks and statement comparison with the manuscript. No human review claimed.
+alignment:
+  namespace: NonNormalTower
+  statements:
+    - source: Section 4, residual p of the free product
+      lean: NonNormalTower.residual_p
+      module: Solution
+      status: proved
+      note: Explicit separation by finite p-groups and injectivity in the closure of the diagonal map.
+    - source: Section 4, asphericity
+      lean: NonNormalTower.vertical_injective
+      module: Solution
+      status: adapted
+      note: The t-edge component of the universal cellular boundary is injective. The topological conclusion is external.
+    - source: Theorem 2, normal limits
+      lean: NonNormalTower.normal_limits
+      module: Solution
+      status: proved
+      note: Both limits for every descending normal chain with trivial intersection, using integral cellular invariants.
+    - source: Section 4, varying targets
+      lean: NonNormalTower.varying_targets
+      module: Solution
+      status: proved
+      note: Simultaneous congruences at precision p^(i+1) for targets varying arbitrarily with i.
+    - source: Theorem 2, joint spectrum
+      lean: NonNormalTower.simultaneous_prescription
+      module: Solution
+      status: proved
+      note: Exact set and realization by non-normal subgroups of relative index p, using integral cellular invariants.
+    - source: Section 2, finite actions
+      lean: NonNormalTower.finite_set_bound
+      module: Solution
+      status: proved
+      note: The power and commutator hypotheses are explicit.
+    - source: Theorem 1, rational equivariant cochains
+      lean: NonNormalTower.rational_approximation
+      module: Solution
+      status: adapted
+      note: The limit and error over the uniform subgroup.
+    - source: Theorem 1, prime field equivariant cochains
+      lean: NonNormalTower.prime_approximation
+      module: Solution
+      status: adapted
+      note: Error measured by the p-part of the multiplicative order.
+    - source: Theorem 1, torsion in equivariant cochains
+      lean: NonNormalTower.torsion_approximation
+      module: Solution
+      status: adapted
+      note: Prime-to-p torsion over a commutative ring with p invertible.
+    - source: Theorem 1, ambient compact group
+      lean: NonNormalTower.compact_descent
+      module: Solution
+      status: proved
+      note: All descending open chains with trivial intersection converge to the same limit.
+    - source: Section 2, rational sharpness
+      lean: NonNormalTower.sharp_rank
+      module: Solution
+      status: adapted
+      note: Integral ranks of the torus summands on cyclic sheets.
+    - source: Section 2, finite-field sharpness matrix
+      lean: NonNormalTower.sharp_prime
+      module: Solution
+      status: proved
+      note: Integral lift of multiplication by a primitive root with the prescribed nullities.
+    - source: Section 2, torsion sharpness
+      lean: NonNormalTower.sharp_torsion
+      module: Solution
+      status: adapted
+      note: Exact valuation for the integral model of the mapping torus.
+    - source: Section 3, criterion including summability
+      lean: NonNormalTower.transitive_criterion
+      module: Solution
+      status: adapted
+      note: Arbitrary compact group with dense finitely generated subgroup.
+    - source: Section 3, ordinary towers
+      lean: NonNormalTower.basis_tests
+      module: Solution
+      status: proved
+      note: The normal basis passes the test.
+    - source: Section 3, rational equivariant cochains
+      lean: NonNormalTower.transitive_rational
+      module: Solution
+      status: adapted
+      note: Use reduction of an invariant lattice modulo p+1.
+    - source: Section 3, finite-field equivariant cochains
+      lean: NonNormalTower.transitive_finite
+      module: Solution
+      status: adapted
+      note: Includes all finite fields of characteristic different from p.
+    - source: Section 3, torsion in equivariant cochains
+      lean: NonNormalTower.transitive_torsion
+      module: Solution
+      status: adapted
+      note: Allows arbitrary commutative rings with p invertible.
+    - source: Section 2, finite-field sharpness
+      lean: NonNormalTower.sharp_bouquet
+      module: Solution
+      status: adapted
+      note: Second cellular Betti numbers of cyclic sheets, limit and all divisibility exponents.
+    - source: Theorem 2, coefficient change
+      lean: NonNormalTower.compare_coefficients
+      module: Solution
+      status: proved
+      note: Integral calculation agrees with the two coefficient rings in the theorem.
+    - source: Theorem 2 in cellular form and strengthened Farber condition
+      lean: NonNormalTower.joint_limits
+      module: Solution
+      status: adapted
+      note: Exact simultaneous spectrum and non-normal realization with original coefficient rings. CW interpretation external.
+    - source: Theorem 1, rational Betti number
+      lean: NonNormalTower.cellular_rational
+      module: Solution
+      status: adapted
+      note: Cellular matrices on cosets of the actual preimages for a dense map. Assumes the stated uniform filtration facts.
+    - source: Theorem 1, prime field Betti number
+      lean: NonNormalTower.cellular_prime
+      module: Solution
+      status: adapted
+      note: Cellular matrices on the same covers. No convergence or dimension hypothesis.
+    - source: Theorem 1, torsion over Z[1/p]
+      lean: NonNormalTower.cellular_torsion
+      module: Solution
+      status: adapted
+      note: Full torsion submodule of cellular cohomology. Finiteness is proved.
+    - source: Section 3, rational Betti number
+      lean: NonNormalTower.criterion_rational
+      module: Solution
+      status: adapted
+      note: The uniform test gives every sequence the same limit as the normal basis.
+    - source: Section 3, finite-field Betti number
+      lean: NonNormalTower.criterion_finite
+      module: Solution
+      status: adapted
+      note: Finite-field analogue on actual preimage covers.
+    - source: Section 3, torsion over Z[1/p]
+      lean: NonNormalTower.criterion_torsion
+      module: Solution
+      status: adapted
+      note: The full torsion count converges under the same test.
+    - source: Section 3, choice of basis
+      lean: NonNormalTower.virtual_basis
+      module: Solution
+      status: proved
+      note: Existence under virtual pro-p and dense finite generation.
+    - source: Section 3, normal chains
+      lean: NonNormalTower.normal_criterion
+      module: Solution
+      status: proved
+      note: Every normal chain passes the uniform tests.
+    - source: Section 3, proposition for admissible actions
+      lean: NonNormalTower.cardinality_criterion
+      module: Solution
+      status: proved
+      note: Discrete actions are presented by their families of coset orbits. Includes summability.
+    - source: Section 2, standard cyclic filtration
+      lean: NonNormalTower.cyclic_model
+      module: Solution
+      status: proved
+      note: The levels on the p-adic integers are the kernels of reduction with indices p^n.
+    - source: Section 2, sharpness with original coefficients
+      lean: NonNormalTower.sharp_coefficients
+      module: Solution
+      status: adapted
+      note: Exact exponents for the cellular torus summands and mapping torus over the two original rings.
+    - source: Section 4, cellular differential
+      lean: NonNormalTower.cellular_chain
+      module: Solution
+      status: proved
+      note: The differential annihilates gradients for every action of a wedge factor.
+    - source: Section 4, universal second homology
+      lean: NonNormalTower.universal_boundary
+      module: Solution
+      status: proved
+      note: No nonzero finitely supported cellular 2-chain annihilates the image of the universal coboundary.
+acknowledgements: Lean, Mathlib and the Palomar project template.

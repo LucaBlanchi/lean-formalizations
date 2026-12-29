@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CyclicBar.even_minimum",
+    "CyclicBar.odd_minimum",
+    "CyclicBar.lens_minimum",
+    "CyclicBar.integral_minimum",
+    "CyclicBar.two_adic_minimum",
+    "CyclicBar.two_adic_lens_bound",
+    "CyclicBar.precision_bound",
+    "CyclicBar.three_word_classification"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

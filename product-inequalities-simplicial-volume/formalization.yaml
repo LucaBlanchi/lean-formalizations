@@ -1,0 +1,163 @@
+version: v0.4
+project:
+  name: Product Inequalities for Real Simplicial Volume
+  description: >-
+    The real singular homology cross product has quotient seminorm at least
+    3/2 times the product of the seminorms in bidegree (2,2) and 5/3 times
+    in every other positive bidegree. The proof includes the sharp local
+    bound for the alternating cup product with a factor of degree two.
+    The binomial upper bound is improved in all bidegrees in Theorem 1.2.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GT, math.AT]
+  msc2020: [57N65, 55N10, 20J06]
+sources:
+  - title: Product Inequalities for Simplicial Volume
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: adapts
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/product-inequalities-simplicial-volume/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.05965v3
+    license: CC BY 4.0
+    note: The statement map follows paper/main.tex and its checksum in paper/snapshot.json.
+related_formalizations: []
+status:
+  scope: >-
+    The full lower estimates in Theorem 1.1 for arbitrary positive degrees
+    and spaces, and the normalized local estimates in Sections 2 and 3,
+    including sharpness in Proposition 3.1 and the 5/12 cup square bound
+    in Proposition 4.1 with the local sharpness example. The bound for
+    arbitrarily many two-classes in Proposition 4.2 holds with the same
+    constant as in the paper, including the homological consequence.
+    Theorem 1.2 is proved for every stated bidegree, with stronger
+    savings for first degrees two and three. The equality case of
+    Theorem 1.1, identification of fundamental classes, auxiliary
+    triangulation statements and integral examples remain outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python for local verification
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Apple silicon and remote model inference
+      prompting_notes: >-
+        Formalize high-impact results on simplicial volume in Lean with
+        maximal coverage and explicit dependencies.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records this formalization.
+fidelity:
+  divergences: >-
+    Permutation averages replace exterior powers. The tournament estimate
+    uses the second moment of row sums. Direct triangle estimates replace
+    vertex enumeration in Proposition 4.1. In Proposition 4.2 we use
+    creation and contraction operators instead of polarization. The degree-one case uses a potential
+    for bounded cocycles. For the upper bounds signed real mass transport
+    replaces gluing in integral complexes. In first degrees two and three
+    direct cocycle identities replace triangulations. In first degree four
+    the sixteen original trees are checked by explicit permutation identities.
+    See PROOF-DIFFERENCES.md.
+review:
+  status: Self-assessed
+  reviewers: []
+  notes: >-
+    AI review of target statements, assumptions, proofs and axioms.
+    No human mathematical review or independent registry comparison.
+alignment:
+  namespace: ProductVolume
+  statements:
+    - source: "Lemma 2.1 and (2.1), local estimate"
+      lean: ProductVolume.euclidean_bound
+      module: Solution
+      status: adapted
+      note: "On a finite simplex, the square of the averaged cup is bounded by the number of vertices divided by the product of the parity-adjusted weights. Both input cochains are normalized."
+    - source: "Theorem 1.1, local constants"
+      lean: ProductVolume.simplex_bound
+      module: Solution
+      status: adapted
+      note: "For p,q at least two the alternating product has absolute value at most 2/3 in bidegree (2,2) and 3/5 otherwise."
+    - source: "Proposition 3.1, upper bound"
+      lean: ProductVolume.tournament_bound
+      module: Solution
+      status: adapted
+      note: "If the first degree is two, m equals q plus q mod 2. The normalized bound is (m+2)/(2(m+1))."
+    - source: "Proposition 3.1, sharpness"
+      lean: ProductVolume.tournament_attainment
+      module: Solution
+      status: adapted
+      note: "For every finite numbered simplex and admissible choice of slots there exist alternating real cocycles attaining the local constant."
+    - source: "Proposition 4.1"
+      lean: ProductVolume.square_bound
+      module: Solution
+      status: adapted
+      note: "On every simplex family, the cochain square preserves boundedness, closedness and equivalence modulo bounded coboundaries. The infimum of bounds on representatives of the square is at most 5/12 times the square of the infimum. See Singular.cup_square for the equivalent quotient statement."
+    - source: "Proposition 4.1, local sharpness"
+      lean: ProductVolume.square_local
+      module: Solution
+      status: adapted
+      note: "The normalized alternated square has absolute value at most 5/12 everywhere, attained by a cocycle on the ordered 4-simplex."
+    - source: "Proposition 4.1, local sharpness"
+      lean: ProductVolume.square_example
+      module: Solution
+      status: adapted
+      note: "The normalized alternated square has absolute value at most 5/12 everywhere, attained by a cocycle on the ordered 4-simplex."
+    - source: "Proposition 4.2"
+      lean: ProductVolume.many_cups
+      module: Solution
+      status: adapted
+      note: "Arbitrary first k bounded degree-two cocycles. Their iterated Alexander–Whitney product descends to bounded cohomology and obeys the bound with coefficient Cₖ. `squareConstant` is Cₖ², with the odd double factorial expressed as the product of successive odd integers. See Singular.family_cost for the quotient statement."
+    - source: "Consequence of Proposition 4.2"
+      lean: ProductVolume.many_products
+      module: Solution
+      status: adapted
+      note: "At every positive length, iterated signed shuffles of two-cycles are cycles of seminorm at least the product of the individual seminorms divided by Cₖ. The inductive predicate records the original cycles and their seminorm product. See Singular.Series.lower for the statement on classes."
+    - source: "Theorem 1.1, bounded cochain estimate"
+      lean: ProductVolume.cup_bound
+      module: Solution
+      status: adapted
+      note: "For arbitrary simplex families the alternating Alexander–Whitney product of alternated normalized cocycles satisfies the two uniform bounds on every simplex."
+    - source: "Proof of Theorem 1.1, pairing"
+      lean: ProductVolume.cross_pairing
+      module: Solution
+      status: adapted
+      note: "Pairing Alexander–Whitney with the signed staircase product gives the product of pairings whenever the first cochain is alternated."
+    - source: "Proof of Theorem 1.1, degree one"
+      lean: ProductVolume.one_vanishes
+      module: Solution
+      status: adapted
+      note: "Every real singular one-cycle in any space has zero quotient seminorm."
+    - source: "Theorem 1.1, shuffle construction"
+      lean: ProductVolume.shuffle_closed
+      module: Solution
+      status: adapted
+      note: "The explicit signed shuffle product carries cycles of positive total degree to a cycle in the product space."
+    - source: "Theorem 1.1, lower bounds on cycles"
+      lean: ProductVolume.lower_cycles
+      module: Solution
+      status: adapted
+      note: "For all positive bidegrees the quotient seminorm of the explicit product cycle satisfies the asserted lower bound."
+    - source: "Theorem 1.1, lower bounds on classes"
+      lean: ProductVolume.lower_homology
+      module: Solution
+      status: adapted
+      note: "A single class represents the shuffle on every pair of representatives and satisfies the lower bound with coefficient 3/2 or 5/3."
+    - source: "Section 5, gluing step of Lemma 5.1"
+      lean: ProductVolume.gluing
+      module: Solution
+      status: adapted
+      note: "Exact equal-norm skew lift on real singular chains, with vanishing of one specified face. This replaces integral pairing and cutting, and is not the full abstract transfer lemma for arbitrary relative triangulations."
+    - source: "Theorem 1.2"
+      lean: ProductVolume.upper_homology
+      module: Solution
+      status: adapted
+      note: "All stated bidegrees, arbitrary topological spaces and real singular homology classes. The savings are strengthened from 1 to 3/2 for first degree 2 and from 1/2 to 1 for first degree 3. The saving 1/48 for first degree 4 is unchanged."
+acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

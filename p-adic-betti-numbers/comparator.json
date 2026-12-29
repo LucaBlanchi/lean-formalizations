@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PadicBetti.compression_tests",
+    "PadicBetti.increment_prescription",
+    "PadicBetti.finite_nullity",
+    "PadicBetti.common_affine_tower",
+    "PadicBetti.simultaneous_affine_tower",
+    "PadicBetti.affine_betti_realization",
+    "PadicBetti.embedded_betti_realization"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

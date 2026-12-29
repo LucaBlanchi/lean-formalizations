@@ -1,0 +1,60 @@
+version: v0.4
+project:
+  name: Finite Alexander colorings
+  description: >-
+    The algebraic classification for Seifert matrices and a checked asymmetric pair of coloring counts.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.GT]
+  msc2020: [57K10, 20N05]
+sources:
+  - title: Coloring Equivalence and Duality for Finite Alexander Quandles
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/alexander-quandle-colorings/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.02829v3
+    relationship: formalizes
+    note: See COVERAGE.md for correspondence and limitations.
+    license: CC BY 4.0
+status:
+  scope: >-
+    The algebraic part of Theorem 1 and the explicit order-81 counterexample of Section 3, in the Seifert matrix model only. No knot theory or minimality.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: approximately 10 minutes
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Prove the classification and counterexample directly in the Seifert matrix model.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    A cyclic auxiliary system and inclusion-exclusion replace polynomial companion matrices and induction on quotient modules. Small kernel sizes are evaluated by Lean kernel reduction.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: Alexander
+  statements:
+    - source: Theorem 1
+      lean: Alexander.criterion
+      module: Solution
+      status: proved
+      note: Equivalence over integer matrices with unimodular skew part.
+    - source: Section 3
+      lean: Alexander.example81
+      module: Solution
+      status: proved
+      note: Exact counts for R and its mirror on the specified six by six matrix.
+acknowledgements: Lean, Mathlib and the Palomar project template.

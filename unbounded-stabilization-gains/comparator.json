@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ChainLengths.increasing_minimum",
+    "ChainLengths.stable_minimum",
+    "ChainLengths.shell_counts",
+    "ChainLengths.logarithmic_asymptotics",
+    "ChainLengths.typical",
+    "ChainLengths.exact_distribution",
+    "ChainLengths.product_schedules"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

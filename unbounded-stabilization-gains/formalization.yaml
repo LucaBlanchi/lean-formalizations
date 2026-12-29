@@ -1,0 +1,91 @@
+version: v0.4
+project:
+  name: Stabilization and the Distribution of Addition Chain Lengths
+  description: >-
+    Section 2 product schedules, Theorem 8, uniform logarithmic asymptotics and Corollary 10 on
+    typical and exact ordinary and stable addition chain lengths.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11Y16, 05C38, 03E10]
+sources:
+- title: Stabilization and the Distribution of Addition Chain Lengths
+  type: preprint
+  authors: [Luca Blanchi]
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/unbounded-stabilization-gains/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.08720v1
+  license: CC BY 4.0
+  author_endorsement: participated
+  note: The author directed the formalization. Numbering follows paper/main.tex in the project.
+related_formalizations: []
+status:
+  scope: >-
+    Section 2 product schedules, Theorem 8 and Corollary 10 in full, and the intervening uniform
+    logarithmic asymptotics. Large stabilization gains and fixed-excess
+    limiting laws are outside the verified scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6]
+    framework: OpenAI Codex
+    tool_setup: Local Lean 4, Lake, Mathlib and Python checks
+    cost:
+      wall_time: about 44 minutes
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Formalize the counting results, verify the statements and audit axioms.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
+fidelity:
+  divergences: >-
+    The upper bound compares pairs of descriptions by matching prefixes.
+    A recursive dictionary construction proves the lower bound without
+    external counting estimates. See COVERAGE.md.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean checks and agent statement review. No human mathematical review or registry approval claimed.
+alignment:
+  namespace: ChainLengths
+  statements:
+  - source: Section 1
+    lean: ChainLengths.increasing_minimum
+    module: Solution
+    status: proved
+    note: Minimum over strictly increasing chains.
+  - source: Section 1
+    lean: ChainLengths.stable_minimum
+    module: Solution
+    status: proved
+    note: Shifted lengths and exact attainment.
+  - source: Theorem 8
+    lean: ChainLengths.shell_counts
+    module: Solution
+    status: proved
+    note: All positive N and s in the upper bound and the subcritical lower bound.
+  - source: Section 8
+    lean: ChainLengths.logarithmic_asymptotics
+    module: Solution
+    status: proved
+    note: Uniform relative error for both logarithms.
+  - source: Corollary 10
+    lean: ChainLengths.typical
+    module: Solution
+    status: proved
+    note: Typical lengths with explicit constants.
+  - source: Corollary 10
+    lean: ChainLengths.exact_distribution
+    module: Solution
+    status: proved
+    note: Counts at exact lengths with explicit constants.
+  - source: Section 2
+    lean: ChainLengths.product_schedules
+    module: Solution
+    status: proved
+    note: Explicit schedules for each product before and after the prescribed shift.

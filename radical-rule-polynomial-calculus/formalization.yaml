@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: Sharp degree bounds for eliminating the radical rule
+  description: >-
+    The optimal simulation bound for Boolean polynomial calculus in every characteristic.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.LO, cs.CC]
+  msc2020: [03F20, 68Q17]
+sources:
+  - title: Sharp Degree Bounds for Eliminating the Radical Rule in Polynomial Calculus
+    authors: [Luca Blanchi]
+    type: preprint
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/radical-rule-polynomial-calculus/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.03018v1
+    relationship: formalizes
+    note: See COVERAGE.md for correspondence and limitations.
+    license: CC BY 4.0
+status:
+  scope: >-
+    Theorem 1, degree statements of Theorem 2, Theorem 4 including sharpness, the square-zero bounds and the additive degree cost per radical step. Excludes size and static bounds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python on macOS
+      cost:
+        wall_time: two sessions, overnight and morning, elapsed time not separately tracked
+        spend_usd: not tracked
+        hardware: local Apple silicon and remote model inference
+      prompting_notes: Formalize the sharp degree results for the radical rule in polynomial calculus.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
+fidelity:
+  divergences: >-
+    The lower bound uses dual functionals rather than filtered bases. The upper bound uses support induction for coefficient Frobenius. The baseline uses a power of one variable. For Theorem 4 a tower of functionals replaces the filtered basis.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Automated builds, axiom checks and comparison with the local source. No human review claimed.
+alignment:
+  namespace: RadicalPC
+  statements:
+    - source: Theorem 1, characteristic zero
+      lean: RadicalPC.no_bound
+      module: Solution
+      status: proved
+      note: No finite degree bound.
+    - source: Theorem 1, positive characteristic
+      lean: RadicalPC.sharp
+      module: Solution
+      status: proved
+      note: Best degree bound as a necessary and sufficient condition.
+    - source: Theorem 2, degree statements
+      lean: RadicalPC.separation
+      module: Solution
+      status: proved
+      note: Exact refutation degrees with and without the radical rule.
+    - source: Section 5
+      lean: RadicalPC.elimination
+      module: Solution
+      status: proved
+      note: Upper bound valid for arbitrary polynomial conclusions.
+    - source: Theorem 4
+      lean: RadicalPC.substitution
+      module: Solution
+      status: proved
+      note: Both directions with arbitrary shifts.
+    - source: Theorem 4 sharpness
+      lean: RadicalPC.threshold
+      module: Solution
+      status: proved
+      note: Explicit one-variable failure below the bound.
+    - source: Lemma 5
+      lean: RadicalPC.square_obstruction
+      module: Solution
+      status: proved
+      note: Square-zero lower bound including degree one.
+    - source: Proposition 6
+      lean: RadicalPC.square_degree
+      module: Solution
+      status: proved
+      note: Exact degree for at least two variables.
+    - source: Section 6 degree cost
+      lean: RadicalPC.radical_cost
+      module: Solution
+      status: proved
+      note: Steps list radical conclusions in proof order.
+    - source: Section 6 step count
+      lean: RadicalPC.radical_count
+      module: Solution
+      status: proved
+      note: Lower bound on radical steps for the block family.
+acknowledgements: Lean, Mathlib and the Palomar project template.

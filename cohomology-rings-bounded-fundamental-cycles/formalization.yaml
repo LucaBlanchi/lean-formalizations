@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: Rigidity of products and differentials
+  description: >-
+    Graded orbit rigidity under perfect pairings, continuous lifting
+    in exact complexes and conjugacy of variable differentials.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.AT, math.GT]
+  msc2020: [55N10, 55P62]
+sources:
+  - title: Homotopy Finiteness and Integral Simplicial Volume
+    type: preprint
+    authors: [Luca Blanchi]
+    relationship: adapts
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/cohomology-rings-bounded-fundamental-cycles/paper/main.tex
+    location: https://hexagonmath.org/abs/2612.05966v3
+    license: CC BY 4.0
+    note: The statement map follows paper/main.tex and its checksum in paper/snapshot.json.
+related_formalizations: []
+status:
+  scope: >-
+    The orbit arguments in Lemmas 3.2 and 6.1 for smooth paths,
+    and the Euclidean component conclusion of Lemma 3.2 with explicit
+    topological inputs. Excludes free models, parameter schemes,
+    arithmetic reduction and manifold applications.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Lake, Mathlib and Python for local verification
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Apple silicon and remote model inference
+      prompting_notes: >-
+        Formalize high-impact results on simplicial volume in Lean with
+        maximal coverage and explicit dependencies.
+  spend_usd: not tracked
+  notes: >-
+    Luca Blanchi directed the project. AI systems developed, wrote and reviewed
+    the mathematics and Lean development. The model entry records this formalization.
+fidelity:
+  divergences: >-
+    Inverse local frames replace a global ODE. A Laplacian supplies
+    continuous primitives in finite generator coordinates. See
+    PROOF-DIFFERENCES.md.
+review:
+  status: Self-assessed
+  reviewers: []
+  notes: >-
+    The AI agent compared statements with paper/main.tex and checked the
+    proof modules locally. No human review or registry acceptance is claimed.
+alignment:
+  namespace: ProductRigidity
+  statements:
+    - source: "Lemmas 3.2 and 6.1, ODE argument"
+      lean: ProductRigidity.inner_variations
+      module: Solution
+      status: adapted
+      note: "On a real parameter line, integrates simultaneous variations of a bilinear product and a linear map over the real or complex numbers."
+    - source: "Lemma 3.2, path argument"
+      lean: ProductRigidity.piecewise_orbit
+      module: Solution
+      status: adapted
+      note: "A finite chain of arcs of triples with a fixed ambient algebra and nondegenerate complementary pairings gives a unit-preserving graded isomorphism."
+    - source: "Lemma 3.2, Euclidean orbit loci"
+      lean: ProductRigidity.component_orbits
+      module: Solution
+      status: partial
+      note: "Given finite components and arc connectivity inside them, there are finitely many distinct orbit loci and each is clopen in the given topology."
+    - source: "Lemma 6.1, generator induction"
+      lean: ProductRigidity.generator_lift
+      module: Solution
+      status: partial
+      note: "Exactness in the middle of the derivation complex given the two sets of generator coordinates, triangular differential and degreewise cohomological conditions."
+    - source: "Lemma 6.1, continuous choice"
+      lean: ProductRigidity.continuous_primitives
+      module: Solution
+      status: adapted
+      note: "Constructs continuous primitives in an exact family by inverting its Laplacian."
+    - source: "Lemma 6.1, conjugacy along a path"
+      lean: ProductRigidity.rigid_differential
+      module: Solution
+      status: partial
+      note: "Differentiates the chain identities, lifts the resulting derivation pair continuously and integrates to an automorphism preserving the product, grading, unit and kernel of a fixed projection."
+acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

@@ -1,0 +1,172 @@
+version: v0.4
+project:
+  name: Optimality and Rigidity of the MANOVA Law for Random Subframes
+  description: >-
+    Nonasymptotic bounds for mean square error, capacity and all
+    centered moments for complex frames.
+  authors: [Luca Blanchi]
+  responsible_maintainers: [Luca Blanchi]
+  license: Apache-2.0
+classification:
+  arxiv: [math.PR, math.FA, cs.IT]
+  msc2020: [42C15, 60B20, 94A15]
+sources:
+- title: Optimality and Rigidity of the MANOVA Law for Random Subframes
+  type: preprint
+  authors: [Luca Blanchi]
+  relationship: formalizes
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/manova-random-subframes/paper/main.tex
+  location: https://hexagonmath.org/abs/2612.09655v1
+  license: CC BY 4.0
+  author_endorsement: participated
+  note: The author directed the formalization. Numbering follows paper/main.tex in the project.
+related_formalizations: []
+status:
+  scope: >-
+    Both sampling models and optimal real frames in Theorem 1, moment and sharpness claims of
+    Theorem 2, and the singular-value estimate in Lemma 3. MANOVA
+    density and atoms verified by integration. Also the iid power capacity and tight error bounds, and capacity rigidity uniformly on compact aspect-ratio intervals. See COVERAGE.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [GPT-6]
+    framework: OpenAI Codex
+    tool_setup: Local Lean 4, Lake, Mathlib and Python checks
+    cost:
+      wall_time: about 136 minutes plus a separate session for uniformity
+      spend_usd: not tracked
+      hardware: local Apple silicon and remote model inference
+    prompting_notes: Formalize moment and optimality bounds for random subframes, verify the statements and audit axioms.
+  spend_usd: not tracked
+  notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
+fidelity:
+  divergences: >-
+    The resolvent proof of alternating moments uses Efron-Stein inequalities
+    and a finite Fourier transform. The error comparison uses a rational
+    matrix test. The MANOVA references are given by the quadratic equation
+    and its logarithmic primitive, with a direct antiderivative proof. Soft splitting, an invertible frame change and a tail penalty replace the truncation and gradient arguments. See COVERAGE.md.
+review:
+  status: self-assessed
+  reviewers: [OpenAI Codex]
+  notes: Local Lean checks and agent statement review. No human mathematical review or registry approval claimed.
+alignment:
+  namespace: ManovaMoments
+  statements:
+  - source: §1
+    lean: ManovaMoments.manova_unique
+    module: Solution
+    status: proved
+    note: Existence and uniqueness of the centered moment sequence defined by the MANOVA quadratic.
+  - source: §1
+    lean: ManovaMoments.unique_benchmark
+    module: Solution
+    status: proved
+    note: Existence and uniqueness of the real resolvent benchmark at positive signal-to-noise ratio.
+  - source: Theorem 1
+    lean: ManovaMoments.error_lower_bound
+    module: Solution
+    status: proved
+    note: Mean square error at least the benchmark under the energy constraint.
+  - source: Theorem 1
+    lean: ManovaMoments.capacity_upper_bound
+    module: Solution
+    status: proved
+    note: Expected log determinant at most the benchmark under the same constraint.
+  - source: Theorem 2
+    lean: ManovaMoments.centered_moments
+    module: Solution
+    status: proved
+    note: Centered moment inequality with absolute constant 102, all orders, all independent sampling probabilities.
+  - source: Theorem 2
+    lean: ManovaMoments.fourth_error
+    module: Solution
+    status: proved
+    note: Exact fourth-order discrepancy.
+  - source: Theorem 2
+    lean: ManovaMoments.sharp_example
+    module: Solution
+    status: proved
+    note: An n-dimensional union of two bases with fourth coherence 1/n and discrepancy 1/(128n).
+  - source: Proof of Theorem 2
+    lean: ManovaMoments.alternating_moments
+    module: Solution
+    status: proved
+    note: Quantitative bound for every zero-diagonal complex contraction, without the projection hypothesis.
+  - source: Lemma 3
+    lean: ManovaMoments.singular_rigidity
+    module: Solution
+    status: proved
+    note: Sum of squared singular-value deviations at most n times the error gap and an explicit parameter-dependent constant.
+  - source: Theorem 1
+    lean: ManovaMoments.full_rigidity
+    module: Solution
+    status: proved
+    note: Full row-space and singular defect bounded by the error gap with explicit dimension-independent coefficient.
+  - source: Theorem 1
+    lean: ManovaMoments.uniform_rigidity
+    module: Solution
+    status: proved
+    note: Dimension-independent upper and lower comparison on compact parameter boxes for both gaps under independent sampling.
+  - source: Theorem 1
+    lean: ManovaMoments.optimal_order
+    module: Solution
+    status: proved
+    note: Lower bound for every full-row-rank complex frame with unit columns, and existence of a single real frame attaining the order 1/n for both gaps simultaneously.
+  - source: Theorem 1
+    lean: ManovaMoments.fixed_size
+    module: Solution
+    status: proved
+    note: Two-sided comparison at fixed sample size k, with explicit additive error at most 24(1+R)/(δn) for each gap.
+  - source: §1
+    lean: ManovaMoments.density_formula
+    module: Solution
+    status: proved
+    note: Normalization of the MANOVA density and its two atoms. The integral formulas for the error, capacity and every centered moment agree with the algebraic specification.
+  - source: §6
+    lean: ManovaMoments.power_reference
+    module: Solution
+    status: proved
+    note: Existence and uniqueness of the positive root for any nonnegative power law with positive probability of nonzero power.
+  - source: Theorem 7
+    lean: ManovaMoments.power_capacity
+    module: Solution
+    status: proved
+    note: Capacity bound and explicit lower bound on its deficit in terms of singular values for powers with finite logarithmic moment.
+  - source: Proposition 8
+    lean: ManovaMoments.power_error
+    module: Solution
+    status: proved
+    note: Mean square error bound for arbitrary nonnegative iid powers under the tightness condition, with no moment assumption.
+  - source: Theorem 7
+    lean: ManovaMoments.power_lower_rigidity
+    module: Solution
+    status: proved
+    note: Full defect bounded by the capacity gap for nonconstant powers with finite logarithmic moment, at each fixed aspect ratio.
+  - source: Theorem 7
+    lean: ManovaMoments.power_upper_rigidity
+    module: Solution
+    status: proved
+    note: Reverse bound for bounded powers at each fixed aspect ratio.
+  - source: Theorem 7
+    lean: ManovaMoments.power_unbounded_rigidity
+    module: Solution
+    status: proved
+    note: Reverse estimate up to an arbitrarily small additive constant with no boundedness hypothesis, at each fixed aspect ratio.
+  - source: Theorem 7
+    lean: ManovaMoments.power_uniform_lower
+    module: Solution
+    status: proved
+    note: Lower comparison uniform on compact intervals of aspect ratios, for any fixed nonconstant law with finite logarithmic moment.
+  - source: Theorem 7
+    lean: ManovaMoments.power_uniform_upper
+    module: Solution
+    status: proved
+    note: Uniform upper comparison with arbitrarily small additive error, including zero error for bounded powers.
+  - source: Theorem 7
+    lean: ManovaMoments.power_limit
+    module: Solution
+    status: proved
+    note: Equivalence of convergence to zero of the gap and the defect, allowing variable dimensions and aspect ratios.

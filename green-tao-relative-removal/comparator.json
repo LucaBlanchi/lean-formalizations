@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SimplexRemoval.Sieve.green_tao",
+    "SimplexRemoval.Sieve.szemeredi",
+    "SimplexRemoval.positive_intersection",
+    "SimplexRemoval.dichotomy",
+    "SimplexRemoval.AP.hyperplane",
+    "SimplexRemoval.AP.transfer",
+    "SimplexRemoval.AP.nonconstant",
+    "SimplexRemoval.Stone.two_measures",
+    "SimplexRemoval.Stone.simplex_removal",
+    "SimplexRemoval.AP.majorant_progressions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

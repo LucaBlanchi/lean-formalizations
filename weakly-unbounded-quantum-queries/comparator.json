@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeakQueries.measurement_equivalence",
+    "WeakQueries.attainable",
+    "WeakQueries.classical_upper",
+    "WeakQueries.finite_family",
+    "WeakQueries.joint_separation",
+    "WeakQueries.sharp_ratios",
+    "WeakQueries.classical_obstruction",
+    "WeakQueries.parallel_simulation",
+    "WeakQueries.adaptive_gap",
+    "WeakQueries.bounded_simulation",
+    "WeakQueries.register_attainable",
+    "WeakQueries.sharp_space",
+    "WeakQueries.tradeoffs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
