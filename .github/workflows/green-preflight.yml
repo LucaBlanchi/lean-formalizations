@@ -1,0 +1,17 @@
+name: Green Tao Palomar preflight
+on:
+  push:
+    branches: [codex/palomar-green-02a92031]
+permissions:
+  contents: read
+jobs:
+  green-tao-relative-removal:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 02a920312c0a26ad81994ad5186e2fbe1632766e
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: f9d0cceea807
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "green-tao-relative-removal", "comparator_config_path": "green-tao-relative-removal/comparator.json", "formalization_metadata_path": "green-tao-relative-removal/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
