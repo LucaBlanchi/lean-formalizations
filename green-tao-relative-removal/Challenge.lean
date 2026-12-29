@@ -38,7 +38,8 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 @[expose] public section
 open MeasureTheory MeasurableSpace Set Filter
-theorem SimplexRemoval.realCharZero : CharZero ℝ := by infer_instance
+theorem SimplexRemoval.realCharZero : CharZero ℝ :=
+  @IsStrictOrderedRing.toCharZero ℝ Real.semiring Real.partialOrder Real.instIsStrictOrderedRing
 
 namespace SimplexRemoval
 section
