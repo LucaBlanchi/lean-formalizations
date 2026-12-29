@@ -13,7 +13,7 @@ sources:
   - title: A Short Solution of Hilbert's Fifth Problem
     authors: [Luca Blanchi]
     type: preprint
-    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/hilbert-fifth-problem/paper/main.tex
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/69b91e99b0ad66de399518f768415c9db6a099d9/hilbert-fifth-problem/paper/main.tex
     location: https://hexagonmath.org/abs/2612.07413v2
     relationship: formalizes
     note: See COVERAGE.md for correspondence and limitations.

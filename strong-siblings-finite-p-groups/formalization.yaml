@@ -13,7 +13,7 @@ sources:
   - title: Arbitrarily Large Strong Sibling Families of Finite p-Groups
     authors: [Luca Blanchi]
     type: preprint
-    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/strong-siblings-finite-p-groups/paper/main.tex
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/69b91e99b0ad66de399518f768415c9db6a099d9/strong-siblings-finite-p-groups/paper/main.tex
     location: https://hexagonmath.org/abs/2612.03210v1
     relationship: formalizes
     note: See COVERAGE.md for correspondence and limitations.

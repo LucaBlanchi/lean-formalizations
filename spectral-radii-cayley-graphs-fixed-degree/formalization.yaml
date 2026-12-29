@@ -15,7 +15,7 @@ sources:
   - title: Spectral Radii of Cayley Graphs of Fixed Degree
     authors: [Luca Blanchi]
     type: preprint
-    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/spectral-radii-cayley-graphs-fixed-degree/paper/main.tex
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/69b91e99b0ad66de399518f768415c9db6a099d9/spectral-radii-cayley-graphs-fixed-degree/paper/main.tex
     location: https://hexagonmath.org/abs/2612.10263v1
     relationship: formalizes
     note: Theorem 1 and the answer to Kassabov and Pak, Open Problem 7.1. See COVERAGE.md and paper/snapshot.json.

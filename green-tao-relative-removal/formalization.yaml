@@ -14,7 +14,7 @@ sources:
   - title: A Short Proof of the Green–Tao Theorem
     authors: [Luca Blanchi]
     type: preprint
-    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/green-tao-relative-removal/paper/main.tex
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/69b91e99b0ad66de399518f768415c9db6a099d9/green-tao-relative-removal/paper/main.tex
     location: https://hexagonmath.org/abs/2612.07368v2
     relationship: formalizes
     note: Main theorem and supporting results. See COVERAGE.md.
