@@ -1,0 +1,235 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Realization of L²-Torsion Polytopes in Low Dimensions}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Nw}{\operatorname{Newt}}
+\newcommand{\Wh}{\operatorname{Wh}}
+\begin{document}
+\title[Realization of torsion polytopes]{Realization of $L^2$-Torsion Polytopes in Low Dimensions}
+\author{Luca Blanchi}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 57Q10; Secondary 57R65, 20F06}
+\keywords{universal \(L^2\)-torsion, integral polytopes, Fox derivatives, small cancellation, handle attachments}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $P$ be a virtual integral polytope in $\mathbb R^n$, with $n\ge1$, and let $\overline P$ denote its reflection in the origin. For every $d\ge4$, we realize $P+(-1)^{d+1}\overline P$ as the $L^2$-torsion polytope of a closed smooth spin $d$-manifold. This answers the integral version of a question of Friedl, Lück and Tillmann in dimensions four, five and six. For fixed $n$ and $d$, the integral homology can be chosen independently of $P$, and $4n+12$ handles suffice. In dimensions at least six, the fundamental group can also be fixed. The construction in dimensions four and five rests on prescribing the Newton polytope of a Fox derivative by varying a single relator.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a free abelian group $H$ of finite rank, let $\PP^{\Wh}_{\Z}(H)$ be the Grothendieck group of integral polytopes in $H\otimes\R$ under Minkowski addition, modulo translations by elements of $H$. Write $\overline P$ for reflection in the origin. This involution differs from taking the additive inverse $-P$ in the group.
+
+Friedl, Lück and Tillmann \cite[Lemma 6.10]{FLT} realized every
+\[
+ P+(-1)^{d+1}\overline P
+\]
+as the $L^2$-torsion polytope of a closed orientable $d$-manifold for $d\ge7$. The sign comes from Poincaré duality. They asked whether the same holds in dimensions four, five and six \cite[Question 6.11(2)]{FLT}. We use the integral setting implicit in the group-ring construction of their Lemma 6.10. The ambient group in \cite[Section 1]{FLT} also contains nonintegral classes. In dimension five, for example, an interval of length $\sqrt2$ would give width $2\sqrt2$, whereas the width of a virtual integral polytope in any integral direction is an integer.
+
+\begin{theorem}\label{main}
+Let $n\ge1$, $d\ge4$ and $P\in\PP^{\Wh}_{\Z}(\Z^n)$. There is a closed connected smooth spin $d$-manifold $M$ with an identification $H_1(M;\Z)\cong\Z^n$ under which
+\[
+ \PP(M)=P+(-1)^{d+1}\overline P.
+\]
+The universal cover is $L^2$-acyclic. The group $\pi_1(M)$ is torsion-free, satisfies the strong Atiyah conjecture and has trivial Whitehead group.
+
+The manifold admits a decomposition with at most $4n+12$ handles and
+\[
+ H_j(M;\Z)\cong B_j\oplus B_{d-j},\qquad
+ B_0=\Z,\quad B_1=\Z^n,\quad B_2=\Z^{n-1},
+\]
+where $B_j=0$ otherwise. For $d\ge6$ one can take $\pi_1(M)=F_{n-1}\times\Z$, with $F_{n-1}$ free of rank $n-1$.
+\end{theorem}
+
+The construction of Friedl and Lück \cite[Lemmas 2.8 and 2.9]{FL} prescribes torsion by attaching cells in degrees two and three, embeds the resulting complex in Euclidean space and doubles a regular neighborhood. Embedding a three-complex by general position requires ambient dimension at least seven. In dimension six, existence alone already follows by taking the boundary of their regular neighborhood $N$ in $\R^7$. They prove that $\partial N$ is $L^2$-acyclic. The relative handles have index at least four, so the boundary has the same fundamental group as $N$. Additivity and duality give $\PP(\partial N)=\PP(N)-\overline{\PP(N)}$.
+
+To reach dimensions four and five and control the homology and number of handles throughout, we construct the two halves of the double directly. The bound counts handles independently of the complexity of their attaching maps.
+
+In dimension four we need a two-dimensional spine. We add a generator $y$ and a relator consisting of conjugates of $y^{\pm1}$ with total exponent one. In the Fox derivative with respect to $y$, the conjugating elements specify the exponents in the abelianization. Varying their lifts allows us to impose small cancellation while keeping the exponents fixed. This produces the positive polytope term. In dimension five a pair of handles supplies a negative term. In dimension six the sign in the doubling formula lets us work with the negative term alone.
+
+\section{Torsion and doubling}
+
+Let $G$ be torsion-free and satisfy the strong Atiyah conjecture. The division closure $\D(G)$ of $\Z G$ in the algebra of affiliated operators is a skew field. A finite free $\Z G$-chain complex is $L^2$-acyclic precisely when it becomes acyclic over $\D(G)$ \cite[Lemmas 2.1 and 2.2]{FLT}. For $0\ne f=\sum_g a_g g\in\Z G$ write
+\[
+ \Nw(f)=\operatorname{conv}\{[g]:a_g\ne0\}\subset H_1(G;\R).
+\]
+Here one collects coefficients of equal group elements before projecting the support. The crossed product description and Dieudonné determinant extend this assignment to a homomorphism
+\[
+ K_1(\D(G))/\{\pm g:g\in G\}
+ \longrightarrow \PP^{\Wh}_{\Z}(H_1(G;\Z)/\mathrm{torsion})
+\]
+as in \cite[Section 2.2]{FLT}.
+
+We use cellular bases from chosen lifts and orientations, with chains written as left modules and matrices acting on the right. Let $X$ be a connected finite complex equipped with a homomorphism $\pi_1(X)\to G$. Whenever the induced based complex over $\D(G)$ is acyclic, write $\PP(X;G)$ for the image of its negative torsion. We omit $G$ for the identity homomorphism. With the convention of \cite[Section 3]{FL}, a two-term differential $f$ from degree $k+1$ to degree $k$ contributes $(-1)^{k+1}\Nw(f)$. Thus a circle mapping to $g\ne1$ contributes $-[0,[g]]$. We use additivity and induction as in \cite[Theorem 2.5]{FL} and \cite[Propositions 2.3 and 2.4]{FLT}. When $\Wh(G)=0$, homotopy equivalences of finite complexes with fundamental group $G$ preserve the invariant.
+
+Let $W$ be a compact connected oriented $d$-manifold built with handles of indices at most $d-2$. In the dual decomposition relative to the boundary all indices are at least two. Hence $\partial W$ is connected and $\pi_1(\partial W)\to G=\pi_1(W)$ is onto. In the double $DW$ the pushout of the two identical surjections is $G$ itself.
+
+Suppose $W$ is $L^2$-acyclic and $G$ is as above. With coefficients induced by the fold $DW\to W$, the relative complex of $(DW,W)$ is that of $(W,\partial W)$. The latter is dual to the complex of $W$ with degrees reversed, so is acyclic. The involution $g\mapsto g^{-1}$ reflects Newton polytopes. Additivity and duality give $L^2$-acyclicity of $DW$ and
+\begin{equation}\label{double}
+ \PP(DW)=\PP(W)+(-1)^{d+1}\overline{\PP(W)}.
+\end{equation}
+This uses no injectivity assumption on the boundary group.
+
+The fold splits the integral homology sequence, giving by excision and duality
+\begin{equation}\label{hom}
+ H_j(DW;\Z)\cong H_j(W;\Z)\oplus H^{d-j}(W;\Z).
+\end{equation}
+The double has twice as many handles. If $W$ is spin, so is $DW$, since it bounds $W\times[0,1]$ after smoothing corners.
+
+\section{Prescribing a Fox derivative}
+
+For two-generator one-relator groups, Fox derivatives enter the polytope constructions of Friedl and Tillmann \cite{FT} and Henneke and Kielak \cite{HK}. Here we work in the opposite direction. We prescribe the projected support of one derivative in arbitrary rank while keeping the numbers of generators and relators bounded in terms of the rank.
+
+\begin{lemma}\label{fox}
+For each $n\ge1$ there is an integral interval $S$ in $\R^n$ such that every integral polytope $R$ in $\R^n$ admits an $L^2$-acyclic presentation complex $X_R$ with
+\[
+ H_j(X_R;\Z)\cong B_j,\qquad \PP(X_R)=S+R.
+\]
+Here we use the identification in degree one. The fundamental group is locally indicable with trivial Whitehead group. The complex has one vertex, at most $n+2$ one-cells and at most $n+1$ two-cells.
+\end{lemma}
+
+\begin{proof}
+Start with the presentation
+\[
+ A=\langle a,b,x_1,\ldots,x_{n-1}\mid a^2=b^3,\quad
+ [x_i,a^2]=1\ (1\le i<n)\rangle .
+\]
+Its complex $E$ is a graph of circles and cylinders with a maximal tree collapsed. The two vertex generators are $a,b$. One edge identifies $a^2$ with $b^3$ and the remaining $n-1$ edges are loops at the first vertex, with both inclusions sending the generator to $a^2$. Thus $z=a^2=b^3$ is central of infinite order and
+\[
+ A/\langle z\rangle=C_2*C_3*F_{n-1}.
+\]
+
+The character $\lambda:A\to\Z$ with values $3,2,0$ on $a,b,x_i$ respectively is injective on the vertex stabilizers of the Bass--Serre tree. A nontrivial finitely generated subgroup either meets a vertex stabilizer nontrivially, in which case $\lambda$ has infinite cyclic image on it, or acts freely on the tree and is free. This proves local indicability. The diagonal action on the tree times the cubical line, using $\lambda$ on the line, is proper by local finiteness of the tree and discreteness of translations on each stabilizer. It is cocompact since the quotient graph is finite and $z$ fixes the tree and translates the line by six.
+
+We use two consequences throughout. Locally indicable groups are torsion-free and satisfy the strong Atiyah conjecture \cite[Theorem 1.1]{JL}. For a torsion-free group acting properly and cocompactly on a finite-dimensional CAT(0) cube complex the Whitehead group vanishes by the K-theoretic Farrell--Jones theorem \cite{W}.
+
+With integral coefficients the two-cell for $a^2=b^3$ has boundary $(2,-3,0,\ldots,0)$, a primitive vector. All other two-cells have zero boundary. Thus $H_j(E;\Z)=B_j$. Write $[a]=3t$, $[b]=2t$ and use $t,[x_1],\ldots,[x_{n-1}]$ as basis. With $I=[0,t]$, the two vertex circles contribute $-3I,-2I$ and each edge circle contributes $-6I$. All are acyclic over $\D(A)$, so $E$ is $L^2$-acyclic and
+\[
+ \PP(E)=-3I-2I+6nI=(6n-5)I=:S.
+\]
+If $R$ is a point, take $X_R=E$.
+
+\emph{The relator.} Otherwise list the vertices $v_1,\ldots,v_\ell$ of $R$ with repetitions and signs $\varepsilon_i=\pm1$ so that every vertex occurs, equal vertices have equal signs, $\ell\ge15$ and $\sum_i\varepsilon_i=1$. Give one vertex all $m-1$ negative occurrences and distribute $m$ positive occurrences over the other vertices for sufficiently large $m$.
+
+Choose lifts $w_i\in A$ of $v_i$. Set $c=[a,b]$ and, for a positive integer $L$, put
+\[
+ g_i=c^{L2^i}w_i,\qquad
+ r=\prod_{i=1}^{\ell}g_i y^{\varepsilon_i}g_i^{-1}\in A*\langle y\rangle,
+ \qquad G=(A*\langle y\rangle)/\langle\!\langle r\rangle\!\rangle .
+\]
+Killing $y$ gives a retraction onto $A$. In particular $A$ embeds, and the inclusion induces an isomorphism on abelianizations since the exponent sum of $y$ is one.
+
+\emph{Small cancellation.} With cyclic indices put $h_i=g_i^{-1}g_{i+1}$. In $A/\langle z\rangle$ the image of $c$ is cyclically reduced of syllable length four. If $D$ is the largest syllable length of the images of the $w_i$, the length of the image of $h_i$ differs from $4L|2^{i+1}-2^i|$ by at most $2D$, using $2$ in place of $2^{\ell+1}$ at the last step. The gaps
+\[
+ 2,4,\ldots,2^{\ell-1},2^\ell-2
+\]
+are distinct. Taking $L>D$ makes the lengths positive and pairwise distinct. Since $A$ is torsion-free the $2\ell$ elements $h_i^{\pm1}$ are all distinct.
+
+Conjugating $r$ gives the cyclically reduced word
+\[
+ y^{\varepsilon_1}h_1\cdots y^{\varepsilon_\ell}h_\ell.
+\]
+We check $C'(1/6)$ with the weak reductions of \cite[Section 2]{MS}. A weakly cyclically reduced conjugate of this word or its inverse is a cyclic permutation, possibly with one syllable split across the ends. Indeed if the two ends lie in the same factor, cycling the first to the end merges them without cancellation, giving a cyclically reduced conjugate. Such conjugates of a word of length greater than one are cyclic permutations.
+
+In a weakly reduced product $pu$ the last syllable of $p$ may merge with the first of $u$, but all earlier syllables of $p$ survive unchanged. If a common piece $p$ had length at least four, positions two and three would therefore contain a complete $A$-syllable in both relators. This determines the direction and position in the cyclic word. If the first syllable of $p$ is $t$ and the corresponding cyclic syllable is $s$, the complementary part at the end must be $st^{-1}$, trivial exactly when the syllable was not split. The relators coincide, contrary to the definition of a piece. Thus pieces have length at most three, strictly less than $2\ell/6$.
+
+We have one defining relator before symmetrization. By Martin and Steenbock \cite[Theorem 1.1]{MS}, $G$ is cubulable. The cocompact cubulation is finite-dimensional since distinct cube centers are uniformly separated. The cyclic length excludes conjugacy into a factor, and the exponent sum of $y$ excludes proper powers. Howie's theorem on one-relator products \cite{H} now gives local indicability. Hence $G$ has the required properties.
+
+\emph{The relative differential.} Attach the $y$ one-cell and the $r$ two-cell to $E$ to obtain $X_R$. The ordinary relative differential is one, so homology is unchanged. Over $\Z G$ the differential is the Fox derivative
+\[
+ q=\frac{\partial r}{\partial y}
+ =\sum_{\varepsilon_i=1}p_i g_i-\sum_{\varepsilon_i=-1}p_i g_i y^{-1},
+ \qquad p_i=\prod_{j<i}g_j y^{\varepsilon_j}g_j^{-1}.
+\]
+Each summand projects to $v_i$ since $[y]=0$ and $c$ is a commutator. Equal group elements have the same projected coordinate and thus the same sign. In fact the augmentation is one and even the abelianized derivative has support exactly the vertex set. Thus $q\ne0$ and $\Nw(q)=R$. The relative complex is acyclic over $\D(G)$ and contributes $R$. Induction gives $\PP(E;G)=S$, proving the lemma.
+\end{proof}
+
+\section{Realizing a group-ring element by handles}
+
+\begin{lemma}\label{handles}
+Let $W$ be a compact connected smooth spin $d$-manifold with connected boundary and suppose $\pi_1(\partial W)\to G=\pi_1(W)$ is onto. Suppose $k=2$ and $d\ge5$, or $k=3$ and $d\ge7$. Given $0\ne q\in\Z G$, one can attach a $k$-handle and a $(k+1)$-handle to obtain a spin manifold $W'$ with unchanged fundamental group and relative cellular complex
+\[
+ 0\longrightarrow\Z G\xrightarrow{q}\Z G\longrightarrow0
+\]
+in degrees $k+1,k$. If $q$ has augmentation one, inclusion induces an integral homology isomorphism.
+\end{lemma}
+
+\begin{proof}
+Attach the first handle trivially in a boundary ball with product framing. The resulting $W_1$ is the boundary connected sum of $W$ with $S^k\times D^{d-k}$ and has the homotopy type of $W\vee S^k$. Its boundary contains parallel copies of $S=S^k\times\{u\}$ for $u\in S^{d-k-1}$ away from the sum disk. The sphere represents the new summand. Old boundary loops can avoid the attaching ball, so the boundary still surjects on $G$.
+
+Write $q=\sum_{i=1}^m\epsilon_i g_i$ with $\epsilon_i=\pm1$, allowing repetitions. Take $m$ parallel copies $S_i$ with these orientations. Fix paths to the copies identifying their positive lifts with the chosen lift of $S$. Change the first base path by a loop representing $g_1$. From $S_1$ to each other $S_i$ choose an arc so that the induced path to $S_i$ differs from its fixed path by $g_i$ in $G$. This uses the boundary surjection. Paths within $S_1$ to distinct endpoints introduce no ambiguity since $k\ge2$.
+
+By general position the arcs have disjoint embedded interiors missing all the spheres: the boundary has dimension at least four and the spheres have codimension at least two there. Tube along this tree of arcs, matching the orientations. The result is an embedded $k$-sphere. Collapsing the tubes to arcs gives a homotopy of maps to the sum of the based spheres with precisely these paths. Equivalently, in the universal cover of $W_1$ the lifted tree joins the translates $g_i\widetilde S$ with signs $\epsilon_i$. The new relative $k$-cell thus has coefficient $q$ in the boundary of the next cell.
+
+It remains to frame the sphere. For $k=2,d=5$ its class in the oriented four-dimensional boundary is the signed sum of the disjoint parallel spheres. Each has square zero, and all pairwise intersections vanish. Thus the oriented normal plane bundle has Euler number zero and is trivial. For $k=2,d\ge6$ the normal bundle has rank at least three. Its second Stiefel--Whitney class vanishes by the spin condition and $w_2(TS^2)=0$, which suffices over $S^2$. For $k=3,d\ge7$ use $\pi_2(\mathrm{SO}(d-4))=0$.
+
+Attach the second handle with this framing. The first attachment preserves spin by the product construction, and the second has index at least three, so the spin structure extends. Neither changes $\pi_1$. With ordinary coefficients the relative differential is the augmentation of $q$, giving the last assertion.
+\end{proof}
+
+For $H_1(G;\Z)=\Z^n$ every integral polytope $Q$ is $\Nw(q)$ for some $q$ of augmentation one. Lift its $m$ vertices to group elements, giving the first $m-1$ coefficient two and the last coefficient $1-2(m-1)$. All coefficients are nonzero. When $\D(G)$ is a skew field, the relative complex of Lemma~\ref{handles} is acyclic over it and contributes $-Q$ for $k=2$ and $Q$ for $k=3$.
+
+\section{Proof of Theorem 1}
+
+Thicken a presentation complex in dimension $d\ge4$ by taking a zero-handle and one-handles for its generators, then attaching two-handles along the relators. The boundary of the one-handlebody surjects on its fundamental group and has dimension at least three, so the relators have disjoint embedded representatives. Choose the framing parities so that the spin structure extends over each two-handle. The thickening has the homotopy type of the presentation complex, and the groups used below have trivial Whitehead group.
+
+Write $P=U-V$ with $U,V$ integral polytopes. We construct a handlebody $W$ and take $M=DW$.
+
+\emph{Dimension four.} Thicken $X_R$ from Lemma~\ref{fox} for $R=U+\overline V$. Since $\overline S=S$ modulo translation, \eqref{double} gives
+\[
+ \PP(M)=(S+R)-\overline{S+R}
+ =U+\overline V-\overline U-V=P-\overline P.
+\]
+
+\emph{Dimension five.} Thicken $X_U$ and use Lemma~\ref{handles} with $k=2$ and Newton polytope $V+S$. Then
+\[
+ \PP(W)=S+U-(V+S)=P,
+\]
+so the double has polytope $P+\overline P$.
+
+\emph{Dimensions at least six.} Use the fixed group $F_{n-1}\times\Z$ as in \cite[Lemma 6.10]{FLT}. It is locally indicable by projection to the free factor or restriction to the cyclic factor, and acts properly and cocompactly on a tree times a line. The product of a rose of rank $n-1$ and a circle has $2n$ cells, homology $B_*$ and is $L^2$-acyclic. By the product formula \cite[Theorem 2.5]{FL} its polytope is $S'=(n-2)I$, with $I$ the unit interval in the central direction. In particular $\overline{S'}=S'$. Start with a thickening of this product.
+
+For even $d$ use the handle pair with $k=2$ and Newton polytope $V+\overline U$. Then $\PP(W)=S'-V-\overline U$, giving $\PP(M)=P-\overline P$.
+
+For odd $d\ge7$ write $S'=C-D$ with actual polytopes $C,D$. Use the pair with $k=2$ and Newton polytope $V+C$, followed by the pair with $k=3$ and Newton polytope $U+D$. Thus
+\[
+ \PP(W)=C-D-(V+C)+(U+D)=P.
+\]
+Again the double has polytope $P+\overline P$.
+
+At every stage the handle indices are at most $d-2$, as required for the boundary surjection. All added pairs have augmentation one and preserve $L^2$-acyclicity. Hence $H_j(W;\Z)=B_j$ is free and \eqref{hom} gives the stated homology. Lemma~\ref{fox} uses at most $2n+4$ cells, followed by at most one pair. The product complex uses $2n$ cells followed by at most two pairs. Doubling therefore uses at most $4n+12$ handles.\qed
+
+\begin{thebibliography}{FLT}
+\raggedright
+\bibitem[FL]{FL} S. Friedl and W. Lück, \href{https://arxiv.org/abs/1609.07809}{Universal $L^2$-torsion, polytopes and applications to 3-manifolds}, \emph{Proc. Lond. Math. Soc.} \textbf{114} (2017), 1114--1151.
+
+\bibitem[FLT]{FLT} S. Friedl, W. Lück and S. Tillmann, \href{https://arxiv.org/abs/1611.01857}{Groups and polytopes}, in \emph{Breadth in Contemporary Topology}, Proc. Sympos. Pure Math. \textbf{102}, Amer. Math. Soc., 2019, 57--77.
+
+\bibitem[FT]{FT} S. Friedl and S. Tillmann, \href{https://arxiv.org/abs/1501.03489}{Two-generator one-relator groups and marked polytopes}, \emph{Ann. Inst. Fourier} \textbf{70} (2020), no. 2.
+
+\bibitem[HK]{HK} F. Henneke and D. Kielak, \href{https://doi.org/10.1112/jlms.12334}{The agrarian polytope of two-generator one-relator groups}, \emph{J. Lond. Math. Soc.} \textbf{102} (2020), no. 2.
+
+\bibitem[H]{H} J. Howie, On locally indicable groups, \emph{Math. Z.} \textbf{180} (1982), 445--461. See also \href{https://ddd.uab.cat/pub/pubmat/pubmat_a2000v44n2/pubmat_a2000v44n2p641.pdf}{A short proof of a theorem of Brodski\u{\i}}, \emph{Publ. Mat.} \textbf{44} (2000), 641--647, Section 1.
+
+\bibitem[JL]{JL} A. Jaikin-Zapirain and D. López-Álvarez, \href{https://arxiv.org/abs/1810.12135}{The strong Atiyah and Lück approximation conjectures for one-relator groups}, \emph{Math. Ann.} \textbf{376} (2020), 1741--1793.
+
+\bibitem[MS]{MS} A. Martin and M. Steenbock, \href{https://doi.org/10.5802/aif.3118}{A combination theorem for cubulation in small cancellation theory over free products}, \emph{Ann. Inst. Fourier} \textbf{67} (2017), 1613--1670.
+
+\bibitem[W]{W} C. Wegner, \href{https://arxiv.org/abs/1012.3349}{The K-theoretic Farrell--Jones conjecture for CAT(0)-groups}, \emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), 779--793.
+\end{thebibliography}
+\end{document}

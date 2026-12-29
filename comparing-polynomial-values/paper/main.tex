@@ -1,0 +1,573 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Addition--Multiplication Chains for Polynomial Values and Powers}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Comparing addition--multiplication chain lengths]{Addition--Multiplication Chains for Polynomial Values and Powers}
+\author{Luca Blanchi}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 11C08, 20M14, 68Q17}
+\keywords{Addition--multiplication chains, numerical semigroups, nonnegative coefficients}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $\ell(n)$ be the minimum number of additions and multiplications needed to obtain $n$ from $1$, with reuse of earlier results. We characterize the lists of powers of a common base for which each power after the first can cost arbitrarily more than all preceding powers together. This is possible exactly when no exponent is a sum of earlier exponents, with repetitions allowed. The proof constructs an integer polynomial whose powers have nonnegative coefficients precisely at the exponents in a prescribed numerical semigroup. For integer polynomials of positive degree and positive leading coefficient we show that $\ell(f(n))\le\ell(g(n))+O(1)$ forces $f\in\mathbb Q[g]$. We also construct long intervals on which one chain computes all the squares in fewer steps than are needed for any one of their roots.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A chain starts with $1$. Each step appends the sum or product of two earlier entries, possibly equal. Write $\ell(S)$ for the minimum number of steps needed to obtain all members of a finite set $S$ of positive integers, and $\ell(n)$ for the cost of a single integer. We use the model of Bahig \cite{bahig} and Saranurak and Jindal \cite{sj}.
+
+Computing $n$ and then squaring it costs $\ell(n)+1$ steps. A shortest chain for the square may save arbitrarily many of these steps \cite[Theorem 1.3]{sq}. Consider now $n^3,n^4,n^7$. Any two can be made arbitrarily far apart in cost, in either order. Yet $n^7$ costs at most one step more than $n^3$ and $n^4$ together. We show that multiplication accounts for every such obstruction.
+
+Put $\mathbb N=\{1,2,\ldots\}$ and $\mathbb N_0=\mathbb N\cup\{0\}$. All scale indices $s,t,t_j$ are nonnegative integers. For distinct positive integers $a_1,\ldots,a_m$, let
+\[
+ J_j(n)=\ell(\{n^{a_i}:1\le i\le j\}),\qquad
+ S_j=\left\{\sum_{i=1}^j c_i a_i:c_i\in\mathbb N_0\right\}.
+\]
+\begin{theorem}\label{order}
+Let $m\ge2$. The following conditions are equivalent.
+\begin{enumerate}
+\item For every $2\le j\le m$, $a_j\notin S_{j-1}$.
+\item For every $B>0$ there is an $n$ such that
+$\ell(n^{a_j})-J_{j-1}(n)>B$ for all $2\le j\le m$.
+\end{enumerate}
+In fact, under the first condition, for any $B>0$ and any residue class modulo $q\ge1$ there are fixed integers $d_2,\ldots,d_m>B$ and a polynomial $U\in\mathbb N_0[X]$ of positive degree such that for every sufficiently large $t$, $n=U(2^{2^t})$ belongs to that class and
+\[
+ \ell(n^{a_j})-J_{j-1}(n)=d_j\qquad(2\le j\le m).
+\]
+\end{theorem}
+
+If $a_j=\sum_{i<j}c_i a_i$, multiplying the available powers costs at most $\sum_{i<j}c_i-1$ further steps. The converse requires a lower bound against all computations of the next power. In particular every permutation of $d,d+1,\ldots,2d-1$ occurs with arbitrarily large gaps. Adding $2d$ makes this false, since $d$ could precede $2d$.
+
+For nonconstant integer polynomials with positive leading coefficients write
+\[
+ f\preceq g\quad\Longleftrightarrow\quad
+ \ell(f(n))\le\ell(g(n))+O_{f,g}(1)\quad(n\to\infty).
+\]
+The two chains are minimized independently. The case $m=2$ gives $X^b\preceq X^a$ exactly when $a\mid b$. More generally we have the following restriction.
+\begin{theorem}\label{alg}
+If $f\preceq g$, then $f\in\mathbb Q[g]$. If the nonconstant coefficients of $g$ have greatest common divisor one, then $f\in\mathbb Z[g]$. If in addition $g$ has nonnegative coefficients and zero constant term, then
+\[
+ f\preceq g\quad\Longleftrightarrow\quad f\in\mathbb N_0[g].
+\]
+\end{theorem}
+
+The common test is substitution at $T_t=2^{2^t}$. A negative coefficient of a fixed integer polynomial $P$ with positive leading coefficient forces $\ell(P(T_t))-t$ to tend to infinity \cite[Section 4]{sq}. To prove Theorem~\ref{alg} we invert $g$ locally and complete the resulting series to a polynomial while controlling signs. To prove Theorem~\ref{order} we need a polynomial $W$ whose powers have nonnegative coefficients at prescribed exponents. Section~\ref{real} gives a finite polynomial version of the separation argument of Tripodo \cite[Sections 2--4]{tr}. We then use a different such polynomial at each of several scales. The key estimate is that the cost encoded in the constant term survives the passage to the next scale.
+
+\section{Short chains and coefficients}\label{short}
+Logarithms are binary unless written $\ln$. For large $t$ put $L(t)=\log t/\log\log t$. The height of a rational number in lowest terms is the larger of the absolute numerator and the positive denominator.
+
+\begin{lemma}\label{cut}
+There is an absolute $c>0$ with the following property. Let $p\in\mathbb Q[X]$ have fixed degree $D>0$, positive leading coefficient and coefficients of height at most $t^2$. Suppose $p(T_t)$ ends an increasing chain of length less than $t+cL(t)$. For all sufficiently large $t$ the chain contains a run of successive squarings of length tending to infinity ending at $Y=2^e$. Treating $Y$ as a variable and freezing earlier entries, the output polynomial $F$ has degree $d$ with
+\[
+ ed=D2^t,\qquad \log t=o(e).
+\]
+Every suffix polynomial has nonnegative integer coefficients of bit length $o(e)$. The run can be chosen with no internal entry used after it or marked in advance, with threshold depending only on $D$ and the fixed number of marks.
+\end{lemma}
+
+The proof in the appendix adapts the argument for long runs of squarings in \cite[Sections 2--5]{sq}. We need uniformity for varying coefficients and a common cut for several outputs.
+
+\begin{proposition}\label{recover}
+Under the hypotheses of Lemma~\ref{cut}, for all sufficiently large $t$ we have $p\in\mathbb N_0[X]$, $F(0)=p(0)$ and $\operatorname{supp}F\subseteq(d/D)\mathbb Z$. For any fixed nonempty finite family $\mathcal P$ of nonconstant polynomials in $\mathbb N_0[X]$,
+\[
+ \ell(\{p(T_t):p\in\mathcal P\})-t
+\]
+is eventually constant.
+\end{proposition}
+\begin{proof}
+Compare $\sum_i p_i2^{i2^t}=\sum_j F_j2^{je}$. Distinct positions are at least $e/D$ apart since $2^t=de/D$. After clearing denominators by a multiplier at most $t^{2(D+1)}$ and collecting equal positions, each coefficient has magnitude less than $2^{e/D}$. A lowest nonzero coefficient would have to be divisible by the power of two corresponding to the gap to the next position. Thus the coefficients match, including zeros at unmatched positions.
+
+For the joint assertion sort a shortest chain in increasing order after removing repetitions and unused entries. Its length is $t+O(1)$ by direct evaluation and the maximum $2^{2^{r-1}}$ attainable in $r\ge1$ steps. Mark all outputs and apply the lemma to the largest. The starting value of the run has logarithm $o(2^t)$ by the growth during the run. Thus all outputs occur at or after $Y$. The same comparison matches the coefficients for each of them, using the same spacing $e/D$. Inserting $s$ squarings at the end of the run and using the enlarged endpoint in the suffix scales all positions by $2^s$. This produces every output at $t+s$ at an extra cost of $s$. The bounded integral offset is therefore eventually nonincreasing and hence constant.
+\end{proof}
+
+\begin{proposition}\label{constant}
+For fixed $p\in\mathbb N_0[X]$ of degree $D>0$ with $b=p(0)\ge2$, write $\ell(p(T_t))=t+C_p$ eventually. Then
+\[
+ C_p\ge\ell(b)-\log\log b+1.
+\]
+Equality holds for $p=X+2$.
+\end{proposition}
+\begin{proof}
+Cut a shortest increasing chain as in Lemma~\ref{cut}, with $Y>b$ and $k$ steps remaining. Let $i$ be the index of the last entry at most $b$, numbering from zero. Growth by squaring gives $2^e\le b^{2^{t+C_p-k-i}}$. Evaluate the suffix at zero, removing zero registers, additions of zero and unused operations. If $l$ operations remain, all earlier inputs still used are at most $b$, since values on surviving paths to $b$ cannot decrease. Hence $\ell(b)\le i+l$, giving
+\[
+ C_p\ge\ell(b)-\log\log b+\log(D/d)+k-l.
+\]
+A translate of the support of each suffix polynomial lies in the support of $F$. Follow a path to the output, choosing one monomial of the other factor at every multiplication. Thus any polynomial of degree strictly between zero and $d/D$ is a monomial vanishing at zero. If $d/D>1$, reaching degree at least $d/D$ from degree one requires at least $\lceil\log(d/D)\rceil$ increases of the running maximum up to and including the first crossing. All are products of positive-degree polynomials below the threshold and disappear at zero. In every case the first polynomial with both positive degree and positive constant term requires an addition of a constant to a polynomial vanishing at zero. This saves one further step. The example follows by maximal growth.
+\end{proof}
+
+\section{Polynomial comparisons}
+
+Suppose $f\preceq g$. Substituting $n=W(T_t)$ and using Proposition~\ref{recover} gives, for every nonconstant $W\in\mathbb Z[X]$ with positive leading coefficient,
+\begin{equation}\label{test}
+ g(W)\in\mathbb N_0[X]\quad\Longrightarrow\quad f(W)\in\mathbb N_0[X].
+\end{equation}
+Whenever this test fails we obtain
+\begin{equation}\label{quant}
+ \max_{n\le x}\big(\ell(f(n))-\ell(g(n))\big)\gg_{f,g}L(\log\log x),
+\end{equation}
+restricting to positive values. Indeed $\log\log W(T_t)=t+O_W(1)$, so take $t=\lfloor\log\log x\rfloor-C_W$ for a sufficiently large integer $C_W$.
+
+\subsection{Completing a prescribed initial segment}
+We will use the same completion twice, first for an inverse series and then to turn a finite sign test into a polynomial.
+
+\begin{lemma}\label{complete}
+Let $G\in\mathbb N_0[X]$ have degree $d>0$ and least positive exponent $e$ in its support. Let $U\in X\mathbb Q[X]$ have degree at most $k$ and $U'(0)>0$. For $M\ge2k+d+1$ put
+\[
+ V=U+\sum_{i=k+1}^M H^{i-1}X^i .
+\]
+Then $G(V)$ agrees with $G(U)$ through degree $e+k-1$ and has strictly positive coefficients in degrees $e+k$ through $dM$ for every sufficiently large integer $H$.
+\end{lemma}
+\begin{proof}
+For $r\ge e$, $V^r-U^r$ is divisible by $X^{k+r}$. For $e+k\le l\le dM$ let $r$ be the least positive exponent in the support of $G$ with $l\le rM$. The coefficient of $X^l$ in $V^s$ has degree at most $l-s$ in $H$. Equality can come only from choosing linear terms and added terms, all positive. It suffices to attain equality for $s=r$, since smaller powers do not contribute and larger ones have lower degree in $H$.
+
+Starting with $r$ linear terms we must increase the total degree by $l-r$. This lies between $k$ and $r(M-1)$, since either $r=e$ or $l>eM$. Every such increase is possible. The intervals $[jk,j(M-1)]$, $1\le j\le r$, overlap, and each integer in the $j$th interval is a sum of $j$ allowed increases.
+\end{proof}
+
+\paragraph{Divisibility of exponents.}
+If $a\mid b$, a bounded number of multiplications takes $n^a$ to $n^b$. To see why the converse holds, suppose $\beta=b/a$ is not an integer. We would like $W^a$ to begin like $1+X$, for then $W^b$ begins like $(1+X)^\beta$. Its first negative coefficient occurs in degree $k=\lfloor\beta\rfloor+2$.
+
+Let $U$ be the truncation of $(1+X)^{1/a}-1$ through degree $k$. Then
+\[
+ (1+U)^a\equiv 1+X\pmod{X^{k+1}},\qquad
+ [X^k](1+U)^b=\binom{\beta}{k}<0.
+\]
+Apply Lemma~\ref{complete} to $G=(1+X)^a$. Since $e=1$, the completion preserves both calculations through degree $k$ and makes all higher coefficients of $(1+V)^a$ positive up to its degree. Clearing denominators by dilation gives $W=1+V(LX)$ with $W^a\in\mathbb N_0[X]$ and $W^b\notin\mathbb N_0[X]$. Thus \eqref{test} fails for $f=X^b$, $g=X^a$.
+
+\subsection{Inverting the inner polynomial}
+For powers we inverted $X^a$ near $1$. For a general $g$ we invert near a large integer $c$. The same test will force every derivative of $f$ with respect to $g$ to be nonnegative there.
+\begin{proof}[Proof of Theorem~\ref{alg}]
+Write $\mathcal D=(1/g')\,d/dX$. We claim that for every sufficiently large integer $c$,
+\[
+ (\mathcal D^k f)(c)\ge0\qquad(k\ge1).
+\]
+Choose $c$ so that $G(X)=g(c+X)$ has positive coefficients in every degree up to $\deg g$. There is a unique $u\in X\mathbb Q[[X]]$ with $g(c+u)=g(c)+X$. Its linear coefficient is positive. Complete its truncation through degree $k$ by Lemma~\ref{complete}. Then $G(V)$ has nonnegative coefficients. Apply \eqref{test} to $W=c+V(LX)$, where the integer $L>0$ clears denominators. Dilation preserves signs, so
+\[
+ 0\le [X^k]f(c+V)=[X^k]f(c+u)=(\mathcal D^k f)(c)/k!,
+\]
+the last equality following by differentiation.
+
+Let $d=\deg g$. Cancel leading terms of $f$ by rational multiples of powers of $g$ while the remaining degree is divisible by $d$, including degree zero. This writes $f=h(g)+R$ with $\deg h\le\lfloor\deg f/d\rfloor$ and either $R=0$ or $r=\deg R>0$ not divisible by $d$. In the latter case let $a,b$ be the leading coefficients of $g,R$. At infinity the leading term of $\mathcal D^j R$ is
+\[
+ ba^{-j}\prod_{i=0}^{j-1}(r/d-i)\,X^{r-jd},
+\]
+by induction since no exponent vanishes. For $j=\lfloor\deg f/d\rfloor+1$ and $j+1$ the signs are opposite, and both derivatives annihilate $h(g)$. This contradicts the claim.
+
+If the nonconstant coefficients of $g$ are relatively prime, $g$ remains nonconstant modulo every prime. For the least positive denominator $D$ of $h$, reduction modulo any prime dividing $D$ would give a nonzero polynomial $Dh$ vanishing on composition with $g$, impossible by degrees. Thus $h$ is integral.
+
+For the last assertion we can more generally assume that $G=g(A)$ has nonnegative coefficients and zero constant term for some nonconstant integer polynomial $A$ of positive leading coefficient. Take $A=X$ in the stated case. Write $G=c_eX^e+\cdots$ with $c_e>0$. There is a series $u=X+O(X^2)$ over $\mathbb Q$ satisfying $G(u)=c_e X^e$. Indeed the coefficient of degree $e+i-1$ determines $[X^i]u$ with multiplier $ec_e$ for $i\ge2$. For each $j\ge0$ complete the truncation through $k=\max(1,ej)$ as before. By \eqref{test} with $W=A(V(LX))$,
+\[
+ 0\le [X^{ej}]h(G(V))=c_e^j[X^j]h .
+\]
+Conversely any $h\in\mathbb N_0[X]$ of positive degree costs only a bounded number of extra steps to evaluate.
+\end{proof}
+
+For example $X^2$ and $X^2+X$ are incomparable, since neither is an affine function of the other. In contrast, the question whether $X^2\preceq X^2+1$ remains open here. No substitution in \eqref{test} can separate them, since $W^2$ and $W^2+1$ have identical nonconstant coefficients and nonnegative constant terms.
+
+\begin{corollary}
+For nonconstant integer polynomials $f,g$ positive whenever all variables are sufficiently large, $f\preceq g$ uniformly there implies $f\in\mathbb Q[g]$. If $g$ has nonnegative coefficients, content one and zero constant term, the comparison is equivalent to $f\in\mathbb N_0[g]$.
+\end{corollary}
+\begin{proof}
+Arrange that $g$ depends on the last variable $X_r$. Substitute $X_i=X^{M^{i-1}}$ for $M>(\deg f)(\deg g)$, obtaining $F,G$. Base $M$ digits distinguish all monomials of total degree less than $M$. By Theorem~\ref{alg}, $F=h(G)$ and $\deg h\le\deg f$ since $\deg G\ge M^{r-1}$. Thus $\deg h(g)<M$, so the identity lifts. The substitution preserves the coefficients of $g$, giving the second assertion as well.
+\end{proof}
+
+\section{Prescribing the powers with nonnegative coefficients}\label{real}
+
+What changes when we want several powers to be inexpensive at once? For a nonconstant integer polynomial $W$ with positive leading coefficient put
+\[
+ E(W)=\{a\in\mathbb N_0:W^a\in\mathbb N_0[X]\}.
+\]
+It is closed under addition. If it contains a positive integer it is cofinite by Handelman's theorem \cite{han,ms}, since $W$ then has no positive real zero. In that case it is a numerical semigroup, that is, a cofinite additive submonoid of $\mathbb N_0$.
+
+\subsection{Three quartics}
+The example in \cite{sq}, also found up to normalization in You \cite[Example 5.2.1]{you}, is
+\[
+ P=1+2X-X^2+2X^3+X^4.
+\]
+Its square has two missing terms,
+\[
+ P^2=1+4X+2X^2+11X^4+2X^6+4X^7+X^8,
+\]
+and its cube has $[X^6]P^3=-7$. Thus for $n=P(T_t)$ the square costs $t+O(1)$ steps, whereas $\ell(n^3)-t$ tends to infinity.
+
+Changing only the cubic coefficient reverses the comparison. Put
+\[
+ R=P+2X^3=1+2X-X^2+4X^3+X^4.
+\]
+Now $[X^5]R^2=-4$, while the coefficients of $R^3$ in ascending order are
+\[
+ (1,6,9,8,42,42,5,120,6,46,45,12,1).
+\]
+For $n=R(T_t)$ it is the cube that costs arbitrarily less than the square.
+
+Finally put $Q=P+1+X$. The negative quadratic term remains, but $Q^2$ and $Q^3$ have strictly positive coefficients in every degree up to their respective degrees. Their coefficient lists are
+\[
+ (4,12,5,2,17,2,2,4,1),\quad
+ (8,36,42,15,63,75,2,48,33,5,9,6,1).
+\]
+Every integer at least two is a sum of twos and threes. Hence $E(Q)=\mathbb N_0\setminus\{1\}$. For $n=Q(T_t)$ one chain computes $n^2,\ldots,n^k$ in $t+O_k(1)$ steps for any fixed $k\ge2$, although $\ell(n)-t$ tends to infinity.
+
+\subsection{Realizing a numerical semigroup}
+Dugu\'e \cite[pp.~168--169]{du} studied admissible powers of characteristic functions. The quartic $1+2X-X^2+3X^3+3X^4$ in that work has positive square and cube coefficientwise, so its only gap is $1$. For the connection between numerical semigroups and powers of finitely supported probability laws see Ercan \cite[Theorem B and Example 6.1]{er}. Tripodo \cite[Theorem 3]{tr} realizes closed additive sets of nonnegative real exponents by continuous functions. His proof separates forbidden exponents by entire series. We adapt the induction, translated tests and amplification of \cite[Sections 2--4]{tr} to finite supports. Convex separation supplies the tests, and Lemma~\ref{complete} lets us retain only two layers of coefficients.
+
+\begin{theorem}\label{semi}
+For every numerical semigroup $S$ and every $q\ge1$ there is a nonconstant $W\in\mathbb Z[X]$ with positive leading coefficient, $W(0)=1$, $W\equiv1\pmod q$ and $E(W)=S$.
+\end{theorem}
+
+\begin{proof}
+Choose a finite set $A$ of positive generators of $S$. For example if every integer at least $c\ge1$ belongs to $S$, take its positive members below $2c$. Start with $W=1+X$ and process the finitely many gaps $b$ in increasing order. We maintain $A\subseteq E(W)$, all previous gaps outside $E(W)$, constant term one and positive linear and leading coefficients. If $b$ is already excluded, continue. Otherwise $W^b$ and all $W^a$, $a\in A$, have nonnegative coefficients.
+
+\paragraph{Separating one gap.}
+Normalize the coefficients of these powers to probability measures $P_b,P_a$ on $\mathbb Z$ by dividing by their sums. For each $a\in A$, $P_b$ lies outside the convex hull of all translates of $P_a$. Indeed a finite mixture would give
+\[
+ W^b=W^a C
+\]
+for a Laurent polynomial $C$ with nonnegative real coefficients. Its lowest exponent must be zero. If $a>b$ this is impossible by degree. If $a<b$ then $b-a$ is an earlier gap and $C=W^{b-a}$ has a negative coefficient.
+
+Collapse the complement of $\operatorname{supp}P_b$ to one point. Only finitely many distinct translated laws remain since only finitely many shifts meet this support. The convex hull still excludes $P_b$, since a representation could put no mass at the extra point. Strict separation and a shift of the threshold give a bounded function $\phi_a$ on $\mathbb Z$ with
+\[
+ \mathbb E_{P_b}\phi_a>0,\qquad
+ \sup_{z\in\mathbb Z}\mathbb E_{P_a}\phi_a(X+z)<0 .
+\]
+Here $X$ denotes the coordinate random variable.
+
+For $N$ independent samples let $H\subseteq(\operatorname{supp}P_b)^N$ be the event that the empirical mean of every $\phi_a$ is positive. For large $N$,
+\[
+ P_b^{\otimes N}(H)>3/4,\qquad
+ \sup_{a\in A,\ z\in\mathbb Z^N}P_a^{\otimes N}(z+H)<1/4 .
+\]
+Indeed Chebyshev's inequality and a finite union bound give the first estimate. Under a translated product of $P_a$ the test $\phi_a$ has mean bounded away from zero on the negative side in every coordinate, even for different shifts. The variance of its average is $O(1/N)$ uniformly.
+
+\paragraph{Encoding the test.}
+Put $R=\prod_{i=1}^N W(X_i)$, and $K_a=\operatorname{supp}(R^a)$. Choose a finite box $D\subset\mathbb Z^N$ containing $-H$ and $-H+K_a-K_a$ for every $a\in A$. Let $F$ be the Laurent polynomial with coefficient function $\mathbf1_D-2\mathbf1_{-H}$. Then
+\[
+ R^a F\ \text{has nonnegative coefficients for }a\in A,\qquad
+ [X^0]R^b F<0 .
+\]
+Indeed if a negative summand occurs at index $z$, then $z\in K_a-H$ and $z-K_a\subseteq D$. The normalized coefficient is $1-2P_a^{\otimes N}(z+H)$. At index zero for $b$ it is at most $1-2P_b^{\otimes N}(H)$.
+
+Multiply $F$ by a monomial so all exponents are nonnegative, translating the tests unchanged in sign. Substitute $X_i=X^{M^{i-1}}$ with $M$ larger than every individual degree in $R^j$ and $R^jF$ for $j\in A$ or a gap or $1$. Denote the resulting polynomials by $R_0,F_0$. There are no collisions. In particular $R_0$ has constant term one and positive linear coefficient, and previous gaps are still excluded by taking constant terms in all but one coordinate.
+
+Choose $L\ge2$ larger than all the resulting degrees of $R_0^j,R_0^jF_0$ for those $j$. Modulo $X^{2L}$ we have
+\[
+ \big(R_0(1+X^L F_0)\big)^j
+ \equiv R_0^j+jX^L R_0^j F_0.
+\]
+The two blocks are disjoint. The first retains all earlier failures, the second excludes $b$, and both pass every generator. Write the base truncated below $2L$ as $1+U$. Apply Lemma~\ref{complete} with $k=2L-1$ simultaneously to $G=(1+X)^a$, $a\in A$, using the same sufficiently large parameters. Then $1+V$ has all the required properties for the next step. Finally replace $X$ by $qX$ to impose the congruence without changing signs.
+\end{proof}
+
+\paragraph{Relation to Tripodo's construction.}
+One can also deduce Theorem~\ref{semi} from the series constructed in \cite[Sections 2--4]{tr} and Lemma~\ref{complete}. For each gap take the series at parameter one in a block separating that gap from $S$. Its $j$th power is the series at parameter $j$. Normalize the constant terms to one and multiply in disjoint variables. Each gap retains a negative coefficient, by taking constant terms in the other blocks.
+
+Let $r$ be the number of variables and $h$ the largest total degree of the chosen negative terms. Substitute $X_i=X^{K+M^{i-1}}$ with $M>h$ and $K>hM^r$. Terms of total degree at most $h$ remain distinct and all others have higher degree. Multiplication of the resulting series by $\exp(\varepsilon X)$ for small $\varepsilon>0$ preserves the chosen signs and makes every coefficient of each generating power strictly positive. In particular the base has positive linear coefficient. Through the last chosen degree these finitely many strict inequalities survive rational approximation with constant term fixed. Complete as above and dilate to clear denominators and impose the congruence.
+
+\section{Ordering the costs of powers}
+
+\paragraph{Why a second scale is needed.}
+Consider the order $2,5,3$. We want the fifth power to cost much more than the square, and the cube to cost much more than the two together. A single substitution with negative coefficients in both the fifth and third powers gives lower bounds for both costs but does not compare them.
+
+Take $V$ from the divisibility argument in Section~3 with $a=2$, $b=5$. For $N=V(T_s)$ we have $\ell(N^2)=s+O(1)$ and $\ell(N^5)-s\to\infty$. Now set
+\[
+ n=N P(T_t),\qquad t>s,
+\]
+where $P$ is the first quartic of Section~\ref{real}. We already know that $P^2$ has nonnegative coefficients and $P^3$ has a negative one. The coefficients of $P^5$ through its middle term are
+\[
+ 1,10,35,50,55,172,250,100,365,510,29.
+\]
+The remaining coefficients follow by symmetry. Thus for fixed $s$,
+\[
+ \ell(\{n^2,n^5\})\le t+O_s(1),\qquad \ell(n^3)-t\longrightarrow\infty.
+\]
+What remains of the first gap? The square costs at most $t+O(1)$ uniformly in $s$, since the same chain supplies $T_s$ and $T_t$ and we can evaluate $V^2$ and $P^2$ directly. For the fifth power the constant term of $N^5P^5$ is $N^5$. By Proposition~\ref{constant}, for all sufficiently large $t$ depending on $s$,
+\[
+ \ell(n^5)-t\ge\ell(N^5)-\log\log N^5+1
+             =\ell(N^5)-s+O(1).
+\]
+The right side tends to infinity with $s$. We can therefore secure the first gap by choosing $s$ and then the second by choosing $t$.
+
+\begin{proof}[Proof of Theorem~\ref{order}]
+Necessity was proved in the introduction. Suppose $a_j\notin S_{j-1}$ for every $j\ge2$. Enlarge $S_{j-1}$ by adjoining all integers greater than $a_j$. The result is a numerical semigroup still missing $a_j$. By Theorem~\ref{semi} choose $V_j$ with constant term one, congruent to one modulo $q$, such that
+\[
+ V_j^{a_i}\in\mathbb N_0[X]\quad(i<j),\qquad
+ V_j^{a_j}\notin\mathbb N_0[X].
+\]
+Put $V_{m+1}=1+qX$. Choose $N_1\ge2$ in the required class and set
+\[
+ N_j=N_{j-1}V_j(T_{t_j})\qquad(2\le j\le m+1)
+\]
+for successively larger indices $t_2<\cdots<t_{m+1}$. These integers remain in the required class.
+
+\paragraph{The cost of earlier powers.}
+Once $N_{j-1}$ is fixed there is a constant $U_j$ independent of all later choices such that
+\begin{equation}\label{upper}
+ J_{j-1}(N_k)\le t_k+U_j\qquad(j\le k\le m+1).
+\end{equation}
+Indeed, for $i<j$ compute
+\[
+ N_k^{a_i}=N_{j-1}^{a_i}\prod_{l=j}^k V_l^{a_i}(T_{t_l}).
+\]
+The chain of squarings for $T_{t_k}$ supplies every argument, and all the displayed polynomial factors have nonnegative coefficients.
+
+\paragraph{Preserving a gap.}
+Fix $H>1+\max_{i,l}\log(a_i\deg V_l)$, with $1\le i\le m$ and $2\le l\le m+1$. At step $l$ require
+$\log\log N_l^{a_i}\le t_l+H$ for all $i$. This holds eventually since the difference from $t_l$ tends to $\log(a_i\deg V_l)$ with $N_{l-1}$ fixed. For $2\le i<l$, Proposition~\ref{constant} applied to $N_{l-1}^{a_i}V_l^{a_i}$ also gives, for all sufficiently large $t_l$,
+\begin{align*}
+ \ell(N_l^{a_i})-t_l
+ &\ge\ell(N_{l-1}^{a_i})-\log\log N_{l-1}^{a_i}+1\\
+ &\ge\ell(N_{l-1}^{a_i})-t_{l-1}-H+1 .
+\end{align*}
+
+At each step $2\le j\le m$ require in addition
+\[
+ \ell(N_j^{a_j})-t_j>U_j+B+(m+1-j)H.
+\]
+The left side tends to infinity by Proposition~\ref{recover}, since $N_{j-1}^{a_j}V_j^{a_j}$ has a negative coefficient. The right side is already fixed. All requirements can therefore be met successively. The loss at each later step is at most $H-1$, so \eqref{upper} yields the desired inequalities.
+
+Finally fix $N_m$ and let $t=t_{m+1}$ vary. Every power is now a polynomial with nonnegative coefficients in $T_t$, with common base $U(T_t)=N_m(1+qT_t)$. By Proposition~\ref{recover} both individual and joint costs minus $t$ are eventually constant. Their differences give the claimed $d_j$.
+\end{proof}
+
+For $4,5,6$ the second scale requires a polynomial whose fourth and fifth powers have nonnegative coefficients but whose sixth power does not. Theorem~\ref{semi} supplies one because $6$ is not a sum of fours and fives, even though their greatest common divisor is one.
+
+The use of joint cost is essential to the necessity argument. It gives no corresponding bound with $\max_{i<j}\ell(n^{a_i})$ in place of $J_{j-1}(n)$.
+
+\begin{corollary}
+For every finite nonempty $A\subset\mathbb N$ and $b\in\mathbb N$,
+\[
+ \ell(n^b)\le\ell(\{n^a:a\in A\})+O(1)
+ \quad\Longleftrightarrow\quad b\in\sum_{a\in A}a\mathbb N_0 .
+\]
+When membership fails the maximum difference up to $x$ is $\gg_{A,b} L(\log\log x)$.
+\end{corollary}
+\begin{proof}
+Order $A$ decreasingly and append $b$ if membership fails. For the quantitative assertion use just the separator $V$ for $b$ at $n=V(T_t)$. All earlier powers together cost $t+O(1)$ and the last costs at least $t+cL(t)$ by Lemma~\ref{cut} and Proposition~\ref{recover}. The converse is multiplication.
+\end{proof}
+
+\paragraph{Partial orders.}
+Any finite poset admits a single choice of exponents for which the orders with arbitrarily large increasing joint gaps are exactly its linear extensions. Choose distinct primes $p_y$ indexed by the elements and set $a_x=\prod_{y\not\le x}p_y$. Then $a_z\mid a_x$ exactly when $x\le z$. Thus every admissible order is a linear extension. In any linear extension the prime $p_x$ divides every exponent preceding $a_x$ and does not divide $a_x$. Apply Theorem~\ref{order}.
+
+\paragraph{Several bases.}
+The equivalence in Theorem~\ref{order} also holds for distinct nonzero exponent vectors in $\mathbb N_0^r$, replacing $n^a$ by $\prod_i n_i^{a_i}$ and allowing all bases to tend to infinity. Indeed, put $D=\max_j\sum_i a_{j,i}$ and specialize $n_i=n^{K+M^{i-1}}$ for $M>D^2+1$ and $K>D^2M^r$. In an equality of one specialized exponent with a sum of others there are at most $D$ summands, since the left side is below $(D+1)K$. Reducing modulo $K$ and reading base $M$ digits recovers equality coordinate by coordinate. Thus the specialization creates no new obstruction, and multiplication gives necessity as before.
+
+One may prescribe a residue class for each base independently. Choose positive representatives $c_i$ modulo a common modulus $q$ and specialize $n_i=c_i n^{K+M^{i-1}}$ with $n\equiv1\pmod q$. Each target now has a fixed multiplier $C_j>0$. In the proof of Theorem~\ref{order} replace each power $N_l^{a_i}$ by $C_i N_l^{a_i}$ throughout, using the specialized scalar exponents. The signs are unchanged, the fixed multipliers cost only a bounded number of steps in \eqref{upper}, and the constant term at the next scale is exactly the preceding target with its multiplier.
+
+\section{Savings on intervals}
+
+We return to $Q=2+3X-X^2+2X^3+X^4$ from Section~\ref{real}. Here we need strict positivity in every degree, since lower powers of the argument may enter with either sign. In fact every product of $d\ge2$ factors from $Q,Q+1$ has strictly positive coefficients through degree $4d$. For pairs and triples, expand in powers of $Q$. Only the linear term in $Q$ can lower a coefficient, and then only in degree two, by at most two for pairs and three for triples. The lists for $Q^2,Q^3$ above give the claim. Grouping into pairs and triples suffices for all $d$.
+
+\begin{theorem}\label{arg}
+Let $p\in\mathbb Q(X)$ be nonconstant with $I_p=\{n\in\mathbb N:p(n)\in\mathbb N\}$ infinite, excluding poles. On this set,
+\begin{align*}
+ \ell(p(n))\le\ell(n)+O(1)&\quad\Longleftrightarrow\quad p\in\mathbb N_0[X],\\
+ \ell(n)\le\ell(p(n))+O(1)&\quad\Longleftrightarrow\quad
+ p=(X-b)/a,\quad a\in\mathbb N,\ b\in\mathbb N_0 .
+\end{align*}
+Every failed comparison has maximum excess $\gg_p L(\log\log x)$ up to $x$.
+\end{theorem}
+\begin{proof}
+Write $p=P+R$ with $P$ polynomial and $R$ proper. If $D$ clears denominators of $P$, a nonzero $R$ eventually has magnitude strictly between zero and $1/D$, ruling out integral values. Thus $p=P$ with positive leading coefficient. Integrality depends only on the argument modulo $D$.
+
+Direct evaluation proves the first sufficiency. For an integer polynomial with a negative coefficient take $n=T_t$. For a nonintegral polynomial choose $0\le j<D$ with $n=T_t+j\in I_p$. None of the finitely many $p(X+j)$ has integral coefficients, by translation back. In either case Proposition~\ref{recover} gives an excess at least $cL(t)-O_p(1)$.
+
+For an affine function apply the first comparison to its inverse, interchanging arguments and values. For degree $d\ge2$ fix $r\in I_p$ and set $n=r+DMQ(T_t)$ for a large fixed integer $M$. The polynomial $p(r+DMQ)$ has integral coefficients. In each degree through $4d$ its leading term in $M$ is positive by positivity of $Q^d$. Thus its value costs $t+O_p(1)$, while the argument has a negative quadratic coefficient and costs at least $t+cL(t)$. In each construction $\log\log n=t+O_p(1)$, giving the quantitative assertion as in \eqref{quant}.
+\end{proof}
+
+\paragraph{Rounding.}
+For $R\in\mathbb Q(X)$ tending to positive infinity, $F(n)=\lfloor R(n)\rfloor$ satisfies the first bound of Theorem~\ref{arg} exactly when it eventually agrees with a polynomial in $\mathbb N_0[X]$. It satisfies the second exactly when it eventually equals $\lfloor(n+h)/q\rfloor$ for integers $q\ge1$, $h\le0$.
+
+Indeed with polynomial part $P$ and denominator $D$ as above, each residue class eventually gives $P$ plus a rational constant. A nonintegral nonconstant coefficient survives on every branch, so testing at $T_t$ excludes the first bound. Otherwise all branches coincide and Theorem~\ref{arg} applies. For the second bound in degree at least two the construction $r+DMQ(T_t)$ works on any fixed branch. For slope $p/q$ in lowest terms, one input class modulo $q$ eventually maps onto a tail of a class modulo $p$. Take outputs $T_t+j$ there with $0\le j<p$. The inputs are $(q/p)T_t+b_t$ with $b_t$ in a fixed finite set, excluding $p>1$ by Proposition~\ref{recover}. For $p=1$ the floor eventually has the stated form with some integer $h$ (round down the intercept times $q$, subtracting one if integral and approached strictly from below). The preimages of $m$ are $qm-h+i$, $0\le i<q$. For $h\le0$ all are cheap given $m$, while for $h>0$ take $m=T_t$ and $i=0$.
+
+\subsection{One chain for many arguments}
+Let $\mathcal F$ be a fixed finite nonempty family of rational polynomials of degree at least two and positive leading coefficient. Write $S(n)=\{f(n):f\in\mathcal F,\ n\in I_f\}$ and $\ell(\varnothing)=0$.
+
+\begin{theorem}\label{interval}
+There are absolute $\eta,\gamma>0$ and intervals $J_t$ of $\asymp t^\eta$ consecutive integers, independent of $\mathcal F$, such that for every fixed $\mathcal F$ and all sufficiently large $t$,
+\[
+ \ell(S(n))\le\ell(n)-\gamma L(t)\qquad(n\in J_t).
+\]
+On a subinterval $I_t$ of length $\gg_{\mathcal F}L(t)$,
+\[
+ \ell\left(\bigcup_{n\in I_t}S(n)\right)
+ \le\min_{n\in I_t}\ell(n)-\gamma L(t).
+\]
+\end{theorem}
+\begin{proof}
+Choose $0<\eta<\min(1,c/8)$, $H=\lfloor\log\log t\rfloor!$, $M=H\lfloor t^\eta/H\rfloor$. Then $M\sim t^\eta$ and every fixed integer eventually divides $M$. Take $J_t$ to consist of $n=MQ(T_t)+r$ for $0\le r\le M/2$. Uniformly $\ell(n)\ge t+cL(t)$ by the negative quadratic coefficient and the height bound of Lemma~\ref{cut}.
+
+To share the varying coefficients, let $D$ clear all denominators, write $r=r_0+Db$ with $0\le r_0<D$, and take a large fixed multiple $U$ of $D$. Set
+\[
+ Z=UQ+r_0+DAQ+DB(Q+1),\qquad a=(M-U)/D-b .
+\]
+For large $t$ both $a,b$ are nonnegative and $Z(X,a,b)=MQ+r$. If $f(r_0)$ is integral, $f(Z)$ has integral coefficients. For $s=i+j\le d=\deg f$,
+\[
+ [A^iB^j]f(Z)=\frac{D^s}{i!j!} f^{(s)}(UQ+r_0)Q^i(Q+1)^j .
+\]
+The leading coefficient in $U$ is a positive multiple of $Q^{d-j}(Q+1)^j$, positive in every possible degree. One $U$ therefore gives nonnegative coefficients for every admissible pair $f,r_0$.
+
+Each integer from $1$ to $M$ costs at most $(2+o(1))\log M/\log\log M$ steps. Tabulate the digits up to base $\lfloor\log M/(\log\log M)^2\rfloor$ by successive additions, then use Horner's rule. Thus $T_t,a,b$ and all needed evaluations cost at most $t+(4\eta+o(1))L(t)$, omitting zero inputs. For the first $\lfloor\alpha L(t)\rfloor$ arguments the $b$ values form an initial interval and the $a$ values a reversed interval. Construct the smallest $a$ and tabulate the rest and the positive $b$ values by adding one. Including evaluations costs
+$t+(2\eta+o(1))L(t)+O_{\mathcal F}(\alpha L(t)+1)$.
+Take $\alpha>0$ sufficiently small and $\gamma=c/2$.
+\end{proof}
+
+The first assertion even holds simultaneously for all polynomials of degrees $2$ through $m=\lfloor\sqrt{\log\log t}\rfloor$ with rational coefficients of height at most $m$ and positive leading coefficient. Take $D=m!$, $U=D^{4m}$. Then $D\mid H$ and $\log U=o(\log t)$. Omitting $D^s/(i!j!)$ above, the sum of absolute coefficients in $U,X$ is bounded by
+$(m+1)m\,m!(D+10)^m10^m$
+since the absolute coefficient sum of $Q$ is nine. Each leading coefficient in $U$ is at least $1/m$, so the stated $U$ suffices for large $m$. After specialization each $f(Z)$ has $O(m^3)$ coefficients of $O(m^3\log m)$ bits, including the omitted factor. Binary construction and evaluation take polynomially many steps in $m$ per polynomial. The total additional cost is $2^{O(m\log m)}=o(L(t))$.
+
+\subsection{Repeating a block}
+\begin{proposition}
+Fix $h,q\ge1$ and a residue $r$ modulo a common multiple $D$ of $q$ and all coefficient denominators. Suppose some pair $0\le i<h$, $f\in\mathcal F$ has $f(r+i)$ integral. For every $B>0$ there are infinitely many $n\equiv r\pmod D$ for which
+\[
+ \ell\left(\bigcup_{0\le i<h} S(n+i)\right)+B<\min_{0\le i<h}\ell(n+i).
+\]
+All differences $\ell(n+i)-\ell(f(n+i))$ for the indicated integral pairs can be taken constant along the same sequence.
+\end{proposition}
+\begin{proof}
+Choose $r\ge0$ and a large fixed multiple $M$ of $D$. Put $p_i=MQ+r+i$. As in Theorem~\ref{arg}, all admissible $f(p_i)$ have positive integer coefficients. For large $s$, $u_i(X)=p_i(X+T_s)$ also has positive coefficients. Set $n=u_0(T_t)$ with $t>s$. A chain for $T_t$ supplies $T_s$, so forming their sum and evaluating all $f(p_i)$ there costs $t+O(1)$ independently of $s$. For fixed $s$ and all sufficiently large $t$, Proposition~\ref{constant} gives
+\[
+ \ell(n+i)-t\ge\ell(p_i(T_s))-\log\log p_i(T_s)+1 .
+\]
+This tends to infinity with $s$ by the negative coefficient of $p_i$. Choose $s$ first, then apply Proposition~\ref{recover} to the fixed polynomials $u_i,f(u_i)$.
+\end{proof}
+
+In particular the absolute saving can diverge arbitrarily slowly while the ratio of costs tends to one. Given $\psi(n)\to\infty$, take $B=j$ and choose an occurrence so late that both $\psi(n)$ and $\log\log n$ exceed $j$ times the largest difference in the block.
+
+\subsection{Typical costs}
+The exceptional intervals coexist with concentration in natural density. Here the degrees need only be positive.
+
+\begin{proposition}
+Let $\mathcal P$ be a fixed nonempty finite family of nonconstant integer polynomials with positive leading coefficients. For $n$ sufficiently large put $J(n)=\ell(\{p(n):p\in\mathcal P\})$. For every $0<\varepsilon<1$,
+\[
+ \#\{2\le n\le x:J(n)\le(1-\varepsilon)\ell(n)\}
+ \le x^{1-\varepsilon+o(1)}
+\]
+where undefined values are omitted. Moreover $J(n)/\ell(n)$ tends to one in natural density.
+\end{proposition}
+\begin{proof}
+There are at most $2^{r\log r+O(r)}$ integers of cost at most $r$. Traverse a reduced computation backwards from the output, numbering gates on discovery. Of the $2r$ operand slots exactly $r-1$ discover a new gate. Record their locations and the operations in $3r$ bits. Each remaining slot specifies a numbered gate or the input. Summing over shorter lengths preserves the estimate.
+
+Uniformly up to $x$ the cost is at most $(1+o(1))\log x/\log\log x$ by the digital construction of \cite[Section 5]{sq}. Indeed put $B=\lceil\log(x+1)\rceil$, $z=\log B$, $k=\lfloor z-3\log z\rfloor$, $w=\lfloor z\rfloor$. Tabulate $d2^{kj}$ for $1\le d<2^k$, $0\le j<w$ in $O(w2^k+kw)$ steps. Sum the nonzero digits within each block of $w$ base-$2^k$ digits and combine blocks by Horner's rule in at most $\lceil B/k\rceil+2\lceil B/(kw)\rceil$ further steps.
+
+Apply the count to one output, an eventually injective function of $n$. This proves the displayed bound. In the other direction choose a fixed $C$ so that every $p(X+C)$ has positive coefficients. Thus $J(n)\le\ell(n-C)+O(1)$, and the same count gives $\ell(n)\ge(1-o(1))\log x/\log\log x$ outside $o(x)$ exceptions (take $r=\lfloor B/z\rfloor$).
+\end{proof}
+
+For the square this leaves open whether $\ell(n)-\ell(n^2)$ exceeds a fixed positive fraction of $\ell(n)$ infinitely often. Even on the family $n=P(T_t)$ of \cite{sq}, with $P=X^4+2X^3-X^2+2X+1$, the ratio $\ell(n^2)/\ell(n)$ has lower limit at least $1/2$. Indeed $z_t=T_t-1$ satisfies $z_0=1$, $z_{t+1}=z_t(z_t+2)$. Recover $x=z_t+1$ and evaluate $P(x)=x^4+x^3+z_tx^2+2x+1$ in $2t+O(1)$ total steps. Maximal growth gives $\ell(n^2)\ge t+4$.
+
+\appendix
+\section{Locating a power of two in a short chain}
+
+\begin{proof}[Proof of Lemma~\ref{cut}]
+Let $n=p(T_t)$ and $\lambda=[X^D]p$. Then $t^{-2}\le\lambda\le t^2$ and
+\begin{equation}\label{leading}
+ n=\lambda 2^{D2^t}(1+O_D(t^4/T_t)).
+\end{equation}
+Write the chain as $1=a_0<a_1<\cdots<a_r=n$. Call a step after $a_1=2$ exceptional if $a_i\ne a_{i-1}^2$. At an exceptional step $i\ge3$ we have $a_i\le a_{i-1}a_{i-2}\le a_{i-2}^3$, including for sums. Pair exceptional steps with their predecessors greedily from the right, omitting a possible exception at step two. For $f$ exceptions at least $(f-1)/2$ disjoint pairs result, each multiplying the logarithm by at most three instead of four. Thus
+\[
+ f\le 1+2(r-1-\log\log n)/\log(4/3)=O(cL(t))+O_D(1).
+\]
+
+\paragraph{Separating long runs.}
+Represent any step attaining the square by squaring. Split runs at marked entries and at operands of exceptional steps, leaving $m_0\le3f+1+h$ runs for $h$ marks. Initially $K=1+f$ operations lie outside these runs. While a remaining run has length at most
+\[
+ W=A\big((m_0+2)K+(m_0+2)\log(m_0+2)+\log t\big),
+\]
+move its steps into $K$ and recompute $W$. Here $A$ is a sufficiently large absolute constant. Each move increases $K+(m_0+2)\log(m_0+2)+\log t$ by a factor at most $1+A(m_0+2)$. After at most $m_0$ moves,
+\[
+ K+W\le 2^{O_A((m_0+2)\log(m_0+2))}\log t\le t^{1/2}\log t
+\]
+for sufficiently small absolute $c$ and large $t$, since $L(t)\log L(t)\sim\log t$. As $r\ge t-O_D(1)$, at least one run remains.
+
+Let the retained lengths be $u_1,\ldots,u_m$ in chronological order, $S=\sum u_i=r-K$ and $u=\min u_i>W$. Cutting at endpoints gives
+\[
+ Y_i=F_i(Y_1,\ldots,Y_{i-1})^{2^{u_i}},\qquad n=F_{m+1}(Y_1,\ldots,Y_m).
+\]
+The polynomials have nonnegative integer coefficients, total degree at most $2^K$ and coefficient sum at most $2^{2^K}$ by setting all endpoints to one. Each $F_{i+1}$ depends on $Y_i$. Otherwise starting with entries at most the initial value $B$ of run $i$, the intervening operations could reach at most $B^{2^K}<Y_i$, contrary to increasing order.
+
+\paragraph{The leading monomial.}
+In each $F_i$ retain only its lexicographically largest monomial, prioritizing the most recent variable, with coefficient $c_i$. Let $P_0$ be the resulting output, keeping the squarings. Then
+\begin{equation}\label{mono}
+ P_0=\prod_{i=1}^{m+1}c_i^{b_i},\qquad 0\le b_i\le 2^{S+(m+1)K},
+\end{equation}
+\begin{equation}\label{loss}
+ 0\le\ln(n/P_0)\le(m+1)2^{S+(m+1)K+2^{K+1}-2^u}.
+\end{equation}
+Indeed, at the most recent differing variable an omitted monomial loses at least one factor $B^{2^{u_j}}$ where $B$ starts that run. Earlier variables can contribute at most $B^{2^K}$ in compensation. Including the coefficient sum and using $B\ge2$ gives relative loss at most $2^{2^{K+1}-2^u}$ at a single substitution. In logarithms a monomial multiplies the largest previous error by at most its degree and the next run by $2^{u_i}$. Summing gives \eqref{loss}, and tracking exponents gives \eqref{mono}.
+
+We claim that $P_0=\lambda 2^{D2^t}$. For integer bases $b_i'\ge2$ and integral exponents $|z_i|\le B'\ge2$, the rational case of Matveev's theorem \cite[Corollary 2.3]{mat} gives, for a nonzero difference,
+\[
+ \log\left|\prod_{i=1}^l(b_i')^{z_i}-1\right|
+ \ge -2^{O(l\log(l+1))}(1+\log B')\prod_{i=1}^l\log b_i'.
+\]
+Apply this to $P_0/(\lambda 2^{D2^t})-1$, omitting unit bases. Besides the $c_i$ use $2$ and the numerator and denominator of $\lambda$. By \eqref{mono}, $\log B'=O(t)$ since $(m+1)K=o(t)$. A nonzero difference has magnitude at least $2^{-B_0}$ with
+\[
+ B_0=2^{C(m_0+2)\log(m_0+2)+(m+1)K}\,t(2\log t)^2
+\]
+for an absolute $C$. Choose $A$ large enough that $B_0<2^{W-3}$ and
+$\log(m+1)+S+(m+1)K+2^{K+1}<2^{W-2}$.
+Then \eqref{loss} gives $\ln(n/P_0)<2^{-B_0-3}$. The relative error in \eqref{leading} is also below $2^{-B_0-3}$ since $W=o(t)$. This proves the claim.
+
+\paragraph{Removing the leading coefficient.}
+We now have an exact identity for $P_0$, but the factor $\lambda$ might still affect the last run. We separate the contributions to $P_0$ according to which runs have squared them. A factor introduced before the first run and carried through every run contributes a multiple of $2^S$ to each prime valuation. A contribution missing even one run is much smaller.
+
+For each prime $p'$ the valuation of $P_0$ is a multiaffine polynomial in $z_i=2^{u_i}$ with nonnegative integer coefficients. Monomials add valuations with integral multiplicities and each run introduces its own variable only once. The coefficient sum is at most $2^K$, since setting every $z_i=1$ deletes all retained runs and the remaining computation is bounded by $2^{2^K}$. Thus
+\[
+ v_{p'}(P_0)=A_{p'}2^S+E_{p'},\qquad 0\le E_{p'}\le2^{K+S-u}=o(2^S).
+\]
+The full term comes from the starting integer of the first retained run, with multiplicity the product of successive degrees in the most recent variable. These degrees are positive, so some $A_{p'}>0$.
+
+For odd primes the valuation of $P_0=\lambda 2^{D2^t}$ is at most $2\log t$. Hence only $A_2$ can be positive, and
+\[
+ 2^S\le A_2 2^S\le D2^t+2\log t.
+\]
+In particular $S\le t+O_D(1)$. Comparing the two expressions for the valuation at two gives
+\[
+ E_2-v_2(\lambda)=D2^t-A_2 2^S\equiv0\pmod{2^{\min(S,t)}}.
+\]
+Since $S=r-K\ge t-o(t)$, the left side is $o(2^S)$, while the modulus is at least a fixed positive multiple of $2^S$. Thus $E_2=v_2(\lambda)$, just as for odd primes.
+
+Each remainder $E_{p'}$ is nonnegative and at most $2\log t$. Any nonzero term in the remainder involving even one $z_i$ would contribute at least $2^u>2\log t$. Thus the entire factor $\lambda$ comes from the constant terms of the valuation polynomials. In particular no part of it has passed through the last run.
+
+Let the last run start at $B$, have length $w=u_m$, and start at $\widetilde B$ in the monomial computation. If $B>\widetilde B$, positivity gives
+\[
+ n/P_0\ge (B/\widetilde B)^{d2^w}\ge1+1/B,
+\]
+where $d$ is the degree in $Y_m$ of the output. But $\log B\le(D2^t+O_D(\log t))2^{-w}=o(2^t)$, contradicting \eqref{leading} and the identity for $P_0$. Thus $B=\widetilde B$. The terms involving $z_m$ account for precisely $(\widetilde B^{2^w})^d$ in $P_0$. Only the full term survives among them, so $(B^{2^w})^d=2^{D2^t}$. This gives $Y=2^e$ with $ed=D2^t$. Setting $Y=1$ in the suffix leaves inputs at most $B$ by the splitting rule. Every coefficient has bit length at most $1+2^K\log B=o(e)$ since $e=2^w\log B$ and $w>2K+A\log t$ for $A$ sufficiently large. This also gives $\log t=o(e)$.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{bahig} H. M. Bahig, On a generalization of addition chains: addition--multiplication chains, Discrete Math. \textbf{308} (2008), 611--616.
+
+\bibitem{sq} L. Blanchi, \href{https://hexagonmath.org/2612.08738v1}{Addition--multiplication chains for integers and their squares}, Hexagon 2612.08738v1 (2026).
+
+\bibitem{du} D. Dugu\'e, \href{https://www.numdam.org/item/AIHP_1951__12_3_159_0/}{Sur certains exemples de d\'ecomposition en arithm\'etique des lois de probabilit\'e}, Ann. Inst. H. Poincar\'e \textbf{12} (1951), 159--169.
+
+\bibitem{er} E. Ercan, \href{https://hexagonmath.org/2612.03703v1}{Convolution factors and fractional powers on algebraic hypersurfaces}, Hexagon 2612.03703v1 (2026).
+
+\bibitem{han} D. Handelman, Polynomials with a positive power, in \emph{Symbolic Dynamics and its Applications}, Contemp. Math. \textbf{135} (1992), 229--230.
+
+\bibitem{mat} E. M. Matveev, An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II, Izv. Math. \textbf{64} (2000), 1217--1269.
+
+\bibitem{ms} M. Michelen and J. Sahasrabudhe, \href{https://doi.org/10.19086/da.18560}{A characterization of polynomials whose high powers have non-negative coefficients}, Discrete Anal. (2020), Paper No. 20.
+
+\bibitem{sj} T. Saranurak and G. Jindal, Subtraction makes computing integers faster, \href{https://arxiv.org/abs/1212.2549}{arXiv:1212.2549}, 2012.
+
+\bibitem{tr} J. Tripodo, \href{https://hexagonmath.org/2612.09880v1}{Which powers are characteristic functions? Dugu\'e's question and the geometry of signed exponents}, Hexagon 2612.09880v1 (2026).
+
+\bibitem{you} Z. You, \href{https://escholarship.org/uc/item/2gn1v28z}{Some models for dependence in stochastic processes}, Ph.D. thesis, University of California, Berkeley, 2022.
+
+\end{thebibliography}
+\end{document}

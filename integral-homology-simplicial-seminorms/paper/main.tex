@@ -1,0 +1,2370 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{calc,lmodern,amssymb,amsmath,amsthm}
+\IfFileExists{mathrsfs.sty}{\usepackage{mathrsfs}}{\let\mathscr\mathcal}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Universal Groups, Simplicial Seminorms and Bounded Cohomology}}
+\setlength{\textwidth}{401pt}
+\setlength{\oddsidemargin}{(\paperwidth-\textwidth)/2-1in}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\scl}{\operatorname{scl}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\begin{document}
+\title[Universal groups and simplicial seminorms]{Universal Groups, Simplicial Seminorms and Bounded Cohomology}
+\author{Luca Blanchi}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 20J06, 20F05; Secondary 20F65, 55N10, 57R19}
+\keywords{Group homology, simplicial volume, bounded cohomology, finiteness properties, Higman embeddings}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We classify the integral homology groups of finitely presented groups together with their real simplicial seminorms, simultaneously in all positive degrees. Besides finite generation in degrees one and two and vanishing of the seminorm in degree one, the only requirement is a common recursively enumerable presentation in which the seminorms are uniformly right-computable.
+
+For example, we construct a finitely presented group whose integral homology is $\mathbb Z^5$ in every degree at least three. In each dimension at least four, the simplicial volumes of closed connected oriented manifolds with this fundamental group are precisely the nonnegative right-computable reals.
+
+For groups of type $F_n$, $2\le n<\infty$, we classify the underlying homology groups by removing the untangledness assumption of Baumslag, Dyer and Miller and of Palmer and Wu.
+
+A refinement of Higman's embedding theorem preserves stable commutator length and, in degrees at least three, the simplicial seminorm. In the same range we prove that the bounded cohomology of every acylindrically hyperbolic group, in particular every nonabelian free group, is non-Hausdorff. The proof combines a two-generator embedding with the deflation theorem of Monod and Zhou and a bounded linear section of restriction in exact bounded cohomology.
+\end{abstract}
+\maketitle
+\section{Introduction}
+
+How much freedom is there in prescribing the homology of a finitely presented group? Even if one can realize a prescribed group in one degree, the construction may produce unwanted classes in the next. There is a second problem. A cycle that survives an embedding may acquire representatives of arbitrarily small norm. We treat the two problems separately before prescribing both the groups and their seminorms.
+
+Write $H_i(G)=H_i(BG;\Z)$. A group has type $F_n$ if it admits a classifying space with finite $n$-skeleton. A presentation is \emph{enumerable} if its generators and relators can be listed by an algorithm. For a sequence of abelian groups we require a single enumeration, with degree labels. A recursively presented group may have countably many named generators. We use \emph{computable} for maps on these names or on words, without requiring a test for equality.
+
+\subsection{Which groups occur?}
+Baumslag, Dyer and Miller \cite{bdm1} gave necessary conditions for finite presentation and proved sufficiency when the abelian relators in each degree form a basis for the subgroup they generate. Such a presentation is called \emph{untangled}. An abstract choice of basis need not be effective. Miller \cite[after Theorem~8.7]{miller} asks whether the necessary conditions admit a converse. For example, any recursively presented abelian group can occur as $H_3$ of a finitely presented group with $H_1=H_2=0$ \cite[Corollary~3.3]{bridson}. This leaves the higher groups unspecified. Palmer and Wu \cite{pwh} extended the sufficiency theorem with untangled presentations to type $F_n$.
+
+\noindent\hypertarget{A}{}\textbf{Theorem A.} Let $2\le n<\infty$. A sequence $(A_i)_{i\ge1}$ of abelian groups is the integral homology in positive degrees of a group of type $F_n$ if and only if it admits an enumerable presentation and $A_1,\ldots,A_n$ are finitely generated.
+
+For $n=2$ this gives the converse for finitely presented groups. We avoid having to find an effective basis of relators. Suspension raises both the homological degree and the finiteness index by one. We start with Moore spaces in degrees at least two, where maps realizing arbitrary homomorphisms are available. After passage to groups, we gain one step of finiteness without shifting degrees by embedding a perfect group in a finitely generated group with the same homology. The rest of the argument follows Palmer and Wu. Section~\ref{integral} is independent of the seminorm constructions.
+
+\subsection{How small can the cycles be?}
+Give an integral class the $\ell^1$-seminorm of its image in real homology. This is the infimum of the sums of absolute coefficients of real cycles representing that image. A seminorm on an abelian group is subadditive and satisfies $N(ma)=|m|N(a)$ for integers $m$. It descends modulo torsion, extends to the rationalization by division, then extends continuously on each finite-dimensional real span. A real number is \emph{right-computable} if it is the limit of a computable nonincreasing sequence of rational upper bounds. Uniformity for seminorms means that the algorithm takes a degree and a finite expression in named generators as input.
+
+\noindent\hypertarget{B}{}\textbf{Theorem B.} A sequence $(A_i,N_i)_{i\ge1}$ of seminormed abelian groups is isometric over $\Z$ to the positive homology of a finitely presented group with its real simplicial seminorms if and only if $A_1,A_2$ are finitely generated, $N_1=0$, and the groups admit a common enumerable presentation in which the seminorms are uniformly right-computable.
+
+For instance one may prescribe $\Q$ in degree three with its usual absolute value and zero homology in all other positive degrees. The classes corresponding to $1/j!$ must have both the prescribed costs and the exact integral divisibility relations. Realizing a list of independent classes would not suffice.
+
+\begin{proof}[Necessity in Theorems A and B]
+A finite $n$-skeleton gives finite generation through degree $n$. In the integral bar complex enumerate cycles together with proofs of the word equalities making their boundaries zero. Take these cycles as generators, and enumerate finite combinations certified to be boundaries. Every true equality of finite chains has such a finite witness. This also proves the enumerability assertion of \cite[Theorem A]{bdm1}. In degree one a loop can be replaced by its $m$th power divided by $m$. For a given integral cycle enumerate rational boundary modifications and certified identifications of terms, keeping the smallest cost found so far. Rational approximation on finite supports gives the infimum over real chains. This is the bar version of the upper approximation used by Heuer and L\"oh \cite{bdm16,trans}.
+\end{proof}
+
+\subsection{Which classes survive an embedding?}
+Theorem B permits a different realizing group for every input. An embedding problem starts instead with a group and its multiplication. Abstract universality alone gives no control over norms. There is even a finitely presented boundedly acyclic group containing every finitely presented group \cite[Corollary~5.2]{fflm}. The construction of \cite{h1} preserves stable commutator length on homologically trivial real chains and realizes prescribed seminorms in second homology. In higher degrees one has to extend bounded cocycles across nonamenable surface groups.
+
+\noindent\hypertarget{C}{}\textbf{Theorem C.} There is a finitely presented group $J$ into which every finitely generated recursively presented group $G$ embeds by a map $j$ preserving stable commutator length on $B_1^H(G)$. In each degree $d\ge3$, $j_*$ is injective on integral homology and isometric for the simplicial seminorm on real homology. In these degrees restriction in real bounded cohomology is a seminorm quotient. For $d\ge4$ it has an isometric linear section compatible with a section of ordinary restriction under comparison.
+
+Here a seminorm quotient means that the seminorm downstairs is the infimum of the seminorms of the lifts. No assertion about a universal injection in degree two is possible by Theorem A. Write $EH_b^d$ for the kernel of comparison from unreduced bounded cohomology to ordinary cohomology, with real coefficients.
+
+\noindent\hypertarget{D}{}\textbf{Theorem D.} There are a two-generator recursively presented group $K$ and a linear isometry $T:\ell^\infty(\N)\to EH_b^3(K)$ such that for every homomorphism $u:K\to L$ to a finitely presented group
+\[
+ \operatorname{dist}(Ta,u^*EH_b^3(L))=\|a\|_\infty
+ \qquad(a\in\ell^\infty(\N)).
+\]
+
+Thus compatibility with comparison cannot in general be required in degree three. The existence of a linear isometric section without this requirement remains a separate question.
+
+\subsection{One ambient group}
+Let $\mathcal R$ be the set of nonnegative right-computable reals. Heuer and L\"oh \cite{bdm16,trans} studied the spectrum of simplicial volume, and L\"oh \cite{loh} considered fixed fundamental groups. For each $d\ge4$, a linear group with a finite classifying space can have dense spectrum in dimension $d$ \cite[Theorem~1]{dense}. In dimension four a finitely presented group can realize all of $\mathcal R$ \cite[Theorem~D]{h1}. We realize all these spectra with one group.
+
+\noindent\hypertarget{E}{}\textbf{Theorem E.} The target in Theorem C can be chosen so that in each degree $d\ge3$ its integral homology contains every enumerably presented abelian group with uniformly right-computable seminorm as an isometric direct summand with contractive projection. For valid inputs the cycles for named generators can be computed from the programs and fixed data for the target. For this group $\Gamma$ and every $d\ge4$,
+\[
+ \{\|M\|: M\text{ closed, connected, oriented of dimension }d,\ \pi_1 M\cong\Gamma\}
+ =\mathcal R .
+\]
+Smooth manifolds suffice.
+
+The universal summands force $H_d(\Gamma;\R)$ to be infinite-dimensional for $d\ge3$. L\"oh's gap question \cite[Question~1.2]{loh} concerns groups for which this space is finite-dimensional. For the spectrum alone, five generators of homology suffice.
+
+\noindent\textbf{Corollary E.} There is a finitely presented superperfect group $G$ with $H_d(G)\cong\Z^5$ for every $d\ge3$ such that, for every $d\ge4$, the simplicial volumes of closed connected oriented smooth $d$-manifolds with fundamental group $G$ form exactly $\mathcal R$.
+
+Here superperfect means that $H_1(G)=H_2(G)=0$. The group in Corollary E is obtained directly from Theorem B.
+
+\subsection{Which bounded classes have seminorm zero?}
+There is a different use for the two-generator step in Theorem C.
+It puts the bounded cohomology of any countable group inside that
+of a free group, once we apply the splitting theorem of Monod and
+Zhou \cite[Theorem 3.1]{mz}. This allows us to detect a failure of
+closed range on a suitable infinite cyclic cover.
+
+\noindent\hypertarget{F}{}\textbf{Theorem F.} Let $G$ be acylindrically
+hyperbolic or admit an epimorphism onto $F_2$. In every degree
+$n\ge3$ the kernel of the seminorm on $H_b^n(G;\R)$ has dimension
+at least $2^{\aleph_0}$, with equality for countable $G$.
+In particular, $H_b^n(G;\R)$ is non-Hausdorff.
+
+For acylindrically hyperbolic groups the degree-three case is due to
+Franceschini, Frigerio, Pozzetti and Sisto \cite[Theorems~1 and~2]{ffps},
+following Soma \cite{soma,soma98}. Monod and Zhou
+\cite[Theorems~B and~C]{mz} proved infinite dimensionality for nonabelian
+free groups in all degrees at least two and nonvanishing of cup powers.
+Neither conclusion by itself detects a nonzero class of seminorm zero.
+
+To pass from free groups to acylindrically hyperbolic groups we need
+to lift classes of seminorm zero. Franceschini and coauthors
+\cite[discussion preceding Theorem~4]{ffps} point out the difficulty
+of controlling such lifts for the Gromov seminorm. We prove that for
+every hyperbolically embedded subgroup, restriction in exact bounded
+cohomology admits a linear right inverse bounded for this seminorm in
+every degree at least three (Proposition~\ref{zero:section}).
+
+\paragraph{Organization.}
+Section~\ref{integral} proves Theorem A independently. Sections~\ref{treeSec}--\ref{diagSec} develop the cochain extensions used in both B and C. Sections~\ref{proj}--\ref{obstruct} prove C and D by studying what survives an embedding. For B we start instead with tori of known filling cost in Sections~\ref{geom:pairing}--\ref{geom:longitude}, encode the relations and seminorms in Sections~\ref{dyn:encoding}--\ref{dyn:relative}, and pass to a finite presentation in Sections~\ref{ass:overgroups}--\ref{low}. Section~\ref{spectrum} deduces E and its corollary. Readers interested in F need only Section~\ref{treeSec} and the two-generator construction at the start of Section~\ref{periods} before turning to Section~\ref{zero}.
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\section{Integral realization}\label{integral}
+The usual suspension raises both the degree of homology and the finiteness index. We need to gain one step of finiteness without shifting degrees. Perfection makes this possible.
+
+\subsection{Compression}
+
+Write $V(B)$ for the labelled Thompson group. We use its acyclicity, the natural inclusion of $B$, and preservation of type $F_r$ \cite{bdm3,pwh}. On recursive presentations the construction and inclusion are effective. One can enumerate finite labelled tables and impose multiplication and equality relations witnessed by common expansions and proofs of label equalities.
+
+Every countable recursively presented group embeds effectively in a finitely presented acyclic group. For the countable step, with padded generators $g_i$ for $i\ge1$, amalgamate $G*F(a,b)$ with $F(c,d)$ identifying $a^iba^{-i}g_i$ with $c^idc^{-i}$. Projection away from $G$ proves freeness on the left. The four generators suffice, with computable words for the old ones, so Higman applies \cite{h17}. Then use $V$.
+
+\begin{lemma}\label{lem:compression} A recursively presented perfect group $G$ embeds in a finitely generated recursively presented perfect group $C$ inducing integral homology isomorphisms in all degrees.
+\end{lemma}
+\begin{proof}
+Choose a countable free group $F$ mapping onto $G$ by $q$. For each generator search for a word in commutators with the same image, using the recursive presentation. Perfection guarantees termination. These words define a computable endomorphism $f:F\to F$ with $qf=q$ and $H_1(f)=0$. Thus
+\[P=\operatorname{colim}(F\xrightarrow{f} F\xrightarrow{f}\cdots)\]
+is recursively presented and acyclic, and admits a computable epimorphism $p:P\to G$. Indeed homology commutes with filtered colimits and free groups have no higher homology. The maps need not be injective. This is an effective version of the acyclic cover argument of Heller \cite[Lemma 5.7]{heller}.
+
+Choose a computable embedding $i:P\hookrightarrow U$ into a finitely presented acyclic group. Set
+\[C=(G\times U)*_P U,\]
+using $(p,i)$ and $i$. Both arrows are injective. The two copies of $U$ generate since $(p(x),1)=(p(x),i(x))(1,i(x)^{-1})$. The presentation is recursive on a countable alphabet, and words for all generators in the two finite generating sets are computable by the displayed identity or by search. Hence it is recursive on a finite alphabet. Mayer--Vietoris and Künneth give the result, with the $H_0$ edge map injective.
+
+\end{proof}
+\subsection{Realization starting in degree two}
+
+For any uniformly recursively presented $(B_j)_{j\ge2}$ construct a connected enumerable simplicial complex with reduced homology $B_j$ in degrees $j\ge2$ and zero in degree one.
+
+For fixed $j$, let $B_{j,s}$ be the abelian group of the finite presentation seen by stage $s$. Include generators before using them in relations. The transition maps are explicit, need not be injective, and have colimit $B_j$. Smith reduction gives invariant factors and the matrices of the maps. Use finite based Moore complexes $M_s$ in degree $j$, wedges of $j$-spheres and mapping cones of nonzero degree maps between $j$-spheres for cyclic torsion factors. Every transition is induced by a based map. Realize the images of sphere generators by Hurewicz, then extend over the cells for torsion relations since their attaching maps become zero in $\pi_j(M_{s+1})=H_j(M_{s+1})$. Find simplicial representatives by enumerating subdivisions and simplicial maps and testing their homology maps by integer linear algebra. Use a point for the zero group.
+
+To avoid triangulation compatibility issues, for a finite simplicial model $M_s$ let $P_s$ be its nonempty face poset. For the chosen subdivision of the source take its face poset $Q_s$, with order maps to $P_s$ by smallest carrier and to $P_{s+1}$ by simplex image. The carrier induces a homotopy equivalence by the straight-line homotopy to subdivision. Take disjoint layers with the internal orders and add $q\le p$ for $q\in Q_s$ when its image in the relevant adjacent $P$ is at most $p$. Take the order complex. Each half-cylinder retracts up to homotopy to its $P$ end by the order map sending each $q$ to its image, pointwise above the identity. Inclusion from $Q_s$ to the left half is thus a homotopy equivalence and a cofibration. Each finite initial telescope is homotopy equivalent to its last layer, with transition on homology the prescribed map. Taking the union computes the colimit. Wedge the telescopes over all $j$ at their initial basepoints. This is an enumerable complex, uniformly in the input.
+
+\subsection{An effective Kan--Thurston construction} We include the algorithmic details of the Kan--Thurston step \cite{kt,bdm5}. For each finite subcomplex $Y$ construct a space $T(Y)$ over it, compatibly under inclusions. Keep the 1-skeleton. In increasing dimension, for each simplex $\sigma$ of dimension at least two attach the mapping cylinder of
+\[T(\partial\sigma)\longrightarrow BV(\pi_1T(\partial\sigma))\]
+along its source, using the natural group inclusion. Fix the choices once for each simplex, depending only on its boundary. Map the cylinder to the cone on the original boundary by the previously constructed map and send the new vertex space to the apex. Mayer--Vietoris proves the integral homology equivalence by induction.
+
+Simultaneously, all components are aspherical and subcomplex inclusions are injective on fundamental groups componentwise. This holds for graphs. At the next dimension the edge groups inject into the old skeleton by induction and into the new vertices by construction. The tree of spaces gives asphericity. In the star of groups each retained leaf and its entire edge group occur in the smaller star. Thus a reduced path stays reduced under inclusion, since a central element whose image belongs to a retained edge group already belongs to that edge group by injectivity on the old skeleton. Choose compatible paths for the inclusion being checked. This proves the induction.
+
+These groups and inclusion maps are recursively presented uniformly for finite diagrams. At the graph stage use edge paths and spanning trees. At each higher stage include the vertex presentations and identify the two images of each edge generator, using base paths in the old graph. For inclusions the same generators and paths are used with change of basepoint by graph paths. These operations only enumerate relations. Exhaust the connected complex by increasing finite connected subcomplexes and take the direct limit of their groups. This is recursively presented by adjoining the transition identifications. Homology commutes with the limit and the homology equivalences are natural. We obtain a perfect recursively presented group $G$ with $H_j(G)=B_j$ for $j\ge2$.
+
+\subsection{Proof of Theorem A}
+
+Apply the preceding construction with $B_j=A_{n+j-1}$, then Lemma~\ref{lem:compression} to obtain $C_1$ finitely generated. For $r=1,\dots,n-1$ embed $C_r$ in an acyclic group $U_{r+1}$ of type $F_{r+1}$ and put
+\[C_{r+1}=U_{r+1}*_{C_r}U_{r+1}.\]
+For $r=1$ use Higman and $V$ as above. For $r\ge2$ use Bartholdi--Mikhailov \cite[Corollary C]{bm}, then $V$. The graph of spaces has finite $(r+1)$-skeleton since the edge has finite $r$-skeleton. Mayer--Vietoris gives $H_1(C_{r+1})=0$ and $H_{i+1}(C_{r+1})=H_i(C_r)$ for $i\ge1$. Hence $C_n$ has zero homology through degree $n$ in positive degrees and $H_{n+k}(C_n)=A_{n+k}$ for every $k\ge1$.
+
+For degrees $1\le i\le n$, use the invariant factors of $A_i$. A free cyclic factor starts with $\mathbb Z$, a finite cyclic factor of order $m>1$ with $\mathbb Z*_{\mathbb Z}V(\mathbb Z)$ using multiplication by $m$ and the natural embedding. These groups are of type $F_\infty$ with positive homology only in degree one, of the indicated value. Suspend each $i-1$ times via $V$, then take the finite free product of these groups with $C_n$. This proves the claim. The low-degree invariant factors are chosen existentially. No uniform algorithm extracting them from arbitrary enumerations is asserted.
+\section{Norms and extensions on trees}\label{treeSec}
+We recall the tree construction for amenable edges \cite{bdm10} and give the variant needed here. Use homogeneous tuples modulo simultaneous left translation, with boundary given by signed omissions. On real chains signed averaging over permutations is contractive and chain homotopic to the identity by an equivariant homotopy bounded in each degree. Inductively cone the residual cycle on each tuple to its first entry after applying the previously constructed homotopy to the boundary. Dualizing permits alternating cocycles and alternating primitives. Hahn--Banach on cycles modulo boundaries gives
+
+\[
+\|x\|_1=\sup_{\delta c=0,\ \|c\|_\infty\le1}|c(x)|.
+\]
+
+For a classifying space these are the singular seminorms. In the contractible universal cover realize homogeneous tuples equivariantly by singular simplices, inductively extending the prescribed boundaries. In the other direction label the vertices of each simplex by an equivariant choice of group elements. Both maps preserve augmentations and send basis elements to basis elements. Comparison of free resolutions makes them inverse on homology, and both are contractions.
+
+A filtered colimit of groups has homology the filtered colimit of homologies. For a class from one stage its seminorm in the limit is the infimum of all subsequent seminorms. Indeed a chain, a boundary witness and the finitely many equalities identifying their terms all occur at a common later stage.
+
+\subsection{One edge or two}
+
+In a Bass--Serre tree mark vertices of type $U$, where $U$ is one vertex group of the graph and $V$ the total group. At $v=gU$ assign to $x\in V$ a probability mean on $gU$. For $xU=v$ take $\delta_x$. Otherwise, if edges are amenable, take an invariant mean on the coset of the first edge towards $xU$, chosen by equivariant translation on incidence orbits. Evaluate the translate of an invariant alternating bounded cochain on the resulting means, and sum over marked vertices. For finitely additive means average iterated integration over all orders. Deleting a variable leaves uniformly distributed orders, so evaluation commutes with $\delta$. It also preserves alternation. A branch can hold at most one argument of a nonzero summand. The two branches from distinct marked vertices towards each other cover every position. Thus in degrees at least two at most one term survives, giving a contractive cochain extension with literal restriction.
+
+We need a variant for a star with centre $U$. Suppose two distinct incident edges at a leaf have amenable common stabilizer. Choose means on the first edge coset invariant under this stabilizer, now indexed equivariantly by the first \emph{two} edges. Call a degree $d$ cochain on $U$ peripheral-vanishing if it vanishes when $d$ of its $d+1$ entries belong to one incident edge coset.
+
+\begin{lemma}\label{trees} Over amenable edges the first construction extends bounded alternating cochains contractively in degrees at least two. For $d\ge3$ the two-edge sum extends any peripheral-vanishing bounded alternating $d$-cocycle contractively. If the stabilizers are finite one can use finite measures. An alternating primitive of degree $d-1$ vanishing on tuples entirely in one edge coset extends by the same sum with at most $d$ nonzero terms, provided the integrations exist.
+
+\end{lemma}\begin{proof} At distance at least four the two forward regions specified by the first two edges towards each other cover the marked vertices. Repeated measures exclude two contributions. At distance two, all but at most one argument from a nonzero term project at the opposite vertex into one edge coset. This excludes the second term for the cocycle. For the primitive, several contributing vertices must share a common leaf. Each needs an argument in its own component after removing the leaf. This gives the stated bound. Apply the differential termwise on the finite union of contributing sets for the faces. On the central group all projections at other vertices coincide. \end{proof}
+\paragraph{Relative versions.}
+Given an amenable subgroup $A$, one may first replace a bounded alternating cocycle by one constant on right multiplication in each variable by elements of $A$. Use the translate of a left invariant mean on $A$ in each position. The prism between the point and the mean gives a bounded homotopy. Indeed, telescope by changing one coordinate at a time, averaging over integration orders on the mean variables. Equal cosets now give repeated arguments.
+
+Consider also a substar with centre $E\le U$, the same leaves and the same edge groups contained in $E$. Suppose the original cocycle vanishes when $d$ entries belong to a coset of $E$. Its extension vanishes when $d$ entries belong to a coset of the smaller amalgam. By normal form the smaller tree embeds. At a centre in a translate of this subtree the specified arguments project into one coset of $E$. At an exterior centre they project into the first edge coset towards the subtree, even when the second edges differ. The same proof applies to a free product with a common factor. We call this the marked vanishing property.
+
+\subsection{Stable commutator length}
+For $g\in [G,G]$, stable commutator length is the limit of $\operatorname{cl}(g^m)/m$, where $\operatorname{cl}$ counts the least number of commutators in a product representing the element. The space $B_1^H$ consists of finite real homologically trivial chains modulo conjugacy and $[g^n]=n[g]$ on symbols. Generalized Bavard duality gives $2\operatorname{scl}(z)=\sup_{D(q)\le1}|q(z)|$ for homogeneous quasimorphisms, with $D$ the supremum of the additive error \cite{h6}. Here $q$ is homogeneous if $q(g^m)=mq(g)$ for integers $m$. In particular such a quasimorphism is conjugacy invariant and additive on commuting pairs. On a finite graph of groups suppose homogeneous quasimorphisms of defects $\le D$ agree across every edge. For a null-homologous rational chain in a vertex group the absolute vertex evaluation is at most $2D$ times the ambient scl. Indeed the formula of Chen--Heuer \cite[Theorem 4.2]{h7} takes the infimum of sums of vertex costs after opposite edge adjustments. Their evaluations cancel, and duality bounds each remaining term. The same proof works for sums of vertex chains. On finite support the homology equations are rational and the seminorm is continuous, giving the real assertion.
+\section{Three diagonal subgroups}\label{diagSec}
+We use the same presentation twice. In the first application we preserve the homology of an embedded group. In the second the ambient group must itself be acyclic. The diagonal construction for stable commutator length in \cite{h1} provides the presentation; the cochain correction below is needed in higher degrees.
+
+Let $E$ be superperfect, that is, $H_1(E)=H_2(E)=0$. Put $B=E*E=F/R$ and $Q=(B\times B)^3$. In the $i$th pair let $B_i$ be the diagonal, and let $p_{i1},p_{i2}:Q\to B$ be the two projections. Embed $B$ in each of three groups $J_i$ as an almost malnormal subgroup. Thus distinct incident edges at a leaf have finite common stabilizer. Form
+
+\[
+\Gamma=Q*_{B_1}J_1*_{B_2}J_2*_{B_3}J_3,\qquad
+ j(e)=((e_1,e_2))_{i=1}^3
+\]
+
+where $e_a$ is in free factor $a$.
+\begin{lemma}\label{diagonal}
+The embedding $j$ preserves stable commutator length and induces split integral injections in degrees $d\ge3$. Alternating bounded cocycles in these degrees extend linearly and contractively, retaining marked vanishing for $j(M)$ if it held for $M\le E$. The extension induces an isometric section on bounded cohomology and preserves ordinary exactness. If $E$ and the leaves are acyclic so is $\Gamma$. If $E$ is finitely generated and the leaves finitely presented, then $\Gamma$ is finitely presented.
+\end{lemma}
+\begin{proof}
+Normal form gives injectivity. For the finite presentation assertion take $F$ of finite rank.
+
+For each pair adjoin copies $x,y$ of the finite basis, commuting across copies, with $x_k y_k$ equal to the corresponding word in the leaf. Make different pairs commute. For $r\in R$, $r(x)=r(y)^{-1}$ is central in the pair. Thus each copy factors through $F/[F,R]$. The five-term sequence identifies $R/[F,R]$ with $F_{\mathrm{ab}}$ because $B$ is superperfect. Choose finitely many relators whose exponent vectors form a basis, allowing products and inverses. Impose them on $x$ and hence on $y$. This kills precisely the remaining kernels and gives the displayed amalgam by the universal property. When the presentation of $E$ is enumerable, these relators can be found by search.
+
+For $d\ge3$ lift the identity of $H_d(E)$ to ordinary degree $d$ cohomology with that coefficient group by universal coefficients. Pull back to $B$ by killing its second factor. The difference of the two pullbacks through the first pair vanishes on all edges and hence extends by zero on leaves in Mayer--Vietoris. Evaluation splits $j_*$. For scl extend $q,-q$ on the two factors to $q_B$ of defect at most $D(q)$. Indeed scl on their sum is additive by the trivial-edge formula. Extend the difference functional with bound $2D(q)\operatorname{scl}$ by Hahn--Banach on homogenized chains, all of which are null-homologous. The pair of pants gives $\operatorname{scl}(x+y-xy)\le1/2$, proving the defect bound. Use $\sum_i(q_Bp_{i1}-q_Bp_{i2})/6$ at the centre and zero at leaves. The six terms have total defect at most $D(q)$ after division by six and restrict to $q$ on $j(E)$. The edge formula and functoriality give equality of stable commutator lengths.
+
+\par\smallskip\noindent\emph{Correction on the diagonal.}
+
+For an alternating cochain $c$ of degree at least two on $E$ define $Sc$ on $B$ by viewing elements as edges of the free product tree. At each vertex project edges to the first incident edges towards their midpoints. Evaluate $c$ or $-c$ according to the vertex type on the incident coset and sum. The two opposite branches cover all edges, so at most one term survives. This cochain map restricts to $c,-c$ and works also for unbounded cochains.
+
+For a bounded alternating $d$-cocycle $c$, $d\ge3$, put $h=Sc$, $D=\|c\|_\infty$, $a_i(c)=(p_{i1}^*h-p_{i2}^*h)/2$. On $d$ distinct arguments define an alternating correction supported where exactly $d-1$ lie in a coset of $B_i$. With the outsider first set
+
+\[
+\beta_i(u,tb_1,\ldots,tb_{d-1})
+ =-\tfrac12 h(p_{i1}(t^{-1}u),p_{i2}(t^{-1}u),b_1,\ldots,b_{d-1}).
+\]
+
+The coset is unique for fixed $i$, and changing $t$ translates all arguments together. Set the value on repetitions to zero. Then
+
+\[
+c'=\tfrac13\sum_i(a_i(c)-\delta\beta_i)
+\]
+
+restricts to $c$ since $j(E)$ meets every edge subgroup trivially. On a tuple with $d$ entries in one $B_i$ coset, $\delta h=0$ on the two projected outsider entries followed by the $d$ coset coordinates gives $\delta\beta_i=a_i(c)$. Explicitly, with outsider projections $a,b$ after translation, the sum of the terms omitting one of the $d$ coset entries in $\delta h(a,b,b_1,\dots,b_d)$ is $h(a,b_1,\dots,b_d)-h(b,b_1,\dots,b_d)$. Moving the outsider to the first position accounts for the minus sign in $\beta_i$. Other projections repeat. Another type of correction could only occur for $d=3$, when the outsider pairs with one coset point. Using that point as representative makes the remaining two projections equal. This proves peripheral vanishing.
+
+For the norm bound assume every coset holds at most $d-1$ points. One correction kills all other types of uncorrected terms by a repeated projection. Each supporting coset contributes at most two faces of cost $D/2$. For $d\ge5$ two supporting sets would intersect in at least two points, impossible for distinct cosets. For $d=4$ three triples with pairwise intersection at most one need six points. Two triples must have different types and then all uncorrected terms vanish. For $d=3$ each triangular face supports at most one nonzero correction. Pairs of different types share a point and using it as representative gives repeated projections. Pairs of one type force the full triangle into a coset. Thus even in this case the numerator costs at most $D+4D/2=3D$.
+
+Apply Lemma~\ref{trees}. If $c=\delta b$, take $b$ alternating by signed averaging. Use the same signed pullback formula for $a_i(b)$ in degree $d-1$. The central primitive $\sum_i(a_i(b)-\beta_i)/3$ vanishes on each edge coset by equal or repeated projections. Its extension is defined even for ordinary $b$ using finite orbital averages. Hence the section descends to classes and preserves ordinary exactness.  In particular if $E,J_i$ are acyclic, Mayer--Vietoris gives an acyclic $\Gamma$ with the same norm conclusions.
+
+To check marked vanishing, suppose $d$ entries are in a coset of $j(M)$. In each projection they lie in a translate of one free factor, where $h$ has the required vanishing. At other vertices of the free product tree the projections repeat. A correcting face needs $d-1$ entries in one diagonal coset, containing at most one marked point. Only $d=3$ remains. Take the marked point paired with the outsider as origin. Among the four arguments of $h$ are the identity and one element from each free factor. These three edges form a path, so every projection repeats a value. At other centres of the final tree the marked entries project identically. Finally the correction is linear in $c$; if $c$ has a bounded primitive, the displayed construction gives a bounded primitive upstairs. Restriction is a left inverse, proving the isometry.
+\end{proof}
+\section{A uniform bound for four boundary projections}
+\label{proj}
+We now turn to Theorem C. To kill a surface class we attach a three-manifold group along its boundary group. The edge group is nonamenable and a general cocycle need not vanish there. We first bound the cost of extending it, uniformly over finite covers. Averaging over sufficiently many copies will then remove that cost.
+
+Let $\mathcal P$ be a collection of planes in $\mathbb H^3$ separated pairwise by at least $\rho>0$. Write $p_A(B)$ for the foot in $A$ of the common perpendicular. Give each $A$ an $L$-Lipschitz map $\mu_A$ to finitely supported probabilities on a set $X_A$, in $\ell^1$. Assume that over any $\epsilon$-ball their combined support has size at most three. Set $\nu_A(B)=\mu_A(p_A(B))$. Use the quotient projective norm on exterior powers, so alternating forms bounded by one on point masses are contractions.
+
+\begin{lemma}\label{planes} For distinct $B_0,\dots,B_3$,
+
+\[
+\sum_{A\notin\{B_i\}}W_A\le C(\rho,L,\epsilon),\qquad
+ W_A=\left\|\nu_A(B_0)\wedge\cdots\wedge\nu_A(B_3)\right\|.
+\]
+
+\end{lemma}\begin{proof} Use a common thinness and Gromov product constant $\delta$ in dimensions two and three. If a segment stays at distance $r>0$ from $A$, its projection to $A$ has diameter at most $\pi/\sinh r$. Indeed on either side of a nearest point, at arclength $s$, the distance $t$ satisfies $\sinh t\ge\sinh r\cosh s$ by the hyperboloid formula for a geodesic and the sign of the initial derivative. In normal coordinates the tangential metric is multiplied by $\cosh^2 t$. Integrate the projected speed bound $1/(\sinh r\cosh s)$. Put $K=\pi/\sinh\rho$. Projection of another plane has diameter at most $K$. Projection to a plane or line preserves segments as sets, by putting it through the origin in Klein coordinates and projecting orthogonally. Projection to a segment further truncates the image.
+
+For fixed $A$ put $x_i=p_{B_i}(A)$. We have
+
+\[
+\|\nu_A(B_i)-\nu_A(B_j)\|_1\lesssim
+ \exp(-d(A,[x_i,x_j])) .
+\]
+
+Indeed $p_A(B_i)$ is the projection of $x_i$ to $A$, so the preceding estimate and the Lipschitz bound apply. For small distances use the bound two. The quadrilateral with the common perpendicular $\gamma_{ij}$ of $B_i,B_j$ puts the segment within $2\delta$ of $B_i\cup B_j\cup\gamma_{ij}$. Thus for some fixed $R$ only planes within $R$ of a $B_i$ or a $\gamma_{ij}$ contribute. Else all four projections fit in one $\epsilon$-ball and their wedge vanishes.
+
+By relabelling it suffices first to consider $d(A,B_0)\le R'=R+6\delta+4$. In $B=B_0$ put $b=p_B(A)$, $u_i=p_B(B_i)$ for $1\le i\le3$. Projecting to $B$ gives
+
+\[
+d(A,[x_i,x_j])\ge d_B(b,[u_i,u_j])-2K \quad(i,j>0).
+\]
+
+Write $T$ for the union of the three sides, choose $o$ within $\delta$ of all three by thinness, and put $r=d(b,T)$, $t=d(b,o)$. At most one $(b|u_i)_o$ exceeds $2\delta$, since $(u_i|u_j)_o\le\delta$. For the other pair,
+
+\[
+d(b,[u_i,u_j])\ge (u_i|u_j)_b
+ =t+(u_i|u_j)_o-(b|u_i)_o-(b|u_j)_o\ge t-4\delta .
+\]
+
+Use that side and another, subtracting the measure at the shared index in the other two slots. This bounds $W_A$ by a constant times $e^{-t-r}$. Unit balls contain boundedly many $b$ with multiplicities, since the corresponding points on the $A$ are separated and within $R'$ of $b$. Both distances are Lipschitz, so it suffices to integrate the bound over $B$. Majorize $e^{-r}$ by the sum of the exponentials of negative distances to the three complete side lines, extending a point by any line through it. In Fermi coordinates $(s,v)$ based at the foot of $o$ on such a line, $t\ge |s|+|v|-\log4-\delta$ by the right triangle formula. The integral is bounded by a constant times $\int_{\mathbb{R}^2}e^{-|s|-2|v|}\cosh v\,ds\,dv$.
+
+For the remaining planes fix a segment $\gamma=\gamma_{ij}$ within $R$ of $A$. Let $I(Y)$ be the closure of the projection of a convex set $Y$ on $\gamma$. Points of $I(Y)$ farther than $2\delta$ from its endpoints lie within $2\delta$ of $Y$. Choose points of $Y$ whose projections bracket the point by more than $2\delta$ on either side. The two joining segments to the projections have constant projection. Quadrilateral thinness forces proximity to the side in $Y$. Thus $J=I(A)$ lies within $R+4\delta+2$ of $A$, using a nearest point for short intervals and the preceding interior estimate for long ones. Since $d(A,B_k)>R'$ it misses the deep interior of every $I(B_k)$. Let $s$ be the distance from $J$ to the set of at most eight endpoints of these intervals. If $s>2\delta+1$, two intervals lie wholly on the same side of $J$, at distance at least $s$. Projecting the segment between their $x_k$ gives $W_A\lesssim e^{-s}$. Increase the constant for small $s$. Choose in $J$ a point realizing $s$. Each unit interval contains boundedly many choices by separation. For $m\le s<m+1$ they occupy at most sixteen unit intervals. Summing the geometric series and the finitely many cases proves the lemma. \end{proof}
+
+\subsection{The geometric extension}
+
+Fix an orientable compact hyperbolic three-manifold with connected totally geodesic boundary of genus $g\ge2$ \cite{h11}. In connected finite covers with connected boundary denote the groups by $S_i\le L_i$. Doubling identifies the universal cover with a convex region. Its boundary planes correspond to $L_i/S_i$, uniformly separated by a collar downstairs.
+
+Lift a finite smooth triangulation of the original boundary. For barycentric coordinates $\lambda_v$ use probabilities proportional to $(\lambda_v-\eta)_+$, $0<\eta<1/3$. The denominator is at least $1/3-\eta$ and the piecewise Lipschitz bounds are uniform. The closed supports are locally finite of multiplicity at most three. Compactness modulo the base deck group gives a uniform ball radius as in Lemma~\ref{planes}, by taking a convergent subsequence if it failed. Label vertices equivariantly by $S_i$ using its free action on a base plane and translate to each coset. Pushing probabilities forward preserves both bounds.
+
+Take a star with centre $(P\times A)^N$, attaching each $S_i$ inside the corresponding factor and to $L_i$. Embed $P$ diagonally with trivial $A$ components. Write $p_i$ for the projections to $P$. For an alternating bounded cochain $c$ of degree $d\ge3$ use $N^{-1}\sum p_i^*c$ at the centre. Use the two-edge construction of Section~\ref{treeSec}, replacing the mean at the ordered pair of planes $D,B$ by the translate of $\nu_D(B)$. These measures are equivariant. As before several nonzero terms must be adjacent to one leaf. Each of their own components at this leaf contains at most one argument, by looking from another contributing centre. In fact the first two edges from the latter into that component are the same for every argument there. Thus at least $d$ measures lie in one edge coset and only its coordinate survives the average.
+
+At most four centres have one of the first four arguments in their component. For every other centre the four outgoing directions from the common leaf must be distinct or two measures coincide. The four planes are fixed. Fixing the remaining probability arguments leaves an alternating form of norm at most $\|c\|_\infty/N$ on their exterior product. The sum of absolute values is therefore at most
+
+\[
+\max(1,(4+C)/N)\|c\|_\infty .
+\]
+
+The first alternative accounts for a single term. Here all directions at the common leaf are indexed by cosets of the same boundary group. Thus one uses the same $C$ for all choices of that leaf. For $N\ge4+C$ this is a contraction. Absolute convergence on faces proves commutation with $\delta$. Restriction to the centre is the original average. From degree four on, bounded primitives also extend. Ordinary exactness is preserved there by ordinary Mayer--Vietoris, since $H^{d-1}(S_i;\mathbb{R})=H^d(L_i;\mathbb{R})=0$ and restriction to the centre is exact.
+
+\section{Removing low-dimensional homology}
+
+\subsection{Perfect groups}
+
+Suppose $U$ is generated by a perfect subgroup and $x_1,\ldots,x_l$, with known rational first Betti number. In $U*\langle t\rangle$ put $y_0=t$, $y_j=x_jt$. They have infinite order. Enumerate dependencies in rational abelianization until $l-b_1(U;\mathbb{Q})$ independent ones appear. Choose a basis $Y$ among the $y_j$ and find by search
+
+\[
+y_j^{m_j}\prod_{b\in Y} b^{-z_{jb}}=\prod_{a=1}^{k_j}[u_a,v_a],\qquad m_j>0 .
+\]
+
+A homogeneous quasimorphism $q$ pulled back from $U$ can be corrected by a character to vanish on $Y$. The correction preserves evaluations on trivial-homology chains. The corrected $q'$ satisfies $|q'(y_j)|\le (2k_j+|Y|+1)D(q)/m_j$ by the defect bound on commutators.
+
+In $A_5*A_5$ count signed occurrences of an order-three syllable $a$ and its inverse in the first factor. At most one merger after cancellation gives defect at most three. The homogenization $\phi$ has defect at most six and takes value one on $ab$ for $b$ nontrivial in the second factor. Attach separate copies along $y_j=(ab)^{M_j}$ with positive $M_j\ge6(2k_j+|Y|+1)/m_j$. Use $q'(y_j)\phi/M_j$ on the new vertices. Section~\ref{treeSec} proves preservation of scl. Any positive powers give a perfect group. Cyclic edges give integral injectivity above degree one and contractive cochain extensions by first retracting the free product. Exactness from degree three follows by Mayer--Vietoris and the vanishing of positive real cohomology on the attached factors.
+
+\subsection{One surface at a time}
+
+Our convention is $[a,b]=aba^{-1}b^{-1}$. For the fixed manifold above put $S\le L$ for the boundary and ambient groups. The orbit of a point in the boundary plane under $S$ is quasiconvex, since $S$ acts cocompactly on that plane. The action is proper. The projection diameter estimate bounds intersections of fixed-radius neighbourhoods of distinct planes, giving geometric separation. Hence $S$ is hyperbolically embedded by \cite[Theorem 4.42]{h8}. The kernel on rational first homology of the boundary is Lagrangian by duality. Fix a surjection $\chi:L\to\mathbb{Z}$ with $\chi(S)=k\mathbb{Z}$, $k>0$. For $n=1+mk$ take $L_n=\ker(\chi\bmod n)$ and $S_n=S\cap L_n$. The boundary is connected, of genus $1+n(g-1)$, since $S$ acts transitively on $X=L/L_n$. Its class dies in $L_n$.
+
+For a surface class $\alpha$ in a recursively presented perfect group $P$, collapse extra handles to obtain $f:S_n\to P$ carrying the oriented class to $\alpha$. Finite covers, polygon generators and maps can be computed from fixed triangulation data. We require a defect bound chosen before seeing $q$. Choose representatives $r_x\in S$ of $X$ with $r_0=1$, and put
+
+\[
+h(s,x)=r_x^{-1}s r_{s^{-1}x},\qquad b(s)(x)=q(f(h(s,x))).
+\]
+
+The cocycle identity for $h$ makes $b$ an antisymmetric quasi-cocycle of defect $\le D(q)$ in the permutation module $\ell^\infty(X)$. Hull--Osin \cite[Theorem 4.2 and (6)]{h18} for the fixed single subgroup gives an extension up to bounded error on $S$, with defect at most $54\max_{s\in F}\|b(s)\|_\infty+66D(q)$ for a fixed finite relative ball $F\subset S$. Find commutator expressions of lengths $k(s,x)$ for the finitely many images in $P$. With $K=\max(\{0\}\cup\{2k(s,x)\})$, evaluation at $0$ on $L_n$ followed by homogenization gives
+
+\[
+\widehat q|_{S_n}=qf,\qquad D(\widehat q)\le(108K+132)D(q).
+\]
+
+Indeed $L_n$ fixes $0$ in the permutation action. On $S_n$ the value before homogenization differs from $qf$ by a bounded amount, which disappears under homogenization. Its defect at most doubles. The constants $F$ and an integer upper bound for $C$ are fixed finite choices.
+
+For an injective auxiliary map $u:S\to A$ killing $H_2$, start from $J\times J$ and adjoin two stable letters conjugating the first factor to the second and to the diagonal. The three induced maps agree, so the first kills $H_1$. Iterate from $J=S$. The mixed term of the diagonal on the original $H_2$ now vanishes by Künneth, hence the second step kills its image. Make the resulting group perfect by the previous construction with arbitrary powers.
+
+Use $N\ge\max(C+4,108K+132)$ copies of $L_n$ and attach by $(f,u)$ in separate coordinates of $(P\times A)^N$. Perfectness makes the diagonal image of $\alpha$ the sum of the edge images by integral Künneth. The sum vanishes in the star. In degrees $\ge3$ the central homology injects since the edges are surface groups. The preceding geometric estimate extends cochains. For scl take $N^{-1}\sum q p_i$ and $\widehat q/N$ on the leaves. They agree across edges. Perfectify once more, using the computable first rank of the star, the sum of the ranks of the cokernels on first homology of the boundary inclusions.
+
+\subsection{A common source}
+
+Take the free product over all finite alphabets, relator programs and positive exponent lists in the first construction. Ignore malformed outputs. Every factor is a retract, and for each input some list preserves scl. Starting with this perfect product, enumerate surface relations with proofs at every stage, dovetail the searches and process every output by the preceding construction, transporting its words forward. At idle stages use a trivial surface map. All integral two-classes occur, since one can pair opposite edges of signed triangles, separate vertex links and join the surfaces by tubes mapped along paths.
+
+The union $E$ is recursively presented by stage identifications and superperfect, meaning $H_1=H_2=0$. Integral injection in higher degrees survives by finiteness of bounding witnesses. The same holds for rational scl by the surface definition and then for real scl by continuity. Successive cochain extensions agree on overlaps and have a common bound. Ordinary exactness in degrees at least four follows by evaluation on finite cycles.
+
+\section{Periodic approximations and finite presentation}\label{periods}
+
+\subsection{Finite generation}
+
+For any countably recursively presented $E$ list generators $h_i$, $i\ge1$. In the superperfect case list all commutators $h_i=[a_i,b_i]$ instead, expressing the old generators in them by search. Form
+
+\[
+P=\langle E,z_i,t_i\mid t_i z_i t_i^{-1}=h_i z_i,\ i\ge1\rangle .
+\]
+
+This is a multiple cyclic HNN extension over $E*F(z_i)$. Writing $P_m$ for the first $m$ pairs, $P_m*\langle z_{m+1}\rangle$ embeds by normal form. In the commutator case $t_i\mapsto a_i,z_i\mapsto b_i$ defines a retraction. In general extend cochains by free retraction and the cyclic edge argument, retaining ordinary exactness above degree two.
+
+For $b=5,7$ read residues of $j\in\mathbb{Z}$ in base $b$, least significant digit first. If the first digit different from three occurs at position $i$, assign $f(j)=z_i,t_i,1$ according as it is zero, one or anything else. The perpetual string of threes represents $-3/(b-1)\notin\mathbb{Z}$. In $P^\mathbb{Z}\rtimes\langle s\rangle$, with $s$ shifting to the right, take $K_b=\langle s,f\rangle$. The commutator $[f,s^{b^{i-1}}fs^{-b^{i-1}}]$ has value $h_i$ exactly on the residue beginning with $i-1$ threes followed by one, and is trivial elsewhere. Earlier digits agree, and zero followed by one is the sole adjacent active pair, including the unresolved digit three as active. Multiplying $b^i$ consecutive translates gives the constant $h_i$.
+
+To enumerate relations first require zero shift exponent. For a product of translates choose $b^m$ larger than the spread of offsets. On each residue modulo $b^m$ at most one distinct offset is unresolved, giving a word $W(X)$ over $P_m$. The value $z_{m+1}$ occurs there. Testing $W(z_{m+1})=1$ suffices for all substitutions by the free product inclusion. These and the fully resolved tests are finitely many semidecidable equalities. Consequently $K_b$ has a recursive presentation.
+
+Fill the unresolved residue at depth $M$ by the identity. The resulting models $W_M=P^{b^M}\rtimes C_{b^M}$ satisfy each finite list of true word identities eventually by the same test. The words for $h_i$ become diagonal for $M\ge i$. No maps of the full group to the models are required. For $g_l=(p_l,s^{k_l})$ use the average
+
+\[
+b^{-M}\sum_{j\in C_{b^M}}c(p_0(j),\ldots,p_d(j)).
+\]
+
+Left translation permutes the coordinates and translates each tuple. Evaluating chosen words and taking a fixed free ultralimit gives an invariant contractive cochain map by eventual validity of every required equality. It restricts to the original cochain. If $c$ is ordinarily exact, the same finite average of a primitive works in each model. Every finite cycle eventually becomes a cycle, so the limiting class is ordinarily exact. This already embeds arbitrary $E$ in a two-generator group with this cocycle property.
+
+For superperfect $E$ use the diagonal in $K_5\times K_7$. An integral bounding chain transfers in each sufficiently large model to the base. The diagonal is fixed under cyclic translation, so projecting to a coordinate and retracting to $E$ kills $b^M$ times the original class. Coprimality gives injectivity. A strict scl decrease on a rational chain would likewise be witnessed by a finite surface presentation in a model. Pull back the cyclic cover. Boundary conjugacies transfer to conjugates of the same diagonal elements, and total degree and negative Euler characteristic scale by the index. Projection and retraction contradict the original scl.
+
+Each $K_b$ has abelianization $\mathbb{Z}^2$. The exponent of $s$ vanishes in a relation, and summing the $z_1$-coordinate of $P^{\mathrm{ab}}$ over the model base gives a character with value $b^{M-1}$ on truncated $f$. Perfectify the product using first rank four, obtaining $U=F/R$ with $F$ free of finite rank. Pass to the universal central extension $[F,F]/[F,R]$, which is superperfect by the central extension theorem \cite{h3}. The map of $E$ lifts uniquely since $H^1(E;Z)=H^2(E;Z)=0$ for every trivial abelian coefficient group $Z$. Commutator expressions compute the lifts. Lifts of the finitely many generators generate because they generate modulo the centre in a perfect group. They can be found by enumeration in $[F,F]$, and relations by enumerating $[F,R]$. Projecting back proves all injection and norm claims for the lift, and cochains pull back. Denote the resulting finitely generated superperfect group by $E'$.
+
+\subsection{Proof of Theorem C}
+Apply Lemma~\ref{diagonal} to $E'$ with the finitely presented malnormal overgroups supplied by Wagner \cite[Theorem A]{bdm7}. Denote the resulting target by $J$.
+
+The free product of the perfect groups, the superperfect union, the two periodic models and the finite presentation are fixed after choosing the enumeration. The composite proves the embedding assertion. Each bounded alternating cocycle has a lift of no greater norm, with literal restriction. Taking infima gives the quotient assertion even in degree three. By duality and functoriality this gives the homology isometry. In degrees at least four bounded coboundaries remain bounded coboundaries at each step. Use the cochain extensions in degree one less for the geometric and periodic constructions, and the corrected primitive in Lemma~\ref{diagonal} for the last step. The resulting map on classes is a linear section. The ordinary comparison of an extended class vanishes whenever that of the original class does, by the exactness checks above. For $d\ge4$ extend the ordinary section defined on comparison images by $cx\mapsto c s_bx$ to a complement using the dual of real homology injection. Here $c$ denotes comparison and $s_b$ the bounded section. All computations of words use finite data and searches, independent of the analytic choices.
+
+\paragraph{Uniformity.} Given a relator program on a finite alphabet and the rational first Betti number, one can select the initial exponents by the algorithm in the perfect group construction. The corresponding factor in the fixed enumeration is then known, and all later embeddings are computable on its words. The halting oracle computes $b_1$ by asking which ranks of exponent vectors occur. Conversely enumerate on $a,b,x$ the sole relation $x=[a,b]^{t+1}$ if a machine halts at time $t$. Given selected words, a nonzero image of $x$ in target abelianization proves divergence. Otherwise find a product of $k$ commutators for that image. In the halting case the free commutator formula gives $(t+1)/2\le k$ by scl preservation. Simulation through $2k$ decides halting. This works even for varying output presentations.
+
+\begin{corollary}
+Every countably generated recursively presented group $E$ embeds
+in the same $J$ with integral homology injection and isometry on
+real homology in degrees at least three. The embedding is computable
+on the named generators.
+\end{corollary}
+\begin{proof}
+Use the two periodic constructions with the original generators
+$h_i$. We may have lost the retraction of $P$ onto $E$. In its
+place, cyclic Mayer--Vietoris gives injectivity of $H_d(E)\to H_d(P)$
+for $d\ge3$, since the edge groups have no homology in degrees $d$
+and $d-1$. Thus if a class dies in $K_5\times K_7$, transfer and
+coordinate projection kill a power of five and a power of seven
+times its image in $H_d(P)$. It was zero already in $H_d(E)$.
+The contractive cocycle extension to $P$ followed by periodic
+averaging in one factor gives the isometry. The product is finitely
+generated and recursively presented with first Betti number four
+by the same character test. Apply Theorem C and its uniformity
+statement to this product.
+\end{proof}
+
+\section{An obstruction in degree three}\label{obstruct}
+For a real boundary $z$ write $F(z)=\inf_{\partial w=z}\|w\|_1$. This is a norm since $\|\partial w\|_1\le4\|w\|_1$ in degree three. For commuting $x,y$ put $z(x,y)=6\operatorname{Alt}_2([x|y]-[y|x])$ in the unnormalized bar complex. Here $\operatorname{Alt}$ acts on homogeneous coordinates. This integral cycle has mass at most twelve and represents six times the torus class. Indeed $6\operatorname{Alt}$ through degree two is an integral chain map lifting multiplication by six, homotopic through that degree to six times the identity by the free resolution comparison argument.
+
+Let $L_n$ be the group of the $n$-fold meridional cyclic cover of the compact figure-eight knot exterior. Its boundary is connected with basis the meridian to power $n$ and the longitude. The marked presentations are computable by Schreier rewriting. The peripheral $z_n$ bounds integrally and
+
+\[
+F_{L_n}(z_n)\ge nv,\qquad v=6\|M,\partial M\|>0
+\]
+
+for the original exterior $M$ by hyperbolic proportionality \cite[Theorem~1.2]{bdm12}. Indeed realize tuples by simplices in the universal cover based at a boundary point, extending equivariantly by induction and staying in a translated boundary component for tuples in its peripheral coset. The spaces used are contractible. This norm nonincreasing chain map induces the usual identification on the torus. Every filling thus represents six times the relative fundamental class, by the boundary isomorphism in top degree.
+
+\begin{proof}[Proof of Theorem D] Index by $e=(k,m)\in\mathbb{N}^2$ and run machine $m$ on empty input. Begin with commuting generators $x_e,y_e$ and infinitely many free auxiliary generators. On halting at time $t$ insert the marked presentation of $L_{t+1}$ identifying the pair with the peripheral basis. The resulting group $D_e$ is the free product of a free group with $L_{t+1}$ or $\mathbb{Z}^2$ according to halting or divergence. In $D=*_{e}D_e$ put $z_e=z(x_e,y_e)$. For halting indices the filling norm $F_e$ in the factor is at least $(t+1)v$ by retraction. Choose a norm-one functional $\lambda_e$ on boundaries for the filling norm with $\lambda_e(z_e)=F_e$. Then $c_e=\lambda_e\partial\operatorname{Alt}_3$ is an alternating cocycle bounded by one taking value $F_e$ on every filling, because $\operatorname{Alt}_2 z_e=z_e$. Else set $c_e=0$.
+
+For $a\in\ell^\infty$ extend $a_kc_e$ simultaneously by first-edge projections to the factor cosets in the free product tree with trivial central vertex. As in Section~\ref{treeSec} at most one term contributes. The resulting $c(a)$ is ordinarily exact since $H^3(D;\mathbb{R})=0$. Extend it by the general two-generator step in the periodic approximation above along $h:D\to K$. Its class defines a linear contraction $T$.
+
+Suppose $u:K\to J$, with $J$ finitely presented, and an ordinarily exact bounded cocycle $U=\delta B$ on $J$ give a strictly closer approximation than $\|a\|_\infty$. Put $j=uh$. On $D$ write $j^*U=c(a)+\delta b+r$ with $b$ bounded and $\|r\|_\infty=q<\|a\|_\infty$. After changing signs choose $k$ with $a_k>q$. Evaluating on fillings of mass tending to $F_e$ for $e=(k,m)$ gives in every halting case
+
+\[
+B(j_*z_e)\ge(a_k-q)(t+1)v-12\|b\|_\infty .
+\]
+
+For fixed $J$ hard-code a cyclic decomposition of its finitely generated $H_2(J)$ and representative integral bar cycles on words. Search in parallel for a normal form and an integral chain bounding the difference. Enumerated word equalities suffice to match opposite terms. Existence and uniqueness of the normal form make this a decision procedure on integral cycles, without uniformity in $J$.
+
+The cycles $j_*z_e$ are computable since $u$ uses two fixed words. Failure to bound proves divergence. Otherwise find an integral filling of written mass $m_e$. The left side above is at most $\|U\|_\infty m_e$ in absolute value. Fixed integer upper bounds for the coefficients of the resulting affine bound on $t$ could be built into a machine deciding halting, a contradiction. Taking the zero approximation also proves isometry. \end{proof}
+\section{Relative evaluations and acyclic groups}\label{geom:pairing}
+
+We now turn to prescribing a seminorm. The basic numerical datum is
+the value of a bounded class on a filling of a torus. We will need to
+move this torus into larger groups, keeping track both of its
+integral class and of the value on its filling.
+
+Here is the plan for one degree $d\ge3$. We construct an edge
+group with positive homology concentrated in degree $d-1$, where
+it equals $A_d$. Amalgamating two acyclic groups over this edge
+moves $A_d$ into degree $d$. A torus in the edge bounds on both
+sides. The difference of its two fillings represents the desired
+class. We prescribe the relative evaluation on one side and force
+it to vanish on the other by a self-cover in Section~\ref{ass:compression}.
+
+\subsection{Evaluation on an amenable subgroup}
+Let $u=\delta b$ be a bounded real $d$-cocycle on $P$, where $d\ge2$
+and $b$ need not be bounded. For a homomorphism $a:T\to P$ from an
+amenable group take a bounded $v$ with $\delta v=a^*u$ and set
+\[
+ L_b(a,z)=\langle a^*b-v,z\rangle,\qquad z\in H_{d-1}(T).
+\]
+The bounded cohomology of $T$ vanishes in positive degrees, so the
+value is independent of $v$. Changing $b$ by an ordinary cocycle
+changes it by the pairing of that cocycle with $a_*z$. Thus it is
+independent of $b$ when $H^{d-1}(P;\R)=0$, or on a sum whose image
+bounds in $P$. Adding a bounded cochain to $b$ and its coboundary to
+$u$ leaves the value unchanged. For acyclic $P$ we write $L_u$.
+
+These evaluations are natural under maps of pairs. In particular
+conjugating $a$ does not change $L_u$ in the acyclic case. Indeed a
+conjugation prism $K$ applied to $u$ gives a bounded correction to
+$v$, and the change in $a^*b$ differs from $Ku$ by a coboundary.
+If $a_*z=\partial A$ at chain level, then $L_b(a,z)=u(A)-v(z)$.
+For a compact oriented aspherical manifold with aspherical amenable
+boundary components this formula sums over the boundary to the
+relative pairing on the fundamental class. By the isometric
+isomorphism \cite[Theorem~2]{bdm10}, the relative bounded class
+has the same seminorm as $[u]$. Thus the absolute pairing is at most
+$\|[u]\|_\infty$ times the relative simplicial volume.
+
+\subsection{Mixed terms}
+Suppose a product of tori maps factorwise into a product of acyclic
+groups and thence to an acyclic target. Every exterior monomial of
+degree $d-1$ using at least two factors has zero evaluation. Keep one
+participating ambient group $P_0$ and map the remaining $s$ directions
+through $\Z^s$, where $1\le s\le d-2$. In $P_0\times\Z^s$ ordinary
+cohomology in degrees $d-1,d$ vanishes. Doubling the second factor
+acts trivially on bounded cohomology by the mapping theorem
+\cite{bdm9} applied to projection, and multiplies the peripheral
+monomial by $2^s$. Naturality gives the assertion.
+
+\subsection{Conventions for the construction}
+For $J\le B$ with $B$ acyclic write
+\[
+ H(B,J)=\langle B,t\mid [t,J]=1\rangle .
+\]
+The homology sequence of this HNN extension gives $H_1=\Z[t]$ and
+$H_i\cong H_{i-1}(J)$ for $i\ge2$. The inverse is cross product with
+the stable circle, oriented so that cutting in the edge cylinder
+recovers the original class. Amalgamating an acyclic group along that
+circle removes $H_1$ and preserves higher homology.
+
+In the constructions requiring a decidable word problem we use
+indexed generators with decidable codes. Positive membership tests
+also return words, by enumeration. Index an event by its stage and
+position at that stage, inserting trivial factors at unused indices.
+This avoids waiting for an enumeration to produce a further term.
+For the global label $j_L:L\to V(L)$ in the labelled Thompson group
+\cite{bdm3}, equality is decidable given equality in $L$, by refining
+finite prefix tables. Global labels are precisely the tables with
+identity underlying map and constant label. Hence the graph of
+$x\mapsto(f(x),j_L(x))$ admits a membership test using only evaluation
+of $f$ on words and equality tests in the target factors.
+
+\section{Extending a representation over an acyclic group}
+\label{geom:factor}
+
+The next construction replaces a rational vanishing condition by
+an integral one. Its target changes from $J$ to a finite wreath
+product $W_n=J^n\rtimes S_n$. We write $\Delta_n$ for the diagonal
+homomorphism into its base.
+
+\begin{lemma}\label{geom:fibre}
+If $Y$ is a simply connected CW complex of finite type, $\Omega Y$
+has a CW model of finite type. Consequently the homotopy fibre of a
+map from a connected finite-type CW complex to $Y$ has such a model.
+\end{lemma}
+\begin{proof}
+Here finite type means finitely many cells in each dimension.
+The homotopy groups of $Y$ are finitely generated by Serre's
+finiteness theorem. The universal cover of $\Omega Y$ thus has a
+finite-type model by successive CW approximation. Starting with a
+finite wedge of two-spheres surjecting on $\pi_2$, kill the kernel
+in the current degree and add spheres to surject in the next.
+Only finitely many cells are needed at each step, by the same
+finiteness theorem for the simply connected finite stages.
+Moreover $\pi_1(\Omega Y)=\pi_2Y$ is finitely generated abelian,
+with finite-type classifying space. Apply the following observation
+to the universal-cover fibration, then to the pullback of the path
+fibration. A fibration with base and fibre of finite type has a
+finite-type total model. Over successive base cells use homotopy
+pushouts attaching products of fibre models with disks along the
+corresponding products with spheres, replacing attaching maps by
+cellular approximations.
+\end{proof}
+
+\begin{lemma}\label{geom:repeat}
+Let $X$ be a finite connected complex and $J$ a group of type
+$F_\infty$ with finite abelianization. If $f:X\to BJ$ kills reduced
+rational homology, then for some $n$ the composite
+$B\Delta_n\circ f:X\to BW_n$ factors up to homotopy through a
+finite connected acyclic complex.
+\end{lemma}
+\begin{proof}
+For $n\ge5$ the kernel $D_n$ of total abelianized label and sign is
+perfect and is the commutator subgroup of $W_n$. It is generated by
+$A_n$, differences $g_i g_j^{-1}$ in two positions, and commutators
+within a position. The alternating group is perfect. Commuting a
+difference with an even permutation moving one index and fixing the
+other gives differences in the derived group. Commuting differences
+sharing just one index gives the single-position commutators.
+The kernel has finite index.
+
+Consider the symmetric monoidal groupoid of finite sets with
+$J$-labelled permutations. Its components have spaces $BW_n$.
+Write $T$ for the identity component of its group completion, an
+infinite loop space. Translate the one-point component map
+$BJ\to T$ to degree zero, taking the basepoint to the unit up to
+homotopy. The stable adjoint of its composite with $f$ is rationally
+zero, since it factors through the reduced suspension spectrum map
+of $f$ and maps of rational spectra are detected on rational homology.
+As the source spectrum is finite, this adjoint is torsion. Indeed
+rationalization is a telescope of integer multiplications and maps
+from a finite spectrum commute with this telescope.
+
+Choose $n$ annihilating the adjoint, divisible by the exponent of
+$J_{\mathrm{ab}}$ and satisfying $n\ge3(\dim X+1)+4$. Block sum identifies
+the translated $n$-fold diagonal with multiplication by $n$ in the
+completion. The resulting map $X\to BW_n$ lifts to $BD_n$, and the
+composite into the universal cover $\widetilde T$ is nullhomotopic.
+
+The acyclic group completion map $BW_\infty\to T$
+\cite[\S3]{bdm4} induces abelianization on fundamental groups.
+Pullback along the universal cover gives an integral homology
+equivalence $BD_\infty\to\widetilde T$. By
+\cite[Theorem~D]{bdm4} stabilization on the commutator subgroups
+is an isomorphism through degree $(n-4)/3$. Thus
+$BD_n\to\widetilde T$ induces homology isomorphisms through
+$\dim X+1$. This stable range matters since we must use the same
+$n$ for the diagonal and for the nullhomotopy.
+
+The group $D_n$ is of type $F_\infty$ by finite index and the
+product and finite extension properties. Take a finite-type model
+for $BD_n$. Attach two-cells killing a finite generating set.
+As $D_n$ is perfect, the relative two-cell basis lifts to absolute
+two-classes, represented by spheres by simple connectivity. Attach
+three-cells on these spheres. The relative cellular differential is
+the identity. The resulting simply connected space $BD_n^+$ has the
+same homology as $BD_n$. The map to $\widetilde T$ extends over
+$BD_n^+$: choose fillings for the generator loops, then adjust each
+by an element of $\pi_2\widetilde T$ to cancel the corresponding
+three-cell obstruction, using the identity matrix just obtained.
+Relative Hurewicz now gives a $(\dim X+1)$-connected map
+$BD_n^+\to\widetilde T$. Lifting the nullhomotopy on $(CX,X)$
+in its mapping path fibration shows that $X\to BD_n^+$ is null.
+
+Hence $X\to BD_n$ lifts to the homotopy fibre $F$ of
+$BD_n\to BD_n^+$. This fibre is connected and acyclic. Indeed in
+the homology spectral sequence the bottom row survives since the
+projection induces a homology isomorphism. The first nonzero
+positive fibre row would then survive in column zero, a contradiction.
+By Lemma~\ref{geom:fibre} we may use a finite-type model for $F$.
+Map $X$ cellularly into its finite $a$-skeleton for
+$a\ge\max(2,\dim X)$. Each member of a basis of the free group of
+top cycles is the cellular boundary of a finite combination of
+$(a+1)$-cells of $F$. Attach a single $(a+1)$-cell for each such
+combination along the corresponding sum of attaching maps, using
+paths to a common basepoint. These sums bound in $F$. Their cellular
+boundaries kill the top cycles injectively, giving the required
+finite acyclic complex over $BD_n$.
+\end{proof}
+
+\begin{lemma}\label{geom:restore}
+Suppose $L$ has a finite classifying space and $\rho:L\to J$ kills
+positive rational homology. Assume either that $J$ is of type
+$F_\infty$ with finite abelianization or that $J$ is generated by
+involutions. Then $L$ embeds in an acyclic group $P$ with finite
+classifying space and a homomorphism $P\to J\wr S_n$ extending
+$\Delta_n\rho$ for some $n$. Given a finite model, the homomorphism
+on generators and word algorithms in both groups, one can find the
+extension with algorithms for the word problem in $P$ and membership
+in $L$.
+\end{lemma}
+\begin{proof}
+In the first case apply Lemma~\ref{geom:repeat}. Use finite
+simplicial models and a mapping cylinder to represent the
+factorization by an inclusion $X\subset Y$ with $X\simeq BL$
+and $Y$ acyclic. Leary's metric Kan--Thurston theorem
+\cite[Theorem~A]{bdm5} gives finite locally $\mathrm{CAT}(0)$
+cube complexes with groups $K_X,K_Y$, a totally geodesic inclusion
+inducing $a:K_X\hookrightarrow K_Y$, an integral homology
+equivalence $p:K_X\to L$, and $b:K_Y\to J\wr S_n$ with
+$ba=\Delta_n\rho p$, after choosing base paths. Put
+\[
+ P=(L\times K_Y)*_{K_X}K_Y
+ \quad\text{with edge maps } (p,a),\,a .
+\]
+Use $\Delta_n\rho$ on the first vertex through $L$, and $b$ on
+the second. The first edge map is a homology equivalence by
+K\"unneth and the second vertex is acyclic. Mayer--Vietoris gives
+acyclicity, and the graph of finite classifying spaces is aspherical
+by injectivity of the edge maps.
+
+For the second case take a finite subcomplex of the mapping cylinder
+of $BL\to BJ$ containing the source and rational fillings of a
+basis of its reduced rational homology. Adjoin loops representing
+involutions expressing the images of a finite generating set of
+this subcomplex, and two-cells for their squares and these
+expressions. We obtain a finite pair $X\subset Y_0$ over $BJ$
+with $H_1(Y_0)$ finite and the inclusion rationally zero in
+positive degrees. Apply Leary's theorem to this pair. The resulting
+cubical inclusion $X_0\subset Y_1$ has the same homology properties
+and $J_1=\pi_1Y_1$ is of type $F_\infty$. Apply
+Lemma~\ref{geom:repeat} to $X_0\to BJ_1$ and repeat the preceding
+cubical construction, composing the resulting source map through
+$\pi_1 X_0\to L$ and the label map through $J_1\to J$. This gives
+the same diagram $(p,a,b)$ as before.
+
+In both cases search directly for the diagram. Enumerate $n$,
+finite connected cube complexes with flag links, a cubical inclusion
+with full sublinks, a map realizing $p$ by simplicial approximation
+and label words for $b$. Check homology by Smith reduction and the
+equations on generators by the given word algorithms. Require the
+larger complex to be acyclic. The search terminates by existence,
+without computing the order of a stable homotopy class.
+
+For clarity, equality of words in these cube complexes can be
+tested by square moves and backtrack cancellations through paths of
+at most the original length. The universal cover has median one-skeleton
+\cite{chepoi}. At a vertex of a closed edge path farthest from its
+basepoint, the adjacent vertices either coincide or have a common
+neighbour two steps nearer the basepoint, by the median property.
+The resulting four-cycle is a square. Thus cancellation or a square
+move decreases total distance to the basepoint.
+The finite search downstairs detects trivial loops.
+The distinguished lift of the subcomplex is convex and, by full
+links, contains a combinatorial geodesic between any two of its
+vertices. Thus membership in $a(K_X)$ is tested by enumerating
+subcomplex loops of at most the ambient word's edge length and
+comparing in $K_Y$. This gives both edge tests, using $p$ for the
+first, and hence word and $L$-membership tests by normal form.
+\end{proof}
+
+\section{Relative evaluation on a marked torus}\label{geom:core}
+
+Fix $d\ge3$ and put $\ell=d-1$, $k=d-2$. We distinguish one basis
+vector of $\Z^\ell$ as the meridian, the rest as longitudes. Let
+$R_0$ negate the meridian and fix the longitudes.
+
+\begin{proposition}\label{geom:torus}
+Uniformly in $d$ one can construct an acyclic group $P$ with a finite classifying space and decidable word problem, a marked torus subgroup $T=\Z^\ell$,
+and a computable $c>0$ such that for every bounded real $d$-cocycle $u$ on $P$
+\[
+ |L_u(T,[T])|\le c\qquad(\|u\|_\infty\le1)
+\]
+with equality for a bounded cocycle. There is a compact oriented
+hyperbolic core $M$ with boundary tori $T_i$ and finite-index
+markings $L_i\subset T_i$ of indices $m_i$. Two embeddings of
+$\pi_1 M$ in $P$ restrict on each $L_i$ to the marked inclusion
+of $T$ and its composite with $R_0$, respectively, up to conjugacy.
+\end{proposition}
+
+\subsection{Rational commensurators}
+Let $q=-x_0^2+x_1^2+\cdots+x_d^2$ and let
+$H=\mathrm{SO}^+(q,\Q)$ have the discrete topology. Take a
+finite-index subgroup $\Lambda$ of the integral principal
+level-three lattice in $H$. Its quotient of $\mathbb H^d$ has
+finite volume and cusps by arithmetic reduction and rational
+isotropy \cite{borel}. Torsion is absent and cusp holonomy consists
+of translations. Indeed the eigenvalues of elliptic or parabolic
+elements of the lattice are roots of unity and are of the form
+$1+3\alpha$ with $\alpha$ an algebraic integer. For a nontrivial
+such root the absolute norm of its difference from one in a field
+of degree $a$ would be at least $3^a$ and at most $2^a$. Hence every
+such element is unipotent. Let $M$ be the compact truncation. On its interior we always use
+the complete hyperbolic metric transported from the original
+manifold. In particular its volume includes the entire cusp ends.
+Rational isometries commensurate the lattice, and $H$ is dense in
+the real identity component by the Cayley transform near the identity.
+
+At a rational cusp $\xi$ let $P_\xi$ be generated by rational
+translations and a dilation of ratio two in rational Witt
+coordinates. It is $\Q^\ell\rtimes_2\Z$. Changing the centre does
+not change this subgroup, and rational isometries of either
+orientation transport it to the corresponding group at the image
+cusp. Indeed a rational similarity conjugates the dilation to one
+of the same ratio, differing by a rational translation. Positive translation homology over $\R$ in degree $a$ is
+multiplied by $2^a$ under dilation. The extension spectral sequence
+gives $H^j(P_\xi;\R)=0$ for $j>1$, and $H^1$ restricts trivially to
+translations.
+
+Take $u\in H^j(H;\R)$, $j\ge2$. A representing cocycle and
+primitives on $P_\xi$ give by restriction a well-defined class
+$\alpha(u)\in H^j(M,\partial M;\R)$. Indeed differences of primitives
+are closed and restrict trivially in cohomology on translations.
+For a conjugation changing the marking, subtract the conjugation
+prism from the difference of transported primitives. The remainder
+is closed on the full $P_\xi$ and again trivial on translations.
+Thus the two pullbacks to a common finite cover associated to any
+element of $H$ agree. Throughout we identify truncations by
+moving the boundaries within their cusps.
+
+\begin{lemma}\label{geom:vanish}
+For $2\le j<d$ one has $\alpha(u)=0$.
+\end{lemma}
+\begin{proof}
+Represent its ordinary image on the interior by a compactly
+supported smooth closed form. Subtract the orthogonal projection
+onto the $L^2$ closure of differentials of compactly supported smooth
+forms. The difference is weakly closed and coclosed, hence smooth by
+elliptic regularity. It represents the same class by pairing against
+compactly supported complementary closed forms. These pairings also
+make the space of representatives of that class in the closed
+subspace of weakly closed and coclosed forms a closed affine
+subspace. Take the unique representative of least norm.
+
+This choice commutes with finite coverings. For a regular covering
+the minimizer upstairs is deck invariant by uniqueness and descends
+to the prescribed class by transfer. Norms scale by the square root
+of the degree, so the descent minimizes. For an arbitrary covering
+pass to a common regular refinement. On $\mathbb H^d$ the lifted
+form is therefore invariant under $H$ and, by smoothness, under the
+real identity component. Its point stabilizer has no invariant
+$j$-forms in the given range. Thus the ordinary image vanishes.
+
+Write $\alpha(u)=\delta\beta$ with $\beta$ a tuple of boundary classes
+of degree $s=j-1$. Use parallel representatives and minimize
+\[
+ \sum_i\operatorname{vol}(T_i)\,|\beta_i|^{\ell/s}
+\]
+over all such lifts. Rescaling any horosphere leaves this functional
+unchanged. The exponent exceeds one, so coercivity and strict
+convexity give a unique minimum. Pullback multiplies the functional
+by the covering degree. The same descent argument, now using
+naturality of the connecting map and injectivity of pullback in
+relative cohomology, yields commensurator invariance. Apply the
+rational dilation of ratio two fixing a given cusp. On a common
+cover the two parallel forms in translation coordinates must agree,
+although one is multiplied by $2^s$. Each component is zero.
+\end{proof}
+
+\subsection{Gluing with unequal covering degrees}
+\begin{proof}[Proof of Proposition~\ref{geom:torus}]
+Choose the cusp representatives by transporting one rational
+isotropic line by elements of $H$, using Witt extension and
+adjusting the orientation in the perpendicular. Pull the translation
+lattices back by these isometries. In their intersection take a
+rectangular rational sublattice by orthogonalizing over $\Q$ and
+clearing denominators. Give it a consistently oriented basis,
+meridian first. Its images $L_i$ in the boundary groups $T_i$
+have indices $m_i$, which need not coincide. Reflection of the
+meridian at cusp $i$ is induced by a rational orientation-reversing
+isometry $\tau_i$ fixing that cusp.
+
+Take two copies of $M$ and an edge torus for each $L_i$ attached by
+the marking in the first copy and by the reflected marking in the
+second. Within the first copy add loop edges identifying $L_1$ with
+$L_i$ for each $i>1$ by the chosen transports. The resulting graph
+space $Z$ is finite and aspherical. Edge membership is decidable:
+test stabilization of the rational null line, then membership in
+the translation lattice by integral coordinates. The first core maps
+to $H$ by inclusion and the second by conjugation by $\tau_1$.
+Use the first joining edge as spanning tree. With connector convention
+$g\rho_2(x)g^{-1}=\rho_1(x)$ on an edge, take the joining
+connectors $\tau_i\tau_1^{-1}$ and the corresponding rational
+transports on the loops. This defines $\rho:\pi_1Z\to H$.
+
+We show that $\rho$ kills reduced rational homology. In degree one
+it suffices that $H$ is generated by involutions. Decompose a
+rational isometry into rational reflections, by successively fixing
+a nonisotropic vector $v$ using $gv-v$ or using $gv+v$ and $v$.
+A time-orientation preserving element uses an even number of timelike
+reflections. Each is minus the product of spacelike reflections
+in an orthogonal basis of its perpendicular, so the minus signs
+cancel. The resulting number of reflections is even by orientation.
+For any pair of spacelike normals $a,b$ choose a rational spacelike
+$c$ orthogonal to both, possible since the positive index left is
+at least $d-2$. Then $r_ar_b=(r_ar_c)(r_cr_b)$ is a product of
+involutions in $H$.
+
+In degree $j\ge2$ the pullback of a real class to $Z$ is the image
+of the two marked relative classes. To see the absence of an extra
+edge term, write the graph cochain complex as the shifted cone
+of the difference of the two restrictions from vertices to edges.
+On an edge the conjugation prism for the connector and the
+difference of the two peripheral primitives have the same
+coboundary. Their difference is closed on the full $P_\xi$, since
+the connector identifies these subgroups even for a loop edge.
+Its restriction to the edge translations is exact. This gives
+the asserted image from relative cohomology. More explicitly, with
+cone differential $(a,b)\mapsto(\delta a,Da-\delta b)$ and $D$
+the signed restriction difference, a pair of peripheral primitives
+maps to the same signed difference on each edge. The discrepancy
+with the connector prism is therefore an edge coboundary and can
+be removed without changing the vertex terms. Below degree $d$
+apply Lemma~\ref{geom:vanish} on both cores, using the automorphism
+of $H$ given by conjugation by $\tau_1$ on the second.
+
+In degree $d$ a real cycle has relative coefficients $a_1,a_2$ on
+the two cores. Write $x_i$ for its coefficients across the joining
+edges and $y$ for those on the added loops. With compatible cylinder
+orientations the sole relation among the oriented boundary classes
+of each core gives
+\[
+ a_2=m_i x_i,\qquad
+ a_1=m_i\bigl(x_i+(\partial_{\mathrm{graph}} y)_i\bigr).
+\]
+Here $\partial_{\mathrm{graph}}$ is the incidence matrix of the star on
+the cusp indices. The signs in the first equation use the meridian
+reflection. Equivalently, the attaching degrees give the respective
+coefficients of the oriented $[T_i]$ in the boundary of each
+relative core chain. The boundary of the relative fundamental class
+is $\sum_i[T_i]$, so all these coefficients on a fixed core agree. Dividing by $m_i$ and summing gives $a_1=a_2$.
+The relative evaluations of the two marked classes are opposite.
+Indeed the coverings associated to the rational reflection have
+equal absolute degree by equality of hyperbolic covolumes and
+opposite orientations. The peripheral primitives transport as
+above. The total pairing is zero. Above degree $d$ use the dimension
+of $Z$. Field duality proves rational vanishing.
+
+Apply Lemma~\ref{geom:restore} to obtain $P$ containing $\pi_1 Z$
+and mapping to $H\wr S_n$ by repeated $\rho$ on that subgroup.
+The marked sublattices in the first core are conjugate. For a unit
+bounded class $u$ on $P$ write $\lambda=L_u(T,[T])$. Its evaluations
+on the boundary groups of the first core are $\lambda/m_i$.
+The relative formula of Section~\ref{geom:pairing} gives
+\[
+ |\lambda|\sum_i m_i^{-1}\le\|M,\partial M\|
+   =\frac{\operatorname{vol}(\operatorname{int}M)}{v_d},
+ \qquad
+ c=\frac{\operatorname{vol}(\operatorname{int}M)}
+          {v_d\sum_i m_i^{-1}},
+\]
+where $v_d$ is the volume of the regular ideal $d$-simplex
+\cite{bdm12}. For equality take the mean of the straight signed
+volume cocycles divided by $v_d$ over the $n$ coordinates of
+$(\mathbb H^d)^n$, using the orbit of a constant tuple. The mean is
+invariant under $H\wr S_n$, since left translation acts by
+orientation-preserving isometries and permutes coordinates. Each
+summand has norm at most one by the maximal simplex volume theorem \cite{Haag}.
+On the first core every coordinate gives the holonomy representation,
+whose relative pairing is $\operatorname{vol}(\operatorname{int}M)/v_d$
+by \cite[\S3.3, Lemma~2]{bdm11}. Choose the sign to attain $c$.
+On the second core the chosen sublattice generator is reflected,
+so the relative pairing there is the negative of that on the first.
+
+\smallskip
+\noindent\emph{Uniformity.}
+Enumerate finite partially ideal geodesic triangulations with
+algebraic data, rational ideal vertices and face pairings in the
+level-three lattice. An equivariant subdivision of the
+Epstein--Penner decomposition \cite{bdm13} supplies examples:
+choose rational light vectors at the cusps, equivariantly on each
+orbit, and normalize sums at faces with more than one vertex.
+Allow interior vertices. Require disjoint compatible algebraic
+horospherical truncations and compact connected cusp sections with
+translation holonomy, checked on finitely many loops. Use
+subdivisions without inversions. Check that paired simplices develop on opposite sides of their
+common face. Check the metric gluings, identity
+return along face cycles, connected links in positive link dimensions
+and angle sums $2\pi$ in codimension two. For this last test use
+identity return and certify a sum strictly between $\pi$ and $3\pi$
+by interval approximation, dovetailing the searches.
+
+In higher codimension the compact links at points of the interior
+are locally round by induction. Their holonomy fixes the chosen
+point of the face in a discrete torsion-free lattice, hence is
+trivial. Development is a covering of a sphere and therefore a
+homeomorphism in link dimension at least two. The same link test on
+the Euclidean cusp sections uses translation holonomy. The attached
+cusp products make the interior complete. Development then gives
+finite-volume holonomy in the original lattice, necessarily of
+finite index, which is all the preceding arguments require.
+
+Cusp bases and transports follow by lattice calculations and
+rational search. In upper half-space the volume of a tail above
+height $R$ over a region of horizontal Euclidean volume at most $D$
+is at most $DR^{1-d}/(d-1)$. Apply this bound separately at the
+ideal vertices. The remaining compact algebraic regions admit
+upper and lower integration by subdivision, since their boundaries
+have measure zero and the density is computable there. Apply the
+same procedure to a regular ideal simplex. Thus $c$ is uniformly
+computable and strictly positive. Triangulate the compact
+semialgebraic truncations compatibly with the marked faces and
+read holonomy on cellular paths from the side pairings. Maps
+between the finite models with prescribed generator images can
+be found by searching subdivisions and simplicial maps with marked base paths
+and checking the images of the chosen generators, since the targets
+are aspherical and equality of the holonomy matrices is decidable.
+This supplies the data for the search in Lemma~\ref{geom:restore}.
+\end{proof}
+
+\section{Commuting longitudes}\label{geom:longitude}
+We need commuting elements in the source of a representation. Only
+their images are required to lie in the peripheral group. This
+distinction lets us insert acyclic groups between consecutive HNN
+extensions.
+
+On $\Omega=\{1,\ldots,8\}^k$ let $\epsilon_i$ be $1$ on the first
+four values of coordinate $i$ and $-1$ on the others. In
+$(\Z^\ell)^\Omega$ put
+\[
+ v_0=(\epsilon_1\cdots\epsilon_k)e_0,\qquad
+ v_i=\epsilon_i e_i\quad(1\le i\le k).
+\]
+The determinant at every position is one. Let $G_j$ be the
+semidirect product of the lattice generated by the orbits of
+$v_0,\ldots,v_j$ and $A_8^{\min(j+1,k)}$ permuting the indicated
+initial axes. These are nested virtually abelian groups of type
+$F_\infty$. Each orbit contains the opposite vector, by four
+transpositions on a sign axis. Hence their abelianizations are
+finite. Using the orbit lattice excludes unwanted constant
+translations.
+
+\begin{lemma}\label{geom:static}
+Uniformly for $0\le j\le k$ there are finite aspherical models for
+groups $U_j^0$ with sole reduced homology $\Z$ in degree $j+1$,
+generated by the torus $(h,t_1,\ldots,t_j)$. For $j<k$ there are
+acyclic overgroups $P_j$ with finite classifying spaces and decidable
+membership of $U_j^0$. Each $U_j^0$ maps to $G_j\wr S_r$ for some
+finite $r$, sending the marked elements to diagonal translations
+$v_0,\ldots,v_j$. Its permutations of the original axes use only
+axes through $j$. The extension to $P_j$ may use axis $j+1$.
+\end{lemma}
+\begin{proof}
+Start with $U_0^0=\langle h\rangle$ mapping to $v_0$ and use
+Lemma~\ref{geom:restore} in $G_0$ to obtain $P_0$. For $j\ge1$
+use the same lemma on the circle mapping to $v_j$ in the subgroup
+generated by $v_j$ and $A_8$ on axis $j$ alone. The target has
+finite abelianization by sign reversal. This gives an acyclic cap
+$Q_j$ containing the circle with decidable membership and mapping
+to a repetition of that subgroup. Put
+\[
+ U_j^0=H(P_{j-1},U_{j-1}^0)*_{\langle t_j\rangle}Q_j .
+\]
+For the representation take the product of the old and cap
+repetition sets. Extend old permutations trivially in the cap
+index and conversely. Repeat old labels on the cap index and cap
+labels on the old index. The stable letter maps to diagonal $v_j$,
+which centralizes the image of $U_{j-1}^0$ since its axis
+permutations use only axes below $j$. No commutation is required
+with the remaining elements of $P_{j-1}$. The maps agree on the
+circle and the cap uses only axis $j$. Section~\ref{geom:pairing}
+identifies the homology and the torus generator. Before capping,
+test membership in the stable circle by subtracting the stable
+exponent and checking equality. The finite graph models and word
+algorithms follow inductively by normal form.
+
+For $j<k$ flip the sign on axis $j+1$ by an even permutation in
+$G_j$, repeated on all copies. Conjugation fixes the represented
+longitudes and negates $v_0$. The image of the top generator
+therefore equals its negative and vanishes rationally. Apply
+Lemma~\ref{geom:restore} with target $G_j\wr S_r$ to obtain $P_j$.
+Iterated wreath permutations act on the product of the repetition
+sets. At the final step $U_k^0$ maps to $T^m\rtimes S_m$ with
+$m=8^kr$. We stop before another acyclic enlargement, retaining
+the full torus and its evaluation.
+\end{proof}
+\section{Encoding a seminorm by invariant measures}\label{dyn:encoding}
+
+Fix $d\ge3$, $k=d-2$, and the data $A=A_d$, $N=N_d$.
+Take $c>0$ from Proposition~\ref{geom:torus}.
+We will use the torus of that proposition with the first coordinate
+varying over a dynamical system and the other $k$ coordinates fixed.
+The variation must respect the relations of $A$ before integration:
+we will realize the discrepancies in those relations by coboundaries
+of integer-valued functions.
+
+Take the finite abelian presentation seen by time $s$. Smith reduction
+gives computable coordinates for its group and the transition maps
+\[
+ A_s=\Z^{a_s}\oplus T_s,\qquad
+ A_s \xrightarrow{\left(\begin{smallmatrix}M_s&0\\L_s&D_s\end{smallmatrix}\right)}
+ A_{s+1},\qquad A=\operatorname{colim}_s A_s ,
+\]
+where $T_s$ is finite. We have words in the original names for the new
+generators and conversely. Index the free basis symbols at \emph{all}
+stages by pairs of stage and position, coded by positive integers.
+Write $\pi:\Z^{(\N)}\to A$ for the resulting map, sending unused
+positions to zero. Its image generates $A$ modulo torsion since every
+element comes from a finite stage. Set
+\[
+ K=\{y\in\R^\N: |u\cdot y|\le N(\pi u)/c
+                         \text{ for every }u\in\Z^{(\N)}\}.
+\]
+These vectors are precisely the restrictions of the linear forms on
+$A\otimes\R$ dominated by $N/c$. Indeed the inequalities kill all
+rational relations after clearing denominators, including expressions
+mapping to torsion, and extend by continuity on finite spans. Hence
+$N(\pi u)=c\max_{y\in K}|u\cdot y|$ by Hahn--Banach.
+
+Choose integer bounds $R_i>N(\pi e_i)/c$ by upper approximation at used positions, setting
+$R_i=0$ at unused positions. This gives a compact box containing $K$.
+List rational strips $|u_j\cdot y|\le b_j$ cutting out $K$ by taking
+successively better upper bounds for every expression. Also list the
+rows $r_j$ expressing each old free generator minus its transition
+under $M_s$. Each satisfies $r_j\cdot y=0$ on $K$. Delay entries and
+insert zero rows or vacuous strips so both lists are computable and
+the $j$th entries use only coordinates through $j$. For instance,
+run the enumerations in finite stages and output the earliest waiting
+eligible entry, if any, at each step.
+
+\begin{lemma}\label{dyn:shift}
+There is a compact shift space $(X,\sigma)$ on a countable product
+of finite alphabets, with decidable occurrence of finite patterns,
+and integer coordinate functions $f_i,g_j$ such that
+\[
+ r_j\cdot f=g_j\circ\sigma-g_j,\qquad
+ \left\{\left(\int f_i\,d\mu\right)_i:
+       \mu\in\mathcal M_\sigma(X)\right\}=K .
+\]
+Here $\mathcal M_\sigma(X)$ denotes the invariant Borel probabilities.
+The construction is uniform in the data.
+\end{lemma}
+
+\begin{proof}
+Use two-sided arrays with time shift $\sigma$ advancing time by one.
+Impose alphabet bounds $|f_i|\le R_i$ and
+$|g_j|\le B_j=\max\{\|r_j\|_1,j\sum_i |r_{ji}|R_i\}$.
+At stage $n$ take all arrays of the first $n$ coordinates of each
+kind on times $0,\ldots,n-1$, with an extra time $n$ for the $g$'s.
+Require the first $n$ difference equations and, on every subinterval
+$I$ of the primary window, the inequalities
+\[
+  \left|u_j\cdot\sum_{t\in I}f(t)\right|
+                  \le b_j|I|+\|u_j\|_1\quad(j\le n).
+\]
+Set every unspecified $f$ entry to zero. Extend the first $n$ primitives
+constantly on each side. For $j>n$ start at zero on the left and sum
+the differences. There are at most $n$ nonzero increments, so the
+bounds hold. Take $X$ to be the closure of all translates of all these
+completions. The difference equations hold everywhere.
+
+Enclose a pattern in a window of length $a$ on the first $a$
+coordinates of each kind. Any occurrence at a stage $n\ge a$ occurs
+at stage $a$: restrict the full translated array, keeping the extra
+endpoint for the primitives. Padding by zero preserves the interval
+estimates, and the first $a$ rows involve no later coordinates.
+At each earlier stage only finitely many translates need testing,
+since the tails are constant in any given coordinates. Closure adds
+no new finite patterns. This gives the decision procedure.
+
+A limit along unbounded stages satisfies all interval estimates.
+Every remaining point is a translate of a completion or a constant
+tail, by passing to a subsequence at a fixed stage. Those with a
+nonzero primary entry belong to countably many infinite orbits and
+have measure zero for every invariant probability. The others satisfy
+the estimates trivially. Integrating and dividing by $|I|\to\infty$
+gives the inclusion in $K$.
+
+Conversely, for $y\in K$ put
+\[
+ f_i(t)=\lfloor(t+1)y_i\rfloor-\lfloor ty_i\rfloor,\qquad
+ g_j(t)=\sum_i r_{ji}\lfloor ty_i\rfloor .
+\]
+The bounds on the primitives follow from $r_j\cdot y=0$.
+The error on an interval is at most one per primary coordinate.
+Every finite pattern therefore occurs by restriction to a sufficiently
+large stage. Any weak limit of the forward empirical probabilities
+has means $y_i$, by telescoping.
+\end{proof}
+
+For a fixed finite set of $r$ free coordinates with no transitions,
+use all coordinates at each stage and omit the primitives altogether.
+The same proof gives a shift on a \emph{finite} alphabet for the
+body defined by the strips alone. This version will be used in
+degree two.
+
+\section{From an abelian presentation to a group}\label{dyn:group}
+
+For a discrete group $R$ write $\mathrm{LC}(X,R)$ for the group of
+locally constant maps under pointwise multiplication. These maps have
+finite cylinder tables by compactness, with effective operations and
+equality tests when $R$ has decidable word problem, by
+Lemma~\ref{dyn:shift}. For acyclic $R$ the group is acyclic by
+passing to the filtered union over finite clopen partitions and using
+K\"unneth.
+
+\subsection{Realizing the coboundaries}
+We need the following refinement of the acyclic cover construction
+of Heller \cite{heller}.
+
+\begin{lemma}\label{dyn:cover}
+An effectively enumerated perfect group with decidable equality
+is the computable image of an acyclic group with decidable word
+problem, uniformly in the input.
+\end{lemma}
+\begin{proof}
+Build a sequence of finite rank free groups mapping compatibly to
+the given group. Express each old generator image as a product of
+commutators by search, introduce generators for their arguments at
+the next stage and append to each product a commutator on a private
+pair mapping to the identity. Add the next enumerated element to the
+images. Projection onto the private pairs proves injectivity of each
+transition, since the separate commutators freely generate.
+Thus equality is decidable at any common stage. The transitions
+induce zero on first homology and the higher homology vanishes at
+each stage.
+\end{proof}
+
+Let $\Gamma_0=\Z^5_0\rtimes A_5$, where the subscript denotes
+coordinate sum zero. It is perfect: in the coinvariants all ordered
+differences of basis vectors agree, and two consecutive differences
+sum to a third. Take an acyclic cover $S\to\Gamma_0$ as above. Let
+$S$ act on $W=\mathrm{LC}(X,\Z)^5$ by the indicated permutations
+and shifts, with positive shift given by precomposition with $\sigma$.
+For the augmentation ideal $I$ of $\Z S$ we have
+$I/I^2=S_{\mathrm{ab}}=0$. Thus $IW=I^2W$ and $(IW)\rtimes S$ is
+perfect. Enumerate $IW$ by finite sums of differences, testing
+equality in $W$. Every vector with $g\circ\sigma-g$ at one position
+and zero elsewhere belongs to $IW$: apply a shift compensated on
+another sheet to a function supported on the first position.
+Consequently the diagonal difference belongs to $IW$ as well.
+
+Choose an acyclic cover $C\to(IW)\rtimes S$.
+For each free transition row $r_j$ belonging to a letter $h$,
+find by search an element $c_h\in C$ mapping to the diagonal
+of $r_j\cdot f$ with $S$-component equal to the identity.
+This last equality is imposed in $S$ itself.
+
+\subsection{Torsion and dependencies}
+Use a separate letter for each cyclic summand of each $T_s$.
+At stage $s$ take the free group on all such letters through that
+stage. For each order relation and each transition of a torsion
+letter to the next stage already present, choose a word with the
+prescribed exponent vector. A transition column is the old letter
+minus its expression in the new letters. Even a zero image therefore
+gives a nonzero column. Amalgamate a separate
+$V(\Z)$ along each such word and its global generator. Each edge
+embeds since its word has nonzero exponent vector. The resulting
+group $D'_s$ is of type $F_\infty$, and
+\[
+ H_1(D'_s)=T_s,\qquad H_2(D'_s)=K_s,\qquad H_i(D'_s)=0\quad(i>2).
+\]
+Indeed the edge map on first homology is the relation matrix, with
+kernel $K_s$ and cokernel $T_s$ by elimination of the earlier
+letters. Old groups embed: add the new free letters first and
+then the new leaves. The free central vertex is recognizable by
+normal forms. Thus one can test cyclic edge membership there by
+free reduction and at the leaves by the global label test.
+Reversing the successive attachments decides membership in $D'_s$
+at later stages.
+
+Put $D'=\bigcup_s D'_s$ and $K_*=\bigcup_s K_s$ with the maps
+on kernels given by padding with zeros. Add columns one at a time.
+The quotient of each new kernel by the preceding one embeds in
+$\Z$ by the last coordinate. Compute its positive generator when
+nonzero and a lift by Smith reduction. Adjoining these lifts gives
+an enumerable basis of $K_*$. New generator rows do not change
+earlier kernels. This computes a basis of dependencies without
+choosing a basis for the image of the relation matrix.
+
+\subsection{Injective transitions}
+At time $s$ take the free product of $C$, $D'_s$, a free group on
+the current free Smith letters and the marker groups introduced
+so far. Retain the old markers and $C$ identically, include $D'_s$
+as above, and send each free Smith letter $h$ to
+\[
+                 w_h\,\tau_h\,c_h\,z_h .
+\]
+Here $w_h$ uses new free letters with exponent column of $M_s$,
+$\tau_h$ uses new torsion letters for the column of $L_s$, and
+$z_h$ is the global generator of a fresh copy of $V(\Z)$ private
+to $h$. In the target let $B$ be the free product omitting all fresh
+markers. The subgroup $B*F(z_h:h)$ is recognizable by the global
+label tests. In it the substitution $z_h\mapsto w_h\tau_h c_h z_h$
+fixing $B$ is an automorphism. This proves injectivity and gives a
+membership test by applying its inverse and checking the old
+subgroup in $B$.
+
+Write $J_d$ for the union. Normal forms and filtered colimits give
+\[
+   H_1(J_d)=A,\qquad H_2(J_d)=K_*,\qquad H_i(J_d)=0\quad(i>2).
+\]
+Indeed the markers and $C$ contribute no homology and the maps on
+first homology are the prescribed transitions. The second homology
+comes entirely from $D'$. The union has decidable word problem.
+Membership in the cyclic group of a nonidentity free word at a
+specified stage is decidable by testing backwards to that stage,
+then using free product and free group normal forms. This holds
+even when the corresponding abelian class dies later.
+
+With $h_0$ denoting the static meridian $h$ of Lemma~\ref{geom:static},
+define
+\[
+ \psi_0:J_d\longrightarrow\mathrm{LC}(X,U^0_0)^5\rtimes S
+\]
+by sending the free letter indexed by $a$ to $h_0^{f_a}$ on every
+sheet. Use the given map of $C$ under the identification
+$\Z=\langle h_0\rangle$ and kill the markers and $D'$.
+Indeed for the row $r_j$ corresponding to $h$, the exponent
+lost on passing from $h$ to $w_h$ is exactly $r_j\cdot f$, restored
+pointwise by $c_h$.
+In particular $\psi_0$ kills the entire subgroup carrying $K_*$.
+
+\section{Suspension with prescribed torus representatives}\label{dyn:suspension}
+
+The first suspension carries the unwanted dependencies into degree
+three. We remove them there, using groups with the homology of a
+three-sphere whose images are invisible under the representation.
+
+\begin{lemma}\label{dyn:sphere}
+Let $L$ be perfect of type $F_\infty$. Each $\alpha\in H_3(L)$ is
+the image of a generator of a finite locally $\mathrm{CAT}(0)$
+cubical complex with the integral homology of $S^3$.
+\end{lemma}
+\begin{proof}
+The plus construction $BL\to BL^+$ killing $L$ has acyclic fibre
+and simply connected target of finite type. As in the proof of
+Lemma~\ref{geom:repeat}, finitely many two- and three-cells suffice
+because $L$ is finitely generated and perfect. By the Whitehead exact
+sequence $\pi_3(BL^+)\to H_3(BL^+)$ is onto. Represent the image
+of $\alpha$ by a sphere and form the homotopy pullback $Y$ along
+$BL\to BL^+$. The projection to $S^3$ has acyclic fibre, so $Y$
+has the homology of the sphere and its generator maps to $\alpha$.
+Use Lemma~\ref{geom:fibre} for the fibration over $BL\times S^3$
+with fibre $\Omega BL^+$ to obtain a finite-type model.
+
+In its finite three-skeleton the kernel on third homology is free of
+finite rank. Write each basis element as the cellular boundary of
+a finite linear combination of four-cells. Attach one four-cell per
+basis element along the corresponding sum of attaching maps, based
+by paths to a common point. These maps extend over disks in $Y$;
+the new fourth differential is injective with image precisely the
+kernel. The resulting finite complex has the required homology
+and map to $BL$. Apply Leary's theorem \cite[Theorem~A]{bdm5}
+to a finite simplicial model.
+\end{proof}
+
+\subsection{The successive HNN extensions}
+Set $E(0)=J_d$. For $1\le j\le k$ take
+\[
+ B_{j-1}=\bigl(\mathrm{LC}(X,P_{j-1})^5\rtimes S\bigr)
+                         \times V(E(j-1)).
+\]
+Embed $E(j-1)$ by the graph of $\psi_{j-1}$, using the static
+inclusion $U^0_{j-1}\le P_{j-1}$ in the first factor and the global
+label in the second. Both factors are acyclic, the first by the
+homology spectral sequence of the extension. Form
+$H(B_{j-1},E(j-1))$ with stable letter $t_j$. It maps to
+$\mathrm{LC}(X,U^0_j)^5\rtimes S$ by dropping the global label,
+using the static vertex inclusion and taking the constant stable
+letter on all sheets. This letter is fixed by the shifts and
+permutations and centralizes the image of $E(j-1)$ by the static
+HNN relations.
+
+\subsection{The extra operation at the first step}
+Write $F=H(B_0,J_d)$. Its positive homology consists of $\Z$ in degree
+one, $A$ in degree two and $K_*$ in degree three. For every new
+basis vector of $K_*$ at stage $s$ use the double
+\[
+                   L_s=V(D'_s)*_{D'_s}V(D'_s).
+\]
+It is perfect of type $F_\infty$. Map the two vertices to the copy
+of $V(J_d)$ in $B_0$ and its conjugate by $t_1$, using functoriality
+of $V$. The maps agree on $D'_s$ since $\psi_0$ kills this subgroup.
+Their images are killed by the map to the function group above.
+The suspended vector in $H_3(L_s)$ maps to the required basis
+element of $H_3(F)$ up to orientation. Indeed, map the double's
+edge cylinder once around the HNN loop, using the inclusion
+$D'_s\to J_d$ across the cylinder. Cutting in its middle gives on
+second homology exactly the inclusion $K_s\to K_*$.
+
+Here are details on computing the maps. For a dependency $(a_i)$,
+choose a two-chain at the free vertex with boundary $\sum_i a_i[w_i]$
+for the relation words $w_i$, and a two-chain in each leaf with
+boundary $a_i[p_i]$ for its matched generator $p_i$. These exist
+by the exponent equation and acyclicity. Subtract the leaf fillings from the free vertex filling
+to represent the dependency. Fill it in both vertices of the double
+and subtract the second filling from the first. This gives the suspended
+cycle. Orient every subsequent cut so that $z\times[t_j]$ maps
+to $z$ and the final amalgam cut takes the boundary of the left
+filling. Each search only requires finite bar identities.
+
+For this class search for a finite locally $\mathrm{CAT}(0)$ cubical
+complex as in Lemma~\ref{dyn:sphere}, a map to $BL_s$ given by edge
+labels on a triangulation satisfying the triangle relations, and
+a bar boundary identifying the image of a generator with the chosen
+cycle. The link condition and integral homology can be checked on
+the finite input. The labelled simplices give the image chain by
+reading the consecutive edges in vertex order. The lemma guarantees
+termination. The resulting fundamental groups $Q'_\nu$ have uniform
+word tests by the cubical argument in Section~\ref{geom:factor}.
+
+Index these groups by the stage and column at which the kernel rank
+increases. Smith reduction decides whether a given column contributes,
+so the convention of Section~\ref{geom:pairing} applies even if there
+are only finitely many dependencies.
+
+Set $W_0=*_\nu Q'_\nu$. The composite $p:W_0\to F$ induces an
+isomorphism on $H_3$ and is killed by the dynamical representation.
+Replace $F$ by
+\[
+ F'=(F\times V(W_0))*_{W_0} V(W_0),
+ \qquad (p,j_{W_0}),\ j_{W_0}
+\]
+where the displayed maps are the edge inclusions. Mayer--Vietoris
+removes $H_3(F)$, creates no fourth homology and leaves the first
+two degrees unchanged. The representation extends by killing both
+copies of $V(W_0)$. Graph membership is decidable by the global
+label test, without any test for membership in $p(W_0)$.
+
+\subsection{Completing each suspension}
+Attach $Q_j$ of Lemma~\ref{geom:static} along the stable circle,
+using $F'$ at the first step. Map the cap by constant functions on
+all sheets. Denote the result by $E(j)$ and its homomorphism by
+$\psi_j$. The stable exponent still defines a homomorphism to $\Z$
+before capping, since $W_0$ is perfect. The calculation in
+Section~\ref{geom:pairing} shows inductively that the only possible
+positive homology of $E(j)$ is $A$ in degree $j+1$.
+
+\begin{proposition}\label{dyn:edge}
+The group $E_d=E(k)$ has decidable word problem and
+$H_{d-1}(E_d)=A$, with all other positive homology zero.
+For every nonidentity word $w$ in the free Smith generators of one
+stage, the homomorphism
+\[
+ \iota_w:\Z^{d-1}\to E_d,\qquad
+                   (e_0,e_1,\ldots,e_k)\mapsto(w,t_1,\ldots,t_k)
+\]
+is an embedding with decidable membership. Its oriented torus class
+represents $[w]\in A$. Cycles for all named generators are computable.
+The group is generated by a decidably indexed family of acyclic
+subgroups with membership tests. These assertions are uniform in $d$.
+\end{proposition}
+\begin{proof}
+At each suspension the centralizing HNN extension embeds the product
+of the previous group with the stable circle. All further vertex
+inclusions are injective. Cutting the successive cylinders recovers
+the original class, with the orientations fixed in that order.
+Torsion letters also give product cycles. Using the Smith expression
+at a named generator's stage gives its cycle, whether or not its
+class later dies.
+
+The global labels decide membership in the HNN edge groups.
+The stable circle is recognizable by subtracting the stable exponent
+and testing equality; in the cap use Lemma~\ref{geom:static}.
+To test torus membership, reduce past the cap, subtract the stable
+power and test membership in the old vertex. Then use the graph
+test to return to the preceding group and repeat. At the first
+step recognize $F$ in $F'$ by reduction and testing the extra
+label for triviality. The final cyclic test in $J_d$ was proved above.
+At the last step $B_{k-1}$ and $Q_k$ generate since $t_k\in Q_k$,
+with the two copies of $V(W_0)$ also included when $k=1$.
+These acyclic subgroups are recognizable by the same normal forms.
+\end{proof}
+
+\section{Relative evaluation of the marked tori}\label{dyn:relative}
+Let $m$ include all positions and repetitions of Lemma~\ref{geom:static}.
+With $P,T$ from Proposition~\ref{geom:torus} put
+\[
+ \begin{aligned}
+ L&=\mathrm{LC}(X,S_m)^5\rtimes(\Z^5\rtimes S_5),&
+ D&=\mathrm{LC}(X,P^m)^5,\\
+ B^{\mathrm{cal}}_d&=(D\rtimes L)*_L V(L).
+ \end{aligned}
+\]
+The action permutes inner positions locally and shifts and permutes
+the five sheets. The full $\Z^5$ permits the simultaneous shift
+which the compensated shifts alone would not give. The group $L$
+is amenable, since the finite-valued function group is locally finite.
+As $D$ is acyclic, $L\to D\rtimes L$ induces an integral homology
+isomorphism by the extension spectral sequence. Thus
+$B^{\mathrm{cal}}_d$ is acyclic by Mayer--Vietoris. It has decidable
+word problem by the projection to $L$ and the global label test.
+Composing $\psi_k$ with the static representation and $S\to\Gamma_0$
+gives a homomorphism
+\[
+ \phi_d:E_d\longrightarrow
+ \mathrm{LC}(X,T^m)^5\rtimes L\ \le\ B^{\mathrm{cal}}_d
+\]
+with amenable image.
+
+\begin{proposition}\label{dyn:eval}
+For every $w$ of Proposition~\ref{dyn:edge},
+\[
+  \max_{\|\eta\|_\infty\le1}
+      \big|L_\eta(\phi_d\circ\iota_w,[\mathbb T^{d-1}])\big|
+           =N([w]),
+\]
+where $\eta$ ranges over bounded real $d$-cocycles on
+$B^{\mathrm{cal}}_d$.
+\end{proposition}
+\begin{proof}
+Put $f=\sum_a\operatorname{exp}_a(w) f_a$ using the exponent sums
+of the word. Define $\ell_\eta(f)$ by taking the meridian with
+multiplicity $f$ and keeping the longitudes unchanged, repeated
+diagonally on every sheet and inner position. This evaluates a
+class on the fixed amenable translation group. Multilinearity of
+the exterior product makes $\ell_\eta$ linear on integer step functions
+and hence on the real span of each finite partition.
+
+The original evaluation is $\ell_\eta(f)$. Indeed, expand the
+exterior class over atoms of a common clopen partition, sheets and
+positions. Each triple consisting of an atom, a sheet and a position
+gives a copy of the acyclic group $P$ supported there. These copies
+form a direct product in $D$. Section~\ref{geom:pairing} applied to
+this product kills every exterior monomial using more than one triple. On each
+pure term the signs of the static translations have product one by
+Lemma~\ref{geom:static}.
+
+For a sign function $\epsilon:X\to\{-1,1\}$ constant on a finite
+clopen partition, map the single core group $\pi_1 M$ into $D$
+using the first or the second marking on each atom according to its
+sign, repeated on every sheet and position. On each marked boundary
+sublattice this realizes the torus for $\epsilon$ up to conjugation
+by a step function. The full boundary values are therefore
+$\ell_\eta(\epsilon)/m_i$ for the indices $m_i$ of
+Proposition~\ref{geom:torus}. The relative estimate of that proposition
+gives $|\ell_\eta(\epsilon)|\le c$ for $\|\eta\|_\infty\le1$.
+Convexity on each partition now gives $|\ell_\eta(f)|\le c\|f\|_\infty$.
+Conjugation by the simultaneous shift in $L$ preserves the evaluation.
+Applying the bound to the averages of translates gives
+\[
+ |\ell_\eta(f)|\le c\max_{\mu\in\mathcal M_\sigma(X)}
+                      \left|\int f\,d\mu\right|=N([w]).
+\]
+Indeed empirical measures at points maximizing the absolute averages
+have invariant limit points along subsequences with lengths tending
+to infinity. The equality uses Lemma~\ref{dyn:shift} and duality.
+
+Conversely choose a maximizing $\mu$. On a homogeneous tuple
+$(x_i,l_i)_{i=0}^d$ in $D\rtimes L$, evaluate the normalized
+volume cocycle of Proposition~\ref{geom:torus} on the tuple of
+values of $x_i$ at a common point, sheet and position. Average over
+$\mu$ and uniformly over sheets and positions. Common left multiplication
+acts by common translations, permutations and measure-preserving
+changes of variable. This gives an invariant cocycle of norm at most
+one, which extends across $L$ by Lemma~\ref{trees}.
+On the core map for $\epsilon$ the pullback is the convex combination
+of the two marked pullbacks with weights $\mu(\epsilon=1)$ and
+$\mu(\epsilon=-1)$. Choose the orientation for which the first relative pairing is
+$c\sum_i m_i^{-1}$. The second is its negative. Summing over the
+boundary components gives
+\[
+ \ell_\eta(\epsilon)\sum_i m_i^{-1}
+ = c\left(\int\epsilon\,d\mu\right)\sum_i m_i^{-1}.
+\]
+Cancelling the common factor gives $\ell_\eta(\epsilon)=c\int\epsilon\,d\mu$.
+Signs span each partition space, proving the reverse bound.
+\end{proof}
+\section{Acyclic overgroups with controlled intersections}\label{ass:overgroups}
+
+The remaining task is to turn the relative evaluations of
+Proposition~\ref{dyn:eval} into norms of absolute classes. We will join two
+acyclic groups along a finitely generated subgroup. On one side we
+must retain the evaluating cocycles, while on the other we must force
+all evaluations to vanish. Both steps use the following embedding
+result. A subgroup is \emph{almost malnormal} if it has finite
+intersection with each conjugate by an element outside the subgroup.
+
+\begin{lemma}\label{ass:malnormal}
+Let $K$ be a countable group with decidable word problem.
+\begin{enumerate}
+\item There is an effective almost malnormal embedding into a finitely
+generated acyclic group with decidable word problem and decidable
+membership of $K$.
+\item If $K$ is finitely generated, it embeds almost malnormally into
+a finitely presented acyclic group.
+\end{enumerate}
+\end{lemma}
+
+We use actions on the coordinates of a Cantor cube. In the second
+assertion the action need not be faithful. Thus we give details of
+the finite presentation argument, since the criterion for the group
+of homeomorphisms in \cite[Theorem~A]{zaremsky} assumes faithfulness.
+
+\subsection{Actions and labelled tables}
+For a countable group $G$ acting on a nonempty countable set $S$, write
+$Y=(\{0,1\}^{\N})^S$. A brick prescribes binary prefixes in finitely
+many coordinates. In a table the source and range partitions are
+finite partitions into bricks. Each row deletes the input prefixes,
+permutes the remaining tails by a label $g\in G$, then adds the output
+prefixes. Cutting a row in a coordinate $s$ cuts the output in $gs$
+and copies the label to both children. Tables are identified by common
+refinement, retaining the labels. Denote the resulting group by $W(G,S)$.
+The constant one-row tables with empty prefixes embed $G$.
+
+This group is acyclic. Indeed it is the group of compact open full
+bisections of $\mathcal V_S\rtimes G$, where $\mathcal V_S$ is the
+restricted product of the binary prefix groupoids. As in
+\cite[\S2.2]{bdm3}, $\mathcal V_S$ has zero integral homology even
+in degree zero. The spectral sequence with terms
+$H_p(G;H_q(\mathcal V_S;\Z))$ therefore gives zero in all degrees.
+The prefix subgroupoid already gives minimality and pure infiniteness,
+and $Y$ has no isolated points. Apply Li's theorem in the form
+\cite[Theorem~1.16]{bdm3}. This argument uses full bisections
+throughout, so distinct labels acting identically on $S$ are not
+identified.
+
+Suppose $K\le G$ is malnormal and acts freely on $S$. We claim that
+$K$ is almost malnormal in $W(G,S)$. For a table $a$, let $\ell_a(x)$
+be the label at $x$ and put $r_a(x)=\ell_a(x)^{-1}a(x)$. Take $S(a)$
+to consist of all coordinates changed somewhere by $r_a$, together
+with the essential input coordinates for these outputs and for
+$\ell_a$. An input coordinate is essential if changing it alone can
+change the value. This set is intrinsic and finite by the table
+description. It is empty precisely for global labels. Indeed the
+label must then be constant, and a prefix replacement fixing arbitrary
+tails has the same input and output prefixes. For $g\in G$,
+\[
+ S(ga)=S(a),\qquad S(ag)=g^{-1}S(a),
+\]
+since $r_{ga}=r_a$ and $r_{ag}(x)=g^{-1}r_a(gx)$. Thus $ab=b'a$ for
+$b,b'\in K$ implies $bS(a)=S(a)$. If $S(a)$ is nonempty, its setwise
+stabilizer in $K$ is finite by freeness. For global labels the claim
+follows from malnormality in $G$.
+
+For part~(1) of Lemma~\ref{ass:malnormal}, list the generators $k_i$
+of $K$ with trivial padding, $i\ge1$. Amalgamate $K*F(a,b)$ with
+$F(c,d)$ by identifying
+\[
+ a^iba^{-i}k_i=c^idc^{-i}\quad(i\ge1).
+\]
+Projection onto $F(a,b)$ proves freeness on the left. To test edge
+membership, rewrite the projection in the Schreier basis of the
+kernel of the exponent of $a$, test the indices and check the
+resulting lift in $K*F(a,b)$. The opposite test is the same without
+the lift. Thus the amalgam $G$ is generated by $a,b,c,d$, with word
+and $K$-membership tests. Every conjugate of the edge in the first
+vertex meets $K$ trivially by projection. Malnormality in that vertex
+and the segment between distinct vertex translates give malnormality
+in $G$. Use $S=G$ with its regular action. Here $W(G,S)$ is the usual
+twisted Brin--Thompson group, finitely generated by \cite[Theorem~A]{bdm6}.
+Tables admit word and global-label tests by refinement and equality
+in $G$, so the preceding support argument proves (1). The generating tables in
+the proof of \cite[Theorem~A]{bdm6} are effective here. Use the
+Cayley graph of the regular action, with finitely many edge orbits,
+a fixed generating family of $2V$ on each representative edge,
+and the global and partial twists of the generators. Rewriting in
+these generators is effective by search.
+
+\subsection{A free restriction with two-transitive ambient action}
+For part~(2), embed $K$ malnormally in a finitely presented group
+$J$ with decidable word problem by Wagner \cite[Theorem~A]{bdm7}.
+By \cite[Theorem~4.1]{bdm8}, $J$ embeds in a finitely presented
+group $H$ acting faithfully and doubly transitively on an infinite
+countable set $X$ with finitely generated point stabilizers. We
+alter the action to make its restriction to $J$ free, then restore
+malnormality.
+
+On $S=H\times X$ let
+\[
+ L_g(h,x)=(gh,x),\quad R_g(h,x)=(hg^{-1},x),\quad X_g(h,x)=(h,gx).
+\]
+Allow also $R_g$ on single fibres, called lamps. Start with the
+abstract group
+\[
+ D_0=H_L\times\left(\left(\bigoplus_X H\right)
+                    \rtimes(H_R\times H_X)\right),
+\]
+where $H_R$ acts by conjugation on the lamps and $H_X$ permutes
+them. This group is finitely presented. Besides the global groups
+one needs a presentation of one lamp, commutation with generators of
+its point stabilizer in $H_X$, the conjugation relations with $H_R$
+and commutation of generating sets for one pair of distinct lamps.
+The stabilizer relations make transport well defined, and double
+transitivity supplies all other pair relations.
+The stabilizer of $o=(1,x_0)$ is generated by the global diagonal in
+$H_L\times H_R$, the stabilizer of $x_0$ in $H_X$, the lamp at one
+other point, and the lamp at $x_0$ corrected by left translation
+$L_g$ for a local $R_g$. Indeed the stabilizer of $x_0$ is transitive
+on the other fibres, and removing the lamps leaves a diagonal global
+pair.
+
+Adjoin an HNN letter $t$ acting by $t(h,x)=(h,hx)$ with relations
+\[
+ tL_gt^{-1}=L_gX_g,\qquad t(R_gX_g)t^{-1}=R_g .
+\]
+Both associated subgroups are copies of $H\times H$ and transitive
+on $S$. In the resulting finitely presented group $D$ the stabilizer
+of $o$ is generated by the old stabilizer and $t$. Indeed in Schreier
+rewriting a step from $ao$ to $tao$ may use representatives $a$ in
+the domain subgroup and $tat^{-1}$ in the range, since $to=o$.
+Changing representatives in $D_0$ costs only old stabilizers.
+For pairs with different second coordinates the lamps permit
+independent first-coordinate moves. Given $(h,x),(k,x)$ with $h\ne k$,
+move $x$ to $y$ with $hy\ne ky$ by faithfulness, then apply $t$.
+This proves double transitivity.
+
+Let $G_0=J*D$ and let $\rho:G_0\to D$ act by left translations
+on $J$ and identically on $D$. For a finite symmetric generating set
+$F$ of $J$ augmented by $1$ put
+\[
+ C=\mathop{*}_{s\in F}sDs^{-1}\ \le G_0,\qquad
+ G=G_0*_{C}(C\times D),\qquad c\longmapsto(c,\rho(c)).
+\]
+Normal form gives the indicated free product, so $G$ is finitely
+presented. Retraction to $J$ kills every conjugate of $C$. Thus $J$
+is malnormal in $G$, and hence so is $K$. The action through $\rho$
+and the second projection on the new vertex agrees on the edge. It
+is doubly transitive and free on restriction to $J$. The stabilizer
+in the new vertex is finitely generated. For $y\in S$ choose $d_y\in D$
+taking $y$ to $o$. These representatives also lie in the new vertex
+via the edge. The remaining Schreier generators, for $s\in F$, factor as
+\[
+ d_{sy}s d_y^{-1}
+ =\big[d_{sy}(s d_y^{-1}s^{-1})d_{so}^{-1}\big](d_{so}s).
+\]
+The bracket lies in $C$ and fixes $o$. The last factors form a finite
+list. Thus point stabilizers in $G$ are finitely generated.
+
+\subsection{Finite presentation with labels}
+It remains to show that $W(G,S)$ is finitely presented for this
+action. Use charts from $Y$ to $m$ copies of $Y$, given by labelled
+tables up to labelled common refinement, then modulo postcomposition by $G\wr\mathfrak S_m$. Call $m$ the
+rank. Edges split one output root into two by removing its first bit
+in a chosen direction. Attach squares for independent splits and
+hexagons for the two orders of cutting a root in two different
+directions, each first cut followed by the other cut on both halves.
+Index edges and polygons by these split data on a representative,
+transporting the roots and directions under changes of representative.
+The group acts by changing the source.
+
+Any two charts have a common successor. Refine the input of their
+transition table to a rectangular grid using the largest prefix
+lengths on each root. Transfer the extra cuts to the output through
+the row labels. Now refine the output to a grid and transfer back.
+The final input partition refines the first grid by successive
+splits. Thus both partitions are obtainable by splits and the remaining transition
+is a wreath element. From a fixed chart, increasing paths have pure
+split descriptions, since a postcomposition by a wreath element moves
+through the next split by transporting the direction and duplicating
+the label. Paths to the same endpoint induce the same unlabelled
+partition of the starting roots, since output fibres are merely
+permuted. They are homotopic through the indicated cells. Indeed, cuts
+on distinct roots commute. For two possible first cuts on one root
+each terminal brick lies on one side of both. Restrict its split tree
+to each half of the other cut, suppressing trivial splits. Induction
+on the number of terminal bricks puts the second cut first on each
+half, and the hexagon exchanges the orders. Coning any loop to a
+common successor now proves simple connectivity.
+
+We justify truncation by rank, including the effect of labels.
+Fix a top chart of rank $m$. A descending edge merges ordered leaves
+$i_0,i_1$, applying $g_b$ to leaf $i_b$ and prefixing $b$ in
+direction $s$ for $b=0,1$. Normalize untouched outputs. The only
+ambiguity is
+\[
+ (s,g_0,g_1)\longmapsto(as,ag_0,ag_1).
+\]
+Indeed the half-bricks recover the order, and equality of arrows
+retains the labels. Thus the decorations are $(g_0^{-1}s,g_0^{-1}g_1)$,
+and disjoint merges commute with arbitrary decorations.
+
+Each polygon has a unique highest vertex. Triangulating from that
+vertex describes the attachment at rank $m$ as a cone on the graph of
+downward edges and polygon corners. Map each vertex of this graph
+to the lower endpoint of its edge and subdivide each corner arc
+to map it along the entire lower detour. The attaching map need
+not be injective. Different cones at this rank meet only in lower
+cells. Parallel arcs are allowed. For $m>12$ this graph
+is connected by spare disjoint pairs, and each loop of detours is
+null-homotopic below rank $m$. To see this, square detours use the
+simultaneous merge and parallel square arcs have the same detour.
+For a hexagon take a spare merge outside its four top leaves. Commute
+it over the four lower edges by squares. The hexagon after this merge
+has top rank $m-1$, so these lower cells replace the detour by the
+two square detours through the spare merge.
+
+It remains to consider loops of disjoint consecutive merges. For
+three pairwise disjoint merges the triangle of detours is filled by
+the three lower faces of their cube. Fix a base merge. Insert on each
+arc a merge disjoint from both endpoints and the base. Replace each
+old vertex by a merge disjoint from that vertex, its two new neighbours
+and the base, using two triangles. At most eight leaves are forbidden.
+The new loop cones to the base. Thus each attaching graph is
+connected and its fundamental group maps trivially below. By van
+Kampen the cones change neither components nor fundamental groups.
+Every path and filling disk lies in a finite rank truncation, so
+ranks at most twelve already give a connected simply connected complex.
+
+There are finitely many cell orbits in this truncation. An upward
+description uses at most two directions, independently movable on
+different roots and subject to double transitivity on one root.
+Vertex stabilizers are $G\wr\mathfrak S_m$. Edge stabilizers have
+finite-index subgroups consisting of the point stabilizer at the cut
+root and unrestricted labels elsewhere. Thus the vertex stabilizers
+are finitely presented and edge stabilizers finitely generated.
+The presentation criterion for actions on simply connected complexes
+gives finite presentation (one may distinguish ordered cells to avoid
+inversions). This completes the proof of Lemma~\ref{ass:malnormal}.
+
+\section{Compression and the final amalgam}\label{ass:compression}
+
+\begin{lemma}\label{ass:larger}
+Let $U$ be acyclic with decidable word problem. It embeds in an
+acyclic finitely presented group if it is finitely generated, and
+effectively in an acyclic finitely generated group with decidable
+word problem if it is countable. In either case bounded alternating
+cocycles of degree $d\ge3$ extend contractively, retaining marked
+vanishing for the image of each subgroup for which it held.
+\end{lemma}
+\begin{proof}
+For finitely generated $U$ apply Lemma~\ref{diagonal} to $U$, using
+Lemma~\ref{ass:malnormal}(2) for the leaves over $U*U$.
+For countable $U$ first form
+\[
+ U_*=\big((U\times U)\rtimes C_2\big)*_{C_2} V(1),
+\]
+where the involution swaps factors and embeds as a transposition of
+the two halves of the Cantor set. The diagonal embeds $U$. The
+inclusion of $C_2$ in the first vertex is a homology isomorphism by
+the extension spectral sequence. Thus $U_*$ is acyclic, and normal
+form gives a word test. On homogeneous tuples in the first vertex
+average the two projections to $U$, ignoring the permutation entries.
+Common left translation permutes the projections and translates each
+tuple. This extends the cocycle along the diagonal, preserving marked
+vanishing, since a left coset of a diagonal subgroup projects to a coset
+in both coordinates. Extend over the finite edge by Lemma~\ref{trees}.
+At other translates of the first vertex the marked points all
+have the same projection measure.
+
+The involution normally generates $U_*$. Killing it identifies the
+two commuting copies of the perfect group $U$ and kills the simple
+group $V(1)$. Now use Lemma~\ref{diagonal} with $U_*$ and leaves
+from Lemma~\ref{ass:malnormal}(1) over $B=U_* * U_*$. The group $B$
+has two normal generators. Its square is generated by its diagonal
+and those two generators in the first coordinate, by conjugation.
+Thus the three finitely generated leaves together with six elements
+generate the entire group. The diagonal membership test in the
+central group is immediate and membership on the other side is
+decidable by construction. Normal form decides equality, so rewriting
+in the finite generators is effective by search.
+\end{proof}
+
+We next make the subgroup along which the final cut will be taken
+finitely generated. Here the overgroup must change at the same time.
+
+\begin{lemma}\label{ass:pair}
+Let $E\le B$ be an effective inclusion of countable groups with
+decidable word problem, with $B$ acyclic. Suppose $E$ is generated
+by a uniformly indexed family of acyclic subgroups $C_i$, with
+effective generators and uniform membership tests in $E$ and $B$.
+There are effective embeddings of pairs
+$(B,E)\hookrightarrow (B',E')$ with $B'$ acyclic, $E'$ finitely
+generated and $H_*(E)\to H_*(E')$ an isomorphism. Both new groups
+have decidable word problem and membership of $E$ in $E'$ is decidable.
+Bounded alternating cocycles of degree at least three with marked
+vanishing for $E$ extend contractively with marked vanishing for $E'$.
+\end{lemma}
+\begin{proof}
+In $E*\langle t\rangle$ put
+\[
+ K=\mathop{*}_{i\ge1}t^i C_i t^{-i}.
+\]
+This is a free product since the kernel of the exponent of $t$ is
+the free product of the translates $t^iEt^{-i}$ over $i\in\Z$.
+Use trivial groups at unused indices. To test membership of $K$ on
+either side, require total exponent zero and test each reduced
+syllable at its exponent height $i$ for membership in $C_i$.
+Take a common finitely generated acyclic overgroup $U$ of the
+acyclic group $K$ as in Lemma~\ref{ass:malnormal}(1). Form
+\[
+ (E*\langle t\rangle)*_K U\ \longrightarrow\
+ (B*\langle t\rangle)*_K U .
+\]
+This map is injective by normal form. Both sides retract to
+$\langle t\rangle$ by killing $U$ and the original vertex. Attach
+the same $V(\Z)$ along this circle on both sides to obtain $E'\le B'$.
+The smaller group is generated by $U$ and the cap since
+$C_i\subset t^{-i}Ut^i$. By Mayer--Vietoris the first attachment
+preserves positive homology and the second cancels precisely the
+extra first homology. Successive normal forms give the claimed tests,
+including membership back in the original vertex. Apply the relative version of Lemma~\ref{trees} at each step.
+The marked subgroup starts as $E$, becomes $E*\langle t\rangle$,
+then $(E*\langle t\rangle)*_K U$. At the last step this entire
+subgroup contains the common edge $\langle t\rangle$, so the extension
+over the cap has marked vanishing for $E'$. At the middle attachment the
+two-edge construction applies because $K$ is almost malnormal in $U$
+and marked vanishing for the smaller vertex implies vanishing for $K$.
+\end{proof}
+
+\subsection{The two vertices}
+
+\begin{proposition}\label{ass:tail}
+Let $(A_d,N_d)_{d\ge3}$ have a simultaneous enumerable presentation
+with uniformly right-computable seminorms. There exists a finitely
+presented group $G_{\ge3}$ with $H_1=H_2=0$ and integral isometries
+\[
+ (H_d(G_{\ge3}),\|\cdot\|_1)\cong (A_d,N_d)\qquad(d\ge3).
+\]
+For these fixed data, cycles representing the named generators can be
+computed uniformly in the degree and name.
+\end{proposition}
+\begin{proof}
+Take the groups and maps of Propositions~\ref{dyn:edge} and~\ref{dyn:eval}, and set
+\[
+ E=\mathop{*}_{d\ge3}E_d,\qquad
+ B=\left(\mathop{*}_{d\ge3}B_d^{\mathrm{cal}}\right)\times V(E).
+\]
+Embed $E$ by the graph of the free product of the $\phi_d$ and
+the global label in $V(E)$. The group $B$ is acyclic. The tests in
+Proposition~\ref{dyn:edge} and the global-label test recognize the acyclic
+generating subgroups of $E$ in both groups. For the graph test,
+recover the global label, test its membership in the subgroup and
+compare its computed image with the first component. Apply Lemma~\ref{ass:pair}
+and then Lemma~\ref{ass:larger} twice to $B'$ alone, first to reach
+finite generation and then finite presentation. This gives
+$E'\le B_L$, with $E'$ finitely generated and $B_L$ acyclic and
+finitely presented. The group $E'$ has decidable word problem and,
+for $d\ge3$, $H_{d-1}(E')=H_{d-1}(E_d)=A_d$, with $H_1(E')=0$.
+
+\smallskip\noindent\emph{Left evaluations.}
+Fix a marked torus $\iota_w:T=\Z^{d-1}\to E_d$ corresponding to a
+nonidentity word in the free letters of one stage. Write $a_L$ for
+its map to $B_L$ and $z$ for the oriented product cycle. For every
+bounded unit $d$-cocycle $u$ on $B_L$,
+\[
+ |L_u(a_L,[z])|\le N_d([w]).
+\]
+Indeed, restrict to $B_d^{\mathrm{cal}}\times V(E)$. The projection
+of the torus to the first factor has amenable image $M_0$. On
+$M_0\times V(E)$ bounded cohomology in positive degrees vanishes
+by the amenable-kernel mapping theorem \cite{bdm9} and bounded
+acyclicity of $V(E)$ \cite[Remark~0.13]{bdm3}. Subtract a bounded primitive there
+from the restricted ordinary primitive. The resulting ordinary class
+comes from $M_0$, since $V(E)$ is acyclic. Its evaluation is therefore
+unchanged upon deleting the tag. Apply Proposition~\ref{dyn:eval} to the
+restriction to $B_d^{\mathrm{cal}}$.
+
+Conversely, take a maximizing cocycle from Proposition~\ref{dyn:eval}. Average
+on the right over the amenable subgroup containing $\phi_d(E_d)$
+as in Section~\ref{treeSec}, and pull back to $B$ by killing the
+other factors and the tag. This cocycle has marked vanishing for
+$E$. The two compression lemmas extend it to $B_L$ with norm at most
+one and marked vanishing for $E'$. The relative evaluation still
+has absolute value $N_d([w])$ by naturality. The maximizing cocycle
+may depend on $w$.
+
+\smallskip\noindent\emph{Right evaluations.}
+Use every marked torus at every finite stage, including words
+whose classes eventually die. To $E'$ adjoin one HNN letter $s_w$
+per torus, with relations
+\[
+ s_w\iota_w(m,v)s_w^{-1}=\iota_w(m,2v)
+ \qquad(v\in\Z^{d-2},\ m\in\Z),
+\]
+where $m$ is the exponent of $w$. The torus tests in
+Proposition~\ref{dyn:edge} and Lemma~\ref{ass:pair}, followed by divisibility,
+decide both associated subgroup memberships. The letters generate a
+free retract, obtained by killing $E'$. Amalgamate that retract into
+$F(a,b)$ on the subset of the Schreier basis $a^iba^{-i}$ indexed by
+the decidable torus codes. Membership on the first side is decided
+by comparing with the retraction, on the second by free rewriting.
+The resulting group is finitely generated with decidable word
+problem. Embed it by Lemma~\ref{ass:malnormal}(2) into an acyclic
+finitely presented group $B_R$.
+
+For $g\in B_R\setminus E'$ the intersection $E'\cap gE'g^{-1}$
+is amenable. Outside the last finitely generated group it is finite.
+In the free amalgam but outside the HNN vertex it is trivial, since
+within that vertex the retraction kills $E'$ and is injective on
+each conjugate of the edge. Inside the HNN group, a segment between
+distinct vertex translates has stabilizer contained in an abelian
+edge group. Finally, for the marked map $a_R:T\to B_R$ and every
+bounded $d$-cocycle $u$ on $B_R$, naturality and conjugation
+invariance give
+\[
+ L_u(a_R,[z])=2^{d-2}L_u(a_R,[z])=0,
+\]
+since the displayed self-map has degree $2^{d-2}>1$.
+
+\smallskip\noindent\emph{The cut.}
+Set $G_{\ge3}=B_L*_{E'}B_R$. This is finitely presented because
+$E'$ is finitely generated. The homology assertions follow by
+Mayer--Vietoris. We compute the seminorm using the ordinary bar
+complex with both inclusions of $E'$ literally equal in the amalgam.
+Fill $(a_L)_*z$ and $(a_R)_*z$ by integral chains $A_L,A_R$ in
+the respective vertices. Then $A_L-A_R$ represents the inverse
+connecting image of $[z]$ up to orientation. Indeed the union of
+the two bar classifying spaces along the common bar subcomplex
+models the homotopy pushout, hence a classifying space for the
+amalgam, and the connecting map takes the boundary of the left part.
+
+For a bounded cocycle $u$ on the amalgam take ordinary primitives
+$b_L,b_R$ on the vertices. Use the same bounded primitive on $T$
+on both sides, which is possible by amenability of $T$. Then
+\[
+ u(A_L-A_R)=L_{b_L}(a_L,[z])-L_{b_R}(a_R,[z]).
+\]
+No bounded primitive on all of $E'$ is required. The right term
+vanishes, and the left gives the upper estimate for unit $u$.
+The maximizing left cocycle extends contractively by
+Lemma~\ref{trees} because of marked vanishing and the intersections
+in $B_R$. Duality gives equality. Every class comes from a single
+finite Smith stage and is a sum of a free-word class and a torsion
+class. Both seminorms ignore the latter, and the zero free part needs
+no torus. This proves equality throughout.
+
+For a named generator use its Smith expression at its stage and the
+product cycles in Proposition~\ref{dyn:edge}, including torsion representatives.
+Transport them through the inclusions and enumerate chains and
+proofs of word equalities until both fillings are found. In the last
+embeddings only finitely many images of finite generators have to be
+fixed. Earlier changes to finite generators use equality tests and
+search. The algorithm takes the degree and name as inputs, with
+the final presentation and these finite choices fixed.
+\end{proof}
+\section{The first two degrees}\label{low}
+It remains to prescribe $H_1$ and $H_2$ without changing any higher group. The difficulty is the free part of $H_2$. We need an acyclic vertex group with specified stable commutator lengths on commuting elements. An arbitrary finitely presented target for these elements would contribute its own homology.
+
+\subsection{Commuting elements}
+Write $N$ for the seminorm induced on the free quotient $\Z^r$ of $A_2$ and assume $r>0$. Let $P=V(\Z)*V(\Z)$, with $a,b$ the respective global generators of the two embedded cyclic groups. This group is acyclic. Interchanging its factors inverts $g=[a,b]$. We have $\scl_P(g)=1/2$. Indeed, regard $P$ as the free group on $a,b$ with one copy of $V(\Z)$ attached along each generator. Subtract a character from a homogeneous quasimorphism on the free group to make it vanish on both generators. It now agrees with zero on the two leaves. The edge formula of Section~\ref{treeSec} gives the free commutator lower bound, and functoriality gives the reverse inequality.
+
+Apply Lemma~\ref{dyn:shift} to the finite coordinate body
+\[
+ K=\{y\in\R^r: |v\cdot y|\le N(v)/2\text{ for all }v\in\Z^r\}.
+\]
+There are no transition equations, hence no primitive coordinates. Use all $r$ coordinates from the first stage. With the resulting functions $f_i$ on $X$ put
+\[
+ L=\operatorname{LC}(X,P),\qquad
+ U=(L\rtimes\Z)*_{\Z}V(\Z),\qquad
+ y_v=g^{\sum_i v_if_i}\in L.
+\]
+Here the functions are locally constant and exponentiation is pointwise. The edge identifies the shift with the global generator. The group $L$ is a filtered union of finite powers of $P$, so the extension spectral sequence shows that the shift inclusion is a homology equivalence. Hence $U$ is acyclic. It is finitely generated. Use the generators of $P$ on one-symbol cylinders and translate them by the shift. Commutators of functions supported on cylinders give commutators on intersections, and $P$ is perfect. The finite table tests decide the word problem in $L$, and the normal form in the semidirect product tests shift membership. Together with the global label test this gives a word algorithm for $U$.
+
+We claim that
+\[
+                         \scl_U(y_v)=N(v)/4 .
+\]
+A homogeneous quasimorphism of defect at most one on $U$ gives by evaluation on $g^f$ a shift-invariant additive functional on integer step functions. On a sign function its absolute value is at most one. Indeed map $P$ to the functions on each atom by the identity or factor interchange and apply $2\scl_P(g)=1$. Extending by linearity on each finite partition gives a functional of sup norm at most one by convexity. Compatibility follows by refinement. Its value on $f=\sum v_i f_i$ is thus bounded in absolute value by the sup norm of each time average of $f$. A subsequence of empirical measures at extremizing points converges to an invariant probability measure, so the bound is at most $\max_K|v\cdot y|=N(v)/2$.
+
+Conversely, integrate a homogeneous quasimorphism of defect at most one on $P$ with value approaching one on $g$ against a maximizing invariant probability measure, choosing the sign as necessary. This gives a shift-invariant homogeneous quasimorphism on $L$ of defect at most one. Apply the edge formula of Chen--Heuer \cite[Theorem~4.2]{h7} first to the HNN description of $L\rtimes\Z$. The two evaluations of each edge adjustment cancel by shift invariance, so the vertex evaluation on $y_v$ is bounded by $2\scl_{L\rtimes\Z}(y_v)$. Apply the formula again to the amalgam defining $U$. Since $y_v$ is null-homologous and the shift generates $H_1(L\rtimes\Z)\cong\Z$, every admissible adjustment on the cyclic edge has total exponent zero. It vanishes modulo the power relations. Hence $\scl_U(y_v)=\scl_{L\rtimes\Z}(y_v)$, giving the lower bound.
+
+Apply Lemma~\ref{diagonal} with $E=U$. For each leaf use Lemma~\ref{ass:malnormal}(2) on $U*U$, which is finitely generated and has decidable word problem. This places $U$ in a finitely presented acyclic group $B$ preserving all these values.
+
+\subsection{The surface calculation}
+Let $R$ be free on $x_1,\ldots,x_r$. Form
+\[
+ G_2=(B\times V(R))*_{R}V(R)
+\]
+by the maps $x_i\mapsto(y_{e_i},j_R(x_i))$ and $x_i\mapsto j_R(x_i)$, where $j_R$ is the natural inclusion. Both are injective. The group is finitely presented. Its only positive homology is $H_2\cong H_1(R)=\Z^r$. Denote by $\alpha_v$ the class with connecting image $v$. Then
+\[
+                      \|\alpha_v\|_1=4\scl_B(y_v)=N(v).
+\]
+
+Indeed the norm is the infimum of $2\chi^-(S)/m$ over maps of closed oriented surfaces carrying their fundamental classes to $m\alpha_v$, $m>0$. Here $\chi^-$ is the sum of the negative parts of the Euler characteristics of the components. To see one direction, approximate a fixed integral cycle by rational boundary adjustments and clear denominators. Pair opposite edges of signed triangles and separate vertex links. This gives surfaces with $2\chi^-$ at most the number of triangles. The converse follows from the simplicial volumes of surfaces.
+
+Choose a word $w$ with exponent vector $v$. Fill $w^m$ on each side by a one-boundary surface of minimal genus and glue. Commutator length in a direct product is the maximum of the two lengths, by padding with trivial commutators. Stable costs in $V(R)$ vanish by perfection, bounded acyclicity \cite{bdm3} and duality. After division by $m$ only the $B$ cost remains. A genus $h$ one-boundary surface contributes at most $4h$ to the doubled negative Euler characteristic, giving the upper bound.
+
+For the converse, cut a representing surface transverse to the middle of the edge cylinder. Remove sphere components and innermost disk cuts by injectivity and asphericity. Evaluate a homogeneous quasimorphism $q$ on $B$ on the oriented boundaries of the left pieces. Their total is $\pm m q(y_v)$, since the $y_{e_i}$ commute and the boundary chain represents the connecting image. A pants decomposition bounds the absolute value by $D(q)\chi^-(S)$. Annuli contribute zero. Duality gives the desired bound, without assuming that $R$ is amenable.
+
+\begin{proof}[Conclusion of Theorem B]
+The cyclic models of Section~\ref{integral} realize $A_1$ and the torsion subgroup of $A_2$ separately, using one suspension for the latter. Take their free product with $G_2$ when $r>0$ and with the higher-degree group of Proposition~\ref{ass:tail}. Homology splits and at most one factor contributes nonzero seminorm in any given degree. Retraction onto that factor and the triangle inequality give equality. The choice of invariant factors in low degrees is existential.
+\end{proof}
+
+\begin{corollary}[Undecidable equality of norms]
+There is a finitely presented perfect group $G$ with
+$H_d(G;\Z)\cong\Z^2$ for every $d\ge2$. In suitable bases the simplicial
+seminorms are all the same computable norm, with dyadic rational values
+on integral classes. Yet in each fixed degree $d\ge2$ it is undecidable
+whether two primitive classes given by their coordinates have equal norm.
+\end{corollary}
+
+\begin{proof}
+Computability here means approximation to any prescribed precision.
+An algorithm returning the exact dyadic fraction would decide equality.
+
+We perturb the tangent lines to a parabola so that each comparison
+detects a single perturbation. Put $t_k=2^{-k}$ for $k\ge1$ and
+$S=\{0\}\cup\{\pm t_k:k\ge1\}$. In a fixed enumeration of Turing
+machines, set $b(t_k)=t_k^2 2^{-T}/8$ if machine $k$ first halts
+on empty input at step $T$, and set $b=0$ everywhere else. Define
+\[
+ N(x,y)=\max_{t\in S}\bigl|(2-t^2+b(t))x+2ty\bigr|.
+\]
+The forms span the dual plane and depend continuously on $t$.
+Thus $N$ is a norm and the maximum is attained, giving dyadic values
+on $\Z^2$. Simulating each machine for $m$ steps determines its
+perturbation to within $2^{-m}$. For $k>m$ the forms at $\pm t_k$
+differ from the form at zero by at most $2^{-m}(|x|+2|y|)$.
+These bounds give uniform computable approximations.
+
+Fix $a=2^k$ and $s=\pm1$. All forms are positive at $(a,s)$, where
+their values are
+\[
+ 2a+1/a-a(t-s/a)^2+a b(t).
+\]
+For $t\ne s/a$ we have $|t-s/a|\ge |t|/2$ by dyadic spacing, so
+$b(t)<(t-s/a)^2$. Hence the unique maximum occurs at $s/a$, and
+\[
+ N(a,1)-N(a,-1)=a b(t_k).
+\]
+Both vectors are primitive. Their norms agree exactly when machine $k$ never halts.
+Apply Theorem B with trivial first homology and $(\Z^2,N)$ in every
+higher degree, using the computable approximations to obtain decreasing
+rational upper bounds. In each fixed degree one may also give the
+inputs as bar cycles by fixing cycle representatives of the two basis
+elements and taking the indicated integral combinations.
+\end{proof}
+
+\section{Universal summands and simplicial volume}\label{spectrum}
+\begin{proof}[Proof of Theorem E]
+A universal sum cannot be formed by simply listing all valid programs. We first specify an output for every pair of programs. In each degree $d\ge3$ run all pairs enumerating generators and abelian relations on the one hand and proposing rational upper bounds on expressions on the other. Dovetail the bound calls on all expressions in declared names. Activate a name as soon as it has an individual finite nonnegative upper bound. Keep proposed relations and nonnegative bounds pending until all their names are active, ignoring malformed output. Label active names permanently by degree, program pair and original name. Reconsider pending data on each activation even if the submitting program has halted.
+
+On the resulting group $A$ define, in its rationalization,
+\[
+ p(x)=\inf\left\{\sum_j|q_j|b_j:
+          x=\sum_j q_jv_j,\ q_j\in\Q,\ (v_j,b_j)\text{ admitted}\right\}.
+\]
+The sum of the activation bounds weighted by absolute coefficients gives an initial finite bound on every expression. Take running minima with the certified costs in this infimum. Concatenation and scaling show that $p$ is a seminorm. Finite rational combinations of relators certify equality in the rationalization, so upper bounds can be enumerated uniformly. For valid inputs every name activates. Every proposed cost dominates the original seminorm by subadditivity, and the bounds on the expression itself approach its true value.
+
+In each degree take the countable direct sum with the sum seminorm, and put zero in the first two degrees. Apply the construction of Theorem B. In the resulting finitely presented group $P$ the prescribed summands are isometric with contractive coordinate projections. The cycle constructions in Sections~\ref{dyn:encoding}--\ref{ass:compression} use only the single universal enumeration and fixed auxiliary choices. In particular for valid input a named cycle is obtained by waiting for activation and computing the cycle of its image. No validity test is involved.
+
+Take $\Gamma=J*P$ with $J$ from Theorem C. Both factors are retracts. Inclusion therefore preserves homology seminorms and stable commutator length. Pullback by the retraction gives a contractive section in cohomology compatible with comparison. Composing with the sections for $J$ proves the assertion about embeddings. Compose the homology retraction onto $P$ with the coordinate projections to obtain the asserted projections. These need not come from retractions onto groups realizing the individual summands.
+
+Fix $d\ge4$. There is an integer $C_d>0$ independent of the connected CW complex $Y$ such that $C_dx$ is represented by a closed oriented smooth manifold over $Y$ for every $x\in H_d(Y;\Z)$. In the homological Atiyah--Hirzebruch spectral sequence for framed bordism \cite{switzer}, the term $(d,0)$ starts at $H_d(Y;\Z)$. No differential enters it. The outgoing targets are subquotients of $H_{d-j}(Y;\pi^S_{j-1})$ for $2\le j\le d$. Positive stable stems are finite by Serre's theorem \cite{serre}, so the product of their exponents successively kills all obstructions. The edge homomorphism sends a framed manifold to its pushed-forward fundamental class. One can first restrict to a finite subcomplex carrying $x$.
+
+For $s\in\mathcal R$ use the cyclic summand with cost $s/C_d$ on its generator, taking $Y=B\Gamma$. Represent the multiple, use a constant sphere if the representative is empty, connect components by bordism over $Y$, and add $S^1\times S^{d-1}$ summands mapping through circles for missing generators. The resulting epimorphism has finitely normally generated kernel since both groups are finitely presented. Represent normal generators by disjoint embedded circles. Their oriented normal bundles are trivial, and their images contract in the target. Surgery extends the map over the traces. Codimension at least three and van Kampen show that precisely the prescribed normal closure is killed. Thus the resulting map induces a fundamental group isomorphism and preserves the pushed-forward class. The mapping theorem \cite{bdm9} gives simplicial volume $s$. Conversely any such manifold has a classifying map preserving its norm, and its image class has an integral bar representative. The necessity argument of Section~1 applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary E]
+By \cite[Lemma~10]{h1} there is a uniformly right-computable seminorm
+$N$ on $\R^5$ with $N(\Z^5)=\mathcal R$. Apply Theorem B with
+$A_1=A_2=0$ and $(A_d,N_d)=(\Z^5,N|_{\Z^5})$ for every $d\ge3$.
+This fixes $G$ before we choose the dimension. Given $d\ge4$ and
+$s\in\mathcal R$, choose $v\in H_d(G)$ with $N(v)=s/C_d$.
+The bordism and surgery argument above realizes $C_d v$ by a
+classifying map inducing an isomorphism on fundamental groups.
+The mapping theorem gives simplicial volume $C_d N(v)=s$.
+The reverse inclusion follows as in Theorem E.
+\end{proof}
+
+\section{Zero seminorm in bounded cohomology}\label{zero}
+
+Write $N^n(G)$ for the kernel of the seminorm on unreduced bounded
+cohomology with trivial real coefficients. A bounded cocycle represents
+a class in $N^n(G)$ if it is a uniform limit of bounded coboundaries.
+The issue is whether it has a bounded primitive itself.
+Every class of seminorm zero pairs trivially with every finite cycle,
+so its ordinary comparison class vanishes by the universal coefficient
+theorem. Thus $N^n(G)\subseteq EH_b^n(G)$.
+
+\subsection{Reduction to two generators}
+
+\begin{lemma}\label{zero:split}
+For every countable group $P$ and $n\ge3$, the space $H_b^n(P)$
+is a linear retract of $H_b^n(F_2)$ by contractions in both directions.
+\end{lemma}
+\begin{proof}
+Use the first part of Section~\ref{periods} with $E=P$ and $b=5$.
+No enumeration of relations is needed. List generators $h_i$ of $P$
+and adjoin $z_i,t_i$ with $[t_i,z_i]=h_i$. Call the resulting group
+$L$. Pull back along the retraction $P*F(z_i)\to P$ and extend across
+the cyclic HNN edges by Lemma~\ref{trees}. This extends invariant
+alternating bounded cochains from $P$ to $L$ contractively in degrees
+at least two, commuting with the differential.
+
+The two-generator subgroup $K_5$ of $L^{\Z}\rtimes\Z$ contains the
+constant copy of $P$ by the commutator calculation in
+Section~\ref{periods}. In place of the finite models take a fixed
+translation-invariant mean $m$ on $\Z$. Extend an invariant alternating
+bounded cochain $c$ of $L$ by
+\[
+ ((v_0,k_0),\ldots,(v_d,k_d))\longmapsto
+ m_j\,c(v_0(j),\ldots,v_d(j)).
+\]
+Left translation shifts the index and multiplies all entries at
+each index by the same element. This contractive extension commutes
+with omissions. Restrict to $K_5$. The composite restricts to the
+original cochain on $P$. Since $n-1\ge2$, bounded coboundaries
+are preserved.
+
+Finally inflate along $F_2\twoheadrightarrow K_5$. By Monod and
+Zhou \cite[Theorem 3.1]{mz}, deflation is a contractive left
+inverse on bounded cohomology. Follow it by restriction to $P$.
+\end{proof}
+
+Surjectivity of restriction alone would not ensure that zero-seminorm
+classes have zero-seminorm lifts.
+
+In fact, for $n\ge5$ the free group case now follows from degree
+three \cite[Theorem 2]{ffps}. Take a closed oriented hyperbolic
+$(n-3)$-manifold with group $D$, a fundamental bar cycle $z$ and a
+bounded volume cocycle $\eta$ normalized by $\eta(z)=1$.
+In the unalternated bar complex, external product with $\eta$ embeds $N^3(F_2)$ into
+$N^n(F_2\times D)$. Indeed the bounded cochain map
+$b\mapsto(c\mapsto b(c\times z))$ is a left inverse, with norm
+bounded in each degree by the shuffle count times $\|z\|_1$.
+Only the shuffle with the $D$-steps last contributes to the
+composite, since $\eta$ vanishes on degeneracies. Apply
+Lemma~\ref{zero:split} to the product. This argument stops at
+degree four because bounded real cohomology in degree one vanishes.
+The following construction works in all degrees $n\ge3$.
+
+\subsection{Classes from an infinite cyclic cover}
+
+We adapt Soma's construction for surface groups
+\cite[pp.~588--591]{soma}. The cover need not come from a fibration.
+We can therefore use it without knowing whether its fundamental
+group is finitely generated.
+
+\begin{proposition}\label{zero:cover}
+Let $X$ be the infinite cyclic cover of a closed connected oriented
+hyperbolic $n$-manifold $Y$ associated to a primitive integral
+one-class, where $n\ge3$. Then $N^n(\pi_1 X)$ has dimension
+$2^{\aleph_0}$.
+\end{proposition}
+\begin{proof}
+Represent the class by a smooth map $Y\to\R/\Z$ with $0$ a
+regular value. Its lift $h:X\to\R$ is proper and satisfies
+$h(Tx)=h(x)+1$ for a generator $T$ of the deck group. Indeed $X$
+is the pullback of $\R\to\R/\Z$, connected by primitivity.
+Orient the entire level $S=h^{-1}(0)$ by increasing height.
+Its projection represents the Poincaré dual of the given class.
+Choose a smooth closed $(n-1)$-form on $Y$ whose pullback $\eta$
+integrates to one over $S$. Both $\eta$ and $dh$ are bounded.
+
+For $0<r<1$ choose a smooth function $u_r$ zero on $(-\infty,0]$
+and equal to $t^r$ for $t\ge1$. Put
+\[
+ \beta_r=u_r(h)\eta,\qquad
+ \omega_r=d\beta_r=u_r'(h)\,dh\wedge\eta.
+\]
+Integrate the lifts of these forms on straight simplices in
+$\mathbb H^n$ to obtain invariant alternating functions $B_r,C_r$
+on tuples of points. Straightening uses the Lorentz normalization
+of the barycentric combination of the vertices, so it commutes with
+faces and isometries. Stokes gives $\delta B_r=C_r$. The function
+$C_r$ is bounded since $\omega_r$ is bounded and straight
+$n$-simplices have uniformly bounded volume \cite{Haag}.
+
+Choose a smooth cutoff $\chi_R$ with values in $[0,1]$, equal to one
+on $(-\infty,R]$ and zero on $[R+1,\infty)$. Replace $u_r$ by
+\[
+ u_{r,R}(t)=\int_0^t\chi_R(s)u_r'(s)\,ds .
+\]
+The resulting functions are bounded and their derivatives converge
+uniformly to $u_r'$ as $R\to\infty$. Consequently $C_r$ is a uniform
+limit of coboundaries of bounded functions on tuples. Here we use
+the volume bound also in dimension $n-1\ge2$. Restriction to one
+orbit gives classes in $N^n(P)$ for $P=\pi_1 X$.
+
+Suppose a finite linear combination $C=\sum_r a_r C_r$ has a
+bounded invariant primitive on that orbit. It then has one on all
+tuples. Indeed choose a $P$-equivariant retraction $p$ onto the
+orbit, possible since the action is free. Pull back the primitive
+and use the prism between $p$ and the identity. The difference
+$C-p^*C$ is the coboundary of a cochain of norm at most
+$n\|C\|_\infty$, by inserting the change from $p$ to the identity
+in each of the $n$ positions with alternating signs.
+
+Evaluate functions on tuples on singular simplices by taking
+the vertices of a single lift of each simplex. This commutes with the differential.
+Fix a smooth fundamental cycle $z$ of $S$. For every positive integer
+$j$, $T^jz-z$ bounds, by the compact region $0\le h\le j$.
+Hence $\sum_r a_r B_r$ has uniformly bounded evaluations on
+$T^jz-z$, since it differs from the bounded primitive by a cocycle
+and $\|T^jz-z\|_1\le 2\|z\|_1$.
+On the other hand, writing $\operatorname{str}z$ for the straightened
+cycle, we have
+\[
+ B_r(T^j z)=\int_{\operatorname{str}z} u_r(j+h)\eta
+          = j^r+O_r(j^{r-1}).
+\]
+Indeed $h$ is bounded on this fixed finite chain and the integral
+of $\eta$ is one by straight-line homotopy. The largest exponent
+with nonzero coefficient gives a contradiction. This proves linear
+independence. Countability bounds the cardinality of the cochain
+space by the continuum.
+\end{proof}
+
+\subsection{Restriction in exact bounded cohomology}
+
+Franceschini, Frigerio, Pozzetti and Sisto
+\cite[Theorem 4]{ffps} obtain an undistorted surjection for a finer
+seminorm under a finiteness hypothesis on ordinary cohomology.
+For the Gromov seminorm we can remove the ambiguity in extending
+a primitive by a finite-dimensional projection.
+
+\begin{proposition}\label{zero:section}
+Let $H$ be hyperbolically embedded in $G$ and let $n\ge3$.
+Restriction $EH_b^n(G)\to EH_b^n(H)$ has a linear right inverse
+bounded for the Gromov seminorm.
+\end{proposition}
+\begin{proof}
+Put $m=n-1$. On invariant alternating cochains use the linear
+extensions $\Theta_j$ of Frigerio, Pozzetti and Sisto
+\cite[Lemma 3.8 and Theorem 4.1]{fps}, for $j\ge1$.
+Restriction of $\Theta_j f$ differs from $f$ by a bounded cochain,
+and
+\[
+ \|\delta\Theta_j f-\Theta_{j+1}\delta f\|_\infty
+ \le 2(j+1)(j+2)K_j(f),
+\]
+where $K_j$ is the maximum absolute value on finitely many
+representatives of small simplices. For $j\ge2$ the operator on
+bounded cochains has norm at most $j(j+1)$.
+
+For an alternating $m$-cochain $f$ with bounded coboundary put
+$A(f)=[\delta\Theta_m f]$. The estimates give a well-defined
+element of $EH_b^n(G)$ restricting to $[\delta f]$. Since $m\ge2$,
+$A$ vanishes on bounded cochains. Its image $W$ on ordinary
+$m$-cocycles lies in the kernel of restriction and is finite
+dimensional. Indeed for a cocycle $c$ with $K_m(c)=0$ the displayed
+estimate gives $\delta\Theta_m c=0$. Thus $A$ on cocycles factors
+through their values on the finite list of small simplices.
+
+Choose a bounded linear projection $Q$ of $EH_b^n(G)$ onto $W$.
+To see that this is possible even for a seminorm, first project
+onto the image of $W$ modulo the zero-seminorm subspace by
+Hahn--Banach. Lift the image to a complement of $W\cap N^n(G)$
+in $W$. The resulting map $Q_1$ fixes this complement and vanishes
+on $N^n(G)$. Add to $Q_1$ any algebraic projection of $\ker Q_1$
+onto $W\cap N^n(G)$ applied to $1-Q_1$. This adds zero seminorm.
+
+Now $[\delta f]\mapsto(1-Q)A(f)$ is a linear section. Indeed two
+choices of $f$ differ by a bounded cochain and an ordinary cocycle.
+To bound the section let $V$ be the span of the small $m$-simplices
+in the alternating real bar chains modulo $H$, and let $B$ be the
+space of ordinary $m$-boundaries. Choose a projection
+$p:V\to V\cap B$ and a linear filling $L$ on $V\cap B$, so that
+$\partial Lw=w$. The functional
+\[
+ v\longmapsto f(v)-(\delta f)(Lpv)
+\]
+vanishes on $V\cap B$. It therefore extends to a functional on all
+$m$-chains vanishing on $B$, that is, an ordinary cocycle $c$.
+On the finite list of small simplices $v$ we have
+$|(f-c)(v)|\le \|\delta f\|_\infty\|Lpv\|_1$.
+Using $f-c$ in the displayed extension estimate bounds the seminorm
+of the section by a fixed multiple of $\|\delta f\|_\infty$.
+Taking the infimum over representatives proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem F]
+For each $n\ge3$ choose a closed connected oriented hyperbolic
+$n$-manifold with positive first Betti number by Millson
+\cite{millson}. Proposition~\ref{zero:cover} and
+Lemma~\ref{zero:split} give the lower bound for $F_2$. Any group
+mapping onto $F_2$ contains it as a retract by freeness.
+
+An acylindrically hyperbolic group contains a hyperbolically
+embedded $H\cong F_2\times K$ with $K$ finite by
+\cite[Theorem 1.2]{osin} and \cite[Theorem 2.24(c)]{h8}.
+The ordinary real cohomology of $H$ vanishes above degree one by
+finite index transfer, and $F_2$ is a retract of $H$.
+Proposition~\ref{zero:section} therefore lifts the zero-seminorm
+subspace of $H$ injectively into that of the ambient group.
+For countable groups the cardinality bound again gives equality.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{bm} L. Bartholdi and R. Mikhailov, \href{https://arxiv.org/abs/2609.37562}{Every countable group embeds in a group of type $\mathrm{FP}_n$}, arXiv:2609.37562.
+
+\bibitem{bdm1} G. Baumslag, E. Dyer and C. F. Miller III, \href{https://doi.org/10.1016/0040-9383(83)90044-7}{On the integral homology of finitely presented groups}, Topology 22 (1983), 27--46.
+
+\bibitem{bdm6} J. Belk and M. C. B. Zaremsky, Twisted Brin--Thompson groups, Geom. Topol. 26 (2022), 1189--1223.
+
+\bibitem{dense} L. Blanchi, \href{https://hexagonmath.org/abs/2612.03371}{Dense spectra of simplicial volume with fixed fundamental group}, Hexagon 2612.03371 (2026).
+
+\bibitem{h1} L. Blanchi, \emph{Universal groups for stable commutator length and simplicial volume}, \href{https://hexagonmath.org/abs/2612.07318}{Hexagon 2612.07318} (2026).
+
+\bibitem{borel} A. Borel and Harish-Chandra, \emph{Arithmetic subgroups of algebraic groups}, Ann. of Math. 75 (1962), 485--535.
+
+\bibitem{bridson} M. R. Bridson, \href{https://arxiv.org/abs/1907.08072}{The homology of groups, profinite completions, and echoes of Gilbert Baumslag}, arXiv:1907.08072.
+
+\bibitem{h3} K. S. Brown, \emph{Cohomology of Groups}, GTM 87, Springer, 1982.
+
+\bibitem{bdm11} M. Bucher, M. Burger and A. Iozzi, A dual interpretation of the Gromov--Thurston proof of Mostow rigidity and volume rigidity for representations of hyperbolic lattices, in \emph{Trends in Harmonic Analysis}, Springer, 2013, 47--76, \href{https://arxiv.org/abs/1205.1018}{arXiv:1205.1018}.
+
+\bibitem{bdm10} M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, \href{https://arxiv.org/abs/1305.2612}{Isometric embeddings in bounded cohomology}, J. Topol. Anal. 6 (2014), 1--25.
+
+\bibitem{h6} D. Calegari, \emph{scl}, MSJ Memoirs 20, Mathematical Society of Japan, Tokyo, 2009.
+
+\bibitem{h7} L. Chen and N. Heuer, \href{https://arxiv.org/abs/1910.14146}{Spectral gap of scl in graphs of groups and $3$-manifolds}, arXiv:1910.14146.
+
+\bibitem{chepoi} V. Chepoi, Graphs of some CAT(0) complexes, Adv. Appl. Math. 24 (2000), 125--179.
+
+\bibitem{h8} F. Dahmani, V. Guirardel and D. Osin, \emph{Hyperbolically embedded subgroups and rotating families in groups acting on hyperbolic spaces}, \href{https://arxiv.org/abs/1111.7048}{arXiv:1111.7048}.
+
+\bibitem{bdm13} D. B. A. Epstein and R. C. Penner, Euclidean decompositions of noncompact hyperbolic manifolds, J. Differential Geom. 27 (1988), 67--80.
+
+\bibitem{fflm} F. Fournier-Facio, C. L\"oh and M. Moraschini, \href{https://arxiv.org/abs/2106.13567}{Bounded cohomology of finitely presented groups: vanishing, non-vanishing, and computability}, arXiv:2106.13567.
+
+\bibitem{ffps} F. Franceschini, R. Frigerio, M. B. Pozzetti and A. Sisto, \href{https://doi.org/10.4171/CMH/456}{The zero norm subspace of bounded cohomology of acylindrically hyperbolic groups}, Comment. Math. Helv. 94 (2019), 89--139.
+
+\bibitem{h11} R. Frigerio, B. Martelli and C. Petronio, \emph{Complexity and Heegaard genus of an infinite class of compact $3$-manifolds}, \href{https://arxiv.org/abs/math/0206156}{arXiv:math/0206156}.
+
+\bibitem{bdm12} R. Frigerio and C. Pagliantini, The simplicial volume of hyperbolic manifolds with geodesic boundary, Algebr. Geom. Topol. 10 (2010), 979--1001, \href{https://arxiv.org/abs/0910.5814}{arXiv:0910.5814}.
+
+\bibitem{fps} R. Frigerio, M. B. Pozzetti and A. Sisto, \href{https://doi.org/10.1112/jtopol/jtv017}{Extending higher-dimensional quasi-cocycles}, J. Topol. 8 (2015), 1123--1155.
+
+\bibitem{bdm9} M. Gromov, \emph{Volume and bounded cohomology}, Publ. Math. IHES 56 (1982), 5--99.
+
+\bibitem{Haag} U. Haagerup and H. J. Munkholm, \emph{Simplices of maximal volume in hyperbolic $n$-space}, Acta Math. 147 (1981), 1--11.
+
+\bibitem{heller} A. Heller, On the homotopy theory of topogenic groups and groupoids, Illinois J. Math. 24 (1980), 576--605.
+
+\bibitem{bdm16} N. Heuer and C. Löh, \href{https://doi.org/10.1007/s00222-020-00989-0}{The spectrum of simplicial volume}, Invent. Math. 223 (2021), 103--148.
+
+\bibitem{trans} N. Heuer and C. Löh, \href{https://doi.org/10.5802/aif.3597}{Transcendental simplicial volumes}, Ann. Inst. Fourier 74 (2024), 763--781.
+
+\bibitem{h17} G. Higman, Subgroups of finitely presented groups, Proc. Roy. Soc. London Ser. A 262 (1961), 455--475.
+
+\bibitem{h18} M. Hull and D. Osin, \href{https://arxiv.org/abs/1203.5436}{Induced quasicocycles on groups with hyperbolically embedded subgroups}, Algebr. Geom. Topol. 13 (2013), 2635--2665.
+
+\bibitem{kt} D. M. Kan and W. P. Thurston, Every connected space has the homology of a $K(\pi,1)$, Topology 15 (1976), 253--258.
+
+\bibitem{bdm5} I. J. Leary, \emph{A metric Kan--Thurston theorem}, \href{https://arxiv.org/abs/1009.1540}{arXiv:1009.1540}.
+
+\bibitem{loh} C. Löh, \href{https://doi.org/10.1007/s10711-022-00749-9}{The spectrum of simplicial volume with fixed fundamental group}, Geom. Dedicata 217 (2023), Paper No. 16.
+
+\bibitem{miller} C. F. Miller III, Decision problems for groups---survey and reflections, in \emph{Algorithms and Classification in Combinatorial Group Theory}, MSRI Publ. 23, Springer, 1992, 1--59.
+
+\bibitem{millson} J. J. Millson, \href{https://www.math.umd.edu/~millson/papers/bettinumber.pdf}{On the first Betti number of a constant negatively curved manifold}, Ann. of Math. 104 (1976), 235--247.
+
+\bibitem{mz} N. Monod and Z. Zhou, \href{https://arxiv.org/abs/2612.34396}{Johnson's dimension problem, bounded cohomology of free groups, and a convex splitting}, arXiv:2612.34396 (2026).
+
+\bibitem{bdm8} OpenAI, \emph{Simple $F_\infty$ overgroups of groups with decidable word problem}, \href{https://github.com/openai/math/blob/main/preprints/Simple-F-infinity-overgroups-of-groups-with-decidable-word-problem-September-23-2026/paper.pdf}{revised preprint, 23 September 2026}, Theorem 4.1.
+
+\bibitem{osin} D. Osin, \href{https://arxiv.org/abs/1304.1246}{Acylindrically hyperbolic groups}, Trans. Amer. Math. Soc. 368 (2016), 851--888.
+
+\bibitem{bdm3} M. Palmer and X. Wu, \href{https://arxiv.org/abs/2510.16879}{Embedding groups into acyclic groups}, arXiv:2510.16879 (2025).
+
+\bibitem{pwh} M. Palmer and X. Wu, \href{https://arxiv.org/abs/2612.35001}{On the homology of groups of type $F_n$}, arXiv:2612.35001.
+
+\bibitem{bdm4} O. Randal-Williams and N. Wahl, Homological stability for automorphism groups, Adv. Math. 318 (2017), 534--626, \href{https://arxiv.org/abs/1409.3541}{arXiv:1409.3541}.
+
+\bibitem{serre} J.-P. Serre, Groupes d'homotopie et classes de groupes ab\'eliens, Ann. of Math. 58 (1953), 258--294.
+
+\bibitem{soma} T. Soma, \href{https://doi.org/10.1007/S000140050035}{The zero-norm subspace of bounded cohomology}, Comment. Math. Helv. 72 (1997), 582--592.
+
+\bibitem{soma98} T. Soma, \href{https://doi.org/10.1016/S0040-9383(97)00002-5}{Existence of non-Banach bounded cohomology}, Topology 37 (1998), 179--193.
+
+\bibitem{switzer} R. M. Switzer, \href{https://doi.org/10.1007/978-3-642-61923-6}{Algebraic Topology---Homotopy and Homology}, Classics in Mathematics, Springer, 2002.
+
+\bibitem{bdm7} F. Wagner, \emph{Malnormal subgroups of finitely presented groups}, \href{https://arxiv.org/abs/2404.00841v2}{arXiv:2404.00841v2}.
+
+\bibitem{zaremsky} M. C. B. Zaremsky, \emph{Finite presentability of twisted Brin--Thompson groups}, \href{https://arxiv.org/abs/2405.18354}{arXiv:2405.18354}.
+\end{thebibliography}
+\end{document}

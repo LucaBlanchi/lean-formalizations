@@ -1,0 +1,173 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Coloring Equivalence and Duality for Finite Alexander Quandles}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title[Alexander quandle colorings]{Coloring Equivalence and Duality for Finite Alexander Quandles}
+\author{Luca Blanchi}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 57K10; Secondary 20N05}
+\keywords{Alexander quandles, knot colorings, Pontryagin duality}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Two finite connected Alexander quandles $A$ and $B$ give the same number of colorings of every knot if and only if $A\oplus A^\dagger$ and $B\oplus B^\dagger$ are isomorphic as Alexander modules, where $\dagger$ denotes Pontryagin duality with the inverse action. We construct a quandle of order $81$ and a knot of genus three for which the quandle and its dual give different counts, disproving a conjecture of Clark, Elhamdadi, Saito and Yeatman. No smaller connected Alexander quandle has this property.
+\end{abstract}
+\maketitle
+
+\section{Coloring equivalence}
+
+An Alexander quandle is an abelian group \(A\) with an automorphism \(T\) and operation \(x \ast y = Tx + (1 - T)y\). We take \(A\) finite. Connectedness is equivalent to invertibility of \(1 - T\), which we assume throughout. We regard \(A\) as a module over \(\Lambda = {\mathbb{Z}}\left\lbrack t,t^{- 1} \right\rbrack\) with \(t\) acting by \(T\). In the connected case quandle isomorphism is equivalent to module isomorphism \cite{ref1}.
+
+Write \(A \approx B\) if \(\operatorname{Col}_{A}(K) = \operatorname{Col}_{B}(K)\) for every oriented knot \(K\), where \(\operatorname{Col}_{A}(K)\) counts colorings by \(A\). The dual quandle \(A^{\ast}\) has action \(T^{- 1}\). Coloring by \(A^{\ast}\) amounts to coloring the mirror image by \(A\). Clark, Elhamdadi, Saito and Yeatman \cite[Conjecture 5.2]{ref2} conjectured that \(A \approx A^{\ast}\) and proved this for simple Alexander quandles of prime power order and their products.
+
+A different duality governs coloring equivalence. Put \(A^{\vee} = \operatorname{Hom}_{\mathbb{Z}}(A,{\mathbb{Q}}/{\mathbb{Z}})\) with \(t\) acting by \(\chi \mapsto \chi \circ T\), and put \(A^{\dagger} = \left( A^{\ast} \right)^{\vee}\).
+
+\noindent\textbf{Theorem 1.} For finite connected Alexander quandles,
+\[
+  A \approx B\quad \Longleftrightarrow \quad A \oplus A^{\dagger} \simeq B \oplus B^{\dagger}\quad\text{ as }\Lambda\text{-modules. }
+\]
+
+\noindent\textbf{Theorem 2.} The least order of a finite connected Alexander quandle \(A\) with \(A \not\approx  A^{\ast}\) is \(81\). A knot of genus three suffices at this order.
+
+Hou \cite{hou} classified Alexander quandles of order \(p^n\) for \(n \leq 4\), including order \(81\), up to isomorphism. Theorem 1 determines which isomorphism classes give the same coloring counts.
+
+The transpose in a Seifert presentation accounts for the adjoint in Theorem 1. Conversely, by varying just one block of a Seifert matrix we can count homomorphisms from every finite module into \(A \oplus A^{\dagger}\).
+
+\section{Recovering the module}
+
+Set \(r = (1 - t)^{- 1}\) on the modules under consideration. Both \(r\) and \(1 - r\) act invertibly, and \(t = 1 - r^{- 1}\), so the \({\mathbb{Z}}\lbrack r\rbrack\)-module structure determines the \(\Lambda\)-module. On \(A^{\ast}\) the action of \(r\) becomes \(1 - r\), and on \(A^{\vee}\) it becomes the adjoint action.
+
+For a polynomial matrix \(P\) over \({\mathbb{Z}}\lbrack r\rbrack\) let \(k_{A}(P)\) denote the size of its kernel on column vectors over \(A\). For square \(P\) the kernel and cokernel have the same order. Dualizing the cokernel gives
+\[
+  k_{A}(P) = k_{A^{\vee}}\left( P^{\top} \right).\tag{1}
+\]
+
+Let \(V\) be a Seifert matrix for \(K\), with the convention that the rows of \(tV - V^{\top}\) present the first homology of the infinite cyclic cover. The Alexander coloring module is obtained by applying \(\operatorname{Hom}_{\Lambda}( - ,A)\) to the diagram module \cite[Corollary 6]{ref3}. For a knot the latter splits as the first homology of the cover plus one free summand. Indeed, the cellular boundary in degree one has image \((t - 1)\Lambda \simeq \Lambda\), so the sequence from the cokernel of the second boundary onto this image splits. Multiplying the presentation by \(- r\) gives
+\[
+  \operatorname{Col}_{A}(K) = |A|k_{A}\left( P_{V} \right),\quad P_{V}(r) = V - r\left( V - V^{\top} \right).\tag{2}
+\]
+Since \(P_{V}(1 - r) = P_{V}(r)^{\top}\), (1) gives \(k_{A}\left( P_{V} \right) = k_{A^{\dagger}}\left( P_{V} \right)\). Thus \(\operatorname{Col}_{A \oplus A^{\dagger}}(K) = \operatorname{Col}_{A}(K)^{2}\), proving sufficiency.
+
+For necessity take any integral \(n \times n\) matrix \(X\). The matrix
+\[
+  V_{X} = \begin{pmatrix}
+0 & X \\
+X^{\top} - I & 0
+\end{pmatrix}\quad\text{ gives }\quad P_{V_{X}}(r) = \begin{pmatrix}
+0 & X - rI \\
+X^{\top} - (1 - r)I & 0
+\end{pmatrix}.
+\]
+As \(\det(V_{X} - V_{X}^{\top}) = 1\), it is a Seifert matrix of a knot \(K_{X}\) \cite[Introduction]{ref4}. By (1) and (2),
+\[
+  \frac{\operatorname{Col}_{A}\left( K_{X} \right)}{|A|} = k_{A \oplus A^{\dagger}}(X - rI).\tag{3}
+\]
+
+Suppose \(A \approx B\). The unknot gives \(|A| = |B|\). Hence \(C = A \oplus A^{\dagger}\) and \(E = B \oplus B^{\dagger}\) have the same order and the same kernel counts for every \(X - rI\).
+
+Let \(H(r)\) be a square polynomial matrix. Choose \(m\) such that \(r^{m}\) acts as the identity on both modules. Adding \(r^{j}\left( r^{m} - 1 \right)I\) for large \(j\) gives a monic matrix polynomial \(L(r) = r^{d}I + \sum_{i = 0}^{d - 1}r^{i}L_{i}\) with the same action as \(H\). Its integral block companion matrix
+\[
+  X_{L} = \begin{pmatrix}
+0 & I & & \\
+ \vdots & & \ddots & \\
+0 & & & I \\
+ - L_{0} & - L_{1} & \cdots & - L_{d - 1}
+\end{pmatrix}
+\]
+satisfies \(\ker(X_{L} - rI) \simeq \ker L(r)\) on either module. The first \(d - 1\) block rows force the coordinates to be \(y,ry,\ldots,r^{d - 1}y\) and the last imposes \(L(r)y = 0\). Thus \(k_{C}(H) = k_{E}(H)\). Padding by zero rows or columns extends this to rectangular matrices, since a zero column multiplies both counts by the same factor.
+
+We finish with the homomorphism-counting argument of Lovász \cite{lovasz}, adapted to modules. Every finite \({\mathbb{Z}}\lbrack r\rbrack\)-module \(F\) is finitely presented. Applying the kernel equality to a presentation gives \(\left| {\operatorname{Hom}(F,C)} \right| = \left| {\operatorname{Hom}(F,E)} \right|\). Grouping homomorphisms by their kernels gives
+\[
+  \left| {\operatorname{Hom}(F,C)} \right| = \sum_{U \leq F}\left| {\operatorname{Inj}(F/U,C)} \right|,
+\]
+where \(U\) runs over submodules. Induction on \(|F|\) gives equality of the injection counts as well. Taking \(F = C\) gives an injection into \(E\), necessarily an isomorphism. This proves Theorem 1. \qed
+
+By Krull--Schmidt, coloring equivalence is determined exactly by the total multiplicity of the indecomposable summands in each orbit of \(\dagger\). In particular, if \(A\) is indecomposable as a module, then \(A \approx A^{\ast}\) precisely when \(A \simeq A^{\ast}\) or \(A \simeq A^{\vee}\).
+
+\section{A quandle of order 81}
+
+On \(A = {\mathbb{Z}}/27 \oplus {\mathbb{Z}}/3\) put \(S(a,b) = (9b,0)\) and let \(r\) act by \(R = 2I + S\). Since \(S^{2} = 0\), both \(R\) and \(I - R\) are invertible. Take \(T = I - R^{- 1}\) and use the knot \(K_{X}\) of §2 with
+\[
+  X = 2I + N,\quad N = \begin{pmatrix}
+0 & 1 & 0 \\
+0 & 0 & 3 \\
+0 & 0 & 0
+\end{pmatrix}.
+\]
+Put \(D = 3I + S\). The two blocks for \(A\) are \(N - SI\) and \(N^{\top} + DI\). For \(A^{\ast}\) they are \(N + DI\) and \(N^{\top} - SI\).
+
+Write \(x_{i} = \left( a_{i},b_{i} \right)\). The equations for \(N - SI\) give \(x_{2} = Sx_{1}\), \(3x_{3} = 0\) and \(Sx_{3} = 0\), leaving \(x_{1}\) arbitrary and three choices for \(x_{3}\). For \(N^{\top} - SI\) they give \(x_{1} = Sx_{2}\) and \(Sx_{3} = 3x_{2}\), or \(a_{2} \equiv 3b_{3}\operatorname{mod}9\). Thus
+\[
+  k_{A}(N - SI) = 3^{5},\quad k_{A}\left( N^{\top} - SI \right) = 3^{6}.
+\]
+
+Now \(D(a,b) = (3a + 9b,0)\) and \(D^{2}(a,b) = (9a,0)\). For \(N + DI\) the equations are \(x_{2} = - Dx_{1}\), \(3x_{3} = D^{2}x_{1}\) and \(Dx_{3} = 0\). They give \(a_{3} \equiv 3a_{1}\operatorname{mod}9\) and \(b_{3} \equiv - a_{1}\operatorname{mod}3\), hence three choices of \(x_{3}\) for each \(x_{1}\). For \(N^{\top} + DI\) we have \(x_{1} = - Dx_{2}\), \(D^{2}x_{2} = 0\) and \(Dx_{3} = - 3x_{2}\). There are \(27\) choices of \(x_{2}\) and nine of \(x_{3}\) for each. Both kernels have order \(3^{5}\). Consequently
+\[
+  \operatorname{Col}_{A}\left( K_{X} \right) = 3^{14},\quad\operatorname{Col}_{A^{\ast}}\left( K_{X} \right) = 3^{15}.
+\]
+The realizing surface has genus three. Since \(V_{X}\) is nonsingular, \(\det(tV_{X} - V_{X}^{\top})\) has breadth six, so the knot has genus exactly three.
+
+\section{Minimality}
+
+Write \(R\) for the action of \(r=(1-t)^{-1}\) on an arbitrary finite connected Alexander quandle. Coloring counts multiply under direct sums. By primary decomposition it suffices to show that each admissible primary summand of order less than \(81\) is isomorphic to its adjoint \(A^{\vee}\) or to \(A^{\ast}\). Either suffices by Theorem 1.
+
+Cyclic groups are self-adjoint under the usual product pairing. For elementary abelian groups use similarity to the transpose over a field. For odd primes the only remaining possibility is \({\mathbb{Z}}/9 \oplus {\mathbb{Z}}/3\).
+
+For \(p = 2\) write \(A = \bigoplus_{j}\left( {\mathbb{Z}}/2^{j} \right)^{m_{j}}\). On \(A/2A\) the matrix of \(R\) is block triangular, since maps from shorter cyclic factors to longer ones have even image. Neither zero nor one is an eigenvalue of any diagonal block. Thus each nonzero \(m_{j}\) is at least two. The only mixed case is \(({\mathbb{Z}}/4)^{2} \oplus ({\mathbb{Z}}/2)^{2}\).
+
+In the remaining homocyclic cases the rank is two or three. The characteristic polynomial modulo two has no linear factor and is therefore irreducible. A cyclic basis modulo two lifts to a basis over \({\mathbb{Z}}/2^{j}\). Identifying \(A\) with \(\left( {\mathbb{Z}}/2^{j} \right)\lbrack z\rbrack/(h)\) for the monic characteristic polynomial \(h\) of \(R\), pair two elements by the coefficient of \(z^{\deg h - 1}\) in their product, divided by \(2^{j}\) modulo one. The pairing is perfect by its unit anti-diagonal before division, and multiplication by \(z\) is self-adjoint.
+
+\noindent\textbf{The mixed cases.} For order \(27\) put \(O = {\mathbb{Z}}/9\) and \(\alpha = 2\). For order \(64\) put
+\[
+  O = ({\mathbb{Z}}/4)\lbrack\zeta\rbrack/\left( \zeta^{2} + \zeta + 1 \right),\quad\alpha = \zeta.
+\]
+To see why this ring acts, note that both diagonal blocks modulo two have order three. Hence \(\left( R^{3} - I \right)^{2} = 0\) modulo two and \(R^{6} - I\) maps \(A\) into \(2A\). Writing \(J = R^{6} - I\), we have \(2J = J^{2} = 0\), so \(R^{12} = I\). Put \(U = R^{4}\). Then \(U^{3} = I\) and \(U - I\) is invertible since \(U\) has the same diagonal blocks as \(R\) modulo two, whence \(U^{2} + U + I = 0\). Let \(\zeta\) act by \(U\). This makes \(R\) linear over \(O\).
+
+In both cases let \(k = O/pO\). We have \(A \simeq O \oplus k\) over \(O\). Indeed, \(pA\) and \(A\lbrack p\rbrack/pA\) each have dimension one over \(k\). Choose \(e\) with \(pe \neq 0\) and \(f \in A\lbrack p\rbrack\) outside \(pA\). Then \(Oe \simeq O\), its elements killed by \(p\) form \(pA\), and \(kf\) is a complement. On both one-dimensional spaces \(R\) acts by the residue of \(\alpha\), since for \(p = 2\) its fourth power acts by \(\zeta\) and fourth powers fix \(\mathbb{F}_{4}\), while for \(p = 3\) the only allowed residue is two. Thus
+\[
+  R = \begin{pmatrix}
+\alpha + pa & pb \\
+c & \alpha_{0}
+\end{pmatrix},\quad a,b,c \in k,
+\]
+where \(\alpha_{0}\) denotes the residue and multiplication by \(p\) uses any lift.
+
+Pair \((x,y)\) with \((x',y')\) by applying \(\ell:O \rightarrow {\mathbb{Z}}/p^{2}\) to \(xx' + pyy'\) and dividing by \(p^{2}\) modulo one. Take \(\ell\) to be the identity for \(p = 3\) and the coefficient of \(\zeta\) for \(p = 2\). The latter product pairing has matrix \(\begin{pmatrix}
+0 & 1 \\
+1 & - 1
+\end{pmatrix}\) in the basis \(1,\zeta\), hence is perfect, also after reduction. The adjoint interchanges \(b,c\). If both vanish or both are nonzero, a diagonal change of basis suffices to identify \(R\) with its adjoint.
+
+If exactly one is nonzero, scale it to one by a diagonal change of basis. For \(b \neq 0\) conjugating by a lower shear with entry \(u \in k\) changes \(a\) to \(a - bu\). For \(c \neq 0\) an upper shear with entry \(pu\) changes \(a\) to \(a + uc\). All other entries stay fixed. Thus only the diagonal residue and the position of the nonzero entry matter. For \(p = 3\), \(I - R\) has the same residue and pattern. For \(p = 2\), apply the ring automorphism \(\zeta \mapsto \zeta^{2}\) to both coordinates of \(O \oplus k\). This additive change of basis conjugates \(I - R\) to a matrix with the original residue, since \(1 - \zeta^{2} = \zeta\) modulo two. Hence \(A \simeq A^{\ast}\) in both cases. \qed
+
+\suppfile{verify_alexander_colorings.py}{Python verifier} (\texttt{anc/verify\_alexander\_colorings.py}). It computes the counts from \(tV_{X} - V_{X}^{\top}\) and checks every admissible operator on the two mixed groups using only the standard library.
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+S. Nelson. \href{https://arxiv.org/abs/math/0202281}{Classification of finite Alexander quandles}. \emph{Topology Proc.} \textbf{27} (2003), 245--258.
+
+\bibitem{ref2}
+W. E. Clark, M. Elhamdadi, M. Saito and T. Yeatman. \href{https://doi.org/10.1142/S0218216514500357}{Quandle colorings of knots and applications}. \emph{J. Knot Theory Ramifications} \textbf{23} (2014), 1450035.
+
+\bibitem{hou}
+X.-D. Hou. \href{https://doi.org/10.1142/S0218216512500794}{Finite modules over \(\mathbb Z[t,t^{-1}]\)}. \emph{J. Knot Theory Ramifications} \textbf{21} (2012), 1250079.
+
+\bibitem{ref3}
+L. Traldi. \href{https://doi.org/10.1142/S0218216518500761}{Multivariate Alexander colorings}. \emph{J. Knot Theory Ramifications} \textbf{27} (2018), 1850076.
+
+\bibitem{ref4}
+S. Friedl. \href{https://doi.org/10.1142/S0218216509007622}{Realizations of Seifert matrices by hyperbolic knots}. \emph{J. Knot Theory Ramifications} \textbf{18} (2009), 1471--1474.
+\bibitem{lovasz}
+L. Lovász. \href{https://doi.org/10.1007/BF02280291}{Operations with structures}. \emph{Acta Math. Acad. Sci. Hungar.} \textbf{18} (1967), 321--328.
+\end{thebibliography}
+\end{document}

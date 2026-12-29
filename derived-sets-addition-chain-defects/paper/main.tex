@@ -1,0 +1,153 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Self-Similarity and Order Types of Addition Chain Defects}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\title[Addition chain defects]{Self-Similarity and Order Types of Addition Chain Defects}
+\author{Luca Blanchi}
+\date{December 13, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 06A05}
+\keywords{Addition chains, defects, well-ordered sets}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $D$ be the set of defects $\ell(n)-\log_2 n$, where $\ell(n)$ is the length of a shortest addition chain for $n$. We show that the set of accumulation points of $D$ is $\overline{D}+1$, proving the self-similarity conjecture of Altman and Arias de Reyna for the closure of $D$. The same identity holds for star chains. We first allow nonminimal chains and realize limits of their defects by deleting summands whose normalized contributions tend to zero. We deduce Altman's conjecture that the defects below each positive integer $k$ have order type $\omega^k$ and extend it to every admissible family of addition chains.
+\end{abstract}
+\maketitle
+
+\section{Defects and their limits}
+
+An addition chain for \(n\) is a sequence \(1 = a_{0},\ldots,a_{r} = n\) in which each \(a_{i}\) for \(i > 0\) is a sum of two earlier terms, possibly equal. In a star chain one summand must be \(a_{i - 1}\). Fix either class of chains. Write \(\ell(n)\) for the minimum length \(r\) and put
+\[
+  \delta(n) = \ell(n) - \log_{2}n,\quad D = \{\delta(n):n \geq 1\}.
+\]
+Call \(n\) stable if \(\ell(2^{h}n) = \ell(n) + h\) for every integer \(h \geq 0\). Let \(D_{\mathrm{st}}\) be the set of defects of stable integers.
+
+Altman \cite{ref1} proved that \(D\) and \(D_{\mathrm{st}}\) have order type \(\omega^\omega\). He conjectured that the defects below each positive integer \(k\) have order type \(\omega^k\). Theorem~\ref{thm:segments} establishes this for every admissible family.
+
+Write \(S'\) for the set of accumulation points of \(S\subseteq\mathbb R\). Altman and Arias de Reyna \cite[Appendix A]{ref2} asked whether their translation law for integer complexity extends to addition chains.
+
+\begin{theorem}\label{thm:closure}
+For ordinary addition chains and for star chains,
+\[
+  \overline{D}=\overline{D_{\mathrm{st}}}=D_{\mathrm{st}}+\mathbb Z_{\ge0},
+  \qquad D'=D_{\mathrm{st}}'=\overline{D}+1.
+\]
+\end{theorem}
+
+Arias de Reyna \cite[p. 2 and Remark 1]{ref3} observed that addition chains yield a compact set \(K\) satisfying \(2K'=K\). Theorem~\ref{thm:closure} proves this identity for \(K=\{0\}\cup\{2^{-x}:x\in\overline{D}\}\).
+
+Bounded defect limits the number of steps other than doublings, as in the enumerations of Flammenkamp and Clift \cite{clift}. Masierak \cite[§§2--3]{ref4} shortens runs of doublings to bound the onset of stability. We delete summands while keeping all indices fixed.
+
+\section{Deleting summands}
+
+Let \(E\) consist of all \(r - \log_{2}a_{r}\) for strictly increasing chains in the chosen class. Star chains are increasing. For ordinary chains, sorting the distinct values at most equal to the endpoint preserves all required sums and never increases the length.
+
+The sequence \(\delta(2^{h}n)\) is nonnegative and nonincreasing, with integer drops. Its eventual value \(\delta_{\mathrm{st}}(n)\) is the least element of \(E\) congruent to \(\delta(n)\) modulo one. Indeed, endpoints with congruent defects differ by a power of two, so their sequences of minimum defects have a common tail. Conversely, appending \(2n,3n,4n\) to a chain for \(n\) raises its defect by one, even for star chains. Hence
+\[
+  E = D_{\mathrm{st}} + {\mathbb{Z}}_{\geq 0}.
+\]
+
+\begin{lemma}\label{lem:deletion}
+\(E'=E+1\).
+\end{lemma}
+
+\begin{proof}
+Given a chain for \(n\) of defect \(d\), double \(k\) times and add \(n\). The resulting chain for \(n\left( 2^{k} + 1 \right)\) has defect
+\[
+  c_{k} = d + 1 - \log_{2}\left( 1 + 2^{- k} \right).
+\]
+These values increase strictly to \(d + 1\).
+
+Conversely, let distinct chain defects tend to \(x\) and bound them above by \(R\).
+
+Put \(u_{i} = 2^{- i}a_{i}\) and \(e_{i} = \log_{2}\left( u_{i - 1}/u_{i} \right)\). Then \(1 = u_{0} \geq \cdots \geq u_{r} \geq 2^{- R}\) and \(\sum_{i}e_{i} \leq R\). Whenever \(a_{i} \neq 2a_{i - 1}\) we have \(i \geq 2\) and
+\[
+  a_{i} \leq a_{i - 1} + a_{i - 2} \leq 3a_{i - 2},
+\]
+so \(e_{i - 1} + e_{i} \geq \log_{2}(4/3)\). Each \(e_{i}\) is counted at most twice. Passing to a subsequence, we may therefore fix the number \(b\) of steps other than doublings.
+
+Let \(t(i)\) count the steps other than doublings up to and including step \(i\). Since doubling preserves the normalized value, write \(u_i=U_{t(i)}\), with \(U_0=1\). At the \(t\)th step other than a doubling, choose a representation \(a_i=a_j+a_h\), taking \(j=i-1\) for star chains. Then
+\[
+  U_t=2^{-(i-j)}U_p+2^{-(i-h)}U_q,\qquad p=t(j),\quad q=t(h).
+\]
+Pass to a subsequence on which the indices \(p,q<t\) in each of the \(b\) equations are fixed and each distance \(i-j,i-h\) is constant or tends to infinity. By induction the limits \(V_t=\lim U_t\) exist. Both distances in one equation cannot diverge, since \(U_t\ge 2^{-R}\). At least one distance diverges, for otherwise \(U_b\) and hence the defect would be constant.
+
+Choose one chain of length \(r\) from this subsequence. In each equation with a divergent distance, replace the addition by a copy of the other summand. Recompute the terms \(a_i^*\) using the original indices, even when they refer to copies. We claim that
+\[
+  2^{-i}a_i^*=V_{t(i)}\qquad(0\le i\le r).
+\]
+The identity holds at \(i=0\) and persists under doubling. At every other step the retained summands have constant distances, hence their limiting coefficients, while any deleted summand has limiting coefficient zero. The claim follows by induction. In particular the new endpoint \(N=a_r^*\) satisfies \(2^{-r}N=V_b=2^{-x}\).
+
+Now remove the \(m \geq 1\) copies, redirecting references to their sources. In the ordinary case sort the distinct values at most \(N\) as above. In the star case the preceding term survives because its distance is one. Each copy thus repeats the preceding value, so deleting the copies leaves a star chain. In either case \(\ell(N) \leq r - m\). As \(E + 1 \subseteq E\),
+\[
+  x = \delta(N) + \left( r - \ell(N) \right) \in E + 1.
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:stable}
+If \(n\) is stable, then for all sufficiently large \(k\) the integer \(n\left( 2^{k} + 1 \right)\) is stable and has length \(\ell(n) + k + 1\).
+\end{corollary}
+
+\begin{proof}
+Take \(d = \delta(n)\) in the construction of \(c_{k}\). The stable defect of \(n\left( 2^{k} + 1 \right)\) is \(c_{k} - t_{k}\) for a nonnegative integer \(t_{k}\). If infinitely many \(t_{k}\) were positive, some fixed \(t \geq 1\) would recur infinitely often since \(t_{k} \leq c_{k}\). Then \(d + 1 - t \in E' = E + 1\), contradicting the minimality of \(d\) in its class modulo one. Thus eventually \(t_{k} = 0\). The minimum defect lies between the stable defect and \(c_{k}\), so both equal \(c_{k}\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:closure}]
+Lemma~\ref{lem:deletion} gives \(E'=E+1\subseteq E\), so \(E\) is closed. By Corollary~\ref{cor:stable}, \(D_{\mathrm{st}} + 1 \subseteq \overline{D_{\mathrm{st}}}\). Taking closures and iterating gives \(E \subseteq \overline{D_{\mathrm{st}}}\). Now \(D_{\mathrm{st}} \subseteq D \subseteq E\), and taking the closure does not change the accumulation points.
+\end{proof}
+
+\section{Initial segments}
+
+A family \(A\) is admissible \cite[Definition 1.8]{ref1} if its minimum lengths satisfy \(\ell_{A}(2n) \leq \ell_{A}(n) + 1\) and \(\ell_{A}(n) \leq \left\lfloor {\log_{2}n} \right\rfloor + \nu_{2}(n) - 1\), where \(\nu_{2}(n)\) counts the ones in the binary expansion. Define \(D^{A}\) and \(D_{\mathrm{st}}^{A}\) using \(\ell_{A}\).
+
+\begin{theorem}\label{thm:segments}
+For every admissible family \(A\) and integer \(k\ge0\), both \(D^{A} \cap \lbrack 0,k\rbrack\) and \(D_{\mathrm{st}}^{A} \cap \lbrack 0,k\rbrack\) have order type \(\omega^{k}\).
+\end{theorem}
+
+\begin{proof}
+For \(k=0\) both sets are \(\{0\}\). Suppose \(k\ge1\) and take \(E\) for ordinary chains. Every \(A\)-defect differs from the ordinary defect by a nonnegative integer, so \(D^{A} \subseteq E\). Lemma~\ref{lem:deletion} gives \(E^{(k)} = E + k \subseteq \lbrack k,\infty)\), where the superscript denotes repeated derivation.
+
+A bounded well-ordered set of order type at least \(\omega^{k}\) has the supremum of its first \(\omega^{k}\) elements in its \(k\)th derived set. For \(k = 1\) this is immediate. For \(k > 1\) split these elements into consecutive blocks of type \(\omega^{k - 1}\) and apply induction to their strictly increasing suprema. Hence for \(s < k\) the part of \(D^{A}\) up to \(s\) has order type less than \(\omega^{k}\). No positive integer is a defect, since only powers of two can have integral defect and admissibility gives them defect zero. Thus the order type up to \(k\) cannot exceed \(\omega^{k}\), as the next element would lie below \(k\). Altman \cite[Theorem 6.4]{ref1} gives the matching lower bound even for stable defects.
+\end{proof}
+
+Thus in both sets the first \(\omega^k\) defects have supremum \(k\). This proves Altman's Conjecture 8.1 and answers Question 8.2 of \cite{ref1} for all admissible families, including Hansen chains and the family of chains that are star or quasi-star.
+
+For ordinary or star chains put \(F=\overline{D}\). It is well ordered, since each bounded part is a finite union of translates of bounded parts of \(D_{\mathrm{st}}\). The same argument with derived sets bounds the order type of \(F\cap[0,s]\) by \(\omega^k\) for \(s<k\). Since \(D\subseteq F\), the order type of \(F\) is \(\omega^\omega\).
+
+With the one-based indexing of \cite[Notation 1.4]{ref2}, the identity \(F^{(j)}=F+j\) reads
+\[
+  F(\omega^j\alpha)=F(\alpha)+j
+  \qquad(1\le\alpha<\omega^\omega,\ j\ge0).
+\]
+Indeed, in a closed well-ordered set the limit points occur at the nonzero limit ordinals, and iteration gives the nonzero multiples of \(\omega^j\). This proves the closure form of Conjecture A.4 in \cite{ref2}. In arXiv v6 the right side reads \(D(\alpha)+j\). The closure is needed even for \(j=0\), since \(F(\omega)=1\) whereas \(D(\omega)>1\).
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+H. Altman. \href{https://doi.org/10.1016/j.tcs.2017.12.002}{Internal structure of addition chains: Well-ordering}. \emph{Theoret. Comput. Sci.} \textbf{721} (2018), 54--69.
+
+\bibitem{ref2}
+H. Altman and J. Arias de Reyna. \href{https://doi.org/10.1142/S1793042126500697}{Integer complexity: Stability and self-similarity}. \emph{Int. J. Number Theory} \textbf{22} (2026), no. 6, 1281--1326. \href{https://arxiv.org/pdf/2111.00671v6\#page=38}{arXiv:2111.00671v6, Appendix A}.
+
+\bibitem{ref3}
+J. Arias de Reyna. \href{https://math.colgate.edu/~integers/y21/y21.pdf\#page=2}{Arithmetical self-similar compact sets}. \emph{Integers} \textbf{24} (2024), A21.
+
+\bibitem{clift}
+N. M. Clift. \href{https://www.additionchains.com/SmallStepEnumeration.html}{Small step enumeration}. \emph{Addition Chains}.
+
+\bibitem{ref4}
+P. Masierak. \href{https://arxiv.org/abs/2611.37265}{Effective stabilization of shortest addition chains under repeated doubling}. arXiv:2611.37265 (2026).
+\end{thebibliography}
+\end{document}

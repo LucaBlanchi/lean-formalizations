@@ -1,0 +1,402 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Realization and Integrality of p-Adic Betti Numbers}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title[Realization and integrality of p-adic Betti numbers]{Realization and Integrality\\ of p-Adic Betti Numbers}
+\author{Luca Blanchi}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 20J06; Secondary 20E18}
+\keywords{p-adic Betti numbers, analytic groups, one-relator groups}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+For which compact $p$-adic analytic groups are the first $p$-adic Betti numbers of all dense homomorphisms from finitely presented groups integers? We prove that these are precisely the virtually abelian groups, establishing the converse of Kionke's integrality theorem.
+
+For every other target, a single torsion-free hyperbolic group realizes every $p$-adic integer as its first $p$-adic Betti number by varying the dense homomorphism. The realization holds simultaneously over the rationals and all finite fields of characteristic different from $p$. We can also prescribe the characteristics in which the value is integral and obtain algebraically independent values in the remaining characteristics.
+
+Both results hold for dense embeddings of a fixed hyperbolic one-relator group into a fixed torsion-free analytic pro-$p$ group of dimension five. In particular, a single finite aspherical two-complex admits injective completions realizing every $p$-adic integer, answering a question of Kionke.
+\end{abstract}
+\maketitle
+
+\section{The integrality question}
+
+Let \(\varphi:\Gamma \rightarrow G\) have dense image in a compact \(p\)-adic analytic group. For a finitely presented group \(\Gamma\), Kionke's approximation theorem applied to a finite presentation complex \cite[Theorem 1.1]{ref1} gives
+\[
+  b(\varphi,k) := b_{1}^{\lbrack p\rbrack}(\Gamma;\varphi,k) = \lim\limits_{N \rightarrow 1}b_{1}\left( \varphi^{- 1}(N);k \right) \in {\mathbb{Z}}_{p},
+\]
+where \(N\) runs down an exhaustive chain of open normal subgroups of \(G\). We use \(k_{0} = {\mathbb{Q}}\) and \(k_{\ell} = {\mathbb{F}}_{\ell}\) for primes \(\ell \neq p\). Passing to a finite extension leaves every rank unchanged. Write \(\mathcal{P}\) for this set of characteristics, including zero.
+
+Kionke \cite[§§1.6.2, 7.1--7.2]{ref1} asks when these limits are integers, which values occur, and whether two injective completions of the same aspherical complex can give different values. His Theorem 1.3 gives integrality for virtually abelian \(G\). We prove the converse in the following form.
+
+\noindent\textbf{Theorem 1.} If \(G\) is not virtually abelian, there is a torsion-free hyperbolic virtually special group \(\Gamma\) with a finite two-dimensional classifying space such that the following hold.
+
+\begin{enumerate}
+\item
+  For every \(\alpha \in {\mathbb{Z}}_{p}\) some dense \(\varphi:\Gamma \rightarrow G\) has \(b\left( \varphi,k_{c} \right) = \alpha\) for all \(c \in \mathcal{P}\).
+\item
+  For every \(S \subseteq \mathcal{P}\) some dense \(\varphi\) has \(b\left( \varphi,k_{c} \right) \in {\mathbb{Z}}\) for \(c \in S\), and the values indexed by \(\mathcal{P} \smallsetminus S\) are algebraically independent over \(\mathbb{Q}\). If \(0 \in S\) or \(S\) is finite, the values on \(S\) can all equal any one prescribed integer.
+\end{enumerate}
+
+Thus virtual abelianness characterizes universal integrality even if one tests only these sources. The maps proving Theorem 1 factor through free groups. Injectivity is a separate issue, since even soluble targets occur in Theorem 1.
+
+\noindent\textbf{Theorem 2.} For each \(p\) there is a torsion-free hyperbolic one-relator limit group with a finite two-dimensional classifying space for which both assertions hold with dense embeddings into a fixed torsion-free analytic pro-\(p\) group of dimension five.
+
+Theorem 2 gives the aspherical example asked for in \cite[§1.6.2]{ref1}. Kionke's two injective completions in \cite[§6.5]{ref1} use a complex that is not aspherical.
+
+On a central character space of a finite quotient, compressing \((a - 1)^{- 1}\) detects one digit of an exponent. Compressing \((a - 1)^{- 2}\) detects divisibility by the coefficient characteristic. Two such tests select any finite set of primes. Grabowski and Schick \cite{ref3} obtain infinitely many values as the characteristic varies for homology gradients, which are normalized real limits.
+
+Sections 2 and 3 encode digits by linear equations. Sections 4 and 5 realize these equations in finite covers and separate the coefficient characteristics. For injectivity we first compress all unknowns into one vector (§6), then realize the resulting column by one relator (§7).
+
+\subsection{A nonintegral example}
+
+For a finite two-dimensional classifying space and an infinite target the Euler characteristics of the covers tend to zero in \({\mathbb{Z}}_{p}\), so the limiting first Betti number is one plus the second. In a one-relator presentation the second Betti number of a regular cover is the common nullity of the evaluated Fox derivatives acting on a single copy of the regular module. A product of two differences already gives a nonintegral limit.
+
+Write \(H = \operatorname{UT}_{3}\left( {\mathbb{Z}}_{p} \right)\) and \(H_{n} = \operatorname{UT}_{3}({\mathbb{Z}}/N{\mathbb{Z}})\), where \(N = p^{n}\) and \(n \geq 1\). Let \(a,b\) be the elementary generators in positions \((1,2),(2,3)\), and \(c = \lbrack a,b\rbrack\), with \(\lbrack a,b\rbrack = aba^{- 1}b^{- 1}\).
+
+We work over an algebraic closure of \(k\), which preserves ranks. Fix an eigenvalue \(\zeta\) of \(c\) of order \(t = p^{i}\) and put \(m = N/t\). The irreducibles with this central character are indexed by two \(m\)-th roots of unity \(U,V\). The matrices \(A,B\) of \(a,b\) satisfy
+\[
+  AB = \zeta BA,\quad A^{t} = UI,\quad B^{t} = VI.
+\]
+Indeed \(A^{t},B^{t}\) are scalar by Schur's lemma. Starting with an \(A\)-eigenvector, its first \(t\) successive translates under \(B\), including the vector itself, have distinct eigenvalues and span an invariant subspace. Conversely these formulas give a representation for each \(U,V\), unique since the choices of a \(t\)-th root of \(U\) differ by powers of \(\zeta\). It is irreducible since \(B\) permutes the eigenlines transitively. Each occurs \(t\) times in the regular module.
+
+Consider the presentation \(\langle a,b,z~|~\left\lbrack a,\lbrack b,z\rbrack \right\rbrack = 1\rangle\) and the map to \(H\) killing \(z\). The relator is cyclically reduced with a single positive occurrence of \(a\), hence is not a proper power. Thus the presentation complex is aspherical by the one-relator asphericity theorem \cite{ref2}. The only nonzero Fox derivative after evaluation is the one at \(z\), equal to \((a - 1)(b - 1)\).
+
+On an irreducible the product \((A - I)(B - I)\) has nullity one if \(U = 1\) or \(V = 1\), and zero otherwise. When both equal one, a nonzero \(A\)-fixed vector has all coordinates nonzero in a \(B\)-eigenbasis, whereas \(\operatorname{im}(B - I)\) has zero coordinate on the fixed line. Thus the two nullities do not add in this case. Left and right multiplication have the same rank on each matrix algebra. Summing with regular multiplicities, the second Betti number of the \(H_{n}\)-cover is
+\[
+  \sum_{t \mid N}t\phi(t)(2N/t - 1) = 2N^{2} - \sum_{t \mid N}t\phi(t) = \frac{(p + 2)N^{2} - 1}{p + 1},
+\]
+where \(\phi\) is Euler's totient. The limit is \(- 1/(p + 1)\). Thus \(b(\varphi,k) = p/(p + 1)\) for this map. We shall use the same finite Heisenberg representations in §6 to turn a system in many variables into equations on a single vector.
+
+\section{A central character calculation}
+
+\subsection{Choice of coordinates}
+
+The Lie algebra \(\mathfrak{g}\) of \(G\) is nonabelian, since otherwise the local exponential law gives an abelian open subgroup. We first find a quotient Lie algebra, possibly \(\mathfrak{g}\) itself, with a Lie lattice \(\Lambda\) having basis \(Y,x_{1},\ldots,x_{D}\) such that
+\[
+  L\left( \left\lbrack Y,x_{j} \right\rbrack \right) = 1\quad(1 \leq j \leq D),\quad L = x_{1}^{\ast}.
+\]
+
+Suppose some \(y\) induces a nonscalar endomorphism \(M\) on \(\mathfrak{g}/{\mathbb{Q}}_{p}y\) by \(\operatorname{ad}(y)\). Choose a linear form \(L\) on this quotient with \(L,LM\) independent. Otherwise every line in the dual would be invariant and \(M\) would be scalar. Take a basis \(e,f_{2},\ldots,f_{D}\) with \((L,LM)\) equal to \((1,0)\) on \(e\) and \((0,1)\) on every \(f_{j}\), by adding a basis of the common kernel to one lift of \((0,1)\). Put \(Y = p^{k}y\) and \(g_{j} = p^{- k}f_{j}\). For large \(k\), \(p^{k}M\) preserves the lattice on \(e,g_{2},\ldots,g_{D}\). Indeed the \(e\)-coordinates of the images of \(e,g_{j}\) are zero and one, and the remaining coefficients acquire factors \(p^{2k}\) and \(p^{k}\), respectively. Take \(x_{1} = e + g_{2}\) and \(x_{j} = g_{j}\) for \(j > 1\). Lift the \(x_{j}\) and multiply them all by a common large power of \(p\). This clears denominators in the \(Y\)-coordinates of the brackets with \(Y\) and makes the brackets among the lifts integral. The matrix modulo the line of \(Y\) is unchanged. Use the first dual coordinate of the rescaled lifts for \(L\).
+
+Otherwise each nonzero \(y\) induces the scalar \(\theta(y)=\frac{\operatorname{tr}(\operatorname{ad} y)}{\dim\mathfrak g-1}\). Antisymmetry on independent pairs gives \(\lbrack y,x\rbrack = \theta(y)x - \theta(x)y\). Thus \(\theta \neq 0\), every subspace of its kernel is an ideal, and quotienting by a hyperplane of \(\ker\theta\) gives the affine algebra \(\left\lbrack Y,x_{1} \right\rbrack = x_{1}\).
+
+By the local Lie correspondence \cite[Chs. 4, 9]{ref4}, an open pro-\(p\) subgroup of \(G\) maps onto
+\[
+  U = \exp(p^{s}\Lambda),\quad U_{i} = \exp(p^{s + i}\Lambda)
+\]
+for all sufficiently large \(s\), allowing the subgroup to shrink. Indeed the Lie projection respects the local Campbell--Hausdorff law and has open image. In coordinates \(p^{- s}\log\), cosets of \(U_{i}\) are residue classes modulo \(p^{i}\). We have \(\left\lbrack U,U_{i} \right\rbrack \subseteq U_{i + s}\). Put \(h = \exp(p^{s}Y)\) and \(a_{j} = \exp(p^{s}x_{j})\). With \(\lbrack x,y\rbrack = xyx^{- 1}y^{- 1}\),
+\[
+  p^{- s}\log\left\lbrack h^{u},a_{j}^{v} \right\rbrack = p^{s}uv\left( \left\lbrack Y,x_{j} \right\rbrack + pR \right),\quad R \in \Lambda.
+\]
+Indeed the analytic commutator series is mixed, with quadratic term the bracket. After scaling both inputs by \(p^{s}\) the terms of degree at least three, divided by \(p^{2s}\), have coefficients in \(p{\mathbb{Z}}_{p}\) for large \(s\). The same scaling makes the normalized group law integral with linear term addition and mixed higher terms divisible by \(p\). Translations and their inverses preserve congruences, and the coordinate powers at each depth generate by successive lifting. These arguments apply also at two.
+
+\subsection{The regular module}
+
+Work over an algebraic closure of \(k_{c}\). In the regular module of \(U/U_{N}\) the \(U_{n}\)-invariants give the regular module of \(U/U_{n}\) once, by coset sums. Split off each exact level \(n\) by subtracting the averaging projections for \(U_{n}\) and \(U_{n - 1}\). For \(2s < n \leq N\) put \(T = p^{n - s}\). The subgroup
+\[
+  B = U_{n - s}/U_{n} \simeq \Lambda/p^{s}\Lambda
+\]
+is central and additive, using coordinates divided by \(T\). Choose a primitive \(p^{s}\)-th root \(\zeta\). The exact level consists of the character spaces \(z \mapsto \zeta^{A(z)}\) for primitive dual vectors \(A\) modulo \(p^{s}\), since these are precisely the characters nontrivial on \(U_{n - 1}/U_{n}\).
+
+Write \(P_{g}\) for cyclic averaging and \(E\) for the \(h\)-fixed space. Apply to \(E\) the operator
+\[
+  F = \left( P_{h}P_{a_{D}} \right)\cdots\left( P_{h}P_{a_{2}} \right),
+\]
+with empty product the identity. Since \(h^{T},a_{j}^{T}\) act by \(\zeta^{A(Y)},\zeta^{A\left( x_{j} \right)}\), respectively, a nonzero input requires \(A(Y) = 0\) and a nonzero output requires \(A\left( x_{j} \right) = 0\) for \(j > 1\). Thus only \(A = tL\) with \(p \nmid t\) can contribute. On such a space
+\[
+  P_{h}a_{j}^{v}P_{h} = \begin{cases}
+0 & \text{ if }T \nmid v \\
+\zeta^{A\left( x_{j} \right)v/T}P_{h} & \text{ if }T \mid v
+\end{cases}.
+\]
+Indeed if \(r = v_{p}(v) < n - s\), set \(u = p^{n - s - r - 1}\). The commutator acts by \(\zeta^{tp^{s - 1}v/p^{r}} \neq 1\). Averaging the commutation relation on both sides gives zero. Multiples of \(T\) are already in \(B\). For \(j > 1\) exactly one power in every \(T\) survives the average over \(a_{j}\), with scalar one. Hence \(F = T^{- (D - 1)}I\) on these inputs.
+
+The character \(tL\) extends to \(B\langle h\rangle\) by sending \(h\) to one, since \(h^{T}\) generates the intersection. Its eigenspace in the regular module has dimension the subgroup index \(p^{D(n - s)}\), one coefficient per coset, since \(|B| = p^{s(D + 1)}\) and \(\left\lbrack B\langle h\rangle:B \right\rbrack = T\). Summing over \(t\) gives the dimension of the selected inputs
+\[
+  W_{n} = (p - 1)p^{s - 1 + D(n - s)}.\tag{1}
+\]
+
+\section{Two tests in the group algebra}
+
+Write \(a = a_{1}\) and \(\eta = \zeta^{t}\). On a selected character space \(a^{T} = \eta I\), so \(a - 1\) is invertible. Define on \(E\)
+\[
+  S_{v} = P_{h}a^{v}(a - 1)^{- 1}|_{E},\quad R_{v} = P_{h}a^{v + 1}(a - 1)^{- 2}|_{E}.
+\]
+Compression extracts the constant coefficient modulo \(X^{T} - \eta\). For a unit \(v \in {\mathbb{Z}}_{p}^{\times}\) use its representative modulo \(p^{n}\), writing \(v = kT + r\), \(0 < r < T\). From \((X - 1)^{- 1} = \left( 1 + X + \ldots + X^{T - 1} \right)/(\eta - 1)\) we get the scalars
+\[
+  \begin{gathered}
+    S_{0} = 1/(\eta - 1),\quad S_{v} = \eta^{k + 1}/(\eta - 1),\\
+     R_{0} = (T\eta)/(\eta - 1)^{2},\quad R_{v} = \left( \eta^{k + 1}(T - r + r\eta) \right)/(\eta - 1)^{2}.
+  \end{gathered}
+\]
+For the square the index sums \(T - r - 1\) and \(2T - r - 1\) occur \(T - r\) and \(r\) times. Thus, with \(P = p^{s - 1}\),
+\[
+  S_{v}^{P}S_{0}^{Pj} = S_{1}^{P(j + 1)}\quad \Leftrightarrow \quad k \equiv j\operatorname{mod}p,\tag{2}
+\]
+since \(\eta^{P}\) has order \(p\). Also
+\[
+  R_{v}S_{0} - R_{0}S_{v} = (r - T)S_{v}S_{0}.\tag{3}
+\]
+Equality of the two products on the left holds exactly in positive characteristics dividing \(T - r\).
+
+\subsection{Linear equations}
+
+We implement any fixed conjunction of these tests by a matrix over an integral free group ring. Each varying power \(a^{v}\) is the image of a single letter. Start with
+\[
+  (h - 1)z_{0} = 0,\quad z_{0} = \sum_{i = 1}^{D + 1}\left( c_{i} - 1 \right)w_{i},
+\]
+where the \(c_{i}\) generate \(U_{2s}\) topologically. For a subgroup generated by the \(c_{i}\), the differences \((g - 1)z\) span the kernel of its average. Expanding a word by \((uv - 1)z = (u - 1)vz + (v - 1)z\) shows that the displayed sum has precisely this image. Hence only levels above \(2s\) enter. Use \(Fz_{0}\) as common input to the two sides of each equality, imposing equality of the outputs.
+
+To project \(z\) by \(P_{g}\), require \((g - 1)z' = 0\) and \(z - z' = (g - 1)w\). For an inverse power of order \(b = 1,2\) require \(u = (a - 1)y\) and \((a - 1)^{b}u = z\), then multiply \(u\) by the indicated power of \(a\) and project by \(P_{h}\). Use fresh variables for each operation. The outputs are unique on selected inputs. On all other inputs \(Fz_{0} = 0\), and zero has unique inverse output since \(\operatorname{im}(a - 1) \cap \ker((a - 1)^{b}) = 0\) by cyclic semisimplicity.
+
+For the dimension count put \(q_{i} = p^{(D + 1)i}\), \(K_{i} = p^{Di}\) and let \(l\) count all applications of \(S\) and \(R\). If \(I_{n}\) indicates success of all the tests, the nullity for \(N \geq 2s\) is
+\[
+  Dq_{N} + q_{2s} + \left( 1 + 2(D - 1) + 2l \right)K_{N} - K_{2s} + \sum_{n = 2s + 1}^{N}W_{n}\left( I_{n} - 1 \right).
+\]
+Indeed the cutoff equation has fiber dimension \((D + 1)q_{N} - \left( q_{N} - q_{2s} \right)\). The initial fixed space has dimension \(K_{N} - K_{2s}\), from which we remove just the failed selected inputs. Each projection or inverse contributes \(K_{N}\) free auxiliary dimensions, the index of the cyclic subgroup. For any fixed system only the terms \(W_{n}I_{n}\) depend on the exponents or field. The sum converges in \({\mathbb{Z}}_{p}\) by (1).
+
+\subsection{A common value}
+
+Put \(m_{0} = s + 1\) and use \(v = 1 + p^{m_{0}}\xi\). At level \(s + m_{0} + i\), (2) reads digit \(i\) of \(\xi\), starting at zero. Take \(j\) independent copies for each digit \(1 \leq j < p\). Relative to \(\xi = 0\) the limiting nullity changes by
+\[
+  (p - 1)p^{s - 1 + Dm_{0}}\sum_{i \geq 0}e_{i}p^{Di},
+\]
+where \(e_{i}\) are the digits of \(\xi\). Taking \(D\) such systems with independent parameters and multiplicities \(1,p,\ldots,p^{D - 1}\) interlaces the digits. The range is a coset of \(p^{J}{\mathbb{Z}}_{p}\), \(J = s - 1 + Dm_{0}\).
+
+\section{Realization and change of target}
+
+For an integral matrix over a free group ring use a new generator \(z_{i}\) per row. In column \(j\) replace each term \(ng\) in row \(i\) by \(g^{- 1}z_{i}^{n}g\) and multiply to form a word \(W_{j}\). Let \(L_j\) be the reduced length of \(W_j\). Append commutators on fresh pairs of private letters until the new length exceeds \(6\max(1,L_j)\). Every piece containing a private letter has length at most one, since both neighbours differ in the inverse cyclic word. All other pieces fit in \(W_{j}\). No relator is a proper power. The \(C'(1/6)\) theorems \cite[Ch. V]{ref5} give asphericity and hyperbolicity, and Wise and Agol \cite{ref6,ref7} give virtual specialness.
+
+Killing the new letters retracts onto the free group. At this retraction the Fox derivatives at the \(z_{i}\) are the original entries with group elements inverted. The others vanish. Inverting the regular basis changes the right cellular action into left multiplication by the original matrix. Hence in every regular cover induced by a finite quotient of the free group the second Betti number equals the nullity. Add free generators for density as needed. This also proves chain independence of each limiting nullity by \cite[Theorem 1.1]{ref1}. As in §1.1, the limiting first Betti number is one plus this nullity for infinite targets.
+
+Let \(H\) be the preimage of a Sylow \(p\)-subgroup modulo an open normal pro-\(p\) subgroup of \(G\). Take \(V \subseteq H\) open with a surjection \(\pi:V \rightarrow U\) as in §2. Lift every matrix letter to \(V\) and impose invariance on every variable under generators of \(\ker\pi\), a closed analytic subgroup. For open normal \(N\) of \(G\) contained in \(V\), restriction gives \(b = \lbrack G:V\rbrack\) regular copies for \(V/N\). In each, kernel invariance gives the regular module of \(U/\pi(N)\) by coset sums. The images form a cofinal chain since the inverse image of each open subgroup of \(U\) is open in \(G\). We may thus use the limit already computed in \(U\), by chain independence for the original matrix with extra generators for density. No division by \(b\) in the coefficient field is needed. All increments are therefore multiplied by \(b\).
+
+Set \(M = J + v_{p}(b)\). Choose nested open subgroups \(H_{i}\) starting at \(H_{0} = H\) with each successive index \(p\), up to \(H_{M}\). For each \(i < M\) impose invariance on one variable under \(H_{i + 1}\) and one more letter sent either to one or to an element of \(H_{i} \smallsetminus H_{i + 1}\). The two limiting dimensions are \(\lbrack G:H\rbrack p^{i + 1}\) and \(\lbrack G:H\rbrack p^{i}\). Using \(p - 1\) copies per position gives every residue modulo \(p^{M}\) up to translation, since \(\lbrack G:H\rbrack(p - 1)\) is a unit. Thus a fixed matrix supplies any common offset in \({\mathbb{Z}}_{p}\). We take direct sums of systems using separate letters for independently chosen parameters.
+
+\section{Prescribing characteristics}
+
+Add one system from §3.1 with three comparisons on the same input. Use (2) with \(j = 1\) and exponent \(w = 1 + \sum_{i \geq 1}p^{m_{i}}\), where \(m_{i} \geq s + 1\) increase with \(m_{i + 1}/m_{i} \rightarrow \infty\). Only levels \(n_{i} = s + m_{i}\) pass. Use (3) twice, with separate unit exponents \(v,v'\). At step \(i\) we may prescribe \textbf{exactly} any finite set \(L_{i}\) of positive characteristics for which both equalities hold.
+
+Indeed, given the two residues modulo \(p^{a}\) from the preceding step (initially one modulo \(p\)), choose a positive integer \(\delta\) congruent to \(- v\) modulo \(p^{a}\) and divisible by all primes in \(L_{i}\). Choose a positive integer \(\delta'\) congruent to \(- v'\) modulo \(p^{a}\), zero modulo the primes in \(L_{i}\) and one modulo every other prime divisor of \(\delta\). The Chinese remainder theorem applies since \(p\) does not divide \(\delta\). Now take \(m_{i}\) as large as needed with \(p^{m_{i}} > \max(\delta,\delta')\). Set the new residues to \(p^{m_{i}} - \delta\) and \(p^{m_{i}} - \delta'\). These choices persist and (3) tests the common prime divisors. With \(w = 1\) the system contributes only its constant term, proving the first assertion on this same source.
+
+Partition the steps into disjoint infinite sets \(J_{c}\) indexed by \(\mathcal{P}\). The sums
+\[
+  X_{c} = \sum_{i \in J_{c}}bW_{n_{i}}
+\]
+are algebraically independent. Otherwise choose a nonzero integral polynomial of least total degree giving a relation on a finite subfamily. Denote this polynomial by \(P\). Truncating at step \(i\) gives an integer of absolute value \(O\left( p^{Dm_{i}\deg P} \right)\) divisible by \(p^{s - 1 + Dm_{i + 1}}\), hence zero for all sufficiently large \(i\). Along the infinitely many steps changing one particular coordinate, divide the difference of successive polynomial values by the increment. In the \(p\)-adic limit the corresponding partial derivative vanishes, contradicting minimality for any variable occurring.
+
+For each positive \(c\) outside \(S\) include \(c\) exactly at steps in \(J_{c}\). If \(0 \in S\), include no other primes and choose the common first Betti number before increments to be the desired integer \(z\). Otherwise set it to \(z - X_{0}\). At steps in \(J_{0}\) also include the positive primes of \(S\), taking only the first \(i\) in increasing order when \(S\) is infinite. Each such prime then receives \(X_{0}\) up to a finite integer error, with no error for finite \(S\). In this case the remaining values are \(z - X_{0}\) and \(z - X_{0} + X_{c}\), algebraically independent by an invertible affine change on each finite family containing zero. This proves Theorem 1.
+
+\section{Reduction to one variable}
+
+To prove Theorem 2 we need a column of operators of augmentation zero. Matrix units in a finite Heisenberg group let us put the unknowns of §3 into the coordinates of a single vector. In §7 we realize this finite group as a quotient of the three-dimensional group used to obtain faithfulness.
+
+\subsection{Matrix units}
+
+From now on \(D\) denotes a group and \(s\) the exponent parameter of a finite quotient, independently of §2. Apply §§2--5 to \(D = {\mathbb{Z}}_{p} \rtimes {\mathbb{Z}}_{p}\), with \(1\) in the second factor acting by multiplication by \(1 + p^{2}\). This group is torsion-free and no open subgroup is abelian. Write \(\nu\) for the limiting nullity. Choose \(d = p^{r} > 1\) at least the number of columns and \(s \geq \max(2,2r - 1)\). Put \(Q = \operatorname{UT}_{3}\left( {\mathbb{Z}}/p^{s}{\mathbb{Z}} \right)\), with generators \(X,Y\) and \(Z = \lbrack X,Y\rbrack\).
+
+In \(Q\) let \(E\) project onto the irreducibles where \(Z\) has order \(d\) and \(X^{d} = Y^{d} = 1\). With \(P_{g}\) denoting cyclic averaging, first apply \(P_{Z^{d}} - P_{Z^{d/p}}\). On its image \(X^{d},Y^{d}\) are central, so we can next apply \(P_{X^{d}}P_{Y^{d}}\). By §1.1 each primitive central eigenvalue of order \(d\) gives one irreducible of degree \(d\), with basis the first \(d\) translates by \(X\) of a \(Y\)-fixed vector. Thus
+\[
+  e_{ij} = X^{i}\left( \frac{E}{d}\sum_{l = 0}^{d - 1}Y^{l} \right)X^{- j},\quad 0 \leq i,j < d,
+\]
+are matrix units. Indeed the middle average projects onto the initial basis line and kills the other translates, whose \(Y\)-eigenvalues are distinct from one.
+
+Number the \(l\) columns from zero. Impose the multipliers
+\[
+  E - \sum_{j = 0}^{l - 1}e_{jj},\quad\sum_{j = 0}^{l - 1}e_{0j}m_{j}\quad\text{ for each row }\left( m_{j} \right).
+\]
+The first kills unused coordinates. The second applies the given row to the input and places its output in coordinate zero, since elements of the first factor commute with the units. Each of the \(\phi(d)\) selected irreducibles occurs \(d\) times in the regular module. Thus the contribution at each finite stage is \(C\) times the original nullity, with \(C = d\phi(d) = (p - 1)p^{2r - 1}\).
+
+\subsection{The low digits}
+
+Let \(J_{ij}\) select the linear characters with
+\[
+  Z = 1,\quad\operatorname{ord}(X) = p^{i},\quad Y = X^{j}\quad(1 \leq i \leq 2r - 1,0 \leq j \leq p - 2).
+\]
+After projecting onto \(Z = 1\), use the same difference of averages for \(X\) and the average for \(YX^{- j}\). The sets are disjoint, each of size \(\phi(p^{i})\). Let \(J\) be the sum of these projections and the projection onto the trivial character. Impose
+\[
+  1 - E - J,\quad J(g - 1)\quad\text{ for each generator }g\text{ of }D.
+\]
+Each retained character contributes the invariant line of the first factor. For each pair impose \(J_{ij}\left( q_{ij} - 1 \right)\) with a new letter sent to one to keep the set or to \(X\) to discard it. Keeping \(t_{i}\) sets at level \(i\) gives a total of
+\[
+  1 + \sum_{i = 1}^{2r - 1}t_{i}\phi(p^{i}) = 1 + (p - 1)u,\quad u = \sum_{i = 1}^{2r - 1}t_{i}p^{i - 1}.
+\]
+The projectors have coefficients in \({\mathbb{Z}}\lbrack 1/p\rbrack\). All multipliers annihilate the trivial representation, so their lifts to the free group ring have augmentation zero. Clearing powers of \(p\) preserves the equations in every allowed field.
+
+This gives a fixed column of multipliers \(M_{i} \in {\mathbb{Z}}\lbrack F\rbrack\) and varying dense maps \(\rho:F \rightarrow D \times Q\) with limiting common nullity
+\[
+  1 + (p - 1)u + C\nu,\quad 0 \leq u < p^{2r - 1}.
+\]
+Include independent generating letters for both factors to ensure density. Put \(N=p^{2r-1}\), so \(C=(p-1)N\). After the Euler shift the first Betti number is
+\[
+  2+(p-1)u+C\nu .
+\]
+For a prescribed \(\beta\in\mathbb Z_p\) choose the unique \(0\le u<N\) with \(2+(p-1)u\equiv\beta\pmod N\). Its digits give the \(t_i\). We can now prescribe \(\nu=(\beta-2-(p-1)u)/C\) in \(\mathbb Z_p\). For the second assertion of Theorem 1 use §5 with \(CX_{c}\) in place of \(X_{c}\). The sums remain algebraically independent and any finite errors remain integers.
+
+\section{Realization by one relator}
+
+\subsection{The realization lemma}
+
+Fix \(m = p^{s}\) with \(s \geq 2\). Let \(P\) be the closed subgroup of \(\operatorname{SL}_{2}\left( {\mathbb{Z}}_{p} \right)\) generated by \(R = I + mE_{12}\) and \(S = I + mE_{21}\). It is pro-\(p\) by the congruence filtration and torsion-free since taking a \(p\)-th power increases the minimum entry valuation of \(g - I\) by one for \(g \neq I\). The \(p\)-adic powers of \(R,S\) give the two elementary tangent directions, whose bracket completes a basis of \(\mathfrak{sl}_{2}\). Thus \(P\) is open of dimension three.
+
+\noindent\textbf{Realization lemma.} Let \(\pi:P \rightarrow Q\) be a continuous surjection onto a finite group, with kernel \(K\). Let \(F\) be free of finite rank and \(M_{1},\ldots,M_{l} \in {\mathbb{Z}}\lbrack F\rbrack\) have augmentation zero. There is a torsion-free hyperbolic one-relator limit group \(\Gamma\) with a finite two-dimensional classifying space and a retraction \(r:\Gamma \rightarrow F\) with the following property.
+
+For every pro-\(p\) group \(D\) and dense map \(\rho = (\lambda,\sigma):F \rightarrow D \times Q\) there is a dense embedding
+\[
+  \Phi = \left( \lambda \circ r,\theta_{\sigma} \right):\Gamma \rightarrow D \times P,\quad\pi \circ \theta_{\sigma} = \sigma \circ r.
+\]
+Here \(\theta_{\sigma}:\Gamma \rightarrow P\) is itself an embedding and can be fixed for each \(\sigma\), independently of \(D\) and \(\lambda\). For any finite continuous quotient \(D \times P \rightarrow \Delta\), let \(J\) be the image of \(1 \times K\), and let \(\overline{\rho}\) be the composite \(F \rightarrow D \times Q \rightarrow \Delta/J\). Over every field \(k\), the connected cover induced by \(\Phi\) with deck group \(\Delta\) has second Betti number
+\[
+  \dim_{k}\left\{ y \in k\lbrack\Delta/J\rbrack:\overline{\rho}(M_{i})y = 0\text{  for all  }i \right\}.\tag{4}
+\]
+In particular, for product quotients \(D/N \times P/L\) with \(L \subseteq K\), the operators act on \(k\lbrack D/N \times Q\rbrack\). For \(Q = 1\) the same embedding into \(P\) works for all \(D\) and \(\lambda\).
+
+\subsection{The amalgam}
+
+\emph{Proof.} Choose a finite topological generating tuple \(\left( k_{j} \right)\) of the open subgroup \(K\), including \(R^{|Q|},S^{|Q|}\). Write \(M_{i}^{\ast} = \sum_{g}n_{ig}(g - 1)\) with \(\ast\) induced by inversion. Enlarge \(F\) to a free group \(A\) by adjoining a pair \(r_{j},x_{j}\) per tuple entry, one \(z_{i}\) per equation and a private triple for each nonzero summand. Form
+\[
+  U = \prod_{j}\left\lbrack r_{j},x_{j} \right\rbrack\prod_{i,g}\left\lbrack gh_{ig},z_{i}^{n_{ig}}\left\lbrack k_{ig},l_{ig} \right\rbrack \right\rbrack.
+\]
+Let \(B\) be free on matching pairs, \(V\) the product of their commutators and \(\iota:B \rightarrow A\) the map sending each pair to the displayed arguments. Take
+\[
+  \Gamma = A \ast_{\langle U\rangle = \langle V\rangle}B.
+\]
+The retraction \(r\) kills \(B\) and all added letters of \(A\), since each second argument in \(U\) then becomes trivial.
+
+Killing \(F\) and the \(z_{i}\) leaves the leading pairs, the \(h_{ig}\) and the nontrivial commutators \(\left\lbrack k_{ig},l_{ig} \right\rbrack\) in distinct free factors, proving injectivity of \(\iota\). Projection onto the first leading pair gives a basic commutator, so neither \(U\) nor \(V\) is a proper power. The edge subgroups are maximal cyclic, hence malnormal and undistorted. The combination theorem \cite[Theorem 2]{ref9} gives hyperbolicity. Every finite subgroup fixes a vertex in the Bass--Serre tree, so \(\Gamma\) is torsion-free. Joining the two roses by a cylinder along \(U,V\) gives a complex whose universal cover is a tree of contractible spaces with contractible edge spaces. Collapsing the edge joining the basepoints gives the aspherical presentation complex with relator \(UV^{- 1}\).
+
+For integers \(n\) define \(f_{n}:\Gamma \rightarrow A\) by fixing \(A\) and sending \(b \in B\) to \(U^{n}\iota(b)U^{- n}\). Every nonidentity element survives for all sufficiently large \(n\). This is immediate for conjugates of vertex elements. Otherwise cyclically reduce to alternating syllables off the edge. The coefficients between successive powers \(U^{\pm n}\) do not commute with \(U\), since its centralizer is \(\langle U\rangle\) and \(\iota^{- 1}\left( \langle U\rangle \right) = \langle V\rangle\). Baumslag's large powers lemma \cite[Lemma 2.1]{ref10} applies. This proves that \(\Gamma\) is fully residually free, hence a limit group.
+
+\subsection{Embeddings with prescribed reduction}
+
+Barlev and Gelander \cite[Theorem 1.2 and §5]{ref12} construct embeddings of limit groups in compact groups. Here we must prescribe the reduction modulo \(K\) and require \(\theta_{\sigma}\) to send \(B\) densely into \(K\). Simply composing \(f_{n}\) with an embedding of \(A\) can fail, since \(gh_{ig}\) may survive in \(Q\). Instead we use the retractions to find an irreducible component on which no nontrivial word vanishes identically.
+
+Work in the representation variety \(\operatorname{Hom}(\Gamma,\operatorname{SL}_{2})\) over \({\mathbb{Q}}_{p}\). Allow \(F\) to vary freely, put the leading pairs on both sides equal to \(\left( k_{j},1 \right)\) and set all other letters outside \(F\) equal to one. This irreducible family satisfies \(U = V = 1\).
+
+These points are smooth in the whole representation variety. Varying the second letters of the leading pairs of \(B\) gives, up to sign, the sum of the images of \(\operatorname{Ad}(k_{j}) - 1\) on \(\mathfrak{sl}_{2}\). Its annihilator under the trace pairing is the common Lie centralizer, zero already for the two opposite unipotents, whose Lie centralizers are the two elementary lines. Thus the differential of the relator map is surjective, also over \({\mathbb{Q}}_{2}\).
+
+The family is a product of copies of \(\operatorname{SL}_{2}\), so it lies in one irreducible component \(C\), unique by smoothness. The families \(f_{n}^{\ast}\operatorname{Hom}(A,\operatorname{SL}_{2})\) pass through the smooth point with \(F\) trivial, since \(U = 1\) and the matching pairs agree under \(\iota\). Each has irreducible closure as the image of a product of copies of \(\operatorname{SL}_{2}\) under a word map, hence lies in \(C\). For every nonidentity word in \(\Gamma\) some \(f_{n}\) preserves it, and \(A\) embeds in \(\operatorname{SL}_{2}\left( {\mathbb{Q}}_{p} \right)\) since \(R,S\) freely generate by ping-pong on the real cones \(|x| > |y|\) and \(|y| > |x|\), and a free group of rank two contains free groups of every finite rank. Thus each such word equation is proper on \(C\).
+
+Now lift \(\sigma\) on the free generators to \(P\) and take the corresponding point of the first family. A small analytic neighbourhood in \(C\left( {\mathbb{Q}}_{p} \right)\) preserves all the required reductions and keeps the \(B\) images generating \(K\) topologically, by reduction modulo its open Frattini subgroup. By \cite[Remark 3.5.76]{ref8} this neighbourhood contains a point outside the countably many proper closed subvarieties defined by nonidentity words. It gives an embedding \(\theta_{\sigma}\) with \(\pi\circ\theta_{\sigma}=\sigma\circ r\) and \(\overline{\theta_{\sigma}(B)}=K\).
+
+\subsection{The cellular boundary}
+
+The map \(\Phi\) is injective by faithfulness of \(\theta_{\sigma}\). Its image closure contains \(1 \times K\) and projects onto \(D \times Q\) by compactness and density of \(\rho\). Hence \(\Phi\) has dense image.
+
+Fix the quotient \(\Delta\) in (4). Label edges by right multiplication in \(\Delta\). By Fox calculus \cite{ref11} the boundary of \(f \in k\lbrack\Delta\rbrack\) has entries \(f\partial_{y}\left( UV^{- 1} \right)\), evaluated in \(\Delta\). Since \(UV^{- 1}\) evaluates to one, these are \(f\partial_{y}U\) on the letters of \(A\) and \(- f\partial_{y}V\) on those of \(B\).
+
+For a commutator \(C = \lbrack a,b\rbrack\) the two equations are
+\[
+  f = faba^{- 1},\quad fa = fC.
+\]
+The first gives \(fa = fab\) and \(fC = fb^{- 1}\). The second now gives \(fab = f\), so \(fa = fb = f\). The converse is immediate. The pairs in \(V\) are disjoint, so induction removes the preceding commutators, each of which already fixes \(f\). Thus the \(B\) equations impose right invariance by \(J\), exactly the image of \(B\) in \(\Delta\).
+
+Since \(J\) is normal, coset sums identify this subspace with one copy of the right regular module of \(\Delta/J\), even when the characteristic divides \(|J|\). The action now factors through \(\overline{\rho} \circ r\). Each commutator prefix in \(U\) evaluates to one. In a pair indexed by \((i,g)\), the second argument evaluates to one, so derivatives of the first argument contribute zero. The second contributes \(n_{ig}(g - 1)\) at \(z_{i}\) and zero elsewhere. The leading pairs contribute nothing. Thus the surviving entries are right multiplications by the images of \(M_{i}^{\ast}\). Inversion of the regular basis turns these into left multiplications by \(\overline{\rho}(M_{i})\). There are no three-cells, proving (4). \qed
+
+\subsection{Proof of Theorem 2}
+
+Take \(D,Q,s\) and the column of §6. The elements of \(P\) have diagonal entries one modulo \(m^{2}\) and off-diagonal entries zero modulo \(m\). In coordinates \((12,23,13)\) on \(Q\) put
+\[
+  \pi:\begin{pmatrix}
+a & b \\
+c & d
+\end{pmatrix} \mapsto \left( b/m,c/m,(a - 1)/m^{2} \right)\operatorname{mod}m.
+\]
+Matrix multiplication gives the cross term \(bc'/m^{2}\) in the last coordinate, so this is a homomorphism. It is onto since \(R,S\) map to \(X,Y\).
+
+Apply the lemma to this \(\pi\). The product quotients with \(L \subseteq K\) are cofinal. By (4) the limiting second Betti number is exactly the limiting nullity in §6.2. The Euler shift gives both assertions for the same \(\Gamma\) and the torsion-free target \(D \times P\) of dimension five. \qed
+
+\noindent\textbf{Remark.} When \(Q = 1\) one can avoid the representation variety. Embed \(A\) freely in \(P\) with \(r_{1},x_{1}\) sent to \(R,S\). Indeed, given a dense free subgroup generated so far, each nontrivial word in one additional letter has a closed zero set with empty interior. In any open set choose an element \(a\) of the subgroup and substitute \(aY\) for the letter. After cyclic reduction, take \(Y = u^{p^{n}}\) with \(u\) in the subgroup commuting with none of the intervening nonidentity coefficients. Such \(u\) exists since each cyclic centralizer contains at most one of the pairwise noncommuting \(RS^{j}\). The large powers lemma applies for large \(n\), with constant words and pure powers immediate. Baire now supplies each successive generator.
+
+Fix this embedding on \(A\) and send \(b \in B\) to \(U^{\eta}\iota(b)U^{- \eta}\) for \(\eta \in {\mathbb{Z}}_{p}\), as in the compact group argument of \cite[§5]{ref12}. Every open ball contains arbitrarily large positive integers, so §7.2 and Baire give a faithful choice. The image of \(B\) contains a simultaneous conjugate of \(R,S\) and is dense in \(P\).
+
+Taking the entire \(D \times Q\) of §6 as the first factor in this trivial-quotient construction gives dimension five with torsion. Replacing \(Q\) there by \(\operatorname{UT}_{3}\left( {\mathbb{Z}}_{p} \right)\) gives dimension eight without torsion. In the latter case lift the column and impose invariance under generators of the reduction kernel by adjoining their differences from one. Coset sums again recover the finite factor. The prescribed reduction in §7.3 achieves both dimension five and torsion-freeness.
+
+\noindent\textbf{Finite checks.} The \suppfile{verify_p_adic_betti.py}{Python verifier} (\texttt{anc/verify\_p\_adic\_betti.py}) checks the example in §1.1, the two tests and their simultaneous use, the matrix units and residue choices, the finite quotient of §7.5 and sample cellular boundaries. It also checks (A.1) directly on regular modules.
+
+\appendix
+\section{Reading digits in the Heisenberg group}
+
+The Heisenberg group admits a direct alternative to (2). The position of a single break in a sequence of coordinates records a digit. Let \(N = p^{n}\), \(n \geq 1\), and take the elementary generators \(a,b\) in positions \((1,2),(2,3)\) of \(H_{n} = \operatorname{UT}_{3}({\mathbb{Z}}/N{\mathbb{Z}})\). Write
+\[
+  \lambda = \sum_{i \geq 1}e_{i}p^{i - 1},\quad 0 \leq e_{i} < p,\quad e_{1} = 1,\quad g = \lbrack a,b\rbrack^{\lambda}.
+\]
+In a fixed free group ring the only letter whose image varies is the one sent to \(g\). Over an algebraically closed field of characteristic different from \(p\), let \(h\) run through the nontrivial \(p\)-th roots of unity. For \(R,T,W\) in the left regular module put \(v = (a - g)(a - h)R\) and impose
+\[
+  (b - 1)W = 0,\quad(a - 1)(a - g)(b - 1)v = 0,\quad v - W = (a - 1)T.
+\]
+The sum of the nullities over \(h\) is
+\[
+  D_{n}(\lambda) = (p - 1)\left( 5N^{2} - 3 - N - \frac{p\left( N^{2} - 1 \right)}{p + 1} - \sum_{i = 2}^{n}e_{i}p^{2i - 1} \right).\tag{A.1}
+\]
+
+\emph{Proof.} Fix an eigenvalue \(\zeta\) of \(\lbrack a,b\rbrack\) of order \(t = p^{i}\) and put \(m = N/t\). By §1.1 the simple modules are indexed by \(A^{t} = UI\), \(B^{t} = VI\) with \(U,V\) ranging over the \(m\)-th roots of unity. Each occurs \(t\) times in the regular module.
+
+For \(t = 1\) we have \(g = 1\). If \(A = 1\), then \(W = 0\) and \(R,T\) are free. Otherwise \(T\) is determined, \(W\) is free exactly when \(B = 1\), and \(R\) is free exactly when \(B = 1\) or \(A = h\). This gives \(2N + (N - 1) + (2N - 2) = 5N - 3\) per \(h\).
+
+Suppose \(t > 1\). If \(U \neq 1\), then \(A - I,A - g,A - h\) are invertible. Thus \(v,W\) range independently over \(\ker(B - I)\) and determine \(R,T\), giving nullity \(2\mathbf{1}_{V = 1}\).
+
+For \(U = 1\) choose \(Au_{x} = \zeta^{x}u_{x}\) for \(0 \leq x < t\), with \(B\) shifting forward and \(Bu_{t - 1} = Vu_{0}\). Write \(\ell = \lambda\operatorname{mod}t\) with \(1 \leq \ell < t\) and \(h = \zeta^{j}\). The second equation makes consecutive coordinates of \(v\) equal except at \(0,\ell\). The coordinates at \(\ell,j\) vanish by the definition of \(v\). Hence \(v\) vanishes on \(\lbrack\ell,t - 1\rbrack\) and is constant on \(\lbrack 0,\ell - 1\rbrack\), with a nonzero constant possible only for \(j \geq \ell\). The last equation requires \(W_{0} = v_{0}\). If \(V \neq 1\) this forces \(v = W = 0\), while for \(V = 1\) it determines the constant vector \(W\). The lift \(T\) contributes one dimension. The kernel for \(R\) has dimension two unless \(j = \ell\), when it is a single eigenline. The nullity is therefore
+\[
+  3 - \mathbf{1}_{j = \ell} + \mathbf{1}_{V = 1}\mathbf{1}_{j \geq \ell}.
+\]
+
+The possible \(j\) are \(t/p,2t/p,\ldots,(p - 1)t/p\). For \(i = 1\) all satisfy \(j \geq \ell = 1\), with one equality. For \(i \geq 2\), \(0 < \ell - e_{i}t/p < t/p\), so exactly \(p - 1 - e_{i}\) qualify and none equals \(\ell\). Summing over \(U,V,h\) for this \(\zeta\) gives
+\[
+  (p - 1)(5m - 1) - m\mathbf{1}_{i = 1} - e_{i}\mathbf{1}_{i \geq 2}.
+\]
+Multiply by \(t\phi(t)\) and sum over \(i = 1,\ldots,n\). Adding the scalar contribution and using \(\sum_{i = 1}^{n}p^{i}\phi(p^{i}) = p\left( N^{2} - 1 \right)/(p + 1)\) gives (A.1). \qed
+
+The companion matrix of \(1 + X + \ldots + X^{p - 1}\) has precisely the required eigenvalues, each once. Substituting it for \(h\) therefore realizes \(D_{n}\) by an integral system. Relative to \(\lambda = 1\), its limiting nullity changes by \(- (p - 1)p^{3}\sum_{i \geq 2}e_{i}p^{2(i - 2)}\). Taking one copy with exponent \(\lambda\) and \(p\) copies with an independent exponent interlaces their digits. Since \(p - 1\) is a unit, the range is a coset of \(p^{3}{\mathbb{Z}}_{p}\).
+
+Apply §6 with \(D = H = \operatorname{UT}_{3}\left( {\mathbb{Z}}_{p} \right)\) and \(Q = H_{s}\) for \(s = 2r + 2\). Since \(d\phi(d)p^{3} = (p - 1)p^{s}\), use the characters of §6.2 through level \(s\) to fill all residues. Thus §7.5 realizes every common first Betti value in \(H \times P\) (dimension six). Lifting \(Q\) to a second copy of \(H\) as in the remark of §7.5 gives the elementary construction in \(H \times H \times P\) (dimension nine). Both targets are torsion-free.
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+S. Kionke. \href{https://doi.org/10.1112/jlms.12326}{On \(p\)-adic limits of topological invariants}. \emph{J. Lond. Math. Soc.} \textbf{102} (2020), 498--534.
+
+\bibitem{ref2}
+E. Dyer and A. T. Vasquez. \href{https://doi.org/10.1017/S1446788700015147}{Some small aspherical spaces}. \emph{J. Austral. Math. Soc.} \textbf{16} (1973), 332--352.
+
+\bibitem{ref3}
+Ł. Grabowski and T. Schick. \href{https://arxiv.org/abs/1410.1693}{On computing homology gradients over finite fields}. \emph{Math. Proc. Cambridge Philos. Soc.} \textbf{162} (2017), 507--532.
+
+\bibitem{ref4}
+J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal. \emph{Analytic pro-\(p\) groups}. 2nd ed., Cambridge University Press, 1999.
+
+\bibitem{ref5}
+R. C. Lyndon and P. E. Schupp. \emph{Combinatorial group theory}. Springer, 1977.
+
+\bibitem{ref6}
+D. T. Wise. Cubulating small cancellation groups. \emph{Geom. Funct. Anal.} \textbf{14} (2004), 150--214.
+
+\bibitem{ref7}
+I. Agol. The virtual Haken conjecture. \emph{Doc. Math.} \textbf{18} (2013), 1045--1087.
+
+\bibitem{ref8}
+B. Poonen. \href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{Rational points on varieties}. Graduate Studies in Mathematics \textbf{186}, American Mathematical Society, 2017.
+
+\bibitem{ref9}
+O. Kharlampovich and A. Myasnikov. \href{https://arxiv.org/abs/math/9605205}{Hyperbolic groups and free constructions}. \emph{Trans. Amer. Math. Soc.} \textbf{350} (1998), 571--613.
+
+\bibitem{ref10}
+E. Breuillard, T. Gelander, J. Souto and P. Storm. \href{https://arxiv.org/abs/math/0602635}{Dense embeddings of surface groups}. \emph{Geom. Topol.} \textbf{10} (2006), 1373--1389.
+
+\bibitem{ref11}
+R. H. Fox. \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/fox1.pdf}{Free differential calculus. I. Derivation in the free group ring}. \emph{Ann. of Math.} \textbf{57} (1953), 547--560.
+
+\bibitem{ref12}
+J. Barlev and T. Gelander. \href{https://arxiv.org/abs/0904.3771}{Compactifications and algebraic completions of limit groups}. \emph{J. Anal. Math.} \textbf{112} (2010), 261--287.
+\end{thebibliography}
+\end{document}

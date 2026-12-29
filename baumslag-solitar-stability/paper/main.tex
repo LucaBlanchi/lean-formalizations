@@ -1,0 +1,163 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Logarithmic Lower Bounds for Permutation Stability of Solvable Baumslag--Solitar Groups}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+\title[Permutation stability of Baumslag--Solitar groups]{Logarithmic Lower Bounds for Permutation Stability of Solvable Baumslag--Solitar Groups}
+\author{Luca Blanchi}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 20F65; Secondary 20F05}
+\keywords{Permutation stability, Baumslag--Solitar groups, stability rates}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+The solvable Baumslag--Solitar groups $\mathrm{BS}(1,q)$ are stable in permutations. We prove that for $|q|\ge 2$ the stability rate of the standard presentation is at least $(\log |q|/4-o(1))/\log(1/\delta)$ as the defect $\delta$ tends to zero. Thus these groups are not polynomially stable, answering a question of Becker, Lubotzky and Mosheiff. We construct permutations for which the defining relation fails on a fraction $|q|^{1-n}$ of the points while a commutator of length $4n+4$ moves a positive fraction independent of $n$. An area estimate shows that the leading constant is optimal among lower bounds obtained by dividing the defect of a null word by its length.
+\end{abstract}
+\maketitle
+
+\section{Stability of the defining relation}
+
+Fix \(q\in\mathbb Z\) with \(Q=|q|\ge2\). By Becker, Lubotzky and Thom \cite[Theorem 1.2(ii)]{ref1}, the group \(G_q=\langle a,t\mid tat^{-1}=a^q\rangle\) is stable in permutations. Thus if \(TA=A^qT\) holds at almost every point, one can correct \(A,T\) by changing them on a small fraction of points. How small can this fraction be?
+
+Let \(d\) denote normalized Hamming distance. For permutations \(A,T\) of a finite nonempty set put \(\delta(A,T)=d(TA,A^qT)\). Define \(\operatorname{SR}_q(\delta)\) as the supremum, over all such sets and pairs of defect at most \(\delta\), of the minimum of \(d(A,C)+d(T,S)\) over permutations of the same set satisfying \(SC=C^qS\). All logarithms are natural.
+
+\begin{theorem}\label{thm:1}
+For the standard presentation of \(G_{q}\),
+\[
+  \liminf\limits_{\delta \downarrow 0}\log(1/\delta)\operatorname{SR}_{q}(\delta) \geq \left( \log Q \right)/4.
+\]
+\end{theorem}
+
+Thus \(\operatorname{SR}_q(\delta)\) is not \(O(\delta^\alpha)\) for any \(\alpha>0\). Since polynomial stability is independent of the finite presentation \cite[Proposition 1.11]{ref3}, this answers Problem 3 of Becker, Lubotzky and Mosheiff \cite{ref2} affirmatively. Here the relations are fixed. Bradford's Question 5.1 \cite{ref4} allows the relations tested to vary with the required accuracy.
+
+For a nonempty reduced null word \(w\), we have \(w(C,S)=1\). By bi-invariance, replacing one letter at a time gives \(d(w(A,T),1)/|w|\le d(A,C)+d(T,S)\). Taking the supremum of the left side over all such words and pairs of defect at most \(\delta\) defines \(W_q(\delta)\le\operatorname{SR}_q(\delta)\).
+
+\begin{theorem}\label{thm:2}
+As \(\delta \downarrow 0\),
+\[
+  W_{q}(\delta) \sim \left( \log Q \right)/\left( 4\log(1/\delta) \right).
+\]
+\end{theorem}
+
+We use the commutator \(w_n=[t^nat^{-n},a]\), where \([u,v]=uvu^{-1}v^{-1}\). It is null since \(t^nat^{-n}=a^{q^n}\). For \(q=2\) this is the classical word used to prove an exponential lower bound on area \cite[§12.1.2]{riley}. We make its defect nearly one at length \(4n+4\). An area estimate gives a matching upper bound for \(W_q\), leaving the upper bound for \(\operatorname{SR}_q\) open.
+
+\section{Permutations with small local defect}
+
+Suppose \(q\ge2\). For \(n\ge4\) set \(N=q^n\), \(M=q^{n-1}\). On \(X=\{0,\ldots,N-1\}\) define, modulo \(N\),
+\[
+ A(x)=x+1,\qquad T(x)=qx+(M+1)\lfloor x/M\rfloor.
+\]
+In base \(q\), least significant digit first, \(T\) shifts the digits, sending \(e_j\) to \(e_{j+1}\) for \(j<n-1\) and \(e_{n-1}\) to \(e_0+e_{n-1}\). This map is invertible over \(\mathbb Z/q\mathbb Z\). We add vectors digitwise modulo \(q\), whereas \(A\) increments with carries. The equality \(T(x+1)=T(x)+q\) fails precisely at the end of each block of \(M\) points, including \(N-1\). Thus \(\delta(A,T)=q^{1-n}\).
+
+\begin{lemma}
+The commutator \(w_n\) moves at least a fraction \(q^{-3}\) of \(X\).
+\end{lemma}
+
+\begin{proof}
+Set \(U=T^n\) and \(B=UAU^{-1}\). Applying \(T^j\) to \(Ue_0=e_0+e_{n-1}\) gives \(Ue_j=\sum_{i=0}^j e_i+e_{n-1}\) for \(0\le j<n\). Hence \(U^{-1}e_0=e_0+e_{n-2}-e_{n-1}\). For \(x=Uy\), we have \(x_0=\sum_j y_j\) and \(x_0-x_1=y_0\). Impose
+\[
+  y_0=q-2,\qquad y_1=0,\qquad x_0=0.
+\]
+This leaves \(q^{n-3}\) choices since the sum fixes one remaining digit. Then \(Bx=x+Ue_0\) and \(Ax=x+e_0\), both without carries. The first two digits of \(U^{-1}Ax=y+e_0+e_{n-2}-e_{n-1}\) are \(q-1,0\) since \(n\ge4\). Thus \(BAx=x+e_0+U(e_0+e_1)\).
+
+For \(q\ge3\), incrementing \(Bx\) gives no carry, so \(BAx-ABx=Ue_1\ne0\). For \(q=2\), \(x_1=0\) and incrementing \(Bx\) carries once, giving \(BAx-ABx=Ue_1-e_1=e_0+e_{n-1}\ne0\). Hence \(d([B,A],1)=d(BA,AB)\ge q^{-3}\).
+\end{proof}
+
+For \(q=-Q\) use the construction for \(Q\) and set
+\[
+  \widehat A(x,s)=(A^sx,s),\qquad \widehat T(x,s)=(Tx,-s)
+  \quad(s=\pm1).
+\]
+On each copy of \(X\) we compare \(TA^s\) with \(A^{sQ}T\), at distance \(Q^{1-n}\) by bi-invariance. For even \(n\), \(\widehat T^n\) preserves both copies, so the commutators are \([B,A]\) and its conjugate \([B^{-1},A^{-1}]\). The same bounds hold for either sign of \(q\).
+
+\begin{proof}[Proof of the lower bounds]
+Pass to the diagonal action on the \(k\)-fold Cartesian power. A fixed-point proportion \(f\) becomes \(f^k\), so the local defect is at most \(kQ^{1-n}\) and the defect of \(w_n\) is at least \(1-{(1-Q^{-3})}^k\). For fixed \(k\) choose the least even \(n\ge4\) with \(kQ^{1-n}\le\delta\). Then \(n=\log(1/\delta)/\log Q+O_{Q,k}(1)\) and
+\[
+  W_q(\delta)\ge\frac{1-{(1-Q^{-3})}^k}{4n+4}.
+\]
+Multiply by \(\log(1/\delta)\), take the lower limit as \(\delta\downarrow0\), then let \(k\to\infty\). This proves the lower bounds in Theorems~\ref{thm:1} and~\ref{thm:2}.
+\end{proof}
+
+Theorem~\ref{thm:1} still holds for corrections on a larger set if disagreements are measured on \(X\) with denominator \(|X|\). The original permutation maps its agreement set with the correction bijectively onto the agreement set of their inverses. Each step before the first disagreement follows the original orbit, so a union bound over the letters still applies.
+
+Fix \(0<c<(\log Q)/4\). For small \(\varepsilon\), Theorem~\ref{thm:1} gives \(\operatorname{SR}_q(e^{-c/\varepsilon})>\varepsilon\). On the resulting examples the Sample and Substitute tester \cite{ref2} therefore needs \(\Omega(e^{c/\varepsilon})\) samples to detect a violation with constant probability.
+
+\section{Area of null words}
+
+Write \(\operatorname{Area}_{q}(w)\) for the least number of conjugates of the defining relator or its inverse whose product is \(w\) in the free group. By bi-invariance, a pair with local defect at most \(\delta\) satisfies \(d\left( w(A,T),1 \right) \leq \delta\operatorname{Area}_{q}(w)\).
+
+Let \(\Delta_q(L)\) be the maximum area of a null word of length at most \(L\). The exponential growth of \(\Delta_q\) is classical \cite[Example 1.7]{ct}.
+
+\begin{lemma}\label{lem:area}
+For fixed \(q\), \(\Delta_q(L)\asymp_q Q^{L/4}\) as \(L\to\infty\).
+\end{lemma}
+
+\begin{proof}
+For the lower bound, the permutations of §2 before amplification give
+\(\operatorname{Area}_q(w_n)\ge Q^{-3}/Q^{1-n}=Q^{n-4}\).
+The lengths \(4n+4\) for even \(n\) have bounded gaps.
+
+In a null word \(w\) of length \(L\), the \(p\) letters \(t^{\pm1}\) trace a closed walk in height with steps \(\pm1\). Rotate \(w\) to start at minimum height, preserving area. Starting at the root of a tree, create and visit a new child at each up-step and return to the parent at each down-step. Each horizontal letter \(a^\varepsilon\) at depth \(j\) contributes weight \(\varepsilon q^j\) at the current vertex. The total weight is zero by the affine action \(a(x)=x+1,\ t(x)=qx\).
+
+Eliminate matched pairs \(tvt^{-1}\) from the inside out. For an edge leading to a child at depth \(d\), the interior \(v\) has by then reduced to \(a^K\). Replacing \(ta^Kt^{-1}\) by \(a^{qK}\) costs at most \(|K|\) relators. This replacement preserves weight, so the original weight in the child's subtree is \(q^dK\). The remaining word at the root cancels freely.
+
+Choose a vertex \(c\) within distance \(r=\lceil p/4\rceil\) of every vertex. A vertex nearest the midpoint of a longest path works since the tree has \(p/2\) edges. For each edge, the two components obtained by deleting it have opposite total weights. Thus we can bound \(|K|\) by summing the absolute weights on the side away from \(c\) and dividing by \(Q^d\).
+
+A letter at depth \(j\) is therefore counted only along its path to \(c\). On the \(i\)-th edge of that path, starting with \(i=1\), the deeper endpoint has depth \(d\ge j-i+1\). The letter contributes at most \(Q^{j-d}\le Q^{i-1}\). Hence
+\[
+  \operatorname{Area}_q(w)\le (L-p)\frac{Q^r-1}{Q-1}
+  \le C_q Q^{L/4},
+\]
+since \(mQ^{-m/4}\) is bounded for \(m=L-p\ge0\).
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:2}]
+Put \(H=\log(1/\delta)\) and fix \(0<\theta<1\). For \(1\le L\le 4(1-\theta)H/\log Q\), Lemma~\ref{lem:area} gives
+\[
+  d(w(A,T),1)\le C_q\delta Q^{L/4}\le C_q e^{-\theta H}=o(1/H).
+\]
+For longer words, \(d(w(A,T),1)/L\le 1/L<\log Q/(4(1-\theta)H)\). Taking the supremum, then the upper limit of \(H W_q(\delta)\) as \(\delta\downarrow0\), and finally letting \(\theta\downarrow0\) proves the claim.
+\end{proof}
+
+\section{Rank and Schatten metrics}
+
+The logarithmic lower bound on correction costs extends to invertible matrices over any field in normalized rank distance and for unitary matrices in normalized Schatten \(p\)-norm, \(1\le p<\infty\).
+
+For permutation matrices \(P,R\) of size \(N\) at Hamming distance \(d\), each cycle of length \(\ell\) in \(P^{-1}R\) contributes rank \(\ell-1\) to \(P-R\) over any field. Thus \(d/2\le\operatorname{rank}(P-R)/N\le d\). Over \(\mathbb C\), at most \(dN\) singular values are nonzero and each is at most two, so \(\|P-R\|_p^p\le 2^p d\). Also \(\|P-R\|_2^2=2d\). For \(p\ge2\) use \(\|\cdot\|_p\ge\|\cdot\|_2\), and for \(p\le2\) use \(s^p\ge2^{p-2}s^2\) on \([0,2]\).
+
+Thus the commutator defect stays bounded below while the local defect decays exponentially. Choose even \(n=O(\log(1/\delta))\) with local defect at most \(\delta\) and apply the word inequality of §1 to any exact solution. Qualitative Hilbert--Schmidt stability \cite[Corollary D(3)]{ref5} extends to all finite \(p\) by uniform equivalence on unitaries.
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+O. Becker, A. Lubotzky and A. Thom. \href{https://doi.org/10.1215/00127094-2019-0024}{Stability and invariant random subgroups}. \emph{Duke Math. J.} 168 (2019), 2207--2234.
+
+\bibitem{ref2}
+O. Becker, A. Lubotzky and J. Mosheiff. \href{https://doi.org/10.1007/s11856-023-2503-y}{Testability in group theory}. \emph{Israel J. Math.} 256 (2023), 61--90.
+
+\bibitem{ref3}
+O. Becker and J. Mosheiff. \href{https://doi.org/10.1093/imrn/rnaa017}{Abelian groups are polynomially stable}. \emph{Int. Math. Res. Not. IMRN} 2021, 15574--15632.
+
+\bibitem{ref4}
+H. Bradford. \href{https://arxiv.org/abs/2604.14903}{Groups with arbitrarily poor permutation stability}, arXiv:2604.14903 (2026).
+
+\bibitem{ref5}
+A. Levit and I. Vigdorovich. \href{https://doi.org/10.1007/s00208-023-02718-3}{Characters of solvable groups, Hilbert--Schmidt stability and dense periodic measures}. \emph{Math. Ann.} 389 (2024), 3181--3229.
+
+\bibitem{riley}
+T. Riley. \href{https://pi.math.cornell.edu/~riley/Teaching/Solvable_groups/The_Geometry_of_Solvable_Groups-Amin_Saied.pdf}{The geometry of solvable groups}. Cornell University, 2013. Lecture notes by A. Saied.
+
+\bibitem{ct}
+Y. Cornulier and R. Tessera. \href{https://doi.org/10.1007/s10240-016-0087-3}{Geometric presentations of Lie groups and their Dehn functions}. \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} 125 (2017), 79--219.
+\end{thebibliography}
+\end{document}

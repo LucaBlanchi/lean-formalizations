@@ -1,0 +1,309 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Product Inequalities for Simplicial Volume}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\CP}{\mathbb {CP}}
+\newcommand{\HP}{\mathbb {HP}}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\vol}[2]{\lVert #1\rVert_{#2}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Gr}{Gr}
+\numberwithin{equation}{section}
+
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title[Product inequalities for simplicial volume]{Product Inequalities for Simplicial Volume}
+\author{Luca Blanchi}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 57N65; Secondary 55N10, 20J06}
+\keywords{Simplicial volume, integral simplicial volume, bounded cohomology, cross products, triangulations}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We prove that the simplicial volume of a product of two closed oriented manifolds of positive dimension is at least $3/2$ times the product of their simplicial volumes. More generally, the same inequality holds for the $\ell^1$-seminorm of cross products in real homology. Equality holds whenever both classes have degree two. In every other positive bidegree we obtain the stronger factor $5/3$. We bound alternating cup products on a single simplex using exterior algebra and a count of cyclic triangles in a tournament. We also improve the binomial upper bound when the smaller degree is two, three or four, except in bidegree $(4,4)$.
+
+For integral simplicial volume the ratio of the volume of a product to the product of the volumes can tend to zero. This answers a question of L\"oh. Examples include pairs of lens spaces and pairs of simply connected rational homology spheres of fixed dimensions. For manifolds with connected nonempty boundary we give products of positive relative simplicial volume, answering a question of L\"oh, Moraschini and Raptis.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For closed connected oriented manifolds of positive dimensions $p,q$, Gromov's product inequalities read
+\[
+ \vol M{}\vol N{}\le\vol{M\times N}{}\le
+ \binom{p+q}{p}\vol M{}\vol N{}.
+\]
+Bucher \cite[Section~1.1]{B} suggested that both bounds should be strict when the volumes are positive. The lower bound admits a uniform improvement, and products of surfaces already determine its optimal constant.
+
+\begin{theorem}\label{main}
+Let $\alpha\in H_p(X;\R)$ and $\beta\in H_q(Y;\R)$, with $p,q>0$. Then
+\[
+ \vol{\alpha\times\beta}1\ge\tfrac32\vol\alpha1\vol\beta1.
+\]
+Equality holds for all pairs of classes of degree two. If $(p,q)\ne(2,2)$ the factor $3/2$ can be replaced by $5/3$.
+\end{theorem}
+
+Here $\vol\cdot1$ is the quotient seminorm induced by the sum of absolute coefficients on singular chains. On fundamental classes it gives the simplicial volume, written without a subscript. Bucher-Karlsson \cite{BK} computed the volume of a product of two surfaces. Heuer and L\"oh \cite[Corollary~2.11 and Theorem~7.1]{HL} proved the corresponding upper bound for arbitrary degree-two classes and equality in group homology when one factor is extremal for a circle action. For a surface times a closed manifold, Bucher \cite[Theorem~1.1]{B} obtained the dimension-dependent lower bound that we recover from Proposition~\ref{tournament} for arbitrary homology classes of the corresponding degrees. We work directly on a single singular simplex. A tournament on its vertices takes the place of the circle action.
+
+For the upper bound we cancel faces between adjacent simplices.
+\begin{theorem}\label{upper}
+For $2\le p\le4$, $q\ge p$ and $(p,q)\ne(4,4)$ one has
+\[
+ \vol{\alpha\times\beta}1\le
+ \left(\binom{p+q}{p}-\eta\right)\vol\alpha1\vol\beta1
+\]
+with $\eta=1$ for $p=2$, $\eta=1/2$ for $p=3$, and $\eta=1/48$ for $p=4$, $q\ge5$.
+\end{theorem}
+We use triangulations for $p=2,3$ and rational chains for $p=4$. The \suppfile{product-inequalities-simplicial-volume-proof.zip}{verification files} in \texttt{anc/} contain the two finite computations for the upper bound.
+
+Over the integers the shuffle upper bound still holds. In answer to L\"oh \cite[Question~4.10]{Odd}, Section~\ref{integral} rules out every positive lower constant even in fixed dimensions. We conclude with a relative example.
+
+\section{Alternation on a simplex}
+
+Write $\vol a\infty$ for the seminorm of a real bounded cohomology class. We use the Alexander--Whitney cup product and alternate cochains by averaging over affine vertex permutations with their signs. Alternation commutes with the differential by grouping permutations by the omitted vertex. It preserves bounded cohomology classes. Indeed, on chains construct a homotopy from the identity to alternation inductively on the identity simplex $s_d$. Cone the cycle
+$ s_d-\Alt(s_d)-H\partial s_d$
+inside $\Delta^d$ to its barycentre and push the result forward along each singular simplex. Start with $H=0$ in degree zero. The number and coefficients of the terms depend only on $d$, so the dual homotopy preserves boundedness.
+
+Put $n=p+q$, $N=n+1$, $W=\R^N$, $s=\sum_{i=0}^n e_i$ and $H=s^\perp$. Restriction of an alternating $d$-cocycle to the ordered faces of a singular $n$-simplex gives a $(d+1)$-form $c$ on $W$. Write $s^*$ for the covector dual to $s$ under the inner product. The cocycle equation says $s^*\wedge c=0$. Hence
+\[
+ c=s^*\wedge A,\qquad A=N^{-1}\iota_s c,\qquad \iota_s A=0.
+\]
+For $v_i=e_i-e_0$, evaluation of $A$ on $v_{i_1},\ldots,v_{i_d}$ gives $c_{0i_1\cdots i_d}$. We use the Euclidean exterior norm in which increasing coordinate wedges are orthonormal.
+
+\begin{lemma}\label{local}
+If the coordinates of $c$ have absolute value at most one and $d<n$, then
+\[
+ |A|^2\le\binom nd/D(d),\qquad
+ D(d)=\begin{cases}d+1&d\text{ even},\\d+2&d\text{ odd}.\end{cases}
+\]
+For cocycles $c,b$ of degrees $p,q$ with associated forms $A,B$,
+\[
+ \Alt(c\smile b)(0,\ldots,n)=
+ \frac{p!q!}{n!}(A\wedge B)(v_1,\ldots,v_n).
+\]
+\end{lemma}
+\begin{proof}
+We have $N|A|^2=|c|^2\le\binom N{d+1}$. For odd $d$, the $d+2$ signed entries on each $(d+1)$-face sum to zero. Their squared sum is at most $d+1$. At an extreme point of this section of the cube all but at most one coordinate are signs and the remaining one must be zero. Count the occurrences of each entry over all such faces to improve the bound by $(d+1)/(d+2)$.
+
+In the alternating sum group the permutations by their vertex $j$ in position $p$, the common vertex of the two faces. Moving it to the front of the first face cancels the sign of moving it past the first $p$ vertices. Summing over the other vertices now gives $p!q!$ times the wedge on differences based at $j$, with the sign $(-1)^j$ for moving $j$ to the front of the original order. The change of basis from the $v_i$ to these differences in increasing order has determinant $(-1)^j$. Thus all $N$ contributions agree. Divide by $N!$.
+\end{proof}
+
+The Gram determinant of the $v_i$ is $N$. Cauchy--Schwarz on complementary exterior powers, followed by the infimum over representatives, gives
+\begin{equation}\label{euclid}
+ \vol{a\smile b}\infty\le
+ \sqrt{\frac{p+q+1}{D(p)D(q)}}\vol a\infty\vol b\infty.
+\end{equation}
+For $p,q\ge3$ the reciprocal factor is at least $5/3$. Indeed rounding each odd degree up to the next even degree leaves the numerator $D(p)D(q)$ of the squared reciprocal unchanged and increases its denominator. On even degrees the reciprocal increases in each argument, so the minimum is attained at $(4,4)$.
+
+\section{A factor of degree two}
+
+\begin{proposition}\label{tournament}
+For $p=2$, $q\ge2$, put $m=2\lceil q/2\rceil$. Then
+\[
+ \vol{a\smile b}\infty\le
+ \frac{m+2}{2(m+1)}\vol a\infty\vol b\infty.
+\]
+The factor is optimal for the alternating product on one simplex.
+\end{proposition}
+\begin{proof}
+Normalise the cocycles as in Lemma~\ref{local}. The Hodge dual $C$ of $b$ in $W$ is a horizontal two-form with coordinates bounded by one. Up to orientation it is $\sqrt N$ times the Hodge dual of $B$ in $H$. Thus the absolute value of the alternating product is
+\[
+ \frac{2}{n(n-1)}|\langle A,C\rangle|
+ \le \frac{2}{n(n-1)}\sum_{i<j}|A_{ij}|.
+\]
+Orient the complete graph by $\epsilon_{ij}=\operatorname{sign}(A_{ij})$, breaking ties arbitrarily and using skew symmetry. Then
+\[
+ N\sum_{i<j}|A_{ij}|=
+ \sum_{i<j<k}c_{ijk}(\epsilon_{ij}-\epsilon_{ik}+\epsilon_{jk})
+ \le\binom N3+2T,
+\]
+where $T$ counts cyclic triangles. Each other triangle has a unique source. If $d_i$ are the outdegrees, $T=\binom N3-\sum_i\binom{d_i}2$. The sum is minimised, subject to $\sum d_i=\binom N2$, by integers differing by at most one. Substitution gives
+\[
+ \sum_{i<j}|A_{ij}|\le
+ \begin{cases}(N-1)^2/4&N\text{ odd},\\ N(N-2)/4&N\text{ even} .\end{cases}
+\]
+These are the asserted constants.
+
+Take $c_{ijk}=1$ for $i<j<k$. This is a cocycle and $A_{ij}=1-2(j-i)/N$ for $i<j$. Now take $C_{ij}=\operatorname{sign}(A_{ij})$, including zero for antipodal pairs. Each row sums to zero, so the inverse Hodge dual is a cocycle. Summing the absolute values by cyclic distance gives equality in both cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A degree-one class has zero seminorm since loops have self-covers of arbitrarily large degree and generate first homology. Otherwise take bounded cocycles of norm at most one evaluating on the two classes arbitrarily close to their seminorms, by Hahn--Banach duality. The cup of their pullbacks evaluates on the product as the product of the evaluations. Apply Proposition~\ref{tournament} or \eqref{euclid}. The reciprocal factor in the proposition is $3/2$ at $q=2$ and at least $5/3$ for $q\ge3$, since then $m\ge4$ and $2(m+1)/(m+2)$ increases with $m$.
+
+For the reverse inequality in bidegree $(2,2)$, one can use the surface description of the degree-two seminorm as in \cite{HL}. A rational two-cycle, after clearing denominators and pairing edges, is the image of a sum of surface cycles. Split vertices with disconnected links. The sum of the surface volumes is bounded by the number of triangles. Apply the surface product formula \cite{BK} to each pair of components and divide by the denominators. Rational cycles are dense in the kernel of the integral boundary matrix on any finite support. The shuffle estimate gives continuity of products under these approximations. Taking infima proves equality. Two surfaces of genus at least two show sharpness.
+\end{proof}
+
+\section{Powers and products of degree-two classes}
+
+There is an additional saving when the two factors coincide.
+\begin{proposition}
+For $a\in H_b^2(X;\R)$ one has
+$\vol{a^2}\infty\le(5/12)\vol a\infty^2$.
+\end{proposition}
+\begin{proof}
+On a four-simplex put $x_{ij}=c_{0ij}$ for $1\le i<j\le4$. The constraints are $|x_{ij}|\le1$ and $|x_{ij}+x_{jk}-x_{ik}|\le1$. Their polytope is the convex hull of the sign vectors of linear orders. Indeed, putting $z=(x+1)/2$ gives the bounds zero and one on the coordinates and the triangle sums. Orient the faces of the tetrahedron coherently. The triangle matrix is, up to row signs, the directed incidence matrix of the dual graph. Every minor is zero or a sign, by expansion along a sparse column or by zero column sums. Coordinate bounds preserve this property, so vertices are integral in $z$. The triangle conditions exclude precisely cyclic triples in a tournament.
+
+Write $B(x,y)$ for six times the alternating product. In coordinate order $12,13,14,23,24,34$ it pairs $x$ with the reverse of $y$ with signs $+,-,+,+,-,+$. Thus $B(x,x)$ at an order vertex is twice its parity sign. Permuting the four vertices changes $B$ by the sign of the permutation. By an odd permutation it suffices to maximise $B(x,x)$. Choose a maximiser expressed with the fewest positive vertex weights. Two distinct vertices $u,v$ in its support satisfy
+\[
+ 2B(u,v)>B(u,u)+B(v,v),
+\]
+since otherwise transferring weight between them gives a convex quadratic and one weight may be eliminated.
+
+If two orders have the same parity, $B(u,v)\equiv2\pmod4$ since an even number of comparisons change. Thus $B(u,v)\le2$ by Proposition~\ref{tournament}. If the maximum is at most two we are done. Otherwise the support contains both signs and exactly one positive vertex. By an even permutation take it to be the increasing order. Any negative partner must give $B=4$, since its mixed value is positive and divisible by four. Exactly one comparison must differ from the preferred signs $+,-,+,+,-,+$. Both triples $123$ and $234$ are cyclic, so the comparison $23$ must be reversed. This gives a linear order and the only possible partner. With weight $t$ on the increasing order the value is
+$2t^2-2(1-t)^2+8t(1-t)\le5/2$.
+Divide by six. Equality at $t=3/4$ concerns the local calculation only.
+\end{proof}
+
+\begin{proposition}
+For $k\ge1$ and $a_1,\ldots,a_k\in H_b^2(X;\R)$,
+\[
+ \vol{a_1\cdots a_k}\infty\le
+ C_k\prod_i\vol{a_i}\infty,\qquad
+ C_k=\frac{\sqrt{2k+1}}{(2k-1)!!}
+ \left(\frac{2k-1}{3}\right)^{k/2}.
+\]
+\end{proposition}
+\begin{proof}
+Iterate Lemma~\ref{local} on faces, alternating after each multiplication. Restriction of the horizontal form to the space of differences on a face gives its associated form there. The factorials telescope to $2^k/(2k)!$. The coefficient of the top wedge on $H$ is a symmetric multilinear form on the Euclidean space of two-forms.
+
+By Banach's theorem on symmetric multilinear forms its norm is attained on the diagonal. Here is the argument. Among maximising tuples of unit vectors for the absolute value choose one maximising the squared norm of their sum. Each vector has nonnegative inner product with the sum of the others, by sign changes. Freeze all but two vectors $x,y$. Polarisation using $x+y,x-y$ and the parallelogram identity show that repeating the unit vector in the direction $x+y$ also attains the maximum. The sum $x+y$ cannot be zero by the sign condition. Replacing it by twice its unit direction strictly increases the squared norm of the total sum unless $x=y$: the old total sum has positive inner product with $x+y$. This proves the assertion.
+
+For a common form $A$ of squared norm at most $k(2k-1)/3$, orthogonal normal form gives $|A^k|=k!\prod_i|\lambda_i|$, with $\sum\lambda_i^2=|A|^2$. Apply the arithmetic--geometric mean inequality and multiply by $2^k\sqrt{2k+1}/(2k)!$.
+\end{proof}
+Consequently the seminorm of the cross product of $k$ degree-two homology classes is at least $C_k^{-1}$ times the product of their seminorms, by the same duality argument. Here $\log C_k^{-1}=\tfrac12 k\log k+O(k)$. For small $k$ the separate bounds for products of surfaces in \cite{B} can be stronger.
+
+\section{Passing from a bipyramid to cycles}
+
+Let $P$ be the convex hull of a regular $(p-1)$-simplex and two apices symmetric about its barycentre on the normal line. Write $D=\Delta^q$.
+
+\begin{lemma}\label{patch}
+Suppose $P\times D$ has a real relative fundamental cycle made of affine simplices of total mass at most $t$. Then the cross product in bidegree $(p,q)$ has norm at most $t/2$.
+\end{lemma}
+\begin{proof}
+Alternate the chain and average over permutations of the base vertices, interchange of the apices, and permutations of the vertices of $D$, with the sign of the orientation. Both operations preserve the relative class and do not increase mass. Write the boundary as a sum of chains on facets. This is possible since an affine simplex contained in the boundary lies in a facet. Average the decomposition as well, so it is equivariant with signs even for terms on several facets.
+
+Clear denominators in two rational cycles. Represent the resulting integral cycles by signed copies of ordered simplices, pairing equal parametrised facets of opposite incidence. The resulting finite complexes map to the original spaces. Work first in their product. For each pairing in the first factor and each top simplex in the second, insert the averaged chain with weight $1/(p+1)$, orienting its two halves according to the paired occurrences. The map on the bipyramid is defined separately on the two halves, agreeing on the equator.
+
+Facets in the second factor cancel by symmetry. Consider a facet of a simplex in the first factor. Each of its $p$ vertices occurs exactly once as the distinguished apex on that facet as the common equator runs over the other facets of the simplex. The paired occurrence on the other side gives the opposite sign for each distinguished vertex. The stabiliser of the facet permutes all remaining base vertices, so these terms cancel as parametrised chains. This counts incidences even in a self-identification.
+
+Each open top cell receives local degree one from each of $p+1$ incidences before weighting. This determines the class since top homology injects into top cellular chains. The number of pairs is $(p+1)/2$ times the number of simplex occurrences in the first factor. Push forward, rescale and approximate real cycles as in the proof of Theorem~\ref{main}.
+\end{proof}
+
+\subsection{Triangulations in dimensions two and three}
+Let $t(p,q)$ denote the least size of a triangulation of $P\times D$ using its vertices. Seacrest and Su \cite{SS} give $t(2,2)\le10$. For $t(3,3)\le39$ we give the integer lifting data in \suppfile{product-inequalities-simplicial-volume/lift.py}{\texttt{lift.py}}. Take the origin, $(3,0,0),(0,3,0)$ and $(1,1,\pm3)$ in the first factor and the standard simplex in the second. An affine change of coordinates takes the first factor to the required bipyramid. The certificate lists 39 sets of seven vertices. In each case the affine interpolant of the listed heights lies strictly below every other lifted vertex. The absolute affine determinants sum to $1080=2\cdot3^3\binom63$, the normalised volume. The projected lower facets therefore cover the product without overlap of interiors.
+
+For larger $q$ we have
+\[
+ t(p,q)\le t(p,q-1)+2\binom{p+q-1}{p-1}.
+\]
+Extend a triangulation of the old facet $P\times\Delta^{q-1}$ by placing the new vertices one at a time, coning over the visible boundary. Now cone from the vertex consisting of a base vertex and the new vertex of $D$ to the induced triangulations of all facets missing it. Besides the old facet these are two products $\Delta^{p-1}\times D$. Every vertex triangulation of such a product has the stated binomial size: the vertices of each maximal simplex are the edges of a bipartite spanning tree, and deleting leaves gives determinant of absolute value one. Dividing the product volume by the simplex volume gives the count. Pascal's identity and Lemma~\ref{patch} prove the first two cases of Theorem~\ref{upper}.
+
+\section{A rational chain in bidegree $(4,5)$}
+
+For $p=4$ we modify the two halves of the product simultaneously. We describe the finite identity in detail because its signs are essential. Put $n=4+q$. Lift $P\times D$ to $R=\Delta^5\times D$ by replacing the six vertices of $P$ by independent vertices. The affine projection $R\to P\times D$ maps the two facets opposite the apices to the two halves.
+
+Label the six rows by two apices and four base vertices, and the $q+1$ columns by the vertices of $D$. A vertex $(i,j)$ of $R$ is represented by $e_i-e_j$ in the space $V$ of vectors of coordinate sum zero on the disjoint union of row and column labels. These vectors lie in the affine hyperplane where the row sum is one. The $n+2$ edges of a spanning tree give a lattice basis of $V$ by leaf elimination. Order them to have positive determinant in a fixed orientation. Take the corresponding alternating $(n+1)$-simplex, project it and average with signs as in Lemma~\ref{patch}.
+
+\begin{lemma}\label{identity}
+For $q\ge5$ a sum of such boundaries, modulo chains in $P\times\partial D$, has the form $H+K$. Here $H$ is a weighted sum of averaged reflected pairs of positively oriented maximal simplices in the two halves. The weights are nonnegative and sum to 24, and $K$ has mass at most 47.
+\end{lemma}
+\begin{proof}
+Deleting edge $(i,j)$ leaves components $X,Y$ containing row $i$ and column $j$, respectively. For the oriented list $F$ of remaining vectors, including its boundary sign, the functional
+$w\mapsto\det(w,F)$ is the sum of the coordinates on $X$. Both functionals vanish on the span of $F$ and take value one on $e_i-e_j$. Interchanging the components changes the sign. Permutations within the three colours (apex, base, column) have the same determinant on $V$ as their orientation character on the product. Thus after averaging the ordered pair of unrooted coloured trees determines the face, and the reversed pair contributes its negative.
+
+An isolated column gives a face in $P\times\partial D$. An isolated apex gives a simplex in one half. These last faces all have the same geometric sign: the affine dependence of the vertices of $P$ has equal signs at the two apices. Choose the overall orientation to make this sign positive.
+
+For $q=5$ the file \suppfile{product-inequalities-simplicial-volume/trees45.json}{\texttt{trees45.json}} gives 16 trees with positive integer weights totalling 24. Both apices are leaves at the same column, so their removals give reflected pairs. For each remaining deletion discard isolated columns and equal component types. Sort the two types and add the weight with sign according to that sorting. The sum of absolute totals is 47. For reproducibility \suppfile{product-inequalities-simplicial-volume/check.py}{\texttt{check.py}} encodes a rooted tree by its colour followed by the sorted strings of its children and a closing parenthesis. The minimum over all roots encodes the unrooted type. This is a complete invariant by induction on the number of vertices. The count bounds the mass by the triangle inequality.
+
+For $q>5$, attach the extra columns as leaves to one base row and average over the four choices of that row. Deleting a new edge gives an isolated column. Every old cancellation survives because an isomorphism of component pairs bijects the possible base rows, including when it reverses the pair. Old isolated columns remain isolated and the two apices still give reflected pairs.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{upper}]
+Each simplex obtained by isolating an apex lies in a vertex triangulation of its half. Put height zero on its vertices and generic positive heights elsewhere, then use the lower hull. Reflect this triangulation in the equator to triangulate the other half. The two restrictions agree there. Each half has $\binom{q+4}4$ maximal simplices by the tree determinant calculation.
+
+Average these fundamental chains with the same symmetries and weights as in Lemma~\ref{identity}, dividing by 24. The resulting chain is $H/24+R'$ with $|R'|_1\le2\binom{q+4}4-2$. Replace $H/24$ by $-K/24$. The relative class is unchanged and the new mass is at most $2\binom{q+4}4-1/24$. Apply Lemma~\ref{patch}.
+\end{proof}
+The argument gives no improvement in bidegree $(4,4)$ or when both degrees are at least five. The separate test in \texttt{check.py} using \suppfile{product-inequalities-simplicial-volume/dual44.json}{\texttt{dual44.json}} concerns only the tree construction in bidegree $(4,4)$ and is not used in the proof.
+
+\section{Integral coefficients}\label{integral}
+
+Write $\vol M\Z$ for the least sum of absolute coefficients of an integral fundamental cycle and $\vol M{(\Z)}$ for the least support size of any such cycle. L\"oh \cite[Proposition~2.10]{Fp} bounded the latter invariant of a product below by the maximum of the two factors. For integral mass, \cite[Proposition~3.2]{Arithmetic} already rules out a positive product lower bound by taking cyclic covers of equal degree with disjoint nonempty sets of torsion primes. The following examples give the order of the maximum for both costs, even for simply connected factors.
+
+\begin{theorem}
+For either invariant $V$ there are pairs of closed connected oriented manifolds $M_j,N_j$ with
+\[
+ \frac{V(M_j\times N_j)}{V(M_j)V(N_j)}\longrightarrow 0.
+\]
+One can take three-dimensional lens spaces, or simply connected rational homology spheres in any fixed dimensions $a,b\ge5$.
+\end{theorem}
+\begin{proof}
+Suppose $S^a\to M$ and $S^b\to N$ have consecutive degrees. Cross each map with the identity of the other factor. Subtracting the images of fundamental cycles in order of decreasing degree gives a fundamental cycle of $M\times N$. For either cost the shuffle product therefore gives
+\[
+ V(M\times N)\le\binom{a+b}{a}
+ \bigl(\nu_a V(N)+\nu_b V(M)\bigr),
+\]
+where $\nu_k$ is one for odd $k$ and two for even $k$. Indeed, collapsing the boundary of a simplex gives a fundamental cycle of the sphere in odd dimensions. In even dimensions subtract the constant simplex.
+
+L\"oh \cite[proof of Theorem~2.9]{Fp} used the spherical covers of $L(j,1)$ to compare integral and field coefficients. Take $M_j=L(j,1)$ and $N_j=L(j+1,1)$. Both costs diverge. Indeed the front triangles of an integral fundamental cycle with $s$ terms give an embedding of $H^2(M;\Z)$ into the cokernel of the coboundary matrix restricted to these triangles, by cap product duality. Its rows have norm at most three, so Hadamard's inequality and Smith normal form give $j\le 3^s$ for $L(j,1)$.
+
+For the simply connected examples use the blocks of \cite[Lemma~2.3]{Arithmetic} in dimensions $a,b$ with spherical degrees three and four, respectively. Take $j$ copies of each block in a connected sum. The degrees persist: the top cell attaches to the wedge of the punctured summands by the sum of their attaching maps, each killed by the corresponding degree \cite[Lemma~2.1]{Arithmetic}. The second Betti numbers over $\F_3$ and $\F_2$, respectively, are at least $j$. These bound both costs from below by reduction and cap product \cite[Proposition~2.6]{Fp}. Dividing the displayed estimate by $V(M)V(N)$ proves both claims.
+\end{proof}
+
+\section{Relative simplicial volume of products}
+
+L\"oh, Moraschini and Raptis \cite[Question~3.22]{LMR} ask whether products of compact oriented manifolds with connected nonempty boundaries have zero relative simplicial volume. Replacing the interval of their Remark~3.23 by an interval bundle gives counterexamples meeting the other hypotheses of their Proposition~3.24.
+
+Let $P$ be an orientable surface of genus $g\ge1$ with one boundary circle. Write $D=\Sigma_{h-1}$ for the orientation double cover of a closed nonorientable surface of genus $h\ge3$, with deck involution $\tau$. Set
+\[
+ Q=(D\times[-1,1])/\bigl((x,t)\sim(\tau x,-t)\bigr),\qquad X=P\times Q.
+\]
+Both factors are compact, oriented and aspherical. Their boundaries are connected, aspherical and $\pi_1$-injective. Indeed $Q$ retracts onto the zero section and the restriction to $\partial Q$ is the orientation cover. Their Euler characteristics are $1-2g$ and $2-h$.
+
+The double cover $H\times D$ of $X$ has $H=P\times[-1,1]$ a handlebody of genus $2g$. Its boundary is $\Sigma_{2g}\times D$, so $\lVert\partial X\rVert=12(2g-1)(h-2)$ by \cite{BK} and multiplicativity under finite covers. Moreover,
+\[
+ 2\lVert X,\partial X\rVert\ge
+ \lVert H,\partial H\rVert\,\lVert D\rVert=12(2g-1)(h-2)
+\]
+by \cite[Corollary~3]{BFP}. Indeed the cup product of bounded dual classes of norm at most one pulled back from $(H,\partial H)$ and $D$ vanishes on $\partial H\times D$ and evaluates to the product of their evaluations. Take suprema.
+
+\begin{thebibliography}{99}
+
+\bibitem{Arithmetic} L. Blanchi, \href{https://hexagonmath.org/abs/2612.05964}{Torsion, exceptional primes and stable integral simplicial volume}, preprint, 2026.
+
+\bibitem{B} M. Bucher, \href{https://www.unige.ch/~bucherka/pdf/SimplVolFiberBundle.pdf}{Simplicial volume of products and fiber bundles}.
+
+\bibitem{BK} M. Bucher-Karlsson, The simplicial volume of closed manifolds covered by $\mathbb H^2\times\mathbb H^2$, \emph{J. Topol.} \textbf{1} (2008), 584--602.
+
+\bibitem{BFP} M. Bucher, R. Frigerio and C. Pagliantini, \href{https://arxiv.org/abs/1208.0545}{The simplicial volume of 3-manifolds with boundary}, J. Topol. 8 (2015), 457--475.
+
+\bibitem{LMR} C. L\"oh, M. Moraschini and G. Raptis, \href{https://doi.org/10.1007/s40687-022-00341-3}{On the simplicial volume and the Euler characteristic of (aspherical) manifolds}, Res. Math. Sci. 9 (2022), 44.
+
+\bibitem{HL} N. Heuer and C. L\"oh, \href{https://doi.org/10.1007/s00222-020-00989-0}{The spectrum of simplicial volume}, \emph{Invent. Math.} \textbf{223} (2021), 103--148.
+
+\bibitem{Odd} C. L\"oh, \href{https://arxiv.org/abs/1509.00204}{Odd manifolds of small integral simplicial volume}, \emph{Ark. Mat.} \textbf{56} (2018), 351--375.
+
+\bibitem{Fp} C. L\"oh, \href{https://arxiv.org/abs/1808.09497}{Simplicial volume with $\F_p$-coefficients}, \emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
+
+\bibitem{SS} T. Seacrest and F. E. Su, \href{https://doi.org/10.1137/140972020}{A lower bound technique for triangulations of simplotopes}, \emph{SIAM J. Discrete Math.} 32 (2018), 1--28.
+\end{thebibliography}
+\end{document}

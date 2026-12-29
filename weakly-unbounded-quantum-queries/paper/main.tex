@@ -1,0 +1,270 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Sharp Separations in Weakly Unbounded-Error Query Complexity}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Weakly unbounded-error queries]{Sharp Separations in Weakly Unbounded-Error Query Complexity}
+\author{Luca Blanchi}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 68Q12; Secondary 81P68}
+\keywords{Quantum query complexity, weakly unbounded error, parallel queries, Fourier analysis}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Montanaro, Nishimura and Raymond asked whether classical and quantum weakly unbounded-error query complexities are within a constant factor on total Boolean functions. We show that the largest classical-to-quantum ratio on $n$ bits is asymptotic to $\log_2 n$. If the quantum algorithm makes all queries in one batch, the ratio is asymptotic to $\tfrac12\log_2 n$. We encode a bilinear form by tables of linear functions and use a single randomized linearity check to handle invalid inputs. Allowing some tables to be arbitrary gives a logarithmic separation between parallel and adaptive quantum queries. We determine its leading constant when the adaptive algorithm uses only the standard query register.
+\end{abstract}
+\maketitle
+
+\section{The cost of a small advantage}
+
+A randomized algorithm can sometimes save queries by accepting a success probability barely above $1/2$. In the weakly unbounded-error model a factor of two in the advantage is worth one query. More precisely, an algorithm making at most $q$ queries with minimum success probability $(1+b)/2$, $b>0$, has cost
+\[
+ q+\log(1/b).
+\]
+Throughout this paper logarithms are binary. Write $C(f)$ and $Q(f)$ for the minimum costs of randomized classical and quantum algorithms. Write $P(f)$ for the minimum quantum cost when all queries must be made in one batch, allowing entanglement and a joint measurement. We count calls to the standard bit oracle. In the answer eigenbasis it acts by the input sign on active addresses and trivially on the other sector.
+
+Montanaro, Nishimura and Raymond \cite[Definition 2.2 and Theorem 5.5]{mnr} proved a logarithmic separation for partial functions. Their bias parameter is $b/2$. In Section 6 they asked whether $C(f)=O(Q(f))$ for total functions.
+
+\begin{theorem}\label{th:main}
+Over nonconstant total Boolean functions on $n$ bits,
+\[
+ \max_f\frac{C(f)}{Q(f)}\sim\log n,\qquad
+ \max_f\frac{C(f)}{P(f)}\sim\tfrac12\log n.
+\]
+A single family attains both equivalents.
+\end{theorem}
+
+The Fourier Sampling problem of \cite[Section 4]{mnr} uses the truth table of a linear function as an address. We use many such tables and take a bilinear form of their labels. The classical cost accumulates over the labels. To make the function total we assign a common output to all invalid inputs. A random linearity check can detect even one violation with inverse-polynomial probability. Its cost in log bias is paid only once.
+
+The distinction between the two quantum models is also significant. Let $Q_D$ denote adaptive quantum cost with Hilbert space dimension at most $D$ at query times, including the address and answer registers. We allow mixtures of fixed pure circuits. Any record used for adaptive control inside a circuit counts through its coherent purification. In particular $D=2n$ allows exactly the standard bit oracle register, with $n$ addresses and two answer states.
+
+\begin{theorem}\label{th:space}
+For nonconstant total functions,
+\[
+ (\tfrac12-o(1))\log n\le\max_f P(f)/Q(f)\le(1+o(1))\log n .
+\]
+If $2n\le D=n^{1+o(1)}$, then $\max_f P(f)/Q_D(f)\sim\tfrac12\log n$. This equivalent holds also if the adaptive circuit must be pure with one final binary projective measurement.
+\end{theorem}
+
+The upper bound with a dimension constraint comes from arranging the forward and backward calls in the output expectation into two parallel branches. The constant for unrestricted space remains open.
+
+\section{Fourier simulation}
+
+Let $p(x)$ be the expected output sign. Write $\chi_S(x)=(-1)^{\sum_{j\in S}x_j}$ and use Fourier coefficients under the uniform measure. The polynomial method \cite{beals} gives $\deg p\le2q$ for a $q$-query quantum algorithm. Sampling $S$ proportionally to $|\widehat p(S)|$ and returning $\operatorname{sgn}(\widehat p(S))\chi_S(x)$ gives expectation $p(x)/\|\widehat p\|_1$ when $p\ne0$. This is the simulation of \cite[Lemma 5.4]{mnr}. By Parseval and Cauchy--Schwarz,
+\[
+ \|\widehat p\|_1\le\sqrt{\#\{S:|S|\le2q\}}\le(n+1)^q .
+\]
+Classically we can query all selected bits at once. Quantumly a pair of signs queried in equal superposition reveals their product by interference, with an inactive branch for a singleton. The same sampled parity therefore takes at most $q$ parallel calls. Adding the bias penalty gives
+\[
+ C\le(2+\log(n+1))Q,\qquad P\le(1+\log(n+1))Q .
+\]
+
+For a parallel algorithm, group the query basis by the set of addresses used an odd number of times in the active sector. Up to fixed gates the state is $\sum_S u_S\chi_S(x)v_S$ with orthonormal $v_S$, nonnegative unit vector $u$ and $|S|\le q$. This includes purified mixtures and repeated addresses. The output observable compresses to a contraction $M$ of dimension at most $(n+1)^q$. Thus
+\[
+ \|\widehat p\|_1\le\sum_{S,T}u_Su_T|M_{ST}|
+ \le\|M\|_F\le(n+1)^{q/2},
+\]
+where $\|\cdot\|_F$ is the Frobenius norm. Consequently $C\le(2+\tfrac12\log(n+1))P$.
+
+\section{A total function attaining both bounds}
+
+Fix $k\ge3$, $d\ge1$ and $N=2^d$. An input consists of $2k$ truth tables $A_1,B_1,\ldots,A_k,B_k$ on $\mathbb F_2^d$. For now require every table to be a linear form. On valid inputs write $a_i,b_i$ for their coefficient vectors and put
+\[
+ s_i=a_1+\cdots+a_i,\qquad
+ F=(-1)^{\sum_{i=1}^k B_i(s_i)}=(-1)^{\sum_{i=1}^k b_i\cdot s_i}.
+\]
+On every other input put $F=-1$. We identify a function with its output sign. For $d\ge2$ flipping any single bit of the all-zero input changes the answer.
+
+\subsection{The classical lower bound}
+Restrict to independent uniform labels $a_i,b_i$. Every Fourier coefficient of the target as a function of the labels has magnitude $N^{-k}$. Indeed summing first over the $b_i$ fixes all the $s_i$ and hence all the $a_i$.
+
+On this restriction each raw query reads a character of the labels. Each leaf indicator of a deterministic tree is a product of factors $(1\pm\chi)/2$ along its path. Its Fourier $\ell_1$ norm is at most one by convolution. A tree of depth $q$ has at most $2^q$ leaves, so its correlation with $F$ is at most $2^q N^{-k}$ in modulus. The same holds after randomization, as in the restriction argument of \cite[Lemma 5.3]{mnr}. Thus $b\le2^q N^{-k}$ and $C\ge kd$. This argument even permits classical parity queries.
+
+\subsection{Computing the sign}
+One simultaneous Bernstein--Vazirani query per block \cite{bv} recovers all labels on valid inputs. For the adaptive algorithm let $H$ be the normalized Walsh matrix on $\mathbb F_2^d$, and let $Z(T)$ be the diagonal matrix of signs of table $T$. Starting at $|0\rangle$, apply in order
+\[
+ H Z(A_1)H,\ Z(B_1),\ \ldots,\ H Z(A_k)H,\ Z(B_k).
+\]
+On valid inputs $HZ(A_i)H$ translates the current basis vector by $a_i$. The final state is $F|s_k\rangle$. Its overlap with the uniform unit vector is $F/\sqrt N$.
+
+As in the algorithm for Forrelation \cite[Proposition 6]{aa}, split the circuit into two halves $VU$ of $k$ queries each. Interfere $U|0\rangle$ and $V^*|\mathrm{uniform}\rangle$ in equal branches and measure the control in the Hadamard basis. At each step the branches query distinct known blocks in one call. This gives the real overlap as the expected sign using $k$ queries, even though its value on invalid inputs is unconstrained. See also \cite[Lemma 3.3]{abp} for the general circuit representation and \cite[Sections 1.2 and 1.4]{gs} for the connection between Forrelation and flat Walsh spectra.
+
+\subsection{Removing the promise}
+Choose a required table $T$ uniformly and two independent uniform points $x,y$. Return $-1$ if
+$T(x)+T(y)\ne T(x+y)$, and a fair sign otherwise. This three-query linearity test \cite{blr} has mean zero on valid inputs. Every invalid input has at least one violating pair in some table, so its mean there is at most $-1/(2kN^2)$.
+
+Run the computation with probability $\eta=1/(8kN^2)$ and the test otherwise. On invalid inputs the expected sign is at most $\eta-4\eta(1-\eta)\le-\eta$. On valid inputs the bias is $\eta/\sqrt N$ adaptively and $\eta$ in parallel. Since $k\ge3$, the test does not increase the maximum query count. Hence
+\[
+ Q\le k+\tfrac52 d+\log(8k),\qquad P\le2k+2d+\log(8k).
+\]
+Take $k=d^2$ and $n_d=2kN$. Then $\log n_d=d+O(\log d)$. The classical lower bound and Section 2 prove Theorem~\ref{th:main} at these lengths. For arbitrary $n$ take the largest $d$ with $n_d\le n$ and ignore leftover bits. Restriction preserves the lower bound and $n_{d+1}/n_d=2(1+1/d)^2$. If every bit is to matter, require the leftover bits to be zero, give half the test probability to checking a uniform leftover bit when present, and halve $\eta$. For large $d$ there are at most $2kN^2$ such bits.
+
+\section{From linear tables to arbitrary tables}
+
+Now leave $B_1,\ldots,B_r$ arbitrary, with $0\le r\le k$. Test only required tables and keep the sign $(-1)^{\sum_i B_i(s_i)}$ on valid inputs. Denote the resulting total function by $F_r$. An adaptive algorithm can query each free table at its current address. A parallel algorithm must prepare for all these addresses at once.
+
+\begin{theorem}\label{th:family}
+For $k=d^2$ and $d\to\infty$, uniformly in $r$,
+\[
+ \begin{aligned}
+ C(F_r)&=kd+O(k+d+\log k),\\
+ Q(F_r)&=k+O(d+\log k),\\
+ P(F_r)&=2k+rd/2+O(r+d+\log k).
+ \end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+The all-linear restriction still gives $C\ge kd$. For the reverse bound guess independent uniform prefixes $s_1,\ldots,s_k$, with $s_0=0$. For each $i$ sample an independent uniform $x_i$ and multiply the proposed output sign by
+$(-1)^{A_i(x_i)+(s_i+s_{i-1})\cdot x_i}$. On valid inputs any wrong increment makes the conditional mean zero. The correct tuple occurs with probability $N^{-k}$. Mixing with the test as before gives $C\le2k+kd+\log(1/\eta)$.
+
+The adaptive algorithm is unchanged. For its lower bound restrict again to all-linear inputs. Each monomial of degree at most $2q$ in table signs involves at most $2q$ label blocks. For $q<k$ the squared Fourier mass of the target on these frequencies is at most the probability that a uniform tuple of $2k$ frequencies has at least $2k-2q$ zero blocks. Cauchy--Schwarz and a union bound give $b\le(2k/N)^{k-q}$, hence cost at least $k$ for large $d$.
+
+In parallel learn the $2k-r$ required labels. In the same batch, for $r>0$ spend $r$ calls to prepare
+\[
+ \frac1{\sqrt2}\left(|*\rangle+N^{-r/2}
+ \sum_{z_1,\ldots,z_r}(-1)^{\sum_{i\le r} B_i(z_i)}
+ |z_1,\ldots,z_r\rangle\right)
+\]
+with a distinct idle state $|*\rangle$. After learning the labels, measure the observable exchanging the idle state and the desired tuple and zero elsewhere. Multiply by the known remaining sign. This gives bias $N^{-r/2}$ on valid inputs. For $r=0$ simply compute from the labels. Mixing with the test gives $P\le2k+rd/2+\log(1/\eta)$.
+
+For the parallel lower bound choose independent uniform labels for the required tables and independent uniform bits for the free tables. Group the orthogonal components of Section 2 by a mask $S$ on the free tables and a tuple $z$ of frequencies on the labels. Within a linear table take the XOR of queried positions. The component norms satisfy
+\[
+ \sum_{S,z}u_{S,z}^2=1,\qquad |S|+|\operatorname{supp}z|\le q
+ \quad\text{on their support}.
+\]
+Write $u_S^2=\sum_z u_{S,z}^2$. For a pair $S,T$ of weights $i,j$, averaging against the free signs forces $S\triangle T$ to consist of one position per free block. The first $r$ prefixes must equal these positions, an event of probability $N^{-r}$ fixing the first $r$ labels of type $A$. On the remaining $l=2(k-r)$ labels the sign is a nonsingular inner product up to an affine change. Each Fourier coefficient has magnitude $N^{-l/2}$, also when $l=0$.
+
+For this pair absorb the fixed phases and combine orthogonal vectors with equal remaining frequencies. The resulting vectors for $S$ are orthogonal with squared norms summing to $u_S^2$. There are at most $D_i$ such vectors, where $D_i$ counts tuples of $l$ frequencies with support at most $q-i$. The corresponding rectangular compression of the observable between the two families of normalized vectors has norm at most one and rank at most $\min(D_i,D_j)$. Cauchy--Schwarz on its entries bounds the pair's contribution by
+\[
+ N^{-r}u_Su_T\sqrt{\frac{\min(D_i,D_j)}{N^l}}
+ \le N^{-r}u_Su_T(2k/N)^{(l-q+\max(i,j))_+/2},
+\]
+by counting the necessary zero frequencies. Here $x_+=\max(x,0)$. The directions may depend on the pair, but $u_S,u_T$ do not. For $r=0$ this already gives $P\ge2k$ for large $d$.
+
+For $r>0$ let $K$ toggle an independent uniform position in each free block. Its entries on eligible pairs are $N^{-r}$ and its norm is one. On masks of weight at most $s\ge0$ its compression has norm at most $(2\sqrt{s/(rN)})^r$. Indeed, with Schur weights $\theta^{|S|}$ the weighted row sum for block sizes $s_i$ is at most
+\[
+ \prod_{i=1}^r(\theta+s_i/(N\theta))
+ \le(\theta+s/(rN\theta))^r .
+\]
+Minimize over $\theta>0$, taking the limit at $s=0$.
+
+Set $s=q-l+2r$ and $h=d-\log(2k)\ge d/2$ for large $d$. Pairs with $\max(i,j)>s$ contribute at most $2^{-h(r+(-s)_+/2)}$ in total by comparison with $K$. If $s<0$, these are all pairs and the cost is at least $l-2r+s+h(r-s/2)\ge l-2r+rd/2$. Otherwise the compression bound on the remaining pairs gives
+\[
+ b\le N^{-r/2}\big(1+(2\sqrt{s/r})^r\big).
+\]
+Adding $q=l-2r+s$ to $\log(1/b)$ gives $P\ge 2k+rd/2-5r-1$, using $x-\tfrac12\log x\ge0$ for $x>0$ and treating $s=0$ directly.
+\end{proof}
+
+Taking $r=k$ gives the lower bound in Theorem~\ref{th:space}. Taking $r=\lfloor\lambda k/d\rfloor$ for fixed $\lambda\ge0$ gives $P/Q\to2+\lambda/2$ while $C/Q\sim\log n$.
+
+\section{Parallel simulation with bounded space}
+
+\begin{lemma}\label{lem:space}
+Let a quantum algorithm with $q\ge1$ queries and dimension at most $D$ have expected sign $p(x)$. A parallel algorithm with $q$ calls and unrestricted space can achieve expected sign $D^{-(q-1)/2}p(x)$ on every input.
+\end{lemma}
+\begin{proof}
+First take a pure circuit. Expand the expectation by following the circuit forward to the output observable and then backward. In the answer eigenbasis this gives
+\[
+ \sum_{i_1,\ldots,i_{2q}} a(i_1)z_1(i_1)M_1(i_1,i_2)z_2(i_2)
+ \cdots M_{2q-1}(i_{2q-1},i_{2q})z_{2q}(i_{2q})c(i_{2q}),
+\]
+where the endpoint vectors have norm one, each $z_j$ is a sign query or the constant one, and the $M_j$ are contractions, including the central observable.
+
+Group the positions as
+\[
+ (1),\ (2,3),\ (4,5),\ \ldots,\ (2q-2,2q-1),\ (2q).
+\]
+Assign successive groups alternately to the left and right branches. Each odd edge $(2j-1,2j)$ crosses between branches, so each branch has exactly $q$ positions. On either branch take the tensor product of its endpoint vectors and its even matrices viewed as vectors of entries. Conjugate the left vector entrywise. Normalize both and apply all their signs in one batch in an equal superposition of branches.
+
+The remaining matrix from right to left is, up to permutations, the tensor product of the odd matrices, transposing without conjugation when the order is reversed. It is a contraction. Use it and its adjoint as the off-diagonal blocks of a Hermitian observable with zero diagonal. Its mean is the real part of the expansion divided by
+\[
+ B=\prod_{j=1}^{q-1}\|M_{2j}\|_F\le D^{(q-1)/2}.
+\]
+The two off-diagonal terms cancel the factor $1/2$ from the branch weights. If $B=0$ return a fair sign. Otherwise retain this measurement with probability $B/D^{(q-1)/2}$ and return a fair sign on the remaining trials. For mixtures scale each component to the same factor before averaging, using idle calls and extra fair signs for shorter components.
+\end{proof}
+
+For a circuit of bias $b>0$ the parallel cost is at most
+$q+\log(1/b)+(q-1)\log(D)/2$. Since a nonconstant function requires a query, $P/Q_D\le1+\tfrac12\log D$. Conversely a family with $P/Q\ge(1/2+\delta)\log n$ for fixed $\delta>0$ would require dimension at least $n^{1+2\delta-o(1)}$ for adaptive circuits of cost $(1+o(1))Q$.
+
+For $F_k$ the two branches of Section 3 occupy $N$ coordinates each in disjoint active tables. Fixed unitaries route them before each call. The test can use a fixed triple chosen by classical coins and an answer bit accumulating its XOR. Hence $Q_{2n}(F_k)\le k+O(d+\log k)$ with mixtures. By Theorem~\ref{th:family} this proves the claimed equivalent for mixtures, padding with unused bits as before.
+
+\subsection{The limitation of a fixed partition}
+One cannot simply replace $D$ by $n$ in the preceding construction with the same partition. Suppose one branch sees only variables $X$, the other only independent variables $Y$, and the expectation comes entirely from their overlap. Grouping by masks gives
+\[
+ \operatorname{Re}\sum_{S,T}u_S v_T M_{ST}\chi_S(X)\chi_T(Y)
+\]
+with unit amplitude vectors and a contraction. Pairing its Fourier matrix with any sign matrix of the form $\sigma_S\tau_T$ gives modulus at most one, also for mixtures.
+
+Let $e$ be the uniform unit vector in dimension $N$ and take $q$ disjoint tables on each side. Put
+\[
+ g(X)=e^T Z(X_1)H Z(X_2)H\cdots H Z(X_q)e.
+\]
+There are $N^q$ distinct monomials of magnitude $N^{-(q+1)/2}$. The product $g(X)g(Y)$ is a $2q$-call matrix element by interleaving the two chains on separate registers according to the given partition. Splitting at the middle realizes this expectation with $q$ adaptive queries. Taking the signs of the Fourier coefficients on each side forces any fixed-partition overlap to lose a factor at least $\|\widehat g\|_1^2=N^{q-1}$. This exceeds $n^{(q-1)/2}$ for $n=2qN$, $N>2q$ and $q\ge2$.
+
+For even $q$, however, apply the construction of Lemma~\ref{lem:space} separately to the two length-$q$ chains. Each has $q/2-1$ internal even matrices of Frobenius norm $\sqrt N$. Multiplying the outcomes costs $q$ parallel queries with loss only $N^{(q-2)/2}$. The obstruction concerns a fixed grouping of an expectation polynomial. It gives no larger lower bound for $P/Q$.
+
+\section{A pure circuit on the query register}
+
+We finish Theorem~\ref{th:space} by replacing the random linearity check for $F_k$ with a coherent test. Only the $A$ tables must be linear. We use $4d+1$ additional queries and no registers beyond the $2n$ oracle dimensions.
+
+Let $u$ be uniform on the $kN$ active coordinates $(j,x)$ of the $A$ tables. Let $R$ project off the constant vector separately in each block. For the $i$th coordinate direction put
+\[
+ D_i(j,x)=(-1)^{A_j(x)+A_j(x\oplus e_i)},\qquad P_i=D_i R D_i,
+\]
+viewing $D_i$ as diagonal. It takes two queries by permuting addresses. We have $P_i u=0$ precisely when the derivative is constant within each block. Otherwise $\langle u,P_i u\rangle\ge1/(kN)$ since a nonconstant list of $N$ signs has variance at least $4(N-1)/N^2$. Constant derivatives in all directions imply affinity by following coordinate paths from zero. It remains to check the constant terms.
+
+Let $D_*$ apply the oracle sign at position zero of each block, fixing the other coordinates by temporarily routing them into the idle sector. Set
+\[
+ \theta=\frac1{16d^2 kN},\qquad
+ v=\left(\prod_{i=1}^d e^{\mathrm i\theta P_i}\right)D_*u .
+\]
+Each exponential uses four queries since it equals $D_i e^{\mathrm i\theta R}D_i$. On valid inputs $v=u$. If $D_*u\ne u$, its initial displacement is at least $2/\sqrt{kN}$ and subsequent changes total at most $d\theta$. Otherwise, if some derivative fails, Taylor expansion gives
+\[
+ \operatorname{Im}\langle u,v\rangle
+ \ge\theta\sum_i\langle u,P_i u\rangle-d^2\theta^2/2
+ \ge\theta/(2kN).
+\]
+Indeed the second derivative of the product has norm at most $d^2$ by unitarity and the product rule. Thus every invalid input gives $\|u-v\|\ge\theta/(2kN)$.
+
+Use an equal superposition of $u$ and one fixed idle reference coordinate. The probability of leaving the initial line is
+\[
+ 1-\left|(1+\langle u,v\rangle)/2\right|^2
+ \ge\|u-v\|^2/4.
+\]
+Use minus the projection off this line as the test observable. Its expectation is zero on valid inputs and at most $-\delta$ otherwise, where $\delta=\theta^2/(16k^2 N^2)$.
+
+Run the interference computation with squared amplitude $\eta=\delta/4$ and the test with weight $1-\eta$, using a block diagonal observable. On valid inputs the bias is $\eta/\sqrt N$, and on invalid ones the expected sign is at most $\eta-(1-\eta)\delta\le-\eta$. Execute the branches consecutively. While testing, keep the computation in $2N$ idle coordinates. Even for $D_*$ the idle requirement is only $kN-k+1+2N\le n$. Then keep the whole test in $kN+1$ idle coordinates during the computation. A final Hermitian contraction $M$ on the occupied subspace can be measured projectively by using the involution
+\[
+ \begin{pmatrix}M&\sqrt{1-M^2}\\ \sqrt{1-M^2}&-M\end{pmatrix}
+\]
+on two copies, since $2(kN+1+2N)\le2n$ for $k\ge3$. The cost is $k+4d+1+\log(4/\delta)+d/2=k+O(d+\log k)$, as required.
+
+\begin{thebibliography}{99}
+\bibitem{aa} S. Aaronson and A. Ambainis. \href{https://arxiv.org/abs/1411.5729}{Forrelation: A problem that optimally separates quantum from classical computing}. arXiv:1411.5729.
+
+\bibitem{abp} S. Arunachalam, J. Bri\"et and C. Palazuelos. \href{https://arxiv.org/abs/1711.07285}{Quantum query algorithms are completely bounded forms}. arXiv:1711.07285.
+
+\bibitem{beals} R. Beals, H. Buhrman, R. Cleve, M. Mosca and R. de Wolf. \href{https://arxiv.org/abs/quant-ph/9802049}{Quantum lower bounds by polynomials}. J. ACM 48 (2001), 778--797.
+
+\bibitem{bv} E. Bernstein and U. Vazirani. \href{https://doi.org/10.1137/S0097539796300921}{Quantum complexity theory}. SIAM J. Comput. 26 (1997), 1411--1473.
+
+\bibitem{blr} M. Blum, M. Luby and R. Rubinfeld. \href{https://doi.org/10.1016/0022-0000(93)90044-W}{Self-testing/correcting with applications to numerical problems}. J. Comput. System Sci. 47 (1993), 549--595.
+
+\bibitem{gs} U. Girish and R. A. Servedio. \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.72}{Forrelation is extremally hard}. ITCS 2026, 72:1--72:22.
+
+\bibitem{mnr} A. Montanaro, H. Nishimura and R. Raymond. \href{https://doi.org/10.1016/j.tcs.2011.04.043}{Unbounded-error quantum query complexity}. Theoret. Comput. Sci. 412 (2011). Numbering from \href{https://arxiv.org/abs/0712.1446}{arXiv:0712.1446}.
+\end{thebibliography}
+\end{document}

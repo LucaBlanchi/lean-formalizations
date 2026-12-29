@@ -1,0 +1,1242 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Universal Classification Complexity in Profinite and Homological Fibres}}
+\raggedbottom
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\begin{document}
+\title[Classification in profinite and homological fibres]{Universal Classification Complexity in Profinite and Homological Fibres}
+\author{Luca Blanchi}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 20F10, 20E18; Secondary 03D30, 57M10, 20J06}
+\keywords{Profinite genus, abstract commensurability, isomorphism problem, torus bundles, bounded cohomology, computable reducibility}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+
+\begin{abstract}
+For every computably enumerable equivalence relation $E$, we construct a computable sequence of finitely presented residually finite groups $G_i$ with isomorphic profinite completions. The groups $G_i$ and $G_j$ are isomorphic if and only if $i\,E\,j$, and the same equivalence holds for abstract commensurability. Corresponding finite covers have isomorphic integral homology groups.
+
+Groups of the form $\mathbb Z^4\rtimes F_m$ suffice, with $m$ fixed. A twisted fibre product encodes a word in a way that survives passage to finite-index subgroups but is invisible in finite quotients. A geometric version gives closed aspherical symplectic six-manifolds for which the existence of a common finite cover is undecidable even when one manifold is fixed.
+
+Given any residually finite group $K$ with a finite classifying space, we can instead take one-ended groups with finite classifying spaces and retractions onto $K$ with acyclic kernel. Corresponding finite covers have quasi-isomorphic integral cochain algebras and equal simplicial seminorms under the homology identification. The cochain comparison extends to local systems of finitely generated abelian groups with arbitrary monodromy.
+
+For prescribed quotients $K\rtimes\mathbb Z^2$ we characterize the finite covers on which the retractions remain integral homology equivalences. Even cyclic covers can introduce torsion of arbitrarily large order in the kernel on homology. In this construction we identify bounded cohomology rings isometrically along a separating Farber tower. On each pair of matched covers a bijection of elements preserves stable commutator length on homologically trivial real chains. A separate construction of infinite cohomological dimension gives compatible bounded cohomology isometries on all finite covers.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose we know all finite quotients of a finitely presented residually finite group, together with the integral homology of every finite cover. Does this make it any easier to recognize the group up to isomorphism, or at least up to passage to finite index?
+
+Levitt \cite[Theorem 1]{L} proved that isomorphism is undecidable for groups of the form $\Z^4\rtimes F_{15}$. We show that for a fixed free rank both classification problems can realize every computably enumerable equivalence relation within a single profinite genus. The same construction encodes the relation for both problems. We then ask how much more of the topology of the covers can be fixed, and how much of the homology can be prescribed in advance.
+
+\subsection{Classification within one genus}
+Two groups are \emph{abstractly commensurable} if they have isomorphic finite-index subgroups. We work with finitely presented residually finite groups. A single \emph{profinite genus} means that the groups have isomorphic profinite completions.
+
+We measure the complexity of classification by computable reducibility. An equivalence relation $E$ on the natural numbers is \emph{universal} among computably enumerable equivalence relations if its graph is computably enumerable and, for every equivalence relation $D$ with computably enumerable graph, there is a computable function $f$ such that
+\[
+ i\,D\,j\quad\Longleftrightarrow\quad f(i)\,E\,f(j).
+\]
+This is the largest possible complexity in this sense for either isomorphism or commensurability on finite presentations. One can enumerate isomorphisms by searching for mutually inverse maps and proofs of the defining equalities. For commensurability one first enumerates transitive finite permutation actions and computes Schreier presentations of point stabilizers.
+
+Fix a universal relation $E$ given by equality of words $d_e$ in a single finitely presented group $D_*$, as in Miller \cite{M} and Nies and Sorbi \cite[Theorem 2.5 and Corollary 2.6]{NS}. Each theorem below gives a computable sequence of finite presentations of torsion-free residually finite groups in one profinite genus such that
+\[
+ G_e\cong G_f\quad\Longleftrightarrow\quad
+ G_e\ \text{and}\ G_f\ \text{are abstractly commensurable}
+ \quad\Longleftrightarrow\quad e\,E\,f.
+\]
+The genus may depend on the construction and on the prescribed data. Those data are fixed. Computability concerns the presentations as functions of $e$.
+
+\noindent\textbf{Theorem A.}
+One can take $G_e=\Z^4\rtimes_{\rho_e}F_m$ for a fixed $m$, with computable representations $\rho_e:F_m\to\SL_2(\Z)\times\SL_2(\Z)$ acting on the two coordinate planes.
+
+The input is a list of $m$ pairs of matrices acting on $\Z^2\oplus\Z^2$. The groups are torsion-free and admit finite five-dimensional classifying spaces, obtained as torus bundles over a bouquet of circles. They embed in $\SL_7(\Z)$ by taking the direct sum of the affine representation and a faithful representation of the free quotient in $\SL_2(\Z)$.
+
+\noindent\textbf{Theorem B.}
+Let $\Sigma_m$ be the boundary of an oriented handlebody of genus $m$ and let $p:\pi_1\Sigma_m\to F_m$ be induced by inclusion. The conclusion of Theorem A holds also for the groups
+$\Z^4\rtimes_{\rho_e p}\pi_1\Sigma_m$.
+The corresponding flat torus bundles have closed aspherical symplectic total spaces $M_e$ of dimension six. On this family diffeomorphism, homotopy equivalence and the existence of a common connected finite cover all coincide with isomorphism of fundamental groups.
+
+The bundles are specified by their monodromy matrices on fixed generators of the surface group. Even the question of a common finite cover with \emph{one fixed} member is undecidable. Indeed, take the equivalence relation with one class consisting of $0$ and all $i+1$ for which machine $i$ halts on empty input, and all other classes singletons. Apply universality and fix the image of $0$.
+
+\subsection{Comparing finite covers}
+Write $U\le_f G$ for finite index. An isomorphism $\Phi:\widehat G\to\widehat H$ matches $U$ with $H\cap\Phi(\overline U)$. We ask which invariants can be identified for these particular pairs, and whether the identifications commute with maps of covers.
+
+An \emph{integral comparison} gives an exact tensor equivalence of local systems preserving the underlying abelian groups and natural zigzags of quasi-isomorphisms of cochains respecting coefficient pairings. For constant integral coefficients these are zigzags of differential graded algebras with cup product. We also identify integral homology. For trivial coefficients the induced maps on homology and cohomology respect inclusions, changes of basepoint and transfer.
+
+A \emph{bounded comparison} identifies real bounded cohomology rings isometrically for the quotient seminorm, before dividing out classes of seminorm zero. It respects restriction, transfer, deck transformations and comparison with ordinary cohomology under the given ordinary identification. Relative groups use the normed cone in Section 5. On homology we use the real $\ell^1$-seminorm and its pullback to integral classes.
+
+Here a local system is a left module finitely generated as an abelian group, possibly with infinite monodromy. In Theorems C--F every finite-index subgroup is directly indecomposable. There is an integral comparison on all matched covers preserving simplicial seminorms. Each matched pair also admits a bijection preserving stable commutator length on finite real chains in the sense of Section 5.
+
+\noindent\textbf{Theorem C.}
+There is such a family with a single bounded comparison on the entire diagram of finite covers. Relative bounded cohomology agrees isometrically for every family of finite covers of any one cover, including infinite families. Every cover has a degree-two class of positive simplicial seminorm. The groups have infinite cohomological dimension.
+
+\medskip
+\noindent\textbf{Theorem D.}
+There is such a family with finite classifying spaces of dimension at most eight. Every cover has a degree-two class of positive simplicial seminorm. A bounded comparison exists on each finite diagram and, with one choice of maps, on a descending Farber tower with trivial intersection starting at the whole group. The relative isometries hold for arbitrary subfamilies of this tower.
+
+A Farber tower is a descending sequence of finite-index subgroups for which the proportion of cosets fixed by each nonidentity element tends to zero. The difference between C and D lies in the order of quantifiers. In D the choices on two finite diagrams need not agree on their intersection.
+
+\subsection{Prescribing homology}
+A group is of type $F$ if it admits a finite classifying space. Let $K$ be any residually finite group of type $F$ and put $T=\Z^2$. The next two families have type $F$. They retain the common conclusions of C--F and the bounded comparisons on finite diagrams and on a tower in D, including the relative assertion. Neither the dimension bound nor positivity in degree two is required here. The retractions in the statements compare each group with its prescribed quotient. The simultaneous bounded comparison compares different groups in the family.
+
+\noindent\textbf{Theorem E.}
+There are split epimorphisms $p_e:G_e\to K\times T$ such that for every $K'\le_f K$ the map
+\[
+ p_e^{-1}(K'\times T)\longrightarrow K'\times T
+\]
+is an integral homology equivalence. The induced identifications preserve cohomology products and simplicial seminorms and are natural in $K'$. All these inverse images can be included in the simultaneous bounded comparison along the tower.
+
+\medskip
+\noindent\textbf{Theorem F.}
+For any action of $T$ on $K$ there are split epimorphisms $p_e:G_e\to\Delta=K\rtimes T$ inducing integral homology equivalences. For every $\Delta'\le_f\Delta$ the restriction
+\[
+ p_e^{-1}(\Delta')\longrightarrow\Delta'
+\]
+is a rational homology equivalence. It preserves simplicial seminorms and identifies the images of bounded cohomology in ordinary real cohomology with their quotient seminorms. All these inverse images participate in the simultaneous bounded comparison.
+
+Given an integer $b\ge1$, one can arrange that every subgroup of index at most $b$ is such an inverse image and that the equivalence there is integral. One can simultaneously require isomorphisms on homology and cohomology for any finite list of local systems on any finite list of finite covers of $\Delta$.
+
+\medskip
+Theorem E allows an arbitrary family of covers in the $K$ direction. Theorem F uses two cyclic directions already present in the prescribed group. Section 15 gives an exact test for the integral conclusion on an individual inverse image in F. Even cyclic covers can introduce torsion of arbitrarily large order.
+
+\subsection{Removing the torus}
+For an arbitrary prescribed group we obtain a stronger homology statement at the cost of weaker conclusions about bounded cohomology and stable commutator length.
+
+\noindent\textbf{Theorem G.}
+Let $K$ be residually finite of type $F$ and $b\ge1$ an integer. One can take the $G_e$ to be one-ended groups of type $F$, directly indecomposable at every finite index, with retractions $p_e:G_e\to K$ having acyclic kernels. For every subgroup $K'\le K$ the map
+\[
+ p_e^{-1}(K')\longrightarrow K'
+\]
+induces homology and cohomology isomorphisms with all coefficients pulled back from $K'$. Every subgroup of index at most $b$ is such an inverse image.
+
+There is an integral comparison on all matched finite covers of the $G_e$. Both this comparison and the maps to $K'$ preserve simplicial seminorms and identify the images of bounded cohomology with their quotient seminorms. The groups split as amalgams over $\Z^2$. On each matched pair of finite covers there is a bijection of elliptic elements (those fixing a vertex of the corresponding tree) preserving stable commutator length on homologically trivial real chains supported on these elements.
+
+\medskip
+In particular, $K=1$ gives acyclic groups. Taking $K$ to be a closed hyperbolic surface group gives its integral cohomology ring and the simplicial seminorm of its fundamental class, with no torus factor. For genus $g$ the class given by the section has norm $4g-4$.
+
+\begin{center}
+\small\begin{tabular}{llll}
+\hline
+Family & Type $F$ & Bounded comparison & Prescribed quotient\\
+\hline
+A, B & yes & finite diagrams & ---\\
+C & no & all covers & ---\\
+D & yes & finite diagrams and tower & ---\\
+E & yes & as in D, plus inverse images & $K\times T$\\
+F & yes & as in D, plus inverse images & $K\rtimes T$\\
+G & yes & comparison images on all covers & $K$\\
+\hline
+\end{tabular}
+\end{center}
+For A and B the table records isometries of bounded rings with their cover maps only. In C--F the bounded maps respect the fixed ordinary comparison. In G only the images in ordinary cohomology are identified. A dash means no prescription is claimed. In E and F the inverse images are those specified in the respective statements.
+
+\subsection{Related work and plan of proof}
+Isomorphism and commensurability can have quite different complexities on the same class of groups \cite{ALM}.
+
+Zimmermann \cite{Zim} proved undecidability of the isomorphism problem for fundamental groups of higher-dimensional Seifert fibre spaces, already in dimension six (see also \cite[p.~1]{L}). We follow Levitt \cite{L} in using Mihailova's fibre products \cite{Mi} as matrix groups acting on two planes. Our construction does not give his bound of $15$ on the free rank.
+
+Bridson \cite[Theorem B]{BrD} proved undecidability of isomorphism given a finite presentation of a residually finite group and generators of a finitely presentable subgroup whose inclusion induces an isomorphism of completions. He also constructed infinitely many pairwise nonisomorphic finitely presented subgroups of a fixed group with this property \cite{BrG}. Piwek \cite[Theorem B]{P} constructed infinite families in one profinite genus of the form $\Z^n\rtimes F_2$ for each $n\ge12$.
+
+In fact the groups in Piwek's abelian-kernel construction are all commensurable. The actions factor through epimorphisms onto the same matrix group $T(3,3)$, which contains $F_2\times\Z$ with index three \cite[Proposition 5.3]{P}. Its preimages are free of rank four. Every epimorphism $F_4\to F_2\times\Z$ has the same form after a change of free basis. By Nielsen reduction the projections of the four generators to $F_2$ can be taken to be a fixed basis followed by two identities. The last two central coordinates then generate $\Z$, since a word projecting trivially has exponent sum zero in each of the first two generators. The Euclidean algorithm reduces the last two coordinates to $1,0$, and the third generator clears the first two central coordinates. Thus the corresponding index-three semidirect products are isomorphic.
+
+In the examples of Bridson and Grunewald \cite{BG} the isomorphism of completions is induced by an inclusion. Bridson and Wilton \cite{BW} proved that it is undecidable whether a given inclusion induces such an isomorphism. We fix the completion throughout each sequence, without requiring an inclusion. The point of A is that even passage to finite index leaves the full complexity of a universal equivalence relation. For a different measure of complexity, Vankov \cite[Theorem 1.1]{Va} obtained a continuum of pairwise non-quasi-isometric groups of type $\mathrm{FP}$ in one genus. His groups are not finitely presented.
+
+For C--F it matters which comparisons come for free. In A and B the abstract integral homology groups of matched covers already agree by Serre goodness and finite generation (Section 4). Grothendieck \cite[Theorem 1.2]{Gro} proved that a homomorphism of finitely generated groups inducing an isomorphism of completions gives an equivalence on integral representations, even with infinite image. Here we transport local systems along the chosen profinite matching and compare their cochains.
+
+Even the vanishing of real second bounded cohomology can vary within a genus \cite{EK}. Fournier-Facio \cite{FF} answered the question of Echtler and Kammeyer on nontrivial quasimorphisms and showed that vanishing of stable commutator length can vary as well. See also Echtler \cite{Ec} on the distinction between abstract and natural invariance. We ask how hard classification remains when these invariants agree. In C a single choice of isometries works on all covers. The bijections preserving stable commutator length are chosen separately for each pair.
+
+A different prescription theorem of Bridson \cite[Theorem D]{BrH} realizes any recursively presented abelian group as the second homology of a finitely generated subgroup of a superperfect group with the same profinite completion. For homology with local coefficients, see also Leary's metric Kan--Thurston theorem \cite[Theorem A]{Le}. In E and F a retraction inducing the prescribed homology alone would be easy: take the projection $\Delta*L\to\Delta$ with $L$ acyclic as in Section 10. Its kernel is a free product of copies of $L$, hence acyclic. The difficulty is to retain universal classification within one genus while keeping these homological constraints and direct indecomposability at every finite index.
+
+Sections 2--4 establish the classification result for A and B. A twisted fibre product records a word, and a free subgroup of $\SL_2(\Z)$ with no extra projective commensurators forces a change of basis to recover the word up to inversion. We choose the words so that inversion is harmless.
+
+Section 5 establishes the comparison tools. Sections 6--9 prove C by a different method. Three graphs in a commutator pairing encode the input. Complementary localizations give compatible isomorphisms of discrete quotients, the key to comparing all covers at once.
+
+Sections 10--13 return to the fibre products and give one construction for D--F. The conjugator is now profinite. To compare integral cochains we lift it through a free group and evaluate only a restricted class of cochains at the lift. Sections 14--15 prove the prescription results and locate the torsion obstruction. Section 16 proves G by gluing along the torus of E. Section 17 explains why compatible geometric approximations on all covers can fail.
+
+\section{Encoding a word in a twisted fibre product}
+
+We use two kinds of input. The first uses free groups and suffices for A, B and D. The second uses virtually free groups with perfect factors and will allow us to prescribe homology. We give the common argument first.
+
+Let $Q$ be infinite, centreless and finitely presented with no nontrivial finite quotients. Choose a computable list of words in $Q$ satisfying
+\[
+ u_e=u_f\ \Longleftrightarrow\ e\,E\,f,\qquad
+ u_e\ne u_f^{-1}\quad\text{for all }e,f .
+\]
+Let $\pi_i:R_i\to Q_i$ be two copies of an epimorphism from a finitely presented group onto $Q$. Set
+\[
+ R=R_1*R_2,\qquad Y=Q_1*Q_2,\qquad
+ \psi=\pi_1*\pi_2,\qquad N=\ker\psi.
+\]
+We require a normal free subgroup $\Lambda\le_f R$ of rank at least three, with $R_i\cap\Lambda$ nonabelian. Then $N$ is infinite. Indeed $R$ is residually finite, so $N\ne1$, and $R$ has no nontrivial finite normal subgroup by its action on the free product tree.
+
+\subsection{The free input}
+Embed $D_* *\langle z\rangle$ in a finitely presented group $K_0$ with no nontrivial finite quotient by Bridson \cite[Theorem B]{Br}. Take $Q=K_0*K_0$ and $u_e=d_e z$, using the first copy for $d_e$ and the second for $z$. Projection onto the second factor excludes inversion. The free product has trivial centre. Use a finite presentation of $Q$ with nonidentity generators, let $R_i$ be the corresponding free groups and take $\Lambda=R$. Section 10 gives the perfect variant.
+
+\subsection{The two tests on the input}
+Regard $u_e$ as an element of $Q_1$. Let $\theta_e$ be the automorphism of $Y$ fixing $Q_1$ pointwise and sending $y\in Q_2$ to $u_e y u_e^{-1}$. Define
+\[
+ H_e=\{(a,b)\in R\times R:\psi(b)=\theta_e(\psi(a))\}.
+\]
+
+Write $H_i^0=\{(a,b)\in R_i^2:\pi_i(a)=\pi_i(b)\}$ for the two untwisted fibre products. Each is generated by a diagonal generating set and normal generators for $\ker\pi_i$ in the second coordinate. Indeed diagonal conjugation supplies their entire normal closure. The latter list is finite by finite presentability. Moreover $H_i^0$ is dense in $\widehat R_i^2$ since it contains $(\ker\pi_i)^2$.
+
+\begin{lemma}\label{lists}
+Choose epimorphisms $\mu_i:L_i\to H_i^0$ and word lifts $w_e\in R_1$ of $u_e$. The maps
+\[
+ \lambda_e|_{L_1}=\mu_1,\qquad
+ \lambda_e|_{L_2}=\operatorname{Inn}(1,w_e)\mu_2
+\]
+give epimorphisms $L_1*L_2\to H_e$. Let $\alpha_v$ fix $L_1$ and conjugate $L_2$ by $v\in L_1$. For equivalent inputs one can choose $v$ with $\lambda_f\alpha_v=\lambda_e$. For arbitrary inputs one can do so after composition with any given homomorphism from $R^2$ to a finite group.
+\end{lemma}
+
+\begin{proof}
+Its image lies in $H_e$ and projects onto each copy of $R$. In the second coordinate this uses $R=\langle R_1,w_e R_2 w_e^{-1}\rangle$. Hence the intersection of the image with either axis is normal in that axis. It contains normal generators of both kernels up to conjugacy, and thus contains $N$ on that axis. Modulo $N\times N$ the first coordinate determines the second, so the image is $H_e$.
+
+For the first assertion lift $(1,w_e w_f^{-1})\in H_1^0$ to $v\in L_1$. For the second, choose $v$ with $\eta\mu_1(v)=\eta(1,w_e w_f^{-1})$, using the finite-image equality above. Substitution gives both claims.
+\end{proof}
+
+The finite-image assertion explains why finite quotients lose the information. Passage to a finite-index \emph{subgroup} has exactly the opposite effect on the graph. The coset action of $Y$ on any finite set of cosets is trivial. Thus the image of every finite-index subgroup of $H_e$ is the whole graph.
+
+Suppose two such graphs agree after conjugation in the separate coordinates and possibly exchange of coordinates. Exchange replaces $\theta_e$ by its inverse. Since inner automorphisms form a normal subgroup we obtain
+\[
+ \theta_f=\operatorname{Inn}(c)\theta_e^{\pm1}\qquad(c\in Y).
+\]
+Both automorphisms fix $Q_1$ pointwise, so $c$ centralizes $Q_1$ and is trivial. Restricting to $Q_2$ gives $u_f=u_e^{\pm1}$. This is where the exclusion of inverse pairs is needed.
+
+\section{Recognizing both coordinates at finite index}
+
+For a subgroup $\Gamma$ of a group $L$, its commensurator consists of those $g\in L$ for which $\Gamma\cap g\Gamma g^{-1}$ has finite index in both groups.
+
+\begin{lemma}\label{rigid}
+For every $r\ge3$ there is a representation $\sigma:F_r\to\SL_2(\Z)$ whose projectivization is faithful and has image $\Gamma$ satisfying
+\[
+ \operatorname{Comm}_{\PGL_2(\R)}(\Gamma)=\Gamma.
+\]
+Every finite-index subgroup of $F_r$ acts absolutely irreducibly.
+\end{lemma}
+
+\begin{proof}
+We arrange that the parabolic fixed points determine a periodic set on the line whose only affine symmetries are the prescribed translations.
+
+Put $n=2r-2$, $d_i=10i$ for $1\le i\le n$, and $M=\sum_{i=1}^n d_i$. Starting at zero, mark $n$ points in $[0,M)$ with successive cyclic gaps $d_1,\ldots,d_n$. Pair them in order as $(a_i,b_i)$ for $1\le i\le r-1$. Use the determinant-one integral matrices representing
+\[
+ p(x)=x+M,\qquad g_i(x)=b_i-\frac{1}{x-a_i}.
+\]
+For $h=g_i^{\pm1}$ write $c(h)=h(\infty)$ and $I_h=[c(h)-1,c(h)+1]$. The pole of $h$ is $c(h^{-1})$.
+
+After cyclic permutation, any cyclically reduced word involving a letter other than $p^{\pm1}$ has the form
+\[
+ h_1p^{k_1}\cdots h_sp^{k_s},\qquad h_j\in\{g_i^{\pm1}:1\le i<r\}.
+\]
+Read the subscripts cyclically. The centre of $p^{k_j}I_{h_{j+1}}$ is at distance at least ten from the pole of $h_j$. Coincidence would require $k_j=0$ and $h_{j+1}=h_j^{-1}$. Thus $h_jp^{k_j}$ maps $I_{h_{j+1}}$ into the interior of $I_{h_j}$ with derivative at most $1/81$. The word has an attracting fixed point in $I_{h_1}$ and is hyperbolic. This proves freeness and shows that the set of parabolic fixed points is exactly $\Gamma\infty$.
+
+A commensurating element preserves this set, since a positive power of each parabolic belongs to any finite-index subgroup. After multiplication on the left by an element of $\Gamma$, it fixes infinity and hence acts by an affine map. Let $C$ be the closure in $\R$ of the finite points of $\Gamma\infty$. It contains every marked point and its translates by $M\Z$, and lies in the union of their closed unit neighbourhoods. Indeed, applying a reduced word to infinity from right to left, the first $h$ sends infinity to its centre and the same interval estimate applies at each subsequent letter $g_i^{\pm1}$.
+
+Between consecutive marks at distance $d_i$ there is exactly one complementary interval of $C$ of length greater than two. Its length lies in $[d_i-2,d_i]$, since it contains the open interval between the two unit neighbourhoods. The maximum gap length forces the affine multiplier to have absolute value one. The displayed ranges are disjoint, so the midpoint of each long gap is fixed modulo $M$. A reflection of the circle has only two fixed points, whereas there are $n\ge4$ distinct midpoints modulo $M$. The map is therefore a power of $p$.
+
+Finally any finite-index subgroup contains positive powers of both $p$ and $g_1pg_1^{-1}$. These have different unique eigenlines even over $\mathbb C$.
+\end{proof}
+
+\subsection{Induction and scalar twists}
+Put $s=[R:\Lambda]$. Use Lemma~\ref{rigid} for $\Lambda$ and set
+\[
+ B=\operatorname{Ind}_\Lambda^R\sigma:R\longrightarrow\mathrm{GL}_{2s}(\Z),
+ \qquad \tau(a,b)=B(a)\oplus B(b).
+\]
+The representation $B$ is faithful. Its permutation on the blocks detects $R/\Lambda$ and the identity block detects $\Lambda$. On $\Lambda$ its blocks are $\sigma(txt^{-1})$ for coset representatives $t$, in a choice of induction convention.
+
+\begin{lemma}\label{graph-test}
+Let $W$ be a group and let $\eta_i:W\to H_i'$ have finite-index image, where $H_i'$ denotes $H_e$ or $H_f$, respectively. If the two rational representations $\tau\eta_i$, multiplied by arbitrary scalar characters of $W$, are isomorphic, then $e\,E\,f$.
+\end{lemma}
+
+\begin{proof}
+Restrict to a common finite-index subgroup so that all four coordinate maps take values in $\Lambda$. Each has finite-index image there. The representations are now sums of irreducible planes. For each plane consider the kernel of its projective action on this common domain. In a given representation all the planes from one coordinate have the same kernel, namely the kernel of that coordinate. The two kernels differ since the image meets $N\times1$ in a subgroup of finite index in that infinite group.
+
+An intertwiner may mix equivalent constituents. Project its restriction on a source plane onto a target plane where the projection is nonzero. This gives an isomorphism by irreducibility. The projective kernels agree on a matched pair, so the two kernel classes correspond bijectively. Take one matched pair per class.
+
+Let $a,a'$ be the two coordinate maps for one pair and $t,t'$ the two coset representatives. Projectivizing cancels the scalar characters. The projective intertwiner conjugates
+$\overline\sigma(tat^{-1})$ to $\overline\sigma(t'a't'^{-1})$. Both images have finite index in $\Gamma$, so the intertwiner belongs to $\Gamma$ by Lemma~\ref{rigid}. Projective faithfulness now gives
+\[
+ a'(w)=r a(w)r^{-1},\qquad r=(t')^{-1}x t\in R
+\]
+for a fixed $x\in\Lambda$. In particular the conjugating element lies in $R$ even though the two representatives $t,t^\prime$ need not agree. Applying this to both classes and passing to $Y^2$ gives the graph comparison of Section 2, including the possibility of exchange. Hence $e\,E\,f$.
+\end{proof}
+
+\section{Free bases and surface bundles}
+
+Use the free input and take $L_i$ free on generating lists of $H_i^0$. All words for the fixed maps are chosen once. Computing $w_e$ requires only substitution.
+Identify $L_1*L_2$ with $F_m$ and use Lemma~\ref{rigid} for $R$. Put
+\[
+ \rho_e=(\sigma\oplus\sigma)\lambda_e,\qquad
+ (\sigma\oplus\sigma)(a,b)=
+ \begin{pmatrix}\sigma(a)&0\\0&\sigma(b)\end{pmatrix}.
+\]
+We give the argument for the free and surface bases together. Write $B$ for the base group, $p:B\to F_m$ for the identity or the handlebody epimorphism, and
+\[
+ A=\Z^4,\qquad G_e(B)=A\rtimes_{\rho_e p} B.
+\]
+
+In both cases each $\alpha_v$ lifts to an automorphism $\beta_v$ of $B$ with $p\beta_v=\alpha_v p$. In the surface case the handlebody group maps onto $\operatorname{Out}(F_m)$ \cite[Theorem 6.3]{H}. Restrict a representative to the boundary and isotope this orientation-preserving homeomorphism to a diffeomorphism \cite[Theorem B]{Ha}. If the induced automorphism $\beta_0$ satisfies $p\beta_0=\operatorname{Inn}(a)\alpha_v p$, choose $b\in B$ with $p(b)=a^{-1}$. Changing the basepoint path gives $\beta_v=\operatorname{Inn}(b)\beta_0$.
+
+\subsection*{Finite quotients}
+If $e\,E\,f$, Lemma~\ref{lists} gives $\rho_f p\beta_v=\rho_e p$, so the identity on $A$ and $\beta_v$ on $B$ give an isomorphism. For arbitrary indices and every positive integer $q$, apply the second part of the lemma to the block representation modulo $q$. We obtain
+\[
+ G_e(B)/qA\cong G_f(B)/qA.
+\]
+Every finite quotient factors through one of these groups by taking $q$ to be the exponent of the image of $A$. Both groups are residually finite: use the base for elements projecting nontrivially, and the semidirect product of $A/qA$ with the finite image of the action for elements of $A$.
+
+For completeness, the isomorphisms also give an isomorphism of profinite completions. Take $q=j!$ and the corresponding lifts $\beta_j$. The completion of $G_e(B)$ is $\widehat A\rtimes\widehat B$, since the action extends modulo every $q$, the base splits off and the finite quotients above induce the full profinite topology on $A$. In $\widehat B$ the intersections of the open subgroups of index at most $k$ form a characteristic neighbourhood basis, by finite generation. On a diagonal subsequence the induced automorphisms stabilize on each of these finite quotients. The limit is an automorphism. For each fixed $q$ both actions on $A/qA$ factor through one of these characteristic quotients and $q$ divides $j!$ for $j\ge q$. Hence the limit intertwines the two actions on $\widehat A$.
+
+\subsection*{Recovering the graph}
+Suppose $U_e\le G_e(B)$ and $U_f\le G_f(B)$ are finite-index subgroups and $\gamma:U_e\to U_f$ is an isomorphism. The subgroup $A\cap U_e$ is the unique largest abelian normal subgroup of $U_e$. Indeed any abelian normal subgroup projects to an abelian normal subgroup of a finite-index subgroup of $B$. A nontrivial image would be infinite cyclic, and the centralizer of a generator would have index at most two. This is impossible since nonidentity elements in these free and surface groups have cyclic centralizers.
+
+The isomorphism thus induces a rational intertwiner of the conjugation actions on the two lattices. On $W=U_e$ use the projection through the base to $H_e$ and the corresponding projection through $\gamma$ to $H_f$. Both have finite-index image. Lemma~\ref{graph-test} gives $e\,E\,f$, proving Theorem A and the group assertion of B.
+
+\subsection{The common cover problem}
+
+Let $T^4=\R^4/\Z^4$ and form
+\[
+ M_e=(\widetilde\Sigma_m\times T^4)/\pi_1\Sigma_m
+\]
+using the deck action and the linear action $\rho_e p$. On $\widetilde\Sigma_m\times\R^4$ the action of $G_e(\pi_1\Sigma_m)$ is
+\[
+ (a,b)(x,t)=(bx,a+\rho_e(p(b))t).
+\]
+Quotienting first by $A$ and then by the surface group gives $M_e$. This exhibits its contractible universal cover and identifies its fundamental group. The sum of the standard area forms on the two torus factors and the lift of an area form on $\Sigma_m$ is invariant and descends to a symplectic form.
+
+When $e\,E\,f$, lift the boundary diffeomorphism of Section~4 to the universal cover using the chosen basepoint path. Its product with the identity of $T^4$ is equivariant for the two actions via $\beta_v$, hence descends to a diffeomorphism $M_e\to M_f$. Conversely a homotopy equivalence induces an isomorphism of fundamental groups, and a common connected finite cover makes them commensurable. Either condition gives $e\,E\,f$ by Section~4. This proves Theorem B.
+
+\subsection*{What the torus bundles already give}
+The groups in Theorems A and B are good in the sense of Serre \cite{Se}. Here goodness means that completion computes cohomology with every finite module. For the bases and the lattices this follows by killing positive-degree classes on finite-index subgroups. In degree one restrict a crossed homomorphism to the stabilizer of zero for its affine action. For a surface, first trivialize the coefficients, then pass to a cover of degree divisible by their exponent. For a lattice use multiplication by that exponent after trivializing the action. These restrictions give effacement by embedding in finite coinduced modules. Continuous classes admit the same effacement since their cocycles factor through finite quotients. The extension spectral sequences now agree, since completion preserves the split extension here and finite-coefficient cohomology of the lattice is finite. Goodness passes to finite-index subgroups by Shapiro's lemma.
+
+Consequently corresponding covers have abstractly isomorphic integral homology groups. Indeed, the ranks and elementary divisors are recovered inductively from the orders of cohomology with coefficients $\Z/p^j$ by the universal coefficient theorem and finite generation. The bounded cohomology rings of matched covers are also isometric. Project away the amenable lattice and use the discrete base automorphisms of Section 4, which agree with the limiting automorphism on any prescribed finite collection of coset actions. This gives simultaneous identifications on finite diagrams. The next constructions address infinite diagrams and integral cochain algebras.
+
+\section{Comparisons on covers}
+
+We use based covers throughout and transport their finite coset sets by the specified isomorphism of completions. Two elementary norm arguments will serve both constructions. One concerns relative classes on infinitely many covers. The other concerns commutators and chains of elements.
+
+\subsection{Amenable kernels}
+We use the amenable mapping theorem \cite{Gr,Iv} and Bavard duality \cite{Ba}. If $p:U\to V$ is onto with amenable kernel, inflation is an isometric ring isomorphism on bounded cohomology. On homogeneous cochains its contractive left inverse averages over $x_i n_i$ in each variable using a left-invariant mean on the kernel, in a fixed order. The standard prism between the original and averaged tuples has norm at most $q$ on degree $q$ cochains. Explicitly, on $q$ inputs sum with signs $(-1)^j$, $0\le j<q$, the averages of
+
+\[
+c(x_0,\ldots,x_j,x_j n_j,\ldots,x_{q-1}n_{q-1}).
+\]
+
+Deleting a variable commutes with the corresponding means, so the prism identity follows by face cancellation. The inverse on cohomology is multiplicative because inflation is. For a finite-index inclusion $U_1\le U$, transfer of inflated classes is inflated transfer on the projected groups times $[\ker p:\ker p\cap U_1]$. This follows by partitioning cosets over projected cosets. The same formula holds for ordinary cohomology.
+
+\subsection{Relative classes}
+For any indexed family $U_i\le_f U$ define the relative complex in degree $q$ by
+
+\[
+C_b^q(U)\oplus_\infty\prod_i^{\ell^\infty} C_b^{q-1}(U_i),\qquad
+(c,b)\longmapsto(dc,(\operatorname{res}_i c-db_i)_i).
+\]
+
+Inflation from the projected family, keeping repetitions, is a quasi-isomorphism. The preceding prisms have uniform degree bounds on the component complexes, hence give a homotopy equivalence of bounded products. Use the exact sequence of cones. This avoids commuting cohomology with a bounded product. If all subgroups contain the same kernel, the common averaging operator gives an isometric inverse on cohomology. The same is true with compatible homomorphic sections by restriction along the sections.
+
+\subsection{Chains and seminorms}
+An isometry of bounded cohomology compatible with ordinary comparison and the homology pairing preserves the simplicial seminorm by Hahn--Banach duality. In the applications we also compare individual elements. Suppose a cover projects onto a group $V$ with amenable kernel $N'$ and every conjugation-invariant real character on $N'$ vanishes. This last assertion holds for our kernels because a power of a dilation belongs to the cover. For abelian kernels it acts by multiplication by a number greater than one. In the two-step case apply this argument first on the central layer and then on the horizontal quotient.
+
+A homogeneous quasimorphism $\phi$ restricts to a character on $N'$ by amenability, hence vanishes there. Writing $(gn)^l=g^l n_l$ with $n_l\in N'$ and dividing the defect inequality by $l$ shows $\phi(gn)=\phi(g)$. Descent preserves defects. In particular Bavard duality \cite{Ba} computes stable commutator lengths on the derived subgroup in the quotient. For matched projections onto isomorphic groups with countably infinite fibres, choose a bijection on each pair of fibres. It preserves
+\[
+ (a,x,y)\longmapsto\operatorname{scl}([a,x^{-1}y]).
+\]
+The same bijection preserves stable commutator length on finite real chains. More precisely, for a list of elements $g_i$ and coefficients $s_i\in\R$ the condition $\sum_i s_i[g_i]=0$ in real first homology is preserved in both directions. Indeed the kernel has no nonzero invariant real character, by the dilation argument, so projection induces an isomorphism on real first homology. Apply generalized Bavard duality \cite[Theorem 2.79]{Cal} to the sums $\sum_i s_i\phi(g_i)$ for homogeneous quasimorphisms $\phi$. We use this assertion about lists, without requiring the bijection to respect multiplication.
+
+\section{A finitely presented group for an evaluation pairing}
+
+We now prove Theorem C. To compare all covers at once we will construct compatible isomorphisms of discrete quotients. The information distinguishing the groups lies in a commutator pairing. Two parts of its target have complementary divisibility properties, so changes of basis on them become independent modulo each integer. Three graphs joining them force a single rational change of basis whenever the groups are commensurable.
+
+Take $d=3$. For a group $W$, put $S=\mathbb ZW$ and let $P$ be a finitely presented right $S$-module containing a regular summand. Write
+
+\[
+\mathcal H(P,S)=P^d\times S^d\times P,\qquad
+(x,y,c)(x',y',c')=(x+x',y+y',c+c'+xy').
+\]
+
+Rows act on columns by evaluation. The last coordinate is the derived subgroup. We use two such groups, labelled $u,v$. Their acting groups are
+$W_u=F_u^{\mathrm{op}}\times F_u$ and $W_v=F\times\langle b\rangle\times\langle z\rangle$, with nonabelian finite-rank free groups and infinite cyclic factors. Let $\Pi$ be a closed orientable surface group of genus at least two.
+
+Start with $L_0=W_u^d\times W_v^d\times\Pi$. Coordinate $w_i$ acts by $x_i\mapsto x_i w_i^{-1}$ and $y_i\mapsto w_i y_i$. The surface acts trivially. For each side and each ordered pair $i\ne j$ introduce a stable letter acting by $x_j\mapsto x_j+x_i$, $y_i\mapsto y_i-y_j$. It centralizes the subgroup of the two products of $W$'s defined by equality of the indicated coordinates. Add one more letter acting trivially and centralizing
+
+\[
+W_u^d\times\ker\left(W_v^d\longrightarrow\mathbb Z^2\right),
+\quad (w_i)\longmapsto\left(\sum_i\exp_b w_i,\sum_i\exp_z w_i\right).
+\]
+
+All these edge groups exclude $\Pi$. Impose no other relations on the stable letters. Call the resulting group $L$. These formulas preserve the full row-column evaluation on each side, hence fix its target pointwise.
+
+\begin{lemma}\label{acting}
+The group $L$ is finitely presented, torsion-free and residually finite. In any finite-index subgroup its amenable radical is trivial and no two nontrivial normal subgroups commute.
+\end{lemma}
+
+\begin{proof}
+The edge groups are finitely generated, including the last one whose second factor is $F^d\times\mathbb Z^{2(d-1)}$. The retraction to $L_0$ displays $L$ as the semidirect product of a free group $\mathcal F$ by $L_0$. A basis consists of one copy of the cosets of each edge group, indexed also by the letter. This follows by sending a coset to the corresponding conjugate of the letter and reversing the assignment. The permutation action is faithful. Intersecting the cores of the equal-coordinate subgroups leaves diagonal central elements on each side. The $u$ centre is trivial, the last two exponent sums kill the $v$ diagonal, and no surface element survives.
+
+Finite quotients of $L_0$ separate any finite list of different cosets for the same letter. Use coordinate comparisons, the two sums modulo integers and finite surface quotients. The resulting free-by-finite groups with finitely generated free kernel are residually finite by characteristic finite-index subgroups. They detect every required reduced word. Torsion-freeness follows from the semidirect product.
+
+For $L'\le_f L$, the image of $\mathcal F'=\mathcal F\cap L'$ spans the rational abelianization of $\mathcal F$. An element centralizing $\mathcal F'$ acts trivially on that space, hence lies in $\mathcal F$ by faithfulness, and is trivial. Taking commutators shows that every nontrivial normal subgroup of $L'$ meets $\mathcal F'$ nontrivially. Its intersection is nonabelian free by normality and the cyclic centralizer property. This proves both conclusions.
+\end{proof}
+
+\begin{lemma}\label{presentation}
+The semidirect product of the two evaluation groups by $L$ is finitely presented.
+\end{lemma}
+
+\begin{proof}
+First use free modules of finite rank. In addition to $L$, take row seeds $p_{i,l}(1)$ for the free basis labels $l$ and column seeds $q_i(1)$. Impose the displayed shear formulas on the seeds and the trivial actions where specified, including that of shifts outside their own coordinate. Require seeds in different coordinates or sides to commute. These are finite lists.
+
+Define the entries labelled by $w\in W$ as shifted seeds, using inverse shifts on rows. Independent shifts propagate off-coordinate commutation. Simultaneous equal shifts commute with the corresponding shear, giving its formula at every label. For a fixed coordinate outside a shear, its shifts lie in the edge group. For the extra letter use surjectivity of its edge group on each coordinate. This also handles the other side.
+
+Shearing a commuting pair of rows in different coordinates now gives commutation within one coordinate, including all basis labels. The opposite shear gives the column assertion. Thus the entries extend additively. Shearing a commuting pair $p_i(x),q_j(y)$ yields
+
+\[
+[p_i(x),q_i(-y)] [p_j(x),q_j(y)]=1.
+\]
+
+A mixed commutator can consequently be written in a different coordinate and commutes with all entries. Bilinearity follows and the commutator is independent of the coordinate. Shifting one expression while fixing the other gives balancing over $S$. The central terms therefore factor through $S^a\otimes_S S$ for a free module of rank $a$. Collection leaves one row, column and central coordinate on each side followed by an element of $L$. The explicit multiplication distinguishes these normal forms. Finally impose module relators in one row. Shifts and shears give the full relation submodule on every row, and pairing with unit columns gives it in the target. Collection in the quotient proves the assertion.
+\end{proof}
+
+\section{Complementary localizations and three graphs}
+\subsection{A module with odd denominators}
+
+The first module must contain sixteen copies of the additive group of rationals with odd denominator. We produce them in a single corner of a finitely presented ring.
+
+Let $k=\mathbb Z[1/3]$, $k_2=\mathbb Z_{(2)}$ and $k_o=\mathbb Z[1/6]$. Initially work before inverting three. Put
+
+\[
+B=\mathbb Z[D,(D+2j)^{-1}:j\in\mathbb Z],\quad
+A=B[U^{\pm1};\sigma],\quad \sigma(D)=D+2.
+\]
+
+This ring is presented by two units with $UDU^{-1}=D+2$. Conjugation supplies all the indicated inverses, and commuting the skew variable to the right gives the inverse to the presentation map. In $M_0=A/A(D-1)$ let $e$ denote the class of $1$. The summand at $U^j$ evaluates $D$ at $1-2j$. Thus
+
+\[
+M_0=\bigoplus_{j\in\mathbb Z} k_2 U^je.
+\]
+
+Use the triangular ring $R=\left(\begin{smallmatrix} A&M_0\\0&\mathbb Z\end{smallmatrix}\right)$. Complementary idempotents, the first-corner presentation and an upper-right generator $e$ subject to $De=e$ present it. The corner conditions leave just a left multiple of $e$ off the diagonal. The ring is torsion-free additively.
+
+Over $\mathbb Z/2^a$, take a cyclic basis $v_j$ of period $n$ divisible by $2^a$. Set $Dv_j=(1-2j)v_j$, $Uv_j=v_{j+1}$ and send the extra bottom generator to $v_0$ by the arrow. These representations separate the ring. A nonzero rational-function coefficient at $U^t$ is nonzero at some odd integer $1-2j$. Apply to $v_{j-t}$ with period separating the finitely many exponents and modulus detecting that coefficient. The arrow terms are separated by their supports. These tests survive localization at three.
+
+The ring $D_2=M_2(R)$ is finitely presented by matrix units and a corner presentation. It is generated as a ring by finitely many units, using $1+E_{12},1+E_{21}$ and $1+rE_{12}$ for ring generators $r$. Map the generators of $F_u$ to such units. Give $D_2$ the right action $p\cdot(a,b)=apb$ of $W_u$. It is finitely presented over $S_u=\mathbb ZW_u$. On a cyclic seed identify the left and right generator actions, then impose on the right a finite ring presentation in the units. The first relations give the regular bimodule of $\mathbb ZF_u$ and translates of the remaining ones impose exactly the two-sided ideal. Rewriting the finite presentation in units uses their expressions and inverse expressions in the ring.
+
+Set $P_u=D_2^{16}\oplus S_u$. Select the arrow $e$ in a fixed matrix entry of each separate copy. After localization the sixteen lines with odd denominators give a subgroup $k_2^{16}$ of the derived coordinate.
+
+\subsection{A shear encoding word equality}
+
+Let $F_r\to D_*$ be a finite presentation with quotient map $\pi$. Its equalizer in $F_r^2$ is generated by the diagonal generators and relators in one coordinate, by normal closure. Embed $F_r$ in $\mathrm{SL}_2(\mathbb Z)$ avoiding $-I$ using consecutive conjugates of the lower elementary matrix of parameter two by powers of the upper one of parameter two. The two matrices generate a free group by ping-pong on $|x|>|y|$ and $|x|<|y|$. The indicated conjugates freely generate by reduction.
+
+The tensor product $\tau$ of the two resulting representations is projectively faithful, since a scalar tensor of invertible matrices has scalar factors. Write $H$ for the image of the equalizer, choose an epimorphism $\rho:F\to H$, and choose computable words $\widetilde d_e\in F_r$ representing the inputs $d_e\in D_*$. Put $X_e=\tau(\widetilde d_e,1)$. We have
+
+\[
+X_fX_e^{-1}\in\mathbb Q^\times H\ \Longleftrightarrow
+X_fX_e^{-1}\in H\ \Longleftrightarrow\ e\,E\,f.
+\]
+
+Put $T=\mathbb Z[F\times\langle b\rangle]$, $S_v=T[z^{\pm1}]$, and extend $\rho$ linearly with $\rho(b)=2I_4$. On $M=M_4(\mathbb Z[1/2])$ use right multiplication via $\rho$. Set
+
+\[
+P_v=(xT\oplus M)\oplus S_v,\qquad
+(xa+m)z=xa+m+\rho(a).
+\]
+
+Here $z$ fixes $M$ and has its regular action on $S_v$. The shear commutes with $T$ by multiplicativity. To present $M$ use the sixteen matrix generators, their prescribed free-letter actions, $b$ acting by two and $z$ acting trivially. Inverse free-letter actions follow from unimodularity. All expressions reduce to integral linear combinations with a common inverse power of $b$, which proves completeness. Adjoin $x$ with $x(z-1)=I_4$. Since $xz^j=x+jI_4$, projecting to $T$ and evaluating the matrix part proves uniqueness of normal form.
+
+For odd $l$ prime to three, reduce $F$ to a finite group $F_0$ preserving the supports under consideration and the representation modulo $l$. Give $b$ a period $n$ divisible by the order of two modulo $l$ and large enough to separate exponents. The same shear on
+
+\[
+x(\mathbb Z/l)[F_0\times C_n]\oplus M_4(\mathbb Z/l)
+\]
+
+has order dividing $l$. This separates the extension summand, even after inverting three. Regular summands on both sides are separated by finite group rings by residual finiteness. All finite module actions can be refined to common finite quotients on the column rings.
+
+\subsection{Joining the two modules}
+
+Identify matrices with vectors of length sixteen and denote left multiplication by $L_X$. Define
+
+\[
+R_0=I,\quad R_1=\operatorname{diag}(2,2^2,\ldots,2^{16}),\quad R_2=2^{17}P
+\]
+
+for a permutation matrix of a single cycle. Differences are nonsingular by the diagonal entries and the norm bound for the first two matrices. Their joint centralizer consists of scalars. For $i=0,1,2$ attach $i+1$ copies of a pair $(a,y)\in\mathbb Z\times\mathbb Z^{16}$ to the horizontal space. Add to the multiplication cocycle, for each copy, the term
+
+\[
+a f_{i,e}(y'),\qquad f_{i,e}(y)=(y,L_{X_e}R_i y)
+\]
+
+in the arrow and matrix spaces. All new entries are fixed by $L$. They commute with the old horizontals. Finitely many relations suffice by prescribing the commutators of new generators, their mutual commutations across copies and their commutations with the previous finite generating set wherever required. Central target words are fixed by $L$.
+
+Take the ascending HNN extension dilating horizontal entries by three and derived entries by nine, fixing $L$. Its group is
+
+\[
+G_e=N_e\rtimes(L\times\langle\delta\rangle)
+\]
+
+with $N_e$ the indicated class-two group localized at three, by the ascending union description. The endomorphism is injective and Lemma~\ref{presentation} gives an effective finite presentation. Torsion-freeness follows in coordinates. The finite module models above, together with reduction of the new entries at the same exponent prime to three, give finite nilpotent quotients with compatible shifts, shears and invertible dilation. Use their semidirect products with the finite images of the actions. One may discard an unused summand, reducing the corresponding output of each graph as well. These tests separate $N_e$, and the quotient by $N_e$ is residually finite.
+
+Let $C_0=k_2^{16}\oplus M_4(k_o)$ in the derived coordinate. Let $K$ consist of the new horizontals over $k$ and $C_0$. For $3\nmid m$ let $K(m)$ consist of their coordinatewise multiples by $m$. It is normal since mixed corrections lie in $mC_0$. Pure coordinate multiples generate it. Cubing is bijective on $N_e$ by solving first in the horizontal and then in the central coordinates. Finite images have order prime to three, so every finite action kills some $K(m)$.
+
+For $m=2^a l$ with $l$ odd, identify $G_e/K(m)$ with $G_f/K(m)$ by fixing the old entries and new scalars and applying to each new vector a matrix satisfying
+
+\[
+B_i\equiv I\bmod 2^a,\qquad B_i\equiv R_i^{-1}L_{X_f^{-1}X_e}R_i\bmod l.
+\]
+
+The first component sees only the arrows and the second only the matrices. Thus the whole multiplication cocycle agrees. The matrices are invertible over their respective rings and compatible under divisibility. This identifies the completions and all sufficiently deep discrete quotients of matched covers.
+
+\section{Recognition from the commutator pairing}
+\subsection{Intrinsic subgroups}
+
+We now prove the converse in the classification assertion for C. An abstract commensuration need not preserve the splitting. We recover first the two layers of the nilpotent group, then the three graphs inside their commutator pairing.
+
+For $U\le_f G_e$ the amenable radical is $R_U=U\cap(N_e\rtimes\langle\delta\rangle)$ by Lemma~\ref{acting}. The isolator of $[R_U,R_U]$ inside $R_U$ is $N_U=U\cap N_e$. Indeed commuting with $\delta^s\in U$, $s>0$, gives multipliers $3^s-1$ and $9^s-1$ on the two layers. A power of a horizontal element may first be corrected modulo the derived layer and the remaining central power then lies in the commutator subgroup. The reverse implication follows from the torsion-free dilation quotient.
+
+Thus a commensuration identifies the rational alternating maps
+
+\[
+\beta:\bigwedge^2(N_e^{\mathrm{ab}}\otimes\mathbb Q)\to [N_e,N_e]\otimes\mathbb Q.
+\]
+
+Indeed if $j$ is an exponent of a finite core quotient for $N_U$, the identity $[x^j,y^j]=[x,y]^{j^2}$ gives equality of rational derived spans, and the assertion for abelianizations follows too.
+
+In a product decomposition of $U$ one factor projects trivially to $L$ by Lemma~\ref{acting}. If this factor lies in $N_e$, the other factor contains a lift of a positive pure dilation power, which has no nonidentity fixed point on $N_e$, by the two layers. Otherwise a nonzero dilation in the first factor forces the second to intersect $N_e$ trivially. By normality the second then centralizes $N_U$. But it projects onto a finite-index subgroup of $L$, containing a nontrivial power of a coordinate shift, which even multiplied by a scalar acts nontrivially on the regular column. This proves indecomposability. The regular column contains free abelian groups of every finite rank.
+
+\subsection{Intrinsic blocks}
+
+Work over $\mathbb Q$. For a nondegenerate alternating map from $V$ define its adjoint algebra by all operators $a$ admitting $a^*$ with $\beta(ax,y)=\beta(x,a^*y)$. The adjoint is unique and defines an involution. Nondegeneracy here follows from the regular summands and the injective graph maps.
+
+Group the horizontal spaces into the two old spaces $V_u,V_v$ and three groups of copies $J_i$. The corresponding images are $P_{u,\mathbb Q}, P_{v,\mathbb Q}$ and the three graphs $D_i$ of $L_{X_e}R_i$. They intersect pairwise trivially by invertibility of the maps and their differences. Applying the adjoint identity to different blocks forces both sides to vanish, so the algebra is the product of the block algebras even though the total image sum need not be direct.
+
+For an evaluation block over an algebra $S'$ with faithful module $P'$, the self-adjoint part of the centre is $Z(S')$. Indeed row and column projections are mutual adjoints. Commuting with these and the coordinate projections gives coordinate maps satisfying $f_i(p)q=p g_i(q)$. Setting $q=1$ and using faithfulness gives $f_i(p)=pc_i$, $g_i(q)=c_iq$. Commutation with row matrix actions, whose adjoints act on columns, makes the $c_i$ equal and central. Conversely central scalars act on the target and hence commute with every adjoint by nondegeneracy. Apply this also to each $J_i$ with $P'=\mathbb Q^{16}$ over $\mathbb Q$, exchanging rows and columns up to sign.
+
+The self-adjoint centre is therefore $\mathbb Q^4\times\mathbb Q[b^{\pm1},z^{\pm1}]$, since a central group ring element has finite conjugacy-invariant support and free groups have infinite nonidentity conjugacy classes. The five primitive idempotents give the intrinsic blocks. The Laurent factor recognizes $V_v$, the other infinite-dimensional block is $V_u$, and dimensions $17,34,51$ distinguish the graphs.
+
+\subsection{Recovering a unit}
+
+Write $\mathcal Z=\mathbb Q[b^{\pm1},z^{\pm1}]$, $T'=\mathbb Q[F\times\langle b\rangle]$, $t=z-1$ and $P'_{\mathrm{ext}}=xT'\oplus M_{\mathbb Q}$. In $V_v$ the $\mathcal Z$-torsion is exactly the row space $(P'_{\mathrm{ext}})^d$. Its annihilator has radical $(t)$ since $t^2$ kills it and its quotient by matrix rows is faithful over $\mathbb Q[b^{\pm1}]$ at $z=1$. An equivalence induces an automorphism $\varphi$ of $\mathcal Z$ preserving this ideal. Laurent units are scalar monomials, and their exponent matrix is unimodular. Evaluation at $z=1$ therefore gives $\varphi(z)=z^{\pm1}$ and $\varphi(t)\equiv\pm t\bmod t^2$.
+
+The target map $\lambda$ on the old $v$ image is semilinear by moving a central scalar through the pairing. Pairing torsion rows with all columns spans $P'_{\mathrm{ext}}$. Among these rows those with finite-dimensional image are precisely matrix rows. Indeed a nonzero $T'$ coordinate has infinitely many independent right translates by disjoint supports. Testing with a unit column recovers every matrix. We have thus recovered $M_{\mathbb Q}$ inside the target.
+
+Reduce this pairing modulo $M_{\mathbb Q}$ and divide both arguments by their radicals. Unit columns test the first radical, and single rows labelled $x$ test the second. What remains is
+
+\[
+(T')^d\times(T')^d\to T',\qquad(a,b')\mapsto\sum_i a_i b'_i,
+\]
+
+where the class of $x$ corresponds to $1$. A target element $c$ is a unit precisely when there are $d$ rows and $d$ columns with pairings $\delta_{ij}c$ such that pairing with the chosen rows and pairing with the chosen columns both give surjections onto $(T')^d$. In matrices this gives $AB'=cI$ with a right inverse for $A$ and a left inverse for $B'$. Matrices over $T'$ are directly finite, since a nonzero entry witnessing failure survives in a group algebra of a finite quotient by residual finiteness, contradicting finite-dimensional linear algebra. Both matrices are invertible, hence so is $c$. The converse uses $I,cI$.
+
+The group $F\times\mathbb Z$ is biorderable by the Magnus order and product order. The extremes in a product of two finite supports occur uniquely. A unit is thus a scalar times a group element. The intrinsic test gives $\lambda(x)=xqgb^j+m$ with $q\ne0$ rational, $g\in F$ and $m$ a matrix. Applying semilinearity to $xt=I_4$ yields
+
+\[
+\lambda(I_4)=\pm q 2^j\rho(g)\in\mathbb Q^\times H.
+\]
+
+\subsection{Recovering the word}
+
+Two graphs already span the sum of the arrow and matrix spaces. Intersection with the intrinsic old images recovers the two spaces separately. Write $B'$ and $A'$ for the maps on them. Then
+
+\[
+A'L_{X_e}R_i=L_{X_f}R_i B'\quad(0\le i\le2).
+\]
+
+The first equation and the other two put $B'$ in the common centralizer, hence $B'=qI$. Thus $A'=qL_{X_fX_e^{-1}}$. Evaluating the recovered map at the identity matrix and using the equalizer test in Section 7 gives $e\,E\,f$. Conversely choose $g\in F$ with $\rho(g)=X_fX_e^{-1}$. On the extension summand the map $xa+m\mapsto xga+\rho(g)m$ is an invertible module map, including for the $z$ shear. Use it on rows and target, fixing all remaining coordinates. It takes each graph to its counterpart and commutes with dilation. This is the required isomorphism and completes the classification argument for C.
+
+\section{Integral and bounded comparison on all covers}
+The congruence quotients just constructed have two jobs. They identify finite covers, and they compute cohomology even for coefficients on which the base acts through an infinite group. The second assertion needs a separate argument because finite coefficients cannot detect a uniquely divisible error.
+
+Write $N=N_e$. We prove the required comparison without assuming a finite resolution. We will also use the proof with a torsion-free abelian group $N=\mathbb Z[1/(2h)]^s$, instead of $N_e$, with $K(m)=mN$, $(m,2h)=1$, and a central base element acting by two in place of three. Write $p_0$ for the respective prime three or two. For $U$ of finite index put $U_m=U/K(m)$ when defined.
+
+\begin{lemma}\label{dilation}
+Every local system $M$ on $U$ comes from some $U_m$. Inflation and projection give
+
+\[
+\underset m{\operatorname{colim}}\, C^*(U_m;M)\simeq C^*(U;M),
+\qquad H_q(U;M)\ \cong_{\mathrm{pro}}\ (H_q(U_m;M))_m.
+\]
+
+The second formula regards the left side as a constant inverse system.
+\end{lemma}
+
+\begin{proof}
+The intersection $N_U=N\cap U$ is closed under $p_0$-th roots, by taking the finite core quotient and using that the image of $N$ has order prime to $p_0$. On the torsion-free quotient of $M$ the images of $N_U$ modulo $p_0^j$ therefore inject into the image modulo $p_0$, since the congruence kernels are $p_0$-groups. Intersecting congruence kernels proves that the integral image is finite. Passing back to $M$ adds only a finite kernel of automorphisms, as the torsion subgroup is finite. The kernel $R$ on $N_U$ is consequently finite index in $N$. Taking its core in $N$ and the exponent of the resulting finite image puts $K(m)$ inside $R$. In the abelian case omit prime factors invertible on $N$.
+
+Call a system zero eventually if each level has a zero map from a later level in the inverse case, or to a later level in the direct case. This property passes to subquotients and through finite extensions by composing transitions.
+
+\smallskip
+\noindent\emph{Finite coefficients.}
+First take coefficients killed by a prime $p$. On each of the central and horizontal layers of $K(m)$ the inclusion from $K(pm)$ is multiplication by $p$ in scaled coordinates whenever the new index is allowed. Homology of a torsion-free abelian group over $\mathbb F_p$ is the exterior algebra of its reduction, by filtered unions. At excluded primes these layers are already $p$-divisible. Thus transitions kill the positive terms on the second page for the central extension. Repeating at most $q+1$ transitions kills homology in degree $q>0$ by the filtration. Duality over a field gives the corresponding cohomology assertion. The kernel action is trivial.
+
+In the spectral sequences of $K(m)\to U\to U_m$ the base varies. On a positive homology row the transition first applies the kernel coefficient map over the source base, then the base map. In cohomology it first restricts along the base map and then applies the coefficient map. Hence positive rows are zero eventually. In fixed total degree only finitely many terms and differentials affect the edge. The kernels and cokernels of the edge comparisons, and therefore the comparison cone groups, are zero eventually. Filter finite coefficients by prime-order exponents to obtain the same assertion.
+
+\smallskip
+\noindent\emph{Uniform annihilators.}
+We next show that in each degree the integral comparison cones for a free finite-rank coefficient group are killed by an integer independent of $m$. This step prevents a divisible error invisible to finite coefficients.
+
+For an arbitrary abelian group $V$, multiplication by $r\ge1$ induces on $H_q(V;\mathbb Z)$ for $q>0$ an operator annihilated by $\prod_{i=1}^q(X-r^i)$. For a cyclic group of order $l$ use the periodic resolution. A semilinear lift of $g\mapsto g^r$ has factors $r^j$ in degree $2j$ and $r^j(1+\cdots+g^{r-1})$ in degree $2j+1$, by the geometric series identity modulo $g^l=1$. The scalar after coinvariants is $r^{\lceil q/2\rceil}$. Use the length-one resolution in the infinite cyclic case. Tensoring these resolutions proves the assertion for finitely generated abelian groups already on the chains after coinvariants. Pass to filtered unions.
+
+In a central extension with abelian layers scaled by $r,r^2$, the action on positive degree $q$ integral homology is therefore annihilated by
+$\prod_{i=1}^{2q}(X-r^i)^{b_q}$ with $b_q$ depending only on $q$. Indeed apply the universal coefficient sequence on the second page. Tensor and Tor have commuting operators from the two variables, each satisfying its polynomial by additivity. Filter the resulting group by images of partial products of the factors, first for one operator and then for the other. On the pieces their product has the stated weights. A degree-zero factor contributes weight one, and Tor with a free degree-zero factor vanishes. Extensions multiply annihilators, with boundedly many pieces in fixed degree.
+
+\smallskip
+\noindent\emph{The action on the spectral sequences.}
+Use $R=\ker(N_U\to\operatorname{Aut}M)$ and the common quotient $D=U/R$ for $U$ and $U_m$, whose respective kernels are $R$ and $R/K(m)$. Some pure power $c$ of the dilation in $U$ is central modulo $R$. First make it centralize the finite $N_U/R$, then raise it to the exponent of that group, since each commutator with $U$ lies in $N_U$. Write $r=p_0^s$ for its horizontal multiplier. Take as central layer $R\cap[N,N]$ and its image, with the whole abelian kernel treated as horizontal in the abelian case. The weight calculation applies uniformly to both kernels, including possible torsion after quotienting.
+
+On kernel homology with coefficients one also has the commuting action $A$ of $c$ on $M$. In cohomology use Hom and Ext with precomposition by the inverse kernel action and postcomposition by $A$. In degree one the Ext term vanishes since $H_0=\Z$. Equivalently, if $T$ is the operator coming from forward kernel homology, the full central action is $AT$ in homology and $AT^{-1}$ on the cohomological universal coefficient pieces. The individual operators commute with the $D$-action because the full action is central and $A$ commutes with the coefficient action. After taking base (co)homology the full central action is the identity by the inner automorphism homotopy. The polynomial for $T$ thus yields an annihilator obtained by substituting $A^{-1}$ or $A$ for $T$. To apply this to cohomology one can first multiply the universal coefficient annihilators on the two pieces, using the operator $A$ times inverse full action on the extension. The matrix polynomials have nonzero determinant because eigenvalues of $A$ are algebraic units whereas $r^i>1$ is an integer.
+
+Write $B$ for either matrix polynomial in $A^{\pm1}$. By Cayley--Hamilton its adjugate is an integral polynomial in $B$, hence is $D$-equivariant on $M$. The identity $\operatorname{adj}(B)B=(\det B)I$ therefore passes to base homology and cohomology. This gives a nonzero integer annihilator on each positive row, independent of $m$.
+
+\smallskip
+\noindent\emph{Passage back to integral coefficients.}
+The bottom rows coincide. The bounded number of filtration pieces and differentials in each degree gives a uniform nonzero annihilator for the kernels and cokernels of both comparisons with $D$, hence for the cone groups of $U\to U_m$. Reduce the free-coefficient chain or cochain cone modulo such an annihilator. Its integral group in the chosen degree injects into the reduced one by the coefficient sequence. Bar cochains reduce onto all reduced cochains by lifting values. The finite-coefficient argument therefore kills the integral system eventually. Finally apply the torsion sequence to general $M$.
+
+Exactness of filtered colimits proves the cochain statement. For homology, kernels of the maps from the constant group decrease and eventually vanish, and the image at a sufficiently late stage in a fixed such level is precisely the constant image, by eventual vanishing of the cokernels. Inversion on that image gives the pro-inverse.
+\end{proof}
+
+The bar constructions respect pairings and inflation. In construction C the discrete quotients of Section~7 identify all module actions at a common level, with inverses and tensor products respected. They identify the direct-limit cochain algebras and pro-homology groups. A map between constant pro-groups is an ordinary map. Subgroup inclusions and finite transfer agree by choosing the same level inside the relevant cores and using identical coset sets. For a change of basepoint the two representatives of the matched coset at that level differ by a target subgroup element, and its inner action with trivial coefficients is trivial on (co)homology. This proves the integral comparison in C. With real trivial coefficients the same weight calculation kills the positive rows outright, so projection onto the image in $L\times\langle\delta\rangle$ identifies real homology and cohomology, compatibly with the integral maps.
+
+\subsection{Simultaneous norm comparison}
+In construction C both groups project to the same discrete base on every matched cover. This gives the absolute comparison, with equal transfer factors by the equality of the total and projected indices. For the relative norm start with a cocycle inflated from the common base. For any finite family choose $K(m)$ contained in all the subgroups on both sides. Average a correcting cochain over that common kernel and transport it by the discrete quotient isomorphism. Both the correction norm and the norm of the corrected cocycle do not increase. For an infinite family fix bounds given by any single correction on the first side. On the other side put every value of the desired correction in the compact interval of radius its norm bound. Cochain invariance and every bound on a corrected value are closed conditions on finitely many coordinates. Any finite list is feasible by the argument for the finitely many indicated subgroups. Compactness, taking the infimum and reversing the comparison prove isometry. The argument includes classes of zero seminorm.
+
+The quotient of a matched pair by its nilpotent kernels is the same discrete group, so Section 5 also gives the chain assertion. The surface factor is a retract. On any cover the intersection with the surface maps onto a finite-index subgroup of it, and its fundamental class maps to a nonzero multiple of the surface class. This detects a positive degree-two seminorm on every cover and finishes Theorem C.
+
+\section{A common construction with finite classifying spaces}
+
+We return to Sections 2 and 3. In each of D--F the normal abelian group has finite rational rank, and two commuting dilations make the extension finitely presentable. For D the groups mapping onto the fibre products can be free. For E and F we want to remove these groups without changing homology. We arrange that they are acyclic.
+
+\subsection{The perfect input for E and F}
+Take $D=\mathrm{SL}_2(\mathbb F_5)$, the binary icosahedral group. It is superperfect, meaning $H_1=H_2=0$ over $\mathbb Z$. For example, its binary triangle presentation $x^2=y^3=z^5=xyz$ has unimodular exponent matrix, so its presentation complex has zero first and second homology and surjects on group homology in degree two.
+
+Embed $D_* *D*\langle z\rangle$ by \cite{Br} in a finitely presented group $K_0$ with no finite quotients other than the trivial group. It is perfect since it is finitely generated. Let $Z_0\to K_0$ be its universal central extension. We use the universal central extension theorem for perfect groups \cite{Bro}. The total group is superperfect. It is finitely presented since the central kernel $H_2(K_0;\mathbb Z)$ is finitely generated by the finite presentation, and an extension of finitely presented groups is finitely presented. In a finite image of $Z_0$, quotienting by the image of the central kernel gives a finite quotient of $K_0$, hence the trivial group. Thus the finite image is abelian. Perfection then kills the image. The inclusion of $D$ lifts since central extensions of $D$ split by the universal coefficient theorem.
+
+Write $d_e$ for the input words in $D_*$. Choose lifts of the generators and of $z$. The words
+$\widetilde d_e\widetilde z\widetilde d_e^{-1}$ are equal for equal inputs since the ambiguity is central. Conversely equality in $K_0$ gives equality of the original words by the free product normal form. The conjugation by $\widetilde d_e$ is essential here, since equal words in $K_0$ need not have equal chosen lifts.
+
+Let $W=Z_0^D\rtimes D$ with regular permutation of coordinates. The top copy of $D$ commutes with the diagonal copy of the lifted $D$ in $Z_0^D$. Form
+
+\[
+Q=W*_{D\times D}W
+\]
+
+using the transposition of the two copies. The factors embed. The extension spectral sequence shows $W$ superperfect, and the amalgam sequence gives the same for $Q$. Finite images kill the copies of $Z_0^D$, hence kill both top groups by the transposition. The centre of $Q$ is trivial. The amalgam tree is minimal and has independent translations since both indices exceed two. A central element therefore fixes the tree pointwise. In either vertex its projection to the top group must be trivial because nonidentity permutations move a coordinate subgroup. In the edge the two conditions kill both coordinates.
+
+The normal closure of the top $D$ in $W$ is all of $W$. In the quotient, the commuting copies of $Z_0$ are identified and hence have abelian image, which is trivial. Finite generation now gives a finite generating family of conjugate copies of $D$ in the two vertices of $Q$. Take each $R_i$ to be a free product of copies of $D$ mapping to those copies. Repeat factors if needed to have at least three. The $u_e$ are the words above in a coordinate copy of $Z_0$.
+
+An inverse pair would project in $K_0$ to an equality between a conjugate of $z$ and a conjugate of $z^{-1}$ by input words. This is impossible by the exponent of $z$ in the embedded free product. Thus the exclusion of inverse pairs in Section 2 holds here too. Each factor $D$ embeds in $Q$. For $\Lambda$ take the kernel of the folding map $R\to D$ identifying all copies of $D$. It is free by the free product tree. Its intersection with each $R_i$ is nonabelian by the free product Euler characteristic. The five-term sequence for $\pi_i$ gives
+\[
+ \ker\pi_i/[R_i,\ker\pi_i]=0
+\]
+since $H_2(Q;\Z)=0$ and $R_i$ is perfect. Hence $H_i^0=\ker\pi_i\rtimes R_i$ is perfect.
+
+\subsection{Acyclic sources}
+\begin{lemma}\label{acyclic}
+Every finitely generated perfect group $H$ is a quotient of a torsion-free residually finite acyclic group with a finite two-dimensional classifying space.
+\end{lemma}
+
+\begin{proof}
+Map free generators $x_i$ onto generators of $H$. Choose words $w_i$ in the derived subgroup of the free group with the same images as $x_i$. Add two letters $a,b$ sent to one with corresponding $w_i=1$. For each generator use one relator $x_iw_i^{-1}P_i(a,b)$. We give the small cancellation details to ensure both acyclicity and residual finiteness.
+
+Let $s$ count all generators. Choose $N>10^4(s+1)$ greater than one hundred times the maximum prefix length. Allocate to each relator a disjoint interval of 400 consecutive integers in $(N,N+400s]$. In increasing order form the product of $a^{\epsilon_j m_j}b^{(-1)^j}$, where the signs on the $a$ runs repeat $+,-,-,+$. Both exponent sums vanish. In each cyclically reduced relator the portion affected by the prefix or end cancellation is contained in an interval of length $8N$ around the join. Indeed the original prefixes are in a disjoint alphabet and nonempty after reduction by their exponent vectors. For the two spare letters the prefix changes only the runs at the join, possibly merging equal-sign letters there. All other runs are unchanged.
+
+Each resulting cyclic word has length greater than $390N$. In a common segment of length $40N$ avoid the two exceptional intervals. One remaining interval has length at least $8N$ and contains a full clean run $b^{\pm1}a^{\pm m}b^{\pm1}$ on both sides. The magnitude pins the word and position and the sign pins its orientation. Thus no piece has length $40N$. The exponent vectors forbid proper powers and distinguish relators. This proves $C'(1/6)$. The classical small cancellation asphericity theorem gives a finite two-dimensional classifying space \cite{LS}. The integral cellular boundary on two-cells is the identity, proving acyclicity. The group is hyperbolic, cubulated by Wise \cite{Wi} and virtually special by Agol \cite{Ag}, hence residually finite. Its finite-dimensional classifying space implies torsion-freeness. The chosen map kills all relators.
+\end{proof}
+
+\subsection{The lattice and the base}
+From here on $T=\langle t_1,t_2\rangle\cong\Z^2$. Choose the data as follows.
+\begin{itemize}
+\item In D use the free input and nonabelian finite-rank free sources $L_i\to H_i^0$. Take $K=\Pi$ a closed orientable surface group of genus at least two with trivial $T$-action.
+\item In E and F use the perfect input and sources $L_i\to H_i^0$ from Lemma~\ref{acyclic}. Use the prescribed $K$, with trivial action in E and the prescribed action in F.
+\end{itemize}
+Section 11 enlarges $L_1$ by additional free factors of the same kind. In particular all uses of finite generation below concern the enlarged groups. Write $\Delta=K\rtimes T$ and put
+\[
+ J=L_1*L_2*K,\qquad P=J\rtimes T
+   = (L_1\times T)*_T\Delta *_T(L_2\times T).
+\]
+Here $T$ fixes both sources pointwise. Extend $\lambda_e$ of Lemma~\ref{lists} to $P$ by killing $\Delta$. Let $d=4[R:\Lambda]$, choose an odd integer $h>1$ and put
+\[
+ A=\Z[1/(2h)]^d,\qquad
+ \rho_e(jt)=\lambda(t)\tau(\lambda_e(j)),\qquad
+ \lambda(t_1)=2,\quad\lambda(t_2)=h .
+\]
+Here $\lambda$ is the scalar character of $T$, extended trivially on $J$. We may enlarge $h$ by any fixed odd factors before constructing the sequence. We take $2^a-1\mid h$ for $1\le a\le d$. Define
+\[
+ G_e=A\rtimes_{\rho_e} P,\qquad p_e:G_e\longrightarrow\Delta
+\]
+by killing $A$ and the two sources. This projection splits.
+
+The lattice with the two dilations has a finite classifying space of dimension $d+2$. Start with a $d$-torus and successively take mapping tori of multiplication by $2,h$, the latter fixing the first stable letter. Each map is injective on fundamental groups, and the mapping telescope on the infinite cyclic cover proves asphericity. The vertex above $L_i\times T$ is an extension of $L_i$ by this group. Its classifying space has finite homotopy type of dimension at most $d+2+\dim BL_i$, by attaching over base cells using the finite fibre model. Above $\Delta$ use the same mapping tori on the product of the torus with $BK$, coupling the two multiplications with the chosen automorphisms of $K$. Commutation on fundamental groups lets the second endomorphism fix the first stable letter. Glue along cylinders on the common edge space. In D the dimension is at most $4+2+2=8$.
+
+These groups are torsion-free. A presentation uses the base, commuting lattice generators and the action relations on those generators. Conjugation by inverse dilations generates the denominators. Since the source matrices and their inverses are integral, the relations on all translates follow by commutation with $T$. This gives the presentations effectively. The finitely generated group $J$ is residually finite by the free product theorem. Its characteristic finite quotients with the finite images of $T$ separate its elements in $P$. To separate elements of $A$ use reduction modulo integers prime to $2h$ together with the finite image of the action.
+
+\subsection{Recognition}
+Every finite-index subgroup of $J$ has trivial amenable radical and no commuting nontrivial normal subgroups. Indeed the free product tree has trivial edge stabilizers, and the action remains minimal with independent translations at finite index (powers of every hyperbolic element remain available). A nontrivial normal subgroup cannot fix a vertex by minimality and faithfulness. If all its elements are elliptic and it fixes an end, each element fixes a tail and hence is trivial. An invariant end or pair for a normal subgroup containing translations would force the whole group to preserve its limit set of size at most two. Thus it has independent translations, which generate a free subgroup after taking powers, and their common centralizer is trivial.
+
+Let $U\le_f G_e$, let $\Gamma$ be its projection to $P$ and put $J_0=\Gamma\cap J$. Every amenable normal subgroup of $\Gamma$ centralizes $J_0$, since their intersection is trivial by the preceding free product argument. If $jt$ centralizes $J_0$, the element $j\in J$ centralizes finite-index subgroups of both sources, since $t\in T$ fixes them. Malnormality of the free factors forces $j=1$.
+
+It follows that $A_U=A\cap U$ is the largest abelian normal subgroup of $U$. Indeed an abelian normal subgroup projecting nontrivially would contain an element acting by a scalar $2^a h^b\ne1$. It would intersect $A_U$ trivially and hence centralize it by normality, a contradiction.
+
+For a direct decomposition of $U$, intersect the images of both factors in $\Gamma$ with $J_0$. These are commuting normal subgroups of $J_0$, so one is trivial. The corresponding image centralizes $J_0$ and lies in $T$. If the image is trivial, that factor lies in $A_U$ and is centralized by a power of the first dilation, so vanishes. Otherwise the other factor intersects $A_U$ trivially and centralizes it by normality. This would make the entire action scalar, contrary to the action of the sources.
+
+An isomorphism between finite-index subgroups now intertwines their rationalized actions on $A$. The two maps to the twisted fibre products have finite-index image. Lemma~\ref{graph-test} applies with the two scalar characters obtained by projection to $T$, even if the isomorphism changes those projections. Conversely, for equivalent inputs the partial conjugation of Lemma~\ref{lists} fixes $K,T$ and extends by the identity on $A$.
+
+\section{An integral conjugator invisible on a separating tower}
+
+There are two requirements on the conjugator. It must preserve every integral coefficient lattice so that we can transport local systems. It must also become trivial in some profinite quotient that still separates the discrete elements, so that one comparison works along an infinite tower.
+
+For a finitely generated group $Y$, write $\mathcal C(Y)\subset\widehat Y$ for the elements acting integrally on every finite-rank integral lattice representation, with integral inverse. This means that the extended action on the profinite completion preserves the discrete lattice in both directions. The same holds for finitely generated abelian coefficient groups since their torsion is finite and they are the full preimages of their free quotient lattices. A homomorphism sends these elements into the corresponding subgroup by restriction of representations.
+
+We use Lubotzky and Venkataramana \cite[Definition 3.2 and Proposition 3.6]{LV} in the following special case. If the identity component of the Zariski closure of an integral representation is semisimple and simply connected, then $\mathcal C(Y)$ maps onto the integral points in the congruence closure of the image.
+
+\subsection{Lifting the matrix action}
+Let $L_0$ denote the first source before enlargement and take a finite-rank free group $F_0$ mapping onto it. Use the integral representation
+\[
+ F_0\longrightarrow L_0\longrightarrow H_1^0
+ \ \xrightarrow{\ \tau\ }\ \mathrm{GL}_d(\Z).
+\]
+Its connected Zariski closure is a product of diagonal copies of $\mathrm{SL}_2$. Indeed, pass to finite index so that all cosets of $\Lambda$ are fixed. Each plane projection then contains the image under $\sigma$ of a nonabelian free subgroup of $\Lambda$, up to conjugation of the domain. It is Zariski dense since proper algebraic subgroups of $\mathrm{SL}_2$ are virtually soluble. The same holds on passing to the identity component. Over an algebraic closure the Lie radical of a connected subdirect product projects to soluble ideals and is zero. Each projection selects one simple ideal isomorphic to $\mathfrak{sl}_2$, and the identifications are inner. The resulting product of diagonal subgroups has the given Lie algebra, hence is the connected subgroup in characteristic zero. In particular it is simply connected.
+
+Density of $H_1^0$ in $\widehat R_1^2$ puts $\tau(1,u)$ in the congruence closure for every $u\in R_1$. By \cite[Proposition 3.6]{LV} it lifts to $\mathcal C(F_0)$. Write $v_u$ for the image of this lift in $\widehat{L_0}$. If $\pi_1(u)\ne1$ then $v_u\notin L_0$, since $\tau$ is faithful and $(1,u)\notin H_1^0$.
+
+\subsection{A quotient faithful on discrete elements}
+We enlarge $L_0$ to $L_1$ and choose a free group $F$ mapping onto $L_1$. The idea is to impose relations between new free factors in the completion. Each relation uses a nondiscrete element of the old factor, and normal forms will show that no relation is introduced on the discrete subgroup. We construct a profinite quotient $q_1$ of $\widehat{L_1}$ injective on the discrete group. We require, for every $w\in R_1$, an element $c(w)$ in its kernel lifted from $\mathcal C(F)$ whose action realizes $(1,w)$ in the two induced representations. Here and below a lift of an element to $\mathcal C(F)$ only means a specified preimage under $\widehat F\to\widehat{L_1}$.
+
+For D take $F_0=L_0$ and add free generators $s_i,t_i$ with trivial actions for a free generating set $u_i$ of $R_1$ surviving in $Q$. Put $F=L_1$. Fix $L_0,s_i$ in the quotient and substitute
+
+\[
+t_i\longmapsto v_{u_i}s_i v_{u_i}^{-1}s_i v_{u_i}.
+\]
+
+The discrepancy obtained by multiplying the right side on the left by $t_i^{-1}$ realizes $(1,u_i)$. For injectivity, expand a reduced word in the abstract free product of the profinite old factor and the free letters $s_i$. An expanded $t_i^\epsilon$ has outer syllables $v_{u_i}^\epsilon$ and a nontrivial middle syllable $v_{u_i}^{-\epsilon}$. An old discrete syllable cannot cancel an outer one next to a standalone $s$ letter. Between two expanded blocks adjacent $s$ letters could cancel only for equal indices and opposite signs, with the intervening old syllable trivial. This would already be a cancellation in the original word. Thus the expansion is faithful. The abstract free product used here embeds in the indicated profinite free product by separating the finitely many syllables in finite factor quotients and using residual finiteness of free products of finite groups.
+
+For E and F write $R_1=*D_j$. For each $1\ne u\in D_j$ add independent copies $S_{u,j},T_{u,j}$ of $L_0$ as free factors, with the same action as $L_0$. These additions preserve integral acyclicity. Use the free product of copies of $F_0$ as $F$. Fix the old and $S$ factors and send the $T$ copy to the corresponding $S$ copy conjugated by $v_u$. If $s,t$ correspond and have equalizer image $(x,x)$ with $x\in D_j$, then
+
+\[
+t^{-1}v_u s v_u^{-1}\longmapsto(1,x^{-1}u x u^{-1})
+\]
+
+under $\tau$, and it dies under $q_1$. These elements lift to $\mathcal C(F)$ by functoriality and discrete lifts of $s,t$. They generate the required second-coordinate images since each $D_j$ is perfect. For injectivity write the substituted syllables as $h s h^{-1}$ with $h=1$ or $v_u$. Two successive syllables with the same target factor can combine only when $h^{-1}a h'=1$ with $a$ the intervening discrete old element. For different source copies this contradicts nondiscreteness. For the same copy it contradicts reduction. Distinct target factors give no cancellation. The finite-quotient argument of the preceding paragraph finishes the proof.
+
+Products give $c(w)$ as required. Extend $q_1$ to the profinite free product $\widehat J$ by keeping the other factors unchanged. The same normal form argument gives injectivity on $J$. The kernel is the closed normal closure of $\ker q_1$, hence invariant under $\widehat T$. We obtain a quotient
+\[
+ q:\widehat P=\widehat J\rtimes\widehat T\longrightarrow\mathcal P
+\]
+faithful on $P$ through which the projection to $\widehat\Delta$ factors. The description of $\widehat P$ follows from the characteristic quotients in Section 10.
+
+\subsection{Matching completions}
+Put $c_e=c(w_e)$ and $v=c_ec_f^{-1}$ and choose its lift $\widetilde v\in\mathcal C(F)$. The automorphism $\alpha$ fixing $L_1,K,T$ and conjugating $L_2$ by $v$ is defined on $\widehat P$, since $T$ centralizes $v$. It satisfies $q\alpha=q$. The matrix of $v$ is $\tau(1,w_e w_f^{-1})$, so $\alpha$ intertwines the two actions modulo every $m$ prime to $2h$. The completed lattice is the inverse limit of $A/mA$ over these $m$. Indeed each level has finite action and occurs in a finite semidirect quotient, and every finite quotient kills some $mA$. Thus $\alpha$ and the identity on the completed lattice identify the completions of $G_e,G_f$. The order of the factors in $c_ec_f^{-1}$ makes the identifications compose.
+
+\section{Integral cochains and the change of attaching map}
+
+At a finite lattice level one vertex of our amalgam is unchanged. On the other the comparison is a discrete isomorphism followed by profinite conjugation. We first explain how to evaluate a cochain homotopy at this conjugator and then show that the finite levels compute the required cohomology.
+
+\subsection{Representative cochains}
+
+Over a field, the analogous effacement argument occurs in the study of algebraically good groups \cite[Section 4.3]{KPT}. Here we need a cochain model over $\Z$ that includes torsion coefficients and admits evaluation at the profinite conjugator.
+
+For a finitely generated group $Y$ and a local system $M$, let $\mathcal R^n(Y;M)$ consist of the inhomogeneous cochains whose independent right translates in the $n$ variables span a finitely generated abelian group. Equivalently they are matrix coefficients $\ell(\rho(g_1,\ldots,g_n)w)$ with a finitely generated abelian representation of $Y^n$ and an additive value map. To pass to this description take the translate module and evaluation at the identity. Conversely its translate span is a quotient of a subgroup of the representation. One can expand a representation of the product into coefficients from the separate variables by composing the commuting coordinate actions. More explicitly the endomorphism group of a finitely generated abelian group is finitely generated additively, and composition is multiadditive. This description shows closure under the bar differential, cup pairings and pullback along group homomorphisms. Use normalized cochains if desired, since degeneracies and normalization preserve the subcomplex.
+
+The functor is exact in coefficients in each degree. To lift a representative function through a surjection, split its output into free and finite parts as abelian groups. Lift the free part additively. The finite part has finite translate span, hence factors through finite quotients in the variables and lifts by a finite table. Kernels are computed pointwise. Representative functions extend to profinite variables with completed values. At tuples in $\mathcal C(Y)$ the values are discrete by the coefficient description. Equalities of such functions can be checked on the discrete dense subset.
+
+\begin{lemma}\label{representative}
+If $Y$ has a finite-index subgroup which is a finite direct product of finitely generated free groups, then $\mathcal R^*(Y;M)\to C^*(Y;M)$ is a quasi-isomorphism for every local system.
+\end{lemma}
+
+\begin{proof}
+Both cohomology functors are cohomological delta functors on the category of local systems and agree in degree zero. We verify effacement element by element, which suffices by the long exact sequences.
+
+For a representative cocycle $f$ of positive degree embed $M$ by $m\mapsto(x\mapsto xm)$ in functions with action $(g u)(x)=u(xg)$. A primitive after embedding is $(g_1,\ldots,g_{n-1})\mapsto(x\mapsto f(x,g_1,\ldots,g_{n-1}))$, by the cocycle equation. Its values and right translates generate a finitely generated submodule by the separated coefficient description. Include also the embedded $M$. The primitive is representative with values there, since independent translation of the remaining variables has finitely generated span. This proves effacement within the category.
+
+For ordinary cohomology first take $Y=F_r\times Y_0$. To kill the first-factor $H^1$ embed $M$ into $M\oplus M^r$ with free generators acting by $(m,u)\mapsto(g_i m+u_i,u)$ and $Y_0$ acting diagonally. Every derivation in the first factor becomes principal by the vector of its generator values. To efface a positive degree class on the row of invariants, embed $M^{F_r}$ into a $Y_0$-module by induction and push out the inclusion $M^{F_r}\hookrightarrow M$, with the free group trivial on the new module. The pushout still embeds $M$. In the extension spectral sequence these are the only two rows. For a fixed class, kill a representative of its graded piece on the second page by the appropriate operation, then repeat on the resulting lower piece of the finite filtration. This proves effacement by induction from the trivial group. For a finite-index product subgroup restrict first and embed by adjunction into the coinduction of the effacing module. It is still finitely generated over $\mathbb Z$ and Shapiro gives the desired vanishing.
+\end{proof}
+
+\subsection{The amalgam at a finite lattice level}
+For $(m,2h)=1$ write $E_m=(A/mA)\rtimes T$. Put
+\[
+ X_1=(A/mA)\rtimes((L_1*K)\rtimes T),\quad
+ X_{2,e}=(A/mA)\rtimes(L_2\times T).
+\]
+Then $G_e/mA=X_1*_{E_m}X_{2,e}$. Every local system on $G_e$ factors through such a level by the divisibility argument of Section 9. On this level the profinite identification transports the integral module itself. Indeed it fixes all generators except those conjugated by $v$, which acts integrally by the chosen lift in $\mathcal C(F)$. The same holds for the inverse, and equivariant maps are preserved by density. This gives an exact tensor equivalence.
+
+We describe the cochain model precisely. For a span of restrictions to a group $Y$, take pairs of vertex cochains together with a cochain on $BY\times\Delta^1$ restricting at the endpoints to their images. Use simplicial cochains with the pulled-back local system and Alexander--Whitney products. This model computes cochains on the double mapping cylinder by gluing simplicial sets. For injective edge maps the double mapping cylinder is a classifying space by the tree of contractible universal covers. The natural collapse to the bar space of the amalgam is a homotopy equivalence. Equivalently, the model is the homotopy pullback of the span. For arbitrary arrows of cochain algebras into group cochains we use the same path construction. It is invariant under objectwise quasi-isomorphisms by the exact sequence with endpoint difference, since simultaneous endpoint evaluation on the cylinder is surjective in each degree. It respects coefficient pairings. Homotopic arrows through a multiplicative cochain homotopy give a zigzag by using the cylinder as common target and evaluating at either end, with a second interval for the path construction. These facts also apply to a diagram of modules and their pairings.
+
+Put $P_m=E_m\rtimes F$ using $F\to L_1$. Both $P_m$ and $E_m$ are virtually products of finite-rank free groups, by passing to the kernels of the actions on the finite lattice and omitting that lattice. Replace the first vertex cochains by the homotopy pullback
+
+\[
+C^*(X_1;M)\ \longrightarrow\ C^*(P_m;M)
+\longleftarrow\ \mathcal R^*(P_m;M).
+\]
+
+The projection to the first vertex is a quasi-isomorphism by Lemma~\ref{representative}. Use the projection to the representative factor followed by restriction to $E_m$ as edge arrow. It is homotopic to the former arrow after projection, by restricting the defining path to $E_m$. This replacement only uses a homomorphism from $F$, so there is no subgroup separability assumption.
+
+\subsection{The switch on the cylinder}
+
+Let $V$ denote the action of $v$ on $A/mA$. There is an actual discrete isomorphism $\beta:X_{2,e}\to X_{2,f}$ sending the lattice by $V^{-1}$ and fixing $L_2$ and the two cyclic generators. This is because the actions are conjugate by $V$. On this vertex the profinite comparison is $\operatorname{Inn}(v)\beta$. For a target module $M$ use pullback by $\beta$ followed by the coefficient operator $M(v)$, which intertwines the two actions. The resulting edge comparison is pullback along conjugation by $v^{-1}$ followed by $M(v)$.
+
+It remains to connect this edge arrow on the first vertex to the unchanged one. On representative cochains of $P_m$ the homotopy is explicit. For a simplex of $BE_m\times\Delta^1$ write its consecutive labels as $e_{ij}$ with $e_{ij}e_{jk}=e_{ik}$ and let $l_i=1$ or $\widetilde v$ according to the interval coordinate at vertex $i$. Evaluate on the consecutive labels
+
+\[
+l_i^{-1}e_{ij}l_j
+\]
+
+and multiply the value by $M(l_0)$. All arguments lie in $\mathcal C(P_m)$ by functoriality, so values are integral. The labels multiply across faces. In the first face the coefficient transport cancels the changed initial label, and at the cup vertex the same cancellation gives the cup identity. These identities also follow by extending the discrete identities to completed coefficients by continuity. The endpoints are the two required arrows. Applying the cylinder comparison of Section~12.2 proves the DGA and coefficient comparison at level $m$. In particular no representative cohomology theorem is used on the acyclic factors or on $\Delta$.
+
+\subsection{Why finite lattice levels suffice}
+We explain the passage to the limit. Work first on $G_e$ with a local system $M$. The two finite-coefficient steps of Section 9 still apply. The image of $A$ on $M$ is finite by reduction modulo powers of two. In the spectral sequence for $mA$ the transition from $pmA$ kills positive homology modulo $p$ when $p\nmid 2h$, and at an inverted prime the positive rows already vanish. Neither step requires $t_1$ to be central in $P$. The integral annihilator argument did require centrality, so we use finiteness of the classifying space instead. For $M$ free of finite rank over $\Z$, the cone of
+\[
+ \underset{m}{\operatorname{colim}} C^*(G_e/mA;M)\longrightarrow C^*(G_e;M)
+\]
+has acyclic reduction modulo every prime. Indeed cochains reduce degreewise onto the cochains with reduced coefficients, with kernel the prime multiples. Thus multiplication by every prime acts bijectively on the cohomology of this cone. It suffices to prove rational acyclicity.
+
+Rationalization commutes with cohomology here. The group has type $F$ and the finite lattice levels have resolutions finitely generated in every degree, since they are extensions of a group of type $F$ by a finite normal subgroup. The finite levels compute $H^*(P;M_\Q^A)$ over $\Q$. In the extension by $A$, the positive rows have coefficients
+\[
+ V_a=\operatorname{Hom}_{\Q}(\textstyle\bigwedge^a A_\Q,M_\Q^A),
+ \qquad a>0.
+\]
+Indeed pass to the kernel in $A$ of the action on $M$ and take invariants for the finite quotient. The rational homology of this finite-index sublattice is the exterior algebra on $A_\Q$.
+
+On each source vertex and on the edge, $t_1$ is central and acts on $V_a$ by $2^{-a}$ times an integral automorphism of a lattice. Its difference from the identity is invertible, since an algebraic unit cannot equal $2^a$. Thus the corresponding cohomology vanishes. At the vertex $\Delta$ first take cohomology of $K$. The exterior factor is trivial on $K$, and the groups $H^j(K;M^A)$ are finitely generated with an automorphism induced by $t_1$. The same eigenvalue argument kills the subsequent cohomology of $T$. Mayer--Vietoris gives $H^*(P;V_a)=0$. This proves rational acyclicity, hence integral acyclicity. Use the torsion sequence for arbitrary $M$, then coinduction and the permutation systems below for covers, pairings and homology.
+
+\subsection{All finite covers}
+The constructions commute with the divisibility maps on $m$ since the free lift is fixed. The preceding limit calculation therefore gives the ambient comparison. To implement all finite covers use the coefficient algebra $\operatorname{Map}(G/U,\mathbb Z)$ with pointwise product. Restriction and evaluation at the identity coset give the multiplicative Shapiro quasi-isomorphism to $C^*(U;\mathbb Z)$. Pullback of functions models restriction, summing over fibres models transfer, and translation of cosets gives the changes of basepoint on cohomology. For a local system on $U$ use its finite coinduction. The idempotents of the permutation algebra split the coinduction into coset fibres. Taking the matched identity fibre gives the transported module, and conversely reconstructs the coinduction by translation. This proves exact tensor equivalence also on covers and compatibility with module pairings. Equivalently one can extend the action of the finite-index subgroup to completed coefficients and restrict along the profinite matching. Integrality follows by the same coinduction argument.
+
+Here the covers have finite classifying spaces. For integral homology use the cohomology comparison with all finite constant coefficients $\mathbb Z/n$ and rational and integral coefficients, or, more directly, with constant values in any abelian group by filtered colimits of finitely generated groups. The latter extension is legitimate on cohomology since the covers have finite classifying spaces. For injective coefficient groups $I$ it identifies $\operatorname{Hom}(H_q,I)$ naturally by the universal coefficient theorem. This determines integral homology functorially. Indeed embed any group $M$ into an injective $I$ and its cokernel into another injective $I'$. Taking kernels extends the identification to $\operatorname{Hom}(H_q,M)$ independently of the resolution by comparison of injective resolutions. Apply Yoneda. The identification is dual to cohomology over $\mathbb R$ and respects the indicated maps including transfer.
+
+\section{Bounded comparison and the Farber tower}
+
+\subsection{A finite diagram}
+Let $W$ denote the projection to $P$ of a cover $U$. Its kernel $U\cap A$ is amenable. For a finite diagram choose $m$ with $mA$ in all the required cores on both sides. Take $d_0\in L_1$ agreeing with $v$ on $A/mA$ and all the indicated coset actions. Partial conjugation by $d_0$ is now a discrete isomorphism at level $m$ with the required effect on covers. Indeed the effect on each generator agrees in the finite actions, so the coset identifications and all maps between them agree. The partial conjugation induces a discrete isomorphism on the projected groups $W$. Apply Section 5 to obtain the bounded ring isometries, with transfer factors fixed by the total and projected indices. For finite relative families one may average over the common kernel $mA$. Matching the fibres of $U\to W$ gives the assertion on chains.
+
+It remains to show that this choice of $d_0$ gives the \emph{fixed} ordinary identification on the image of bounded cohomology. For this it suffices to work on $P$ with the permutation system of $P/W$. Indeed the level $m=1$ is precisely $P$, and pulling functions back along $G_e/U\to P/W$ commutes with the cochain construction. Checking only the vertex restrictions would miss the contribution of the edge $T$.
+
+Use the path model of Section 12 for the projected base, with auxiliary group $F\times T$ and permutation coefficients for the projected cover. On every finite-index subgroup of $F\times T$ the comparison map from bounded to ordinary real cohomology is zero in positive degrees. Indeed bounded cohomology comes from a free quotient by amenable inflation, and the quotient has cohomological dimension one. In degree one bounded cohomology itself vanishes.
+
+First consider the discrete comparison at this level. We check that the cylinder construction gives the ordinary pullback by the partial conjugation $\alpha_{d_0}$. On the second vertex, evaluate a global cochain on the labels
+\[
+ l_i^{-1}\alpha_{d_0}(x_{ij})l_j,\qquad l_i\in\{1,d_0\},
+\]
+using the interval coordinate as in Section 12.3 and multiplying the value by $M(l_0)$. The endpoints give $\alpha_{d_0}^*$ and $M(d_0)\beta^*$, respectively. On the common edge this is the conjugation homotopy on the first vertex, since $\alpha_{d_0}$ fixes the edge.
+
+Choose a lift of $d_0$ to $F$. Evaluate the path in the first vertex replacement along the corresponding conjugation homotopy in $B(F\times T)$. This gives a square on $BT\times\Delta^1\times\Delta^1$. Two opposite sides are the conjugation homotopies before and after replacing the first vertex. The other two are the changes of attaching map at the endpoints. Thus the replacement carries the discrete pullback to the cylinder comparison, including its edge term.
+
+Now restrict an ordinary class coming from bounded cohomology to the auxiliary group. By Shapiro on each orbit the restriction is zero by the preceding vanishing. In the first vertex replacement its representative component is therefore exact by Lemma~\ref{representative}, tensored with $\R$. We may tensor the integral models with $\R$ here, since the base, the vertices, the edge and the auxiliary group at level one have finite classifying spaces. The path in the replacement identifies this component in cohomology with the restriction just considered. Subtract the differential of a lift of a primitive to make this component zero. Such a lift exists because projection of the path model onto the representative component is degreewise onto, by extension of endpoint cochains. The same holds after adjoining the second vertex. In this model the homotopy on the edge evaluates only that component, so contributes zero. The same holds for the discrete homotopy just described. On the second vertex and the remaining edge path the two coefficient transports agree by the choice of finite coset actions. This proves equality on the comparison image. Degree zero is immediate.
+
+The duality in Section 5 now gives equality of simplicial seminorms on every matched pair, independently of $d_0$. In D the retraction onto $\Pi$ detects the surface class on each cover as in Section 9.
+
+\subsection{One choice on an infinite diagram}
+Consider the split subgroups $mA\rtimes V$ where $V$ is the inverse image of an open subgroup of $\mathcal P$ under $q$ on $P$. They are matched by the profinite isomorphism. Use the identity on the common discrete projections $V$. Their sections are compatible with inclusions and give the relative isometries for arbitrary subfamilies. The projected cosets agree since $q\alpha=q$, so deck transformations agree up to inner automorphisms on the projected targets. The transfer factors coincide. On the projected coset systems $v$ acts trivially, so the argument at level one above applies with $d_0=1$. All inverse images from $\Delta$ occur in this diagram.
+
+Choose a descending countable basis of open normal subgroups of $\mathcal P$, starting with the entire group. Such a basis exists by topological finite generation. Let $V_n$ be the inverse images in $P$. They are normal with trivial intersection by injectivity on $P$. Take a divisibility chain $m_n$ prime to $2h$ starting at one with $\bigcap_n m_n A=0$. Define
+\[
+U_{e,n}=m_n A\rtimes V_n.
+\]
+
+These subgroups are matched by the fixed profinite isomorphisms. Their intersection is trivial. Every nontrivial element eventually fixes no coset. If its base projection is nontrivial use normality of $V_n$. Otherwise use invariance of $m_n A$ under the full action. This proves the Farber assertion, namely that the proportion of fixed cosets tends to zero for every nonidentity element.
+
+This tower need not be normal. Faithfulness on the discrete base also does not imply cofinality in its profinite topology. This proves Theorem D and the comparisons between members of the families in E and F.
+
+In D alone there is a shorter route to the abstract integral homology groups. The base is a product of $\Z^2$ with a free product of free groups and a surface group. It is good by the argument of Section 4, using the free product formula in positive degrees above one. The lattice $A$ is residually finite, abelian and minimax, with $\Z^d$ dense in its profinite topology. Thus Lorensen \cite[Proposition 3.1 and Theorem 3.9]{Lo} gives goodness of the extension. Section 4 now applies to every cover. This argument neither supplies the integral cochain comparison nor assumes any goodness result for the arbitrary $K$ in E and F.
+
+\section{Prescribing integral homology}
+
+We now take the acyclic sources of E and F. We must remove two kernels. The first is independent of the lattice. The kernel of $P\to\Delta$ is the free product of the conjugates of $L_1*L_2$ indexed by $K$, by free product normal form. It is acyclic by the wedge model for classifying spaces. The extension spectral sequence shows that $P\to\Delta$ is a homology and cohomology equivalence for every local system pulled back from $\Delta$, also after restriction to the inverse image of any subgroup.
+
+\subsection{The direct product}
+Suppose $\Delta=K\times T$ and restrict to the inverse image of $K'\times T$. In the homology sequence for $A$ the coefficient in vertical degree $a>0$ is $\bigwedge^a A$ over $\Z$, by torsion-freeness. It vanishes for $a>d$. In the remaining degrees the central base element $t_1$ acts by $2^a$. Its difference from the identity is invertible by the choice of $h$. A central element acts trivially after taking group homology, so all positive rows vanish. This gives the integral homology equivalence, and the universal coefficient theorem gives the cohomology ring isomorphism.
+
+The section and projection are inverse on real homology and contractive. In the real K\"unneth decomposition, every component of positive torus degree has zero seminorm by self-maps multiplying both circles by an arbitrary positive integer. The remaining component has the seminorm of its projection to $K'$. Naturality follows from the projections themselves. For example, taking $K=\Pi$ detects positive seminorms in degree two on all covers. This proves Theorem E.
+
+\subsection{Forcing small covers to come from the quotient}
+\begin{lemma}\label{small}
+For each integer $b\ge1$ we can choose the data in E and F so that every subgroup of index at most $b$ is the full inverse image of a subgroup of $\Delta$.
+\end{lemma}
+\begin{proof}
+Replace the finite factor $D$ in Section 10 by the universal central extension of $\mathrm{PSL}_2(\mathbb F_p)$ for a prime $p>\max(b,5)$. This is finite and superperfect (the Schur multiplier of a finite group is finite). Every nontrivial quotient has order divisible by $p$. Indeed a proper normal subgroup maps trivially to the simple quotient, since otherwise the remaining quotient is central and perfect. Thus no nontrivial image embeds in a product of copies of $S_b$.
+
+Each equalizer $H_i^0$ is normally generated by its diagonal, since the quotient by that diagonal's normal closure is $\ker\pi_i/[R_i,\ker\pi_i]=0$. It is therefore generated by conjugates of copies of $D$. In Lemma~\ref{acyclic} let $F'$ denote the free group on the original letters. Take $J_b$ to be the intersection of the kernels of all maps $F'\to S_b$. The image of $J_b$ in $H_i^0$ is all of $H_i^0$. Otherwise a nontrivial quotient generated by images of copies of $D$ would be a quotient of a subgroup of a product of copies of $S_b$, whose order is prime to $p$. By perfection the image of $[J_b,J_b]$ is also all of $H_i^0$. Take $w_i$ there. In the padding choose the consecutive magnitudes multiplied by $b!$ with the starting scale increased accordingly. The signed sums are still zero and the length estimates are unchanged after scaling. All $a$ runs now die in $S_b$ and the remaining $b$-letter powers cancel by the alternating signs (here the letter is unrelated to the index bound). Every homomorphism of the presented group to $S_b$ kills all generators. This property passes to the added free factors in the substitution.
+
+Invert all primes up to $b$ in the lattice by including the odd ones in $h$. A finite permutation image on at most $b$ letters now kills $A$ by divisibility and both sources by construction. Apply this to coset actions.
+\end{proof}
+
+For the direct product take $2^{a b!}-1\mid h$ for $1\le a\le d$. The element $t_1^{b!}$ belongs to every projected subgroup of index at most $b$. The same central argument thus gives the integral equivalence even for small covers which are not products.
+
+\subsection{Nontrivial actions and prescribed systems}
+Let $\Delta_i\le_f\Delta$ be a finite list with local systems $M_i$. Include the trivial integral system at the root and on every subgroup of index at most $b$. There are finitely many since $\Delta$ is finitely generated. Induce the systems to $\Delta$. Shapiro's lemma applies to both homology and cohomology since the indices are finite, and induction commutes with pullback along our epimorphisms. Denote any of the resulting modules by $M$.
+It remains to remove $A$. In the homology spectral sequence the positive rows have coefficients
+\[
+ W_a=\textstyle\bigwedge^a A\otimes M,\qquad 1\le a\le d.
+\]
+There is no torsion correction since the exterior powers are flat over $\Z$. On the edge and the source vertices, invert the odd prime divisors of the orders of the torsion of $M$ and of the nonzero determinants of $2^a t_1-1$ on its free quotient, by including them in $h$. Here $t_1$ denotes its integral action on $M$. This makes the central operator $t_1-1$ on $W_a$ invertible. On $\Delta$ first take $K$-homology. Flatness gives the exterior factor tensored with $H_j(K;M)$. Apply the same prescription to these finitely many finitely generated groups. All determinants are nonzero by the algebraic unit argument. The extension and amalgam sequences now kill every positive row.
+
+For cohomology include the integral duals of the free quotients in the homology list. With finite cellular models the cellular cochains for a free system are the integral dual of the chains for its dual, so the homology equivalence gives the cohomology equivalence. For finite torsion systems invert their primes in the lattice. All positive fibre cohomology then vanishes by reduction to prime exponents. The torsion sequence completes the argument. Throughout, the identifications are induced by projection and therefore preserve the available products. The choice of sources in Lemma~\ref{small} forces all actions on at most $b$ letters to factor through $\Delta$ once the primes up to $b$ are inverted.
+
+Over $\Q$ the same argument works for every permutation system without any further choice of $h$. On all inverse images the section and projection are thus inverse on real homology and contractive for the simplicial seminorm. They also carry bounded lifts of ordinary classes in both directions contractively. Taking infima identifies the comparison images with their quotient seminorms. The same projection identifies the ordinary cohomology rings over $\Q$ by the universal coefficient theorem. This proves Theorem F.
+
+\subsection{A six-dimensional example}
+Let $M_\varphi,M_\psi$ be closed orientable hyperbolic mapping tori of closed surfaces. The product group has the required form with $K$ the product of the surface groups. Its ordinary integral cohomology ring, including Poincar\'e duality, occurs throughout our sequence. In particular the section carries the fundamental class to a class $\alpha_e$ with
+\[
+ \|\alpha_e\|_1=\|M_\varphi\times M_\psi\|>0.
+\]
+For positivity pair with the product of bounded volume classes \cite{Gr}. This conclusion concerns ordinary homology and its seminorm. It makes no manifold assertion about $G_e$.
+
+\section{Which covers retain integral homology?}
+
+Fix the construction of Theorem F. Enlarge $h$ at the outset to invert every prime at most $d+1$. For $\Delta'\le_f\Delta$ let $P'$ be its inverse image in $P$ and $U=A\rtimes P'$. All primes below are prime to $2h$.
+
+\begin{proposition}
+The projection $U\to\Delta'$ is an integral homology equivalence if and only if for every such prime $p$,
+\[
+ H_i(P';\textstyle\bigwedge^a\mathbb F_p^d)=0
+ \qquad(i\ge0,\ 1\le a\le d),
+\]
+with the induced lattice action.
+\end{proposition}
+
+\begin{proof}
+The projection from $P'$ already induces an integral homology equivalence. In the mod $p$ extension sequence for $A$, multiplication on $A$ by an integer lifting a generator of $\mathbb F_p^\times$ acts by distinct scalars on rows $0,\ldots,d$. Every differential from the second page on changes row, hence vanishes. The section splits off row zero. Thus precisely the displayed groups detect failure modulo $p$. At inverted primes positive rows vanish automatically. The integral mapping cone has finitely generated homology and is rationally acyclic, so reduction at all primes suffices.
+\end{proof}
+
+\begin{corollary}
+After excluding finitely many additional primes in the initial choice of $h$, the test is equivalent to the following two conditions at every remaining prime. Write $T_r=T\cap r^{-1}\Delta'r$ for $r\in\Delta'\backslash\Delta/T$, and reduce $\lambda$ modulo $p$. Then
+\[
+\begin{aligned}
+ H_*(\Delta';\mathbb F_p(\lambda^a))&=0 &&(1\le a\le d),\\
+ \lambda^a|_{T_r}&\ne1 &&(1\le a<d,\ \text{all }r).
+\end{aligned}
+\]
+\end{corollary}
+
+\begin{proof}
+The quotient graph for $P'$ has a central vertex $\Delta'$ and, for each source and double coset, a leaf $L_i\times T_r$ attached along $T_r$, up to conjugacy. This follows by taking orbits on vertices and edges under the inverse image of $\Delta'$. At the central vertex the coefficient is a sum of copies of the displayed character. A nontrivial edge character kills the homology of both edge and leaf. In top exterior degree the sources act trivially. Indeed their determinant is a character of a perfect group. Acyclicity therefore makes each edge inclusion a homology equivalence in that degree.
+
+For $a<d$ choose a source element acting nonscalarly over $\Q$. Its exterior power is nonidentity, since a map fixing every $a$-plane fixes every line by intersection. This persists away from finitely many primes, independently of $h$ since source matrices use only powers of two as denominators. If the edge character is trivial, put $V=\bigwedge^a\mathbb F_p^d$. The source has a finite two-dimensional acyclic model, so
+\[
+ \dim H_2(L_i;V)=\dim V-\dim H_0(L_i;V)+\dim H_1(L_i;V)>0.
+\]
+This summand of leaf homology survives Mayer--Vietoris since edge classes have source degree zero. Conversely when all required characters are nontrivial the only remaining homology is that of the central vertex, by the edge calculations above.
+\end{proof}
+
+\begin{proposition}
+For each remaining prime $p$ and each $k\ge1$ there is a cyclic cover of $\Delta$ on whose inverse image the integral homology kernel in degree $d$ contains an element of order $p^k$.
+\end{proposition}
+
+\begin{proof}
+Take the kernel of $\lambda^d$ modulo $p^k$. Its quotient is cyclic since $p$ is odd. Over $\Z_{(p)}$ use the same multiplication endomorphism as before. Differences of weights are units, so all differentials again vanish. The bottom filtration piece in total degree $d$ is
+\[
+ H_0(P';\textstyle\bigwedge^d A\otimes\Z_{(p)})
+ =\Z_{(p)}/(\lambda(t)^d-1:\ t\in\operatorname{pr}_T\Delta').
+\]
+It lies in the projection kernel by naturality. The ideal is contained in $(p^k)$ and nonzero since some positive power of $t_1$ belongs to $\Delta'$. Thus the piece is cyclic of order $p^m$ for some $m\ge k$. Finite generation identifies this localized kernel with the $p$-primary part of the integral kernel, using rational acyclicity.
+\end{proof}
+
+\subsection{Limitations of integral prescription}
+
+For any residually finite $G$ and any epimorphism $G\to B$ with nontrivial kernel, choose $1\ne x$ in the kernel and a finite quotient $\phi$ detecting $x$. In the inverse image $U=\phi^{-1}(\langle\phi(x)\rangle)$ the homology class of $x$ is nonzero because it survives in a cyclic group. Its projection to $B$ vanishes. No single such epimorphism can induce injective integral first homology on every finite-index subgroup. The quantifiers in Lemma~\ref{small} are essential.
+
+There is also a limitation on one-scalar replacements. Suppose $A=\mathbb Z[1/m]^d$ with $m\ge2$ and $d\ge2$, and $P=A\rtimes_m\mathbb Z$. Let $J$ have a finite classifying space, cohomological dimension two and negative Euler characteristic, acting on $A$ and fixing the letter. For $p\mid m+1$ the second exterior power of $A/pA$ survives in $H_2(P;\mathbb F_p)$ by the cyclic extension sequence. Thus $H_1(J;H_2(P;\mathbb F_p))$ is nonzero by the Euler characteristic formula with finite-dimensional coefficients. The term in bidegree $(1,2)$ for $P\rtimes J$ is permanent by the base dimension. The projection to $\mathbb Z\times J$ has a section, so its spectral sequence splits off the target summand. The stated term lies in the complementary summand and gives a nonzero kernel. The projection cannot be an integral homology equivalence.
+
+\section{Prescribing an arbitrary retract}
+
+In Theorem E with trivial prescribed group, the two dilation directions account for all the integral homology. We glue their torus into an acyclic group. This removes its homology while keeping the vertex encoding the input recognizable at finite index.
+
+\subsection{The amalgam}
+Fix a finite model for $BK$. Write $X_e$ for the group of Theorem E with trivial prescribed group, so
+\[
+ X_e=A\rtimes ((L_1*L_2)\times T).
+\]
+Use Lemma~\ref{small} with the given $b$, taking the prime so large that $d>\dim BK+4$. This is possible since the folding index is the order of the finite factor. The inclusion $T\to X_e$ induces an integral homology isomorphism by Section 14.
+
+Take a nontrivial acyclic source $L$ from the proof of Lemma~\ref{small} with no nontrivial map to $S_b$. In $H=L*L$ put $c=xy$ for corresponding nonidentity letters in the two factors. Set
+\[
+ B=H\times H,\qquad Z=K\times B,\qquad G_e=X_e *_T Z,
+\]
+identifying $T$ with $\langle c\rangle\times\langle c\rangle$ in $B$. The group $B$ is acyclic with a four-dimensional finite classifying space. The double mapping cylinder gives a finite classifying space for $G_e$. The presentations are effective since the extra data are fixed.
+
+Kill $X_e$ and project $Z$ onto $K$. For the kernel of this retraction the quotient of the Bass--Serre tree is a star. Indeed the images of $Z,X_e,T$ in $K$ are $K,1,1$, respectively. The centre has group $B$, and for each $k\in K$ there is a leaf with group $X_e$ attached along $T$. In the Mayer--Vietoris sequence the map from the edge groups to the leaf groups in homology is an isomorphism on direct sums. Hence the centre induces a homology equivalence and the kernel is acyclic.
+
+For any $K'\le K$ the extension spectral sequences give homology and cohomology isomorphisms on the full inverse image with any coefficients pulled back from $K'$, since the kernel acts trivially on them. The maps preserve coefficient pairings. Projection and section are inverse on real homology and contractive, and act contractively on bounded lifts of ordinary classes in both directions. Every map to $S_b$ kills $B$, hence $T$, and therefore $X_e$ by Lemma~\ref{small}. Apply this to coset actions.
+
+\subsection{Finite quotients}
+The subgroup $T$ is separable in $X_e$ since it is a retract of a residually finite group. In $H$ we have $C_H(c)=\langle c\rangle$. Indeed the centralizer acts faithfully by translations on the axis, preserving vertex types, and $c$ translates by two edges. Thus finite quotients detect nonmembership in $\langle c\rangle$ by testing commutators. This gives separability on the $Z$ side as well.
+
+For every $m\ge1$ there is a finite quotient of $H$ in which the order of $c$ is divisible by $m$. Map the factors onto the same finite group $D$ in which the chosen letter has order $r>1$. The kernel $F$ of $D*D\to D\times D$ is free with quotient graph the complete bipartite graph on two copies of $D$. The loop for $c^r$ traverses the edges
+\[
+ (x^i,y^i),\quad (x^{i+1},y^i)\qquad(0\le i<r).
+\]
+It is a simple cycle and hence primitive in homology. Modulo $[F,F]F^m$ the order of $c$ is therefore $rm$.
+
+For a reduced word choose finite quotients preserving nonmembership of its syllables in $T$, or detecting the word itself if it lies in $T$. On $Z$ take product quotients with the same refinement on both copies of $H$. We may arrange that the order $n$ of $c$ is a multiple of the exponent of the chosen image of $T$ on the $X_e$ side. The edge kernel in $Z$ is $nT$. Refine the other quotient by the retraction onto $T$ modulo $nT$. The word survives in an amalgam of finite groups, which is virtually free and residually finite.
+
+The profinite matches of Section 11 fix $T$ pointwise. Together with the identity on $Z$ they induce maps into the opposite completed amalgam. The maps in the two directions are inverse on dense generators and respect the projections to $\widehat K$. For equivalent inputs the discrete isomorphisms of Section 10 extend in the same way.
+
+\subsection{Recognition and ends}
+Let $U\le_f G_e$. Under an isomorphism to a finite-index subgroup of $G_f$, the image of $U\cap A$ fixes a unique vertex of type $X_f$. Indeed it contains $\Z^d$. If this lattice contained a translation, the kernel of its action on the axis would have rank at least $d-1$ and lie in a rank-two edge group. Otherwise its commuting generators have a common fixed vertex. This vertex is unique by rank and cannot be of type $Z$ by cohomological dimension. Commutation gives the assertion for $U\cap A$. Its normalizer therefore fixes the same vertex. This sends $U\cap X_e$ into the corresponding vertex stabilizer. Applying the same argument to the inverse gives equality, since $U\cap X_e$ fixes only one vertex. Section 10 now recovers the input up to $E$.
+
+The tree action is faithful since $T\cap aTa^{-1}=1$ for $0\ne a\in A$ by the scalar action. Both edge indices are infinite, so the action is minimal and non-elementary. These properties persist at finite index by taking powers of translations. A nontrivial normal subgroup cannot fix a vertex by minimality and faithfulness. If all its elements were elliptic it would therefore fix a unique end, invariant under $U$. Thus it contains a translation and an independent conjugate. Its axes span the tree by normality. Its centralizer fixes each axis pointwise by considering a second independent axis, hence is trivial. Thus $U$ is directly indecomposable.
+
+Finally consider a free splitting of $G_e$. In its tree $A$ cannot contain a translation since it would embed in the translations of a line by triviality of edge stabilizers. Any nonidentity element of $A$ fixes a unique vertex, fixed by all of $A$ and hence by $X_e$. A translation in the first copy of $H$ would likewise embed the second copy in a cyclic group. A nonidentity element of the first copy therefore fixes a unique vertex, fixed by the second and then by all of $Z$. The vertices coincide since $T\ne1$. This excludes a nontrivial free splitting. The group is torsion-free and not virtually cyclic, so it has one end by Stallings' theorem \cite{St}.
+
+\subsection{Passing to the lattice quotients}
+For $(m,2h)=1$ put
+\[
+ G_{e,m}=(X_e/mA)*_T Z,\qquad q_m:G_e\longrightarrow G_{e,m}.
+\]
+The kernel is the normal closure of $mA$. We use amenability only on the vertices.
+
+The integral comparison of Section 12 extends over the new cylinder. In the notation of that section attach $Z$ along $T$ to the first vertex $X_1$. On its replacement use the projection to $C^*(X_1;M)$ followed by restriction to $T$. This arrow is unchanged throughout the homotopy on the old edge. Every local system factors through some $q_m$ by restriction to $X_e$. The filtered colimit of the cochain models computes the original cochains by Mayer--Vietoris, using Section 12 on $X_e$ and the identity on $T$ and $Z$. Coinduction and the permutation algebras of Section 12 give the comparison on all matched covers, including transfer and coefficient pairings.
+
+Choose $m$ with $mA$ in the core of $U$, and write $U_m=q_m(U)$. Then $U=q_m^{-1}(U_m)$. The graphs of groups for these covers have the same underlying graph since the coset actions agree. The map is unchanged on edges and $Z$ vertices. At each $X_e$ vertex it divides out a conjugate of $mA$. This induces a rational homology equivalence. Indeed both vertex groups have the same projection to $(L_1*L_2)\times T$. On the source a power of $t_1$ in the cover acts centrally on the projected group and by a scalar greater than one on each positive exterior power of the kernel. On the target the kernel is finite. Thus only the bottom rows survive in both extension sequences. Mayer--Vietoris gives a rational homology equivalence $U\to U_m$.
+
+\begin{lemma}\label{marked}
+The map $U\to U_m$ identifies the images of bounded cohomology in ordinary real cohomology isometrically for the quotient seminorms. In degrees at least two it also preserves simplicial seminorms relative to any finite list of circles mapped into vertex spaces.
+\end{lemma}
+
+\begin{proof}
+Attach mapping cylinders for the circles and denote the disjoint union of their free ends by $D$, possibly empty. Keep the same labelled circles downstairs. The pair map is a rational and real homology equivalence by the pair sequences. Use ordinary relative singular chains with the quotient $\ell^1$-norm and their bounded duals here.
+
+Let $n\ge2$. For a bounded class relative to $D$ upstairs, take its absolute class and restrict to the vertices. Descend these restrictions to the corresponding vertices downstairs by the amenable mapping theorem. By Bucher et al. \cite[Theorem 1.1]{BB} they extend to a bounded class downstairs of seminorm equal to the maximum of their seminorms. Indeed the graph is finite, all vertex groups are countable and all edge groups are amenable. Lift relative to $D$ without increasing the seminorm by \cite[Theorem 1.2]{BB}.
+
+The difference upstairs between the original class and the pullback vanishes absolutely on each vertex. Let $S$ be the union of the middle sections of the edge cylinders. Lift the difference relative to $D\cup S$ by the same theorem. Its restriction to each cut piece relative to its marks and cuts is zero, since all these boundary components have amenable fundamental group and the absolute restriction vanishes. By excision in \emph{ordinary} relative cohomology its ordinary image is zero. Forgetting the cuts proves equality of ordinary images relative to $D$.
+
+Thus every bounded lift can be replaced, at the level of its ordinary image, by one from downstairs of no larger seminorm. Pullback is contractive, so taking infima proves the isometry. Duality gives equality of the homology seminorms. In absolute degrees zero and one the assertion follows from connectedness and vanishing of first bounded cohomology.
+\end{proof}
+
+\subsection{The fixed comparison}
+For two matched covers take a common $m$ and the discrete conjugator $d_0$ of Section 13 matching $v$ on $A/mA$ and on the coset actions. The resulting level isomorphism extends by the identity on $Z$ and matches the covers. We check that it induces the fixed ordinary comparison on the image of bounded cohomology.
+
+Apply Section 13 at level $m$ with the permutation coefficients of the cover. The auxiliary group $P_m$ of Section 12 maps onto a free group with amenable kernel $E_m$. On each finite-index subgroup its positive-degree comparison map therefore vanishes. By Shapiro the representative component of a positive-degree comparison class is exact. Here the calculation over $\R$ follows by tensoring the integral models, since the finite lattice levels have resolutions finitely generated in every degree by the vertex extensions and the graph sequence. Subtract a differential killing that component, extending the primitive over the added cylinder by endpoint surjectivity. Both the discrete and profinite edge homotopies now contribute zero.
+
+The square of Section 13.1 now has domain $BE_m\times\Delta^1\times\Delta^1$, with the lift of $d_0$ acting by conjugation in $P_m$. It identifies the discrete comparison with ordinary pullback. The added attachment along $T$ uses the unchanged first vertex projection and stays fixed throughout.
+
+By Lemma~\ref{marked} the fixed maps thus identify the comparison images isometrically on every cover. Duality gives the assertion on simplicial seminorms. No coherent choice of the discrete conjugators is needed.
+
+\subsection{Stable commutator length}
+Every elliptic element of $U_m$ has countably infinitely many elliptic lifts in $U$. In an $X_e/mA$ vertex vary a lift by $mA$ in the corresponding coordinates. In a $Z$ vertex an element on the adjacent edge is already covered by this argument. Otherwise conjugate its lift by distinct elements of $mA$ in the adjacent vertex. The resulting conjugates are distinct by normal form. All lifts belong to $U$ by the full inverse image property. Use the level isomorphism to match these fibres bijectively.
+
+Let $\sum_i n_i g_i$ be an integral chain on elliptic elements with zero real homology class. After multiplying by a common positive integer we may assume its integral homology class vanishes. Mark a separate oriented circle for each $g_i^{n_i}$ in a vertex space, up to free homotopy, and write $D$ for their disjoint union. Keep the labels even if two loops coincide or a loop is null-homotopic. Then
+\[
+ \operatorname{scl}\Bigl(\sum_i n_i g_i\Bigr)
+ =\frac14\inf_{\partial\alpha=[D]}\|\alpha\|_1,
+\]
+where $\alpha$ ranges over rational relative two-classes.
+
+Indeed, generalized Bavard duality \cite[Theorem 2.79]{Cal} allows us to replace each term $n_i g_i$ by $g_i^{n_i}$. In the surface formula for the relative seminorm \cite[Proposition 2.18]{Ma}, taking the infimum over these classes gives precisely the surfaces of common total degree $n>0$ on each labelled circle. Each such surface contributes the class $f_*[S,\partial S]/n$. For such a surface the relative norm formula uses $-2\chi^-(S)/n$, whereas the formula for stable commutator length uses $-\chi^-(S)/(2n)$ \cite[Proposition 2.74]{Cal}. Here $\chi^-$ is the sum of the negative Euler characteristics of the components. Rational classes have the same norm after extension to $\R$, by approximating finite real bounding chains with rational ones.
+
+Lemma~\ref{marked} preserves this infimum on each side, and the level isomorphism identifies the marked pairs up to homotopy. The formula is needed only at the two ends of the comparison. Homological triviality is preserved in both directions by the rational isomorphisms. On each finite support the kernel of the map from chains to real first homology is defined over $\Q$. Homogeneity and continuity of the seminorm therefore give the result for real chains. This proves Theorem G.
+
+\subsection{Why the restriction to elliptic elements matters}
+For every $m$ the map $q_m$ kills an element of stable commutator length exactly $1/2$. On $A\rtimes T$ put $f(at)=\operatorname{sign}(a_1)$ in additive coordinates on $A$ and extend by zero to $X_e$. This alternating function is invariant under left and right multiplication by $T$. Its defect is at most one. Indeed either at most one of $x,y,xy$ lies in $A\rtimes T$ or all three do, in which case the first coordinate of the product is the sum of the first coordinate of $x$ and a positive multiple of that of $y$.
+
+Sum $f$ over the $X_e$ syllables in reduced forms, with zero contribution from $Z$. The sum is well defined by the two invariances and has defect at most one since cancellations modulo $T$ leave at most one fusion. Its homogenization $\phi$ has defect at most two \cite{Cal}. Choose $a\in mA$ with $a_1>0$ and $z\in B\setminus T$. Cyclic reduction gives
+\[
+ \phi(a z a z^{-1})=2.
+\]
+Now $a=[t_1,a]$ and $a$ is conjugate to its square. Every homogeneous quasimorphism therefore vanishes on both $a$ and $zaz^{-1}$. Its value on their product is bounded by its defect, with equality for $\phi$. Bavard duality gives the claim.
+
+In fact $[\delta\phi]$ has distance one from the union of the pullback images in degree two. On $\ker q_m$ the defect of $\phi$ is still two by the same pair of elements. Any bounded cocycle representing its restricted class is the coboundary of a bounded perturbation of $\phi$, hence has norm at least one by homogenization. The original syllable sum gives the upper bound. All classes pulled back from level $m$ vanish on this kernel.
+
+
+\section{An obstruction to simultaneous geometric comparison}
+
+Return to Theorem D. On each finite diagram we used a single discrete partial conjugation. Could we choose compatible linear maps on the full diagram if we allowed a different discrete approximation for every bounded class? We show that even in degree two there is a uniform obstruction. Its proof uses three cyclic orders on the boundary of a free group.
+
+Write $F=L_1*L_2$ in D, of rank at least three, and $\pi:J\to F$ for the map killing $\Pi$. The partial conjugation induces $\alpha$ on $\widehat F$ as well. If $e$ and $f$ are inequivalent, $v\notin L_1$ since its matrix image is $\tau(1,w_e w_f^{-1})$, the pair $(1,w_e w_f^{-1})$ lies outside $H_1^0$, and $\tau$ is faithful on $R_1^2$.
+
+\subsection{Three tests in free groups}
+
+By Minasyan, Sisto and Vigolo \cite[Corollary D]{MSV}, the outer automorphism group of a nonabelian free group acts faithfully on homogeneous quasimorphisms modulo homomorphisms, hence on second bounded cohomology. We need a uniform version in which three fixed classes suffice for all pairs of outer automorphisms.
+
+\begin{lemma}\label{orders}
+For a free group of rank $r\ge3$ there are three degree-two bounded classes of norm at most one such that two automorphisms distinct modulo inner automorphisms have pullbacks at distance two on at least one test.
+\end{lemma}
+
+\begin{proof}
+For an ordered basis $x_1,\ldots,x_r$, give each vertex of the Cayley tree the cyclic order $x_1,x_1^{-1},\ldots,x_r,x_r^{-1}$. On three distinct ends use the orientation sign at their median, and use zero for repetitions. This defines an invariant alternating cocycle $B$ by the cyclic order on ends, as seen on the finite subtree spanned by any four directions. Evaluate at $g_i\xi_*$ for a fixed end to obtain a homogeneous cocycle. Changing the end gives a bounded prism. Automorphisms act on ends by the boundary extensions of the associated quasi-isometries.
+
+We justify the norm test directly. Suppose two pulled-back cocycles differ by a coboundary plus a cochain of norm at most $t$. Alternate the primitive. In each input average over the first $n$ nonempty prefixes of an independent random infinite reduced word, with uniform initial letter and uniform allowed transitions. The prefix of length $j$ applied to a fixed end converges to the sampled end in probability, since cancellation of at least $k$ letters has probability at most $C(2r-1)^{-k}$. For an automorphism apply the same observation to its inverse boundary image of the fixed end and use continuity. The averaged cocycle difference therefore converges in $L^1$ to the boundary difference.
+
+The averaged primitive has a weak-star convergent subsequence in the bounded ball of $L^\infty$ on pairs of ends. Its limit is invariant, since translating a ray shifts its prefixes by a bounded amount apart from a bounded initial segment, and the measure is quasi-invariant. It is alternating. On pairs whose connecting line passes through the identity the conditional measure is the stationary two-sided reduced Markov measure, by independence and conditioning on different initial letters. Moving the origin along the line is the shift. Ergodicity makes the limit constant there, and alternation makes it zero. Countably many translates cover distinct pairs. Deleting a variable is weak-star continuous here by integration over the omitted variable. Hence the boundary difference has essential supremum at most $t$. Distinct orders differ by two on an open set of triples, of positive measure. This proves the distance assertion for distinct orders.
+
+It remains to distinguish outer automorphisms. The adjacent pairs of ends in the circular order are directed lines always taking the same extreme turn. Indeed any intervening branch on the specified side supplies an intermediate end, and conversely every intermediate end branches on that side. The successor rule on labels is cyclic successor after inversion. Its cycles give as unoriented stabilizer generators the conjugacy classes of the letters and $x_1\cdots x_r$. A preserver of the order permutes this peripheral list.
+
+Use the three bases
+\[
+(x_1,\ldots,x_r),\quad
+(x_1x_2,x_2x_3,\ldots,x_{r-1}x_r,x_r),\quad
+(x_1x_3,x_2,x_3,\ldots,x_r).
+\]
+The second is a basis by back substitution, and the third by a Nielsen move. In abelianization put $v_i=e_i$ for $i>0$ and $v_0=-\sum e_i$. A permutation of the first list of lines permutes the primitive vectors up to one common sign by their unique dependence. Express vectors by coefficients on the $v_i$, modulo adding a constant. In the second list only $e_r$ is peripheral for the first, and only the total $-(2v_0+v_1)$ has three distinct coefficient levels. Its multiplicities force $v_0,v_1$ fixed in the underlying permutation (the extreme of multiplicity $r-1$ cannot be exchanged with the singleton extreme). With $v_0$ fixed the remaining adjacent sums permute as pairs, since no complementary pair containing index zero is allowed. The path of adjacent pairs with fixed end has trivial permutation.
+
+Thus each $x_i$ maps to a conjugate of $x_i^\epsilon$ with the same sign. The adjacent product classes and total product class are fixed up to this sign. Consecutive letter axes meet, since disjoint axes would give product length $2+2\,\mathrm{dist}>2$. After conjugation the first two letters map to their signed powers. Moving successively between the intersections on each axis gives conjugators $p_i=x_2^{k_2}\cdots x_{i-1}^{k_{i-1}}$ for the later letters. The total product becomes the cyclically reduced word
+\[
+x_1^\epsilon x_2^{\epsilon+k_2}\cdots x_{r-1}^{\epsilon+k_{r-1}}
+x_r^\epsilon x_{r-1}^{-k_{r-1}}\cdots x_2^{-k_2},
+\]
+with zero exponents omitted. Reading from the unique $x_1^\epsilon$ forces all $k_i=0$ for the positive sign and all $k_i=1$ for the negative sign. The third list pins $x_1x_3$ by its abelianization. With the negative sign its image has cyclic length four, a contradiction. Hence the common stabilizer is inner.
+\end{proof}
+
+\subsection{A uniform obstruction}
+
+\begin{proposition}\label{obstruction}
+Suppose $e,f$ are inequivalent in D. For each normal finite-index $M\triangleleft F$, including $F$, put $N=\pi^{-1}M$ and $N'=\pi^{-1}M'$ for $M'=F\cap\alpha(\overline M)$. Suppose linear maps $T_N:H_b^2(N')\to H_b^2(N)$ commute with restrictions from the root and with the deck identifications induced by $\alpha$. At some level there is a class $z$ of norm at most one with
+
+\[
+\inf_{\beta:N\cong N'}\|T_Nz-\beta^*z\|_\infty\ \ge\ 1/128.
+\]
+
+In fact only classes inflated from the free quotients are needed.
+\end{proposition}
+
+\begin{proof}
+By Kurosh, $N$ is the free product of $M$ and conjugates of $\Pi$, with the latter indexed by $F/M$ (use the coset transversal in $F$). The normal closure of the surface groups is intrinsic, since every one-ended subgroup is contained in a conjugate of such a factor by the free product subgroup theorem and the surface factors are one-ended. The same holds for $N'$. Thus every discrete isomorphism descends to an isomorphism of the free quotients. Inflation is isometric because these quotient maps split.
+
+\smallskip
+\noindent\emph{One outer isomorphism at each level.}
+For each target free quotient use $u=(4\omega_1+2\omega_2+\omega_3)/7$ with the tests of Lemma~\ref{orders}. Different outer isomorphisms have pullbacks at distance at least $2/7$ on $u$ by the first differing test and the reverse triangle inequality. If the conclusion failed, choose an approximating isomorphism at $u/2$. For any class $w$ of norm at most one on the free quotient let $z_t=u/2+tw/32$ for $0\le t\le1$, using inflation implicitly. The open sets of $t$ where $\|T_N z_t-B z_t\|<1/128$, indexed by geometric pullbacks $B$ on the free subspace modulo inner automorphisms, cover the interval. They are open since both maps are continuous on this affine line. They are disjoint because different pullbacks at $z_t$ are separated by at least $1/7-2/32>2/128$. Connectedness proves that the same outer isomorphism works throughout the interval. Thus for one induced $\beta_M:M\to M'$ the operator error on the inflated unit ball is at most $1/2$ by subtraction and scaling.
+
+\smallskip
+\noindent\emph{Compatibility between levels.}
+Deck equivariance gives error at most one between the two geometric composites with each deck transformation. Lemma~\ref{orders} forces agreement modulo inner automorphisms. Conjugation embeds $F$ in $\operatorname{Aut}(M)$ since $M$ has trivial centralizer. Its image is the full inverse image of the deck subgroup in $\operatorname{Out}(M)$, as it contains $\operatorname{Inn}(M)$. Conjugation by $\beta_M$ therefore extends $\beta_M$ to an automorphism $b_M$ of $F$ inducing the prescribed quotient map. Restriction from the root is isometric by normalized transfer. The two error bounds and restriction compatibility give distance at most one on the root tests between $b_M^*$ and $\beta_F^*$, so $b_M$ differs from $\beta_F$ by an inner automorphism. This includes the assertion that $\beta_F(M)=M'$.
+
+\smallskip
+\noindent\emph{The profinite conjugator would be discrete.}
+Consequently $\alpha=\operatorname{Inn}(p)\widehat{\beta_F}$ for a single $p\in\widehat F$ by compactness, since a common refinement handles any finite list of normal quotients. We recall why this is impossible. If $a$ is a basis letter, any discrete word profinitely conjugate to it is conjugate to it in $F$. Cyclically reduce the word. Unless it is a power of $a$, form its labelled cycle and a disjoint duplicate. Complete the resulting partial permutations to permutations, joining missing $a$ arrows across the copies. The $a$ permutation has no fixed point while the word has one. A power is handled by abelianization.
+
+Also $C_{\widehat F}(a)=\overline{\langle a\rangle}$. In any finite quotient $D$ consider the homology over $\mathbb F_2$ of the kernel, represented by the Cayley covering graph. The cycle labelled $a^{\operatorname{ord}_D(a)}$ based at one has precisely the $a$ edges based in $\langle a_D\rangle$ as support. Its stabilizer under deck translation is that subgroup. Conjugation on this finite homology group extends continuously, so a profinite centralizer element preserves the cycle class, hence its support since a graph has no two-boundaries. Passing through all $D$ proves the assertion.
+
+If a profinite element conjugates two distinct basis letters to discrete words, it therefore belongs to two cosets $s\overline{\langle a\rangle}$ and $t\overline{\langle b\rangle}$ with $s,t$ discrete. Abelianization forces both exponents to be integers. Apply this first to $p^{-1}$ on two letters of $L_1$, then to $p^{-1}v$ on two of $L_2$. It follows that $v$ is discrete in $F$, hence in $L_1$ by the retraction. This contradicts the choice of parameters.
+\end{proof}
+
+The proposition applies to a putative comparison on all covers of D by considering the full preimages of these $N$ and using amenable inflation. It rules out approximation by geometric maps of the indicated discrete bases. It does not rule out an abstract isometric ring comparison.
+
+\section*{Further questions}
+Can Theorem C be realized with finite classifying spaces? Can one retain the full bounded comparisons and the bijections preserving stable commutator length of Theorem E in Theorem G, even for a closed hyperbolic surface group $K$? Which systems of invariants of finite covers admit universal classification? Some restriction is necessary, since the trivial completion determines the trivial group among residually finite groups.
+
+\begin{thebibliography}{99}
+
+\bibitem{ALM}
+G. Arzhantseva, J.-F. Lafont and A. Minasyan. \href{https://doi.org/10.1515/jgt-2013-0050}{Isomorphism versus commensurability for a class of finitely presented groups}. \emph{J. Group Theory} \textbf{17} (2014), 361--378.
+
+\bibitem{Ag}
+I. Agol, with an appendix by D. Groves and J. Manning, \href{https://arxiv.org/abs/1204.2810}{The virtual Haken conjecture}, \emph{Documenta Mathematica} \textbf{18} (2013), 1045--1087.
+
+\bibitem{BW}
+M. R. Bridson and H. Wilton, \href{https://doi.org/10.4171/GGD/245}{The isomorphism problem for profinite completions of finitely presented, residually finite groups}. \emph{Groups Geom. Dyn.} \textbf{8} (2014), 733--745.
+
+\bibitem{Ba}
+C. Bavard, Longueur stable des commutateurs, \emph{L'Enseignement Mathématique} \textbf{37} (1991), 109--150.
+
+\bibitem{BrD}
+M. R. Bridson. \href{https://arxiv.org/abs/0810.0390}{Decision problems and profinite completions of groups}. \emph{J. Algebra} \textbf{326} (2011), 59--73.
+
+\bibitem{BrG}
+M. R. Bridson. \href{https://doi.org/10.4171/JEMS/633}{The strong profinite genus of a finitely presented group can be infinite}. \emph{J. Eur. Math. Soc.} \textbf{18} (2016), 1909--1918.
+
+\bibitem{BrH}
+M. R. Bridson. \href{https://doi.org/10.1515/9783110638387-003}{The homology of groups, profinite completions, and echoes of Gilbert Baumslag}. In \emph{Elementary Theory of Groups and Group Rings, and Related Topics}, De Gruyter, 2020, 11--28.
+
+\bibitem{BG}
+M. R. Bridson and F. J. Grunewald. \href{https://doi.org/10.4007/annals.2004.160.359}{Grothendieck's problems concerning profinite completions and representations of groups}. \emph{Ann. of Math.} (2) \textbf{160} (2004), 359--373.
+
+\bibitem{Bro}
+K. S. Brown, \emph{Cohomology of Groups}, Graduate Texts in Mathematics 87, Springer, 1982.
+
+\bibitem{Br}
+M. R. Bridson. \href{https://arxiv.org/abs/math/9810188}{Controlled embeddings into groups that have no non-trivial finite quotients}. \emph{Geom. Topol. Monogr.} \textbf{1} (1998), 99--116.
+
+\bibitem{BB}
+M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti. \href{https://doi.org/10.1142/S1793525314500058}{Isometric embeddings in bounded cohomology}. \emph{J. Topol. Anal.} \textbf{6} (2014), 1--25.
+
+\bibitem{Cal}
+D. Calegari. \emph{scl}. MSJ Memoirs 20, Mathematical Society of Japan, 2009.
+
+\bibitem{Ec}
+D. Echtler. \href{https://arxiv.org/abs/2610.38991}{Grothendieck pairs, functors and profinite invariants}. arXiv:2610.38991 (2026).
+
+\bibitem{EK}
+D. Echtler and H. Kammeyer. \href{https://doi.org/10.4153/S0008439523000826}{Bounded cohomology is not a profinite invariant}. \emph{Canad. Math. Bull.} \textbf{67} (2024), 379--390.
+
+\bibitem{FF}
+F. Fournier-Facio. \href{https://arxiv.org/abs/2603.12095}{Profinite isomorphisms, stable commutator length, and fixed point properties}. arXiv:2603.12095 (2026).
+
+\bibitem{Gro}
+A. Grothendieck. Repr\'esentations lin\'eaires et compactification profinie des groupes discrets. \emph{Manuscripta Math.} \textbf{2} (1970), 375--396.
+
+\bibitem{Gr}
+M. Gromov, Volume and bounded cohomology, \emph{Publications Mathématiques de l'IHÉS} \textbf{56} (1982), 5--99.
+
+\bibitem{Ha}
+A. Hatcher. \href{https://arxiv.org/abs/1312.3518}{The Kirby torus trick for surfaces}. arXiv:1312.3518 (2013).
+
+\bibitem{H}
+S. Hensel. \href{https://www.math.lmu.de/~hensel/papers/hno4.pdf}{A primer on handlebody groups}. In \emph{Handbook of Group Actions}, Vol. V, International Press, 2020, 143--177.
+
+\bibitem{Iv}
+N. V. Ivanov, Foundations of the theory of bounded cohomology, \emph{Journal of Soviet Mathematics} \textbf{37} (1987), 1090--1115.
+
+\bibitem{KPT}
+L. Katzarkov, T. Pantev and B. To\"en. \href{https://doi.org/10.1112/S0010437X09004096}{Algebraic and topological aspects of the schematization functor}. \emph{Compos. Math.} \textbf{145} (2009), 633--686.
+
+\bibitem{Le}
+I. J. Leary. \href{https://doi.org/10.1112/jtopol/jts035}{A metric Kan--Thurston theorem}. \emph{J. Topol.} \textbf{6} (2013), 251--284.
+
+\bibitem{Lo}
+K. Lorensen. \href{https://arxiv.org/abs/1009.2645v5}{Ascending HNN extensions of polycyclic groups have the same cohomology as their profinite completions}. arXiv:1009.2645v5 (2010).
+
+\bibitem{LS}
+R. C. Lyndon and P. E. Schupp, \emph{Combinatorial Group Theory}, Springer, 1977.
+
+\bibitem{LV}
+A. Lubotzky and T. N. Venkataramana, \href{https://doi.org/10.2140/ant.2019.13.1281}{The congruence topology, Grothendieck duality and thin groups}. \emph{Algebra Number Theory} \textbf{13} (2019), 1281--1298.
+
+\bibitem{L}
+G. Levitt. \href{https://arxiv.org/abs/0810.0935}{Unsolvability of the isomorphism problem for [free abelian]-by-free groups}. arXiv:0810.0935 (2008).
+
+\bibitem{Ma}
+A. Marchand. \href{https://doi.org/10.4171/LEM/1087}{Bavard duality for the relative Gromov seminorm}. \emph{Enseign. Math.} \textbf{72} (2026), 1--46.
+
+\bibitem{Mi}
+K. A. Mihailova. The occurrence problem for direct products of groups. \emph{Dokl. Akad. Nauk SSSR} \textbf{119} (1958), 1103--1105.
+
+\bibitem{M}
+C. F. Miller III. \emph{On Group-Theoretic Decision Problems and Their Classification}. Annals of Mathematics Studies, vol. 68, Princeton University Press, 1971.
+
+\bibitem{MSV}
+A. Minasyan, A. Sisto and F. Vigolo. \href{https://arxiv.org/abs/2509.04238}{On automorphisms, quasimorphisms, and coarse automorphisms of acylindrically hyperbolic groups}. arXiv:2509.04238 (2025).
+
+\bibitem{NS}
+A. Nies and A. Sorbi. \href{https://arxiv.org/abs/1609.03371}{Calibrating word problems of groups via the complexity of equivalence relations}. \emph{Math. Structures Comput. Sci.} \textbf{28} (2018), 457--471.
+
+\bibitem{P}
+P. Piwek. \href{https://doi.org/10.1090/tran/9268}{Lack of profinite rigidity among extensions with free quotient}. \emph{Trans. Amer. Math. Soc.} (2024). \href{https://arxiv.org/abs/2311.18079}{arXiv:2311.18079}.
+
+\bibitem{Se}
+J.-P. Serre. \emph{Galois Cohomology}. Springer, 1997.
+
+\bibitem{St}
+J. R. Stallings. \href{https://annals.math.princeton.edu/1968/88-2/p08}{On torsion-free groups with infinitely many ends}. \emph{Ann. of Math.} (2) \textbf{88} (1968), 312--334.
+
+\bibitem{Va}
+V. Vankov. \href{https://arxiv.org/abs/2610.32775}{Large profinite genus and extensions in Bestvina--Brady groups}. arXiv:2610.32775 (2026).
+
+\bibitem{Wi}
+D. T. Wise, Cubulating small cancellation groups, \emph{Geometric and Functional Analysis} \textbf{14} (2004), 150--214.
+
+\bibitem{Zim}
+B. Zimmermann. \href{https://doi.org/10.1017/CBO9780511662744.010}{Zur Klassifikation h\"oherdimensionaler Seifertscher Faserr\"aume}. In \emph{Low Dimensional Topology}, London Math. Soc. Lecture Note Ser., vol. 95, Cambridge University Press, 1985, 214--255.
+
+\end{thebibliography}
+\end{document}

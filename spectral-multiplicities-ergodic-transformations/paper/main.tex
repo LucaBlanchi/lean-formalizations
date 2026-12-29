@@ -1,0 +1,411 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Spectral Multiplicity Sets of Mixing Transformations}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\FF}{\mathcal F}
+\DeclareMathOperator{\lcm}{lcm}
+\begin{document}
+\title{Spectral Multiplicity Sets of Mixing Transformations}
+\author{Luca Blanchi}
+\date{December 18, 2026}
+\subjclass[2020]{Primary 37A30; Secondary 37A15, 37A25}
+\keywords{spectral multiplicity, Koopman operator, mixing, rigidity, factors}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We prove that every nonempty subset of $\{1,2,\ldots\}\cup\{\infty\}$ occurs as the set of spectral multiplicities of a mixing probability-preserving transformation on the orthogonal complement of the constants. This solves the spectral multiplicity problem for ergodic transformations.
+
+In fact, all these realizations occur as factors of a single mixing transformation with singular spectrum. Every factor retains its multiplicities under all nonzero powers, and distinct positive powers of the ambient transformation are spectrally disjoint off the constants. The same conclusions hold for a rigid weakly mixing transformation.
+
+The construction combines the generic action method with compact abelian extensions in which a single group element acts simultaneously on the lattice coordinates and on the characters of the extension group.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Which sets can occur as the spectral multiplicities of an ergodic probability-preserving transformation \cite[Problem (Pr1)]{survey}? For example, Ryzhikov's product construction gives $\{3,4,12\}$ \cite{R1}. Can one realize $\{3,4\}$ alone? Katok and Lemańczyk \cite[Section 6.1]{KL} list this and $\{3,5\}$ among the simplest unresolved cases. Ryzhikov \cite[Q3]{R3} asks more generally about $\{m,m+1\}$ for $m>2$. We realize arbitrary sets under the additional requirement of mixing, with the same multiplicities for all nonzero powers.
+
+Let $T$ be an automorphism of a standard nonatomic probability space $(X,\mu)$. Write $\MM(T)$ for the essential range of the spectral multiplicity function of the Koopman operator $U_T f=f\circ T^{-1}$ on $L^2_0(X,\mu)=L^2(X,\mu)\ominus\mathbb C$. Write $\N=\{1,2,\ldots\}$. We use the discrete topology on $\N\cup\{\infty\}$. We call $T$ rigid if $U_T^{n_j}\to I$ strongly for some sequence $n_j\to\infty$.
+
+\begin{theorem}\label{main}
+There is a mixing probability-preserving transformation $S$ with singular spectrum such that every nonempty $E\subseteq\N\cup\{\infty\}$ occurs as $\MM(T_E)$ for a nonatomic factor $T_E$ of $S$. For each fixed $m\in\N$, the factors indexed by sets containing $m$ can be chosen so that $E\subseteq F$ implies inclusion of the corresponding factor algebras.
+
+For every factor $T$ of $S$ we have
+\[
+ \MM(T^q)=\MM(T)\qquad(q\in\Z\setminus\{0\}).
+\]
+The maximal spectral types $\sigma_q$ of $S^q$ off the constants satisfy
+\begin{equation}\label{separation}
+ \sigma_q\perp\sigma_r\quad(1\le q<r),\qquad
+ \sigma_1\perp\tau_a\sigma_1\quad(0\ne a\in\mathbb Q/\Z),
+\end{equation}
+where $\tau_a$ denotes translation by $a$ on $\T=\mathbb R/\Z$.
+\end{theorem}
+
+The two assertions in \eqref{separation} play different roles. The first separates distinct positive powers. The second prevents spectral parameters from coalescing when we take a power, so it preserves the multiplicity function of every factor. By Host's theorem \cite{Host}, $S$ is mixing of all orders. It has zero entropy by Sinai's factor theorem \cite{Sinai}, since a nontrivial Bernoulli factor would contribute a Lebesgue component. Both properties pass to factors.
+
+\begin{theorem}\label{rigid}
+All conclusions of Theorem~\ref{main} hold with $S$ rigid and weakly mixing in place of mixing.
+\end{theorem}
+
+Ageev \cite{Ageev} solved the homogeneous spectrum problem and Tikhonov \cite{Tik} obtained mixing realizations of every finite homogeneous multiplicity. Danilenko realized $mE$ whenever $1\in E\subseteq\N$ \cite[Theorem 4.1]{D1} and obtained mixing realizations for all subsets of $\N$ containing $1$ or $2$ \cite{D2}. Ryzhikov \cite{R1} and Solomko \cite[Theorem 0.1]{S} realized sets of the form $\{\prod_{i\in I}p_i:I\text{ finite and nonempty}\}$ for sequences of positive integers $(p_i)$. For sets containing $\infty$, Ryzhikov \cite[Theorem 1]{R} obtained both mixing Gaussian realizations and nonmixing realizations with singular spectrum. For infinite invariant measure an unrestricted realization theorem is due to Danilenko and Ryzhikov \cite{DR}.
+
+In compact group extensions, multiplicities arise by counting the characters in an orbit that are trivial on a chosen subgroup. Starting with homogeneous multiplicity $m$ can multiply all these counts by $m$. We instead let one group element act both on the characters and on the $m$ lattice coordinates in the generic action method of Ageev \cite{Ageev} and Danilenko \cite[Section 1]{D1}. We use Ryzhikov's choice of the lattice action \cite{R1}, as in \cite[Remark 5.3]{survey}. The resulting period on an orbit of length $r$ is $\lcm(m,r)$. When $m$ divides $r$, each character then occurs only once per spectral fiber. For instance, with $m=3$ we can arrange that every nontrivial orbit meeting the chosen subgroup has length $12$ and meets it in four characters. Retaining these characters gives multiplicity $4$, while the trivial character gives $3$.
+
+The main difficulty is the upper bound. An induced action giving the right bound for one orbit may have much higher multiplicity on another. We construct a separate action for each orbit and use a Baire category argument to obtain all the bounds simultaneously. The reverse inequality follows from the lengths of the joint orbits in each spectral fiber.
+
+For mixing we adapt Tikhonov's approximation method \cite{Tik}. The toral models themselves are far from mixing. We first multiply them by a mixing Gaussian system whose powers have simple singular spectrum. Averaging over torus translations then controls all central correlations with a sample size fixed before the weak approximation. A second approximation restores mixing while preserving any one open spectral test.
+
+The last step is to introduce infinite multiplicity without losing singularity. We use countably many copies of one Gaussian system. We choose its spectral parameters and those of the approximating models from disjoint parts of a single independent set. This lets us distinguish the new summand from the old spectrum even in products.
+
+\section{The auxiliary group}
+
+Fix $m$. We first arrange that a subgroup of the character group meets the nontrivial orbits in the prescribed numbers of points. Enumerate $\N\setminus\{m\}$ as $(e_i)_{i\ge1}$. For the example in the introduction take $m=3$ and $e_1=4$. Put $\ell_0=m$ and $\ell_i=e_i\ell_{i-1}$. Choose distinct primes $p_i$ with $p_i\nmid\ell_i$. Let $V_i$ be the additive group of a finite field of characteristic $p_i$ containing an element $a_i$ of multiplicative order $e_i$. Such a field exists since $p_i$ is prime to $e_i$. On $B_i=V_i^{\ell_{i-1}}$ define
+\[
+ v_i(x_1,\ldots,x_s)=(a_ix_s,x_1,\ldots,x_{s-1}),\qquad s=\ell_{i-1}.
+\]
+Write $D_i$ for the first coordinate subgroup. Since $v_i^s$ is scalar multiplication by $a_i$, every nonzero vector of $D_i$ has period $\ell_i$, the order of $v_i$.
+
+Set $B=\bigoplus_i B_i$, $v=\bigoplus_i v_i$ and $K=\widehat B=\prod_i\widehat B_i$. For $m\in E\subseteq\N$ put $D_E=\bigoplus_{i:e_i\in E}D_i$. If $0\ne b\in D_E$ and $i$ is its last nonzero index, then $b$ has period $\ell_i$. Moreover $v^t b\in D_E$ exactly when $\ell_{i-1}\mid t$. This is necessary in the last coordinate and then all earlier components are fixed. Hence its orbit $\OO$ satisfies
+\begin{equation}\label{orbit}
+ m\mid |\OO|,\qquad |\OO\cap D_E|=e_i.
+\end{equation}
+This adapts \cite[Lemma 4.2]{D2} and \cite[Lemma A.4]{survey} by starting the periods at $m$ and controlling the characteristics.
+
+Let $C=\lim_{\leftarrow j}\Z/\ell_j\Z$ with topological generator $c=(1\bmod\ell_j)_j$. Let $c$ cyclically permute the basis $b_1,\ldots,b_m$ of $\Z^m$ and act on $K$ so that $\chi\mapsto\chi\circ\operatorname{Ad}(c^{-1})$ on $\widehat K$ is $v$. The periods give continuous actions of $C$. Set
+\[
+ G=(\Z^m\times K)\rtimes C,\qquad g=b_1+\cdots+b_m.
+\]
+Then $g$ is central. Summing lattice coordinates gives a homomorphism $\phi:G\to\Z$ with $\phi(g)=m$ and $\phi(b_1-b_i)=0$. It descends to every quotient below. With $K_j=\prod_{i\le j}\widehat B_i$ we have discrete quotients
+\[
+ G_j=(\Z^m\times K_j)\rtimes(\Z/\ell_j\Z).
+\]
+Their kernels $N_j$ form a decreasing basis of compact open normal subgroups at the identity. Each $G_j$ is countable, amenable and monotilable. The products of the lattice cubes $[-n,n]^m\cap\Z^m$ with the two finite factors form a Følner sequence and tile $G_j$ by right translations from $(2n+1)\Z^m$, since coordinate permutations preserve this lattice.
+
+Every $c$-invariant subgroup $J\le K_j$ has a $c$-invariant complement. The distinct primes split $J$ into its intersections with the $\widehat B_i$. On each elementary abelian $p_i$-group average a linear projection onto the intersection over the action of order $\ell_i$, invertible modulo $p_i$. The kernels of the resulting equivariant projections give the complement.
+
+\section{Transferring models to mixing actions}
+
+\subsection{Gaussian systems}
+We need a mixing system $R_m$ for each lattice rank $m$ and a further system $W$ to supply infinite multiplicity. We construct them together using Newton's method \cite{Newton}.
+
+Take a compact independent set $P\subset\T$ carrying a probability measure $\rho$ whose Fourier coefficients tend to zero at infinity \cite[Corollary 1]{Newton}. By Wiener's lemma $\rho$ is nonatomic. Restrict to a compact subset of positive measure avoiding the countable torsion subgroup and normalize. Such restrictions preserve Fourier decay by approximation of the density in $L^1(\rho)$ by trigonometric polynomials. On this smaller $P$, no nontrivial integer combination of distinct elements vanishes in $\T$.
+
+Choose pairwise disjoint compact sets $P_i\subset P$ of positive measure for $i\ge0$, using nonatomicity and inner regularity. Put
+\[
+ H_i=\langle P_i\rangle,\qquad H_*=\bigoplus_{i\ge0}H_i\subset\T.
+\]
+Independence gives the direct sum and unique integer coefficients at each point. These subgroups are countable unions of compact sets. Being torsion-free, $H_*$ is proper and hence Haar-null by the Steinhaus theorem and connectedness of $\T$.
+
+For each $i$ symmetrize the normalized restriction to $P_i$ and take the stationary real Gaussian shift with this spectral measure. It is mixing by decay of the covariances. Denote the shifts by $W_0$ for $i=0$ and $R_i$ for $i\ge1$. Put $W=W_0^{\N}$. Each $R_i$ is a product of two mixing shifts, by splitting $P_i$ into two sets of positive measure and using the orthogonal decomposition of the first chaos into the corresponding symmetric parts.
+
+By Gaussian chaos decomposition \cite[Section 8]{survey}, the full Koopman operator of $R_i$ is the sum of the symmetric tensor powers of its first chaos, including constants. For $R_i^t$, $t\ge1$, the spectral parameter in chaos $p$ is
+\begin{equation}\label{signed}
+ t\sum_{j=1}^p\epsilon_j x_j,\qquad x_j\in P_i,\quad \epsilon_j\in\{-1,1\}.
+\end{equation}
+Almost surely the $x_j$ are distinct. Independence recovers the signed tuple up to permutation, including its length, from the sum for fixed $t$. On ordering the underlying points the map is Borel and injective, hence has Borel image and measurable inverse. This gives simple singular spectrum for $R_i^t$. For $W^t$ the same description of a set of full spectral measure holds with $P_0$, without simplicity. Indeed, finite tensor products suffice by density, and coincidences between independent spectral variables in different copies have measure zero. Off the constants only nonempty sums occur.
+
+Fix $m$ and write $R=R_m$. By Tikhonov's partition construction \cite[Definition 1 and Corollary 1]{Tik}, for every $k\ge1$ and $\eta>0$ the space $(Y,\nu)$ of $R$ admits a partition into $k$ sets $Y_i$ of equal measure with
+\begin{equation}\label{layout}
+ \left|\nu(R^lY_i\cap Y_j)-\frac{a(l)}k\mathbf{1}_{i=j}
+ -\frac{1-a(l)}{k^2}\right|\le\frac{\eta}{k^2},
+ \qquad a(l)=\max(1-|l|/k,0)
+\end{equation}
+for all $i,j$ and $l\in\Z$. Here we use that $R$ is a product of two mixing transformations.
+
+\subsection{Uniform approximation}
+Work in a discrete quotient $\Gamma=G_j$ and put $\beta(h)=R^{\phi(h)}$. For actions $P,S$ on $(X,\mu)$ and a finite family $\mathcal Q$ of sets write
+\begin{align*}
+ C_P(n;A,B)&=\mu(P(g)^n A\cap B),\\
+ w_{\mathcal Q}(P,S)&=\sup_{n\in\Z}\max_{A,B\in\mathcal Q}|C_P(n;A,B)-C_S(n;A,B)|,\\
+ \delta_{\mathcal Q}(S)&=\limsup_{|n|\to\infty}\max_{A,B\in\mathcal Q}|C_S(n;A,B)-\mu(A)\mu(B)|.
+\end{align*}
+
+\begin{lemma}\label{transfer}
+Let $\mathcal V$ be a neighborhood of $S$ in the topology of pointwise weak convergence of actions, and let $\epsilon>0$.
+\begin{enumerate}
+\item Suppose $S(g)$ is mixing. Let $F$ be a free ergodic action on a torus times a finite uniform space, commuting with simultaneous torus translations, with $F(g)$ a simultaneous translation. Some conjugate $S'$ of $F\times\beta$ lies in $\mathcal V$ and satisfies $w_{\mathcal Q}(S',S)<\epsilon$. For any prescribed finite family of centered vectors the conjugacy can also make their conditional expectations on the $F$-coordinate smaller than $\epsilon$ in $L^2$ norm.
+\item For arbitrary $S$ and a free Bernoulli action $H$, some conjugate $S'$ of $H\times\beta$ lies in $\mathcal V$ and satisfies
+\[
+ w_{\mathcal Q}(S',S)<\delta_{\mathcal Q}(S)+\epsilon.
+\]
+For finitely many infinite-order $h\in\ker\phi$ and any prescribed finite family of sets, the correlations of $S'(h)^n$ on that family can also be made to tend to independence as $n\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Enlarge $\mathcal Q$ to a finite family $\mathcal B$ containing $X$, the additional tests and the sets and target images needed to test $\mathcal V$ by correlations at finitely many $h$. In the first case include the sets of centered simple approximations to the prescribed vectors, with errors below $\epsilon/2$. Keep the defect on $\mathcal Q$ alone. Choose $\eta$ with $5\eta<\epsilon$ and $3\eta$ within the weak test tolerances. Choose $N$ so that beyond $|n|=N$ the deviations for $S$ on $\mathcal Q$ are at most $\delta_{\mathcal Q}(S)+\eta$. Now take $k$ so large that $mN/k$, $|\mathcal B|/k$ and $|\phi(h)|/k$ for the weak tests are below $\eta$.
+
+By Foreman and Weiss \cite[p.~287, Claim 19 and preceding paragraph]{FW}, conjugates $P$ of either model $F$ or $H$ approximate $S$ weakly. Require errors below $\eta$ on the weak tests and the central correlations for $|n|\le k/m$. We will impose one further requirement in the first case.
+
+Choose automorphisms $K_i$ commuting with $P$ and set $J(x,y)=(K_i x,y)$ on $X\times Y_i$. Transport $J^{-1}(P\times\beta)J$ to $X$ by identifying the sets of $\mathcal B$ with their cylinders, matching the atoms of the finite partitions. For the resulting action $S'$, summing over $i,j$ in \eqref{layout} gives
+\begin{align*}
+ C_{S'}(n;A,B)&=a(mn)C_P(n;A,B)+(1-a(mn))D_n+e_n,\\
+ D_n&=k^{-2}\sum_{i,j}\mu(P(g)^nK_iA\cap K_jB),\qquad |e_n|\le\eta.
+\end{align*}
+At $h$ the same formula uses $\phi(h)$ instead of $mn$, so the change from $P$ is at most $|\phi(h)|/k+\eta$. For $h\in\ker\phi$ there is no change, since the auxiliary coordinate is fixed.
+
+In the first case let $D$ be the conjugated group of torus translations, with invariant projection $\Pi$. Its invariant algebra is given by the finite component partition. We can arrange
+\[
+ \|\Pi\mathbf{1}_A-\mu(A)\|_2<\eta\qquad(A\in\mathcal B).
+\]
+Indeed, along any sequence of conjugates converging to $S$, the component indicators converge weakly to their constant means. Each weak limit is $S(g)$-invariant by strong convergence of the Koopman operators and invariance under $P(g)$. Ergodicity gives the claim since the component masses are fixed.
+
+Draw the $K_i$ independently from Haar measure on $D$. For $M=k^{-1}\sum_i U_{K_i}$, independence gives
+\[
+ \mathbb E\|(M-\Pi)f\|_2^2=k^{-1}\|f-\Pi f\|_2^2.
+\]
+Choose a sample with the sum of these squared errors on the indicators of $\mathcal B$ at most $|\mathcal B|/k$. Now $D_n$ is the inner product of $U_{P(g)}^n M\mathbf{1}_A$ and $M\mathbf{1}_B$. The range of $\Pi$ is fixed by $P(g)$ and $\Pi M=M\Pi=\Pi$. Orthogonality thus bounds the deviation of $D_n$ from $\mu(A)\mu(B)$ by $|\mathcal B|/k+\eta^2$ uniformly in $n$.
+
+Under the identification with the product model, the conditional expectation of $\mathbf{1}_A$ on the first coordinate is $M\mathbf{1}_A$, since $J$ takes its cylinder to $\bigcup_i(K_iA\times Y_i)$. Thus for a centered indicator its norm is at most $\eta+\sqrt{|\mathcal B|/k}$. Choose $\eta$ small enough for the finitely many coefficients of the simple functions before choosing $N,k$. The assertion follows by contraction.
+
+In the second case $P(g)$ is mixing. Choose $M_0$ so that its correlations on $\mathcal B$ are within $\eta$ of independence for $|n|>M_0$. Take $K_i=P(g)^{li}$ with $l>2M_0$. At most one difference $i-j$ has $|n+l(i-j)|\le M_0$, accounting for at most $k$ pairs. Thus the deviation of $D_n$ is at most $\eta+1/k$. The extra tests follow from the exact agreement on cylinders for powers of $h\in\ker\phi$ and mixing of the Bernoulli action along those powers.
+
+In both cases take $\eta<1$. For $|n|\le N$ the weight of $D_n$ is at most $mN/k$. Beyond $N$ its distance from $C_S$ is at most $\delta_{\mathcal Q}(S)+3\eta$, while the term involving $C_P$ has weight zero outside the approximation range. Hence $w_{\mathcal Q}(S',S)\le\delta_{\mathcal Q}(S)+4\eta$.
+\end{proof}
+
+\section{Genericity on the space of actions}
+
+Let $\AAc(G)$ be the space of continuous homomorphisms from $G$ to $\operatorname{Aut}(X,\mu)$ with the compact-open topology, using the weak topology on automorphisms. This space is Polish since $G$ is locally compact and second countable and the homomorphism condition is closed. For an action $\alpha$ write $U_a f=f\circ\alpha(a)^{-1}$.
+
+In the mixing case we use the subspace $\AAc_g(G)$ where $\alpha(g)$ is mixing, adding the tests $w_{\mathcal Q}<\epsilon$ to the compact-open topology as in \cite[Theorem 3]{Top}. This space is Polish. Indeed, for pairs of sets in a countable dense algebra append the two-sided sequences of centered correlations as coordinates in $c_0(\Z)$. The graph is closed by continuity at each time, since decay on this algebra implies mixing by approximation. The same approximation is uniform in time, so arbitrary finite families give the same topology.
+
+\subsection{Approximation by discrete quotients}
+Inflation identifies $\AAc(G_j)$, with its pointwise topology, with the subspace of actions trivial on $N_j$. These subspaces increase and their union is dense. Indeed, the projections $\int_{N_j} U_a\,da$ for normalized Haar measure converge strongly to the identity by continuity. Thus finitely many test sets $A_i$ can be approximated in measure by $N_j$-invariant sets $A_i'$ by thresholding the projected indicators at $1/2$.
+
+Let $F\subset G$ be the compact set on which we wish to approximate the action. Each $A_i'$ has only finitely many translates by $F$, since the image of $F$ in $G_j$ is finite. Let $Y_j$ be the $N_j$-invariant factor. Identify $Y_j\times[0,1]$ with $X$ by a measure isomorphism matching the finite partitions generated by the $A_i'$ and these translates. This is possible since both spaces are nonatomic and corresponding atoms have equal measures. Transport the quotient action, trivial on the interval, to $X$. It agrees with $\alpha$ on the images of the $A_i'$ under every $f\in F$, giving the desired approximation.
+
+If $\alpha(g)$ is mixing, then for all sufficiently large $j$ the factor $Y_j$ is nontrivial by strong convergence of the projections. It is nonatomic since a mixing atomic automorphism is trivial. Use $Y_j$ alone in the identification above. This preserves mixing and matches the central correlations of the approximating sets at every time, as they are computed within the factor. The error for $A_i,A_l$ is at most twice the sum of their approximation errors, uniformly in time. Thus quotient actions are also dense in $\AAc_g(G)$.
+
+In the full space, by Foreman and Weiss \cite[p.~287, Claim 19 and the preceding paragraph]{FW}, the conjugacy class of any free ergodic $G_j$-action is dense in $\AAc(G_j)$. Consequently a conjugacy-invariant $G_\delta$ condition on $\AAc(G)$ is residual if it holds for one inflated free ergodic $G_j$-action for each sufficiently large $j$. Indeed, the closure of the condition contains each of these subspaces and hence the whole space. The inflated actions need not be free as $G$-actions.
+
+\subsection{Spectral conditions}
+On $\HH=L^2_0(X,\mu)$ the character projections for $K$ are
+\[
+ P_\chi=\int_K\overline{\chi(k)}U_k\,dk,\qquad
+ \HH_\chi=P_\chi\HH\qquad(\chi\in B).
+\]
+Their ranges form an orthogonal decomposition of $\HH$. For each $v$-orbit $\OO$ let $P_{\OO}=\sum_{\chi\in\OO}P_\chi$ and $\HH_{\OO}=P_{\OO}\HH$. The orbits are finite. The projections depend strongly continuously on $\alpha$ by compactness of $K$, and commute with $U_g$.
+
+We record two $G_\delta$ conditions for a unitary $U$ and varying reducing projections $P,Q$ in the strong topologies. First, multiplicity at most $d$ on $P\HH$ is equivalent to being able to approximate each finite list from a projected dense sequence $(Ph_i)$ arbitrarily well by vectors
+\[
+ \sum_{a=1}^d p_{ia}(U)Ph_{j_a}
+\]
+with common indices $j_a$ and Laurent polynomials with rational complex coefficients. When the bound holds, the spectral theorem gives a generating family of at most $d$ vectors. First approximate the list by polynomial combinations of these generators, then approximate the generators by $Ph_{j_a}$ with the polynomials fixed. Conversely, if the bound fails, choose $d+1$ orthonormal measurable sections over a set of positive finite spectral measure and extend them by zero. The sum of their squared distances to any pointwise span of $d$ vectors is at least one on that set. Thus simultaneous arbitrary approximation is impossible. The countable approximation tests are open since inversion is strongly continuous on unitaries.
+
+Second, mutual singularity of the maximal spectral types on $P\HH$ and $Q\HH$ is a $G_\delta$ condition. For $(h_i)_{i\ge1}$ dense in the unit ball use the representative $\nu_P=\sum_i 2^{-i}\sigma_{Ph_i}$, where $\sigma_f$ is the scalar spectral measure for $U$. It varies weakly continuously by its Fourier coefficients and the uniform tail bound. Singularity is equivalent to
+\[
+ \sup_{0\le f\le1,\ f\in C(\T)}
+ \left(\int f\,d\nu_P-\int f\,d\nu_Q\right)=\nu_P(\T).
+\]
+Indeed continuous functions approximate indicators in $L^1(\nu_P+\nu_Q)$. Testing the supremum to within $1/n$ for each $n$ gives the assertion. The same test applies to two different unitaries, to translates of measures and to fixed measures. Finite tensor products vary strongly continuously, as is seen on elementary tensors.
+
+\section{The central element}
+
+\begin{proposition}\label{generic}
+In $\AAc_g(G)$, and also in the full space $\AAc(G)$, the following properties hold on a residual set.
+\begin{enumerate}
+\item $\alpha(b_1-b_i)$ is weakly mixing for $2\le i\le m$.
+\item Each $\HH_{\OO}$ is nonzero and $U_g$ on it has multiplicity at most $\lcm(m,|\OO|)$.
+\item The maximal spectral types of $U_g$ on distinct orbit spaces are mutually singular.
+\end{enumerate}
+In the full space we may also require $\alpha(g)$ to be weakly mixing.
+
+\end{proposition}
+
+\begin{proof}
+\emph{The upper bound.}
+Fix an orbit $\OO$ of length $r$ and put $d=\lcm(m,r)$. For all sufficiently large $j$ its characters factor through $K_j$ and $d\mid\ell_j$. In $G_j$ put
+\[
+ J=\bigcap_{\chi\in\OO}\ker(\chi:K_j\to\T),\qquad
+ L=(\Z^m\times K_j)\rtimes\langle c^d\rangle .
+\]
+Then $J$ is normal in $G_j$ and $[G_j:L]=d$. Since $c^d$ fixes each character in $\OO$, it acts trivially on $K_j/J$. On the $c$-invariant complement $K'$ of $J$ from Section 2 it therefore acts trivially as well. It fixes the lattice pointwise, so
+\[
+ L=J\rtimes Q,\qquad Q=\Z^m\times K'\times\langle c^d\rangle
+\]
+with $Q$ abelian and $g\in Q$.
+
+Let $Q$ act freely by translations on a finite-dimensional torus $Y$ with $g$ acting ergodically. To do this embed the finite part in a torus of sufficiently large positive dimension and choose the images of the lattice basis independently with Haar law. Each nontrivial relation involving a lattice vector has probability zero, and the sum of the images avoids the kernels of all nontrivial torus characters almost surely. The rotation by $g$ thus has simple pure point spectrum on $L^2(Y)$.
+
+Give $Y\times J$ product measure with uniform second coordinate and let $L$ act by
+\[
+ (u,q)(y,x)=(q\cdot y,u(qxq^{-1})).
+\]
+This action is free by freeness on $Y$ and regularity of the $J$-action. It is ergodic since the $J$-invariant factor is the ergodic $Q$-system $Y$. Induce to $G_j$, obtaining a free ergodic action on $d$ copies of $Y\times J$ with equal weights. To see the action explicitly, write $a c^t=c^{t'}h$ with $0\le t,t'<d$ and $h\in L$. Then $a$ sends copy $t$ to copy $t'$ by the action of $h$. A fixed point requires $t=t'$ and hence a fixed point of $c^{-t}ac^t$ in the original action. Invariant sets are determined by their $L$-invariant section on copy zero.
+
+On each copy $J$ acts through a conjugate of itself, hence transitively on the second coordinate. The $J$-invariant subspace of the full $L^2$ is thus a sum of $d$ copies of $L^2(Y)$. Centrality makes $g$ act by the same rotation on each. As every $\chi\in\OO$ is trivial on $J$, $\HH_{\OO}$ lies in this subspace and its multiplicity is at most $d$.
+
+\emph{Separation of orbits.}
+Instead induce a free translation action of $\Z^m\times K_j$ on a torus with $g$ ergodic, constructed as above. There are now $\ell_j$ copies. On the original torus each $g$-eigenvalue determines a unique torus character. On the copies indexed by powers of $c$, the corresponding eigenlines carry $K_j$-characters obtained from one another by powers of $v$. Indeed, if the eigenline on copy zero has character $\chi$, then $k\in K_j$ acts on copy $t$ by $\chi(c^{-t}kc^t)=(v^t\chi)(k)$. Thus each eigenvalue belongs to just one orbit space. The point spectra on distinct orbit spaces are disjoint, giving mutual singularity since the spectrum is pure point.
+
+\emph{Passing to the product models.}
+In both actions every group element permutes the finite labels and translates the torus by a vector depending only on the label. Thus simultaneous translations commute with the action. Write $\theta$ for the translation vector of $g$. For almost every $\theta$,
+\begin{equation}\label{angles}
+ a\cdot\theta\notin H_*+\mathbb Q/\Z\qquad(0\ne a\in\Z^{\dim Y}).
+\end{equation}
+Indeed each such linear combination has Haar law and the excluded set is Haar-null. The same holds for the concatenated vector of angles in any finite list of independently chosen models. In particular distinct translates $a\cdot\theta+H_m$ are disjoint.
+
+Choose such models and multiply each by $\beta$. A Fourier line indexed by $a$ (using the negative exponential) now contributes a simple singular representation of $g$ with type carried by $a\cdot\theta+H_m$, since the Gaussian coordinate acts by $R_m^m$. Since $\beta$ is trivial on $K_j$, the first model still gives at most $d$ copies of each type on the $J$-invariants, and the second assigns each type to only one orbit.
+
+\emph{Density of the tests.}
+In the full space the original toral models suffice by Section 4. In the mixing space fix one weakly open test defining a spectral condition, and a nonempty neighborhood. Choose in it a quotient action $S$ at a level containing all the characters involved. On this quotient take a weak neighborhood of $S$ and a bound $w_{\mathcal Q}(\cdot,S)<\rho$ sufficient to remain in the original neighborhood after inflation.
+
+Apply Lemma~\ref{transfer}(1) with tolerance $\rho/3$ to the appropriate model. The resulting $S'$ passes the open test because it satisfies the entire conjugacy-invariant spectral condition. It need not be mixing, but $\delta_{\mathcal Q}(S')<\rho/3$. Apply part (2) with tolerance $\rho/3$ inside the intersection of the weak neighborhood and the open test. The result is mixing along $g$, since $H(g)$ and $R^m$ are mixing, and is within $\rho$ of $S$ by the triangle inequality. Here all weak tests pull back to weakly open sets on the quotient by continuity of inflation.
+
+In a free quotient action every character of $K_j$ occurs off constants by taking a measurable transversal for this finite group. Thus nonvanishing of $P_{\OO}$ is open and dense, using part (2) directly at $S$ in the mixing space. For weak mixing of each difference use the open tests requiring correlations on a finite family to be arbitrarily close to independence at some arbitrarily large time. On a countable dense family these give a mixing subsequence, excluding nonconstant eigenfunctions. The differences have infinite order and lie in $\ker\phi$, so part (2) again gives density. In the full space the free Bernoulli models give weak mixing also for $g$. Baire's theorem applies to all these countably many tests.
+
+\end{proof}
+
+\subsection{Multiplicity on factors}
+
+Choose $\alpha$ as in Proposition~\ref{generic}, with $\alpha(g)$ weakly mixing, and put $T_m=\alpha(g)$. Fix an orbit $\OO$ of length $r$ and set $d=\lcm(m,r)$. Decompose $\HH_{\OO}$ over the spectrum of $U_g$. Almost every fiber has dimension between $1$ and $d$. The operators $U_{b_i},U_c$ and $P_\chi$ for $\chi\in\OO$ commute with $U_g$, hence act fiberwise. Their relations hold simultaneously off a single null set.
+
+In each such fiber simultaneously diagonalize the commuting lattice operators on the ranges of the character projections. The joint eigenspaces have labels
+\[
+ (z_1,\ldots,z_m;\chi)\in\T^m\times\OO .
+\]
+The operator $U_c$ cyclically permutes the first $m$ entries and applies $v$ to the last. For $2\le i\le m$ the spectral projection of $U_{b_1-b_i}$ at $1$ vanishes on $\HH_{\OO}$ by weak mixing. This projection decomposes into the corresponding fiber projections, so almost surely no label has $z_1=z_i$. Thus the lattice label has period $m$, also when $m=1$.
+
+The label returns precisely when both $m$ and $r$ divide the number of steps. Its period is therefore $d$. Its orbit gives $d$ orthogonal nonzero spaces of equal dimension. The upper bound forces them to be one-dimensional and to exhaust the fiber. Each character of $\OO$ therefore occurs exactly $d/r$ times almost everywhere. In particular these character spaces have the same maximal spectral type for $U_g$.
+
+Let $m\in E\subseteq\N$. The annihilator $H_E=D_E^\perp\le K$ defines a factor $\FF_E$ of $T_m$ by taking the $H_E$-invariant sets, since $g$ is central. We do not need $D_E$ to be $v$-invariant. The mean-zero space of the factor is $\bigoplus_{\chi\in D_E}\HH_\chi$. On the spectral type of each orbit the factor retains precisely
+\begin{equation}\label{formula}
+ \frac{\lcm(m,|\OO|)}{|\OO|}\,|\OO\cap D_E|
+\end{equation}
+dimensions almost everywhere. All orbit spaces are nonzero and their maximal spectral types are mutually singular, so the positive values in \eqref{formula} give exactly $\MM(T_m|_{\FF_E})$.
+
+The trivial character contributes $m$. Every nonzero orbit meeting $D_E$ contributes some $e_i\in E$ by \eqref{orbit}, and each such $e_i$ occurs by taking a nonzero element of $D_i$. The factor is nontrivial because of the contribution $m$, hence nonatomic by weak mixing. If $E\subseteq F$, then $H_F\subseteq H_E$ and $\FF_E\subseteq\FF_F$.
+
+\section{Separating the spectra of powers}
+
+We now choose the actions for all lattice ranks simultaneously. Write $G^{(i)}$ for the group of Section 2 with $m=i$, and $T_i$ for the action of its central element. With $W$ as in Section 3, put
+\[
+ A_n=T_1\times\cdots\times T_n,\qquad S_n=A_n\times W.
+\]
+We need to separate the part contributed by $W$ from the spectrum already present in $A_n$. Separating different powers requires a further argument because powers of a torus rotation can share eigenvalues.
+
+\begin{proposition}\label{joint}
+In $\prod_{i\ge1}\AAc_g(G^{(i)})$ the following conditions hold on a residual set, simultaneously for every $n\ge1$.
+\begin{enumerate}
+\item The full spectral type of $S_n$ is singular and mutually singular with each of its nonzero rational translates.
+\item The restrictions of $U_{S_n}$ to $L^2(A_n)$ and $L^2(A_n)\otimes L^2_0(W)$ have mutually singular types.
+\item On $L^2_0(S_n)$ distinct positive powers of $U_{S_n}$ have mutually singular types.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+These are countably many $G_\delta$ conditions by the tests of Section 4. We prove density for one open test at a time. Fix a basic product neighborhood. In the first $n$ coordinates approximate by mixing quotient actions and use the second toral models of Proposition~\ref{generic}, with angles chosen jointly as in \eqref{angles}. Multiply the model in coordinate $i$ by the auxiliary action with central transformation $R_i^i$. Leave $W$ fixed.
+
+\emph{The first two conditions.}
+Let $L$ be the group generated by all the entries of the angle vectors. By \eqref{angles}, $L+H_*$ is a direct sum and contains no nonzero torsion. It is Borel, being a countable union of translates of $H_*$, and Haar-null. It carries the full spectral type of the product model, and is disjoint from each of its nonzero rational translates. The type without $W$ is carried by $L+\sum_{i=1}^n H_i$. Tensoring with the centered part of $W$ adds a point of $H_0\setminus\{0\}$, giving a disjoint set. Thus the product models satisfy both conditions. Apply Lemma~\ref{transfer}(1) in each coordinate. Separate conjugacies preserve these conditions, so the resulting tuple passes the test.
+
+\emph{Distinct powers.}
+In the product model let $Q$ be the orthogonal projection onto functions of the toral models alone, including their finite labels. This subspace reduces all powers. On its orthogonal complement the types of distinct positive powers are mutually singular. Indeed, by \eqref{signed} almost every spectral parameter for power $q$ has the form
+\[
+ q\lambda+q s_0+\sum_{i=1}^n iq s_i,\qquad \lambda\in L,
+\]
+where $s_i$ is a signed sum of distinct points of $P_i$, and at least one sum is nonempty. The direct sum and independence determine all integer coefficients outside $L$. A point of $P_0$ with nonzero coefficient gives $q$ as its absolute value. A point of $P_i$ for $i>0$ gives $iq$, which also determines $q$. These sets are Borel by the ordered-tuple argument of Section 3 and countability of $L$.
+
+On the range of $Q$, Fourier indices $ra$ and $qa$ give the same eigenvalue for powers $q$ and $r$, respectively. We show that its contribution to any one open test can be made arbitrarily small. For $1\le q<r$ use the same dense sequence $(f_j)$ in the centered unit ball to form the two spectral measures $\nu_q,\nu_r$ of Section 4. After the first conjugacies, transport $Q$ to the fixed product space and put
+\[
+ b=\sum_{j\ge1}2^{-j}\|Qf_j\|^2.
+\]
+Each measure splits into a part of mass $b$ and a remaining part from $I-Q$. The two remaining parts are mutually singular. Approximating a separating indicator by continuous functions gives
+\[
+ \sup_{0\le f\le1,\ f\in C(\T)}\int f\,d(\nu_q-\nu_r)
+ \ \ge\ \nu_q(\T)-2b.
+\]
+Indeed we lose at most $b$ from the first measure and incur at most $b$ from the second.
+
+To make $b$ small, first truncate the sum, then approximate the finitely many $f_j$ by finite sums of elementary tensors with at least one centered factor each. Such tensors span a dense subspace by splitting each coordinate into constants and centered functions. In these coordinates $Q$ is the tensor product of the conditional expectations onto the toral models (including the finite labels) as in Lemma~\ref{transfer}(1) and the projection onto constants in $W$. A centered factor in $W$ is killed. For all other tensors use part (1) to make the projections of the finitely many centered factors arbitrarily small, while the other projections are contractions. Thus we can arrange $2b$ below the tolerance of the test.
+
+\emph{Restoring mixing.}
+In all three cases the first conjugacies pass the prescribed weakly open test. Choose a product of weak neighborhoods inside it and apply Lemma~\ref{transfer}(2) separately in each coordinate, with the correlation tolerances of Proposition~\ref{generic}. This gives a mixing tuple in the original neighborhood still passing the test. Baire's theorem completes the proof.
+\end{proof}
+
+\section{The universal systems}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Intersect the residual set of Proposition~\ref{joint} with those of Proposition~\ref{generic} in every coordinate. Put $A=\prod_{i\ge1}T_i$ and $S=A\times W$. This product is mixing by density of cylinder functions. Its maximal types are represented by weighted sums of the corresponding types on the increasing finite products $S_n$, with positive summable weights and normalized measures. This follows from density of the union of their $L^2$ spaces. Thus $S$ has singular spectrum and satisfies \eqref{separation}. Indeed any two finite products embed in the longer one, so each pair of measures to be compared is mutually singular, and this persists under countable sums.
+
+Let $T$ be a factor of $T_m$. The extra summand in $T\times W$ is spectrally disjoint from $L^2(T)$ by Proposition~\ref{joint}(2) with $n=m$, since restriction to reducing subspaces preserves mutual singularity. Writing $V=U_{W_0}|_{L^2_0(W_0)}$, we have
+\[
+ U_T\otimes U_W|_{L^2_0(W)}
+ \simeq\bigoplus_{p\ge1}\bigl(U_T\otimes V^{\otimes p}\bigr)^{\oplus\infty}.
+\]
+Indeed splitting each copy of $L^2(W_0)$ into constants and centered functions gives one summand for each nonempty finite subset of coordinates. Each size occurs countably infinitely often. Thus the extra summand has homogeneous infinite multiplicity, even if the types for different sizes overlap.
+
+For a finite element $m\in E$ use $\FF_{E\cap\N}$ from Section 5 in coordinate $m$ and adjoin $W$ exactly when $\infty\in E$. This realizes $E$ and preserves inclusions for fixed $m$. The factor $W$ alone realizes $\{\infty\}$.
+
+Finally choose a Borel set $B$ of full $\sigma_1$-measure such that $\sigma_1(B+a)=0$ for every nonzero rational $a$ modulo one, by countable intersection in \eqref{separation}. Remove all these translates from $B$. On the remaining conull set every map $z\mapsto qz$, $q\ne0$, is injective. For any factor the centered type is absolutely continuous with respect to $\sigma_1$. Changing the base variable in its spectral decomposition by this Borel injection preserves the fiber dimensions, proving the assertion for all powers.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rigid}]
+Work in the full product
+\[
+ \left(\prod_{i\ge1}\AAc(G^{(i)})\right)\times\operatorname{Aut}(X,\mu).
+\]
+Write $R_0$ for the last coordinate and now take $W=R_0^{\N}$. The three conditions of Proposition~\ref{joint} are still $G_\delta$, since $R_0\mapsto R_0^{\N}$ is continuous in the weak topology by testing first on cylinder functions.
+
+Each mixing action space is dense in the full space by quotient approximation and density of Bernoulli conjugates. Its topology is finer than the relative weak topology. Thus the tuples given by Proposition~\ref{joint} are dense in the full product of action spaces at $R_0=W_0$. Conjugates of $W_0$ are dense in the last coordinate by \cite[p.~287]{FW} for $\Z$, and conjugating $W_0$ just conjugates its countable power by the product isomorphism. Hence the joint conditions are dense in the displayed space.
+
+Common rigidity is residual there. For any finite list of coordinates and test vectors, require a common return within a given tolerance at some time beyond a given bound. These open tests are dense by the second toral models of Proposition~\ref{generic} and conjugates of an irrational rotation in the last coordinate. Indeed approximate the vectors by finite sums of eigenvectors and use simultaneous recurrence of the finitely many eigenvalues. Taking countably many tests on dense sequences gives one rigidity sequence by diagonal selection.
+
+Intersect with the residual conditions of Proposition~\ref{generic} in every coordinate and weak mixing of $R_0$, residual by the same correlation tests. The resulting product $S$ is rigid and weakly mixing by approximation on cylinder functions. The spectral and factor arguments of Theorem~\ref{main} now apply unchanged.
+\end{proof}
+
+\begin{thebibliography}{FW}
+\raggedright
+\bibitem[A]{Ageev} O. N. Ageev, \href{https://doi.org/10.1007/s00222-004-0422-z}{The homogeneous spectrum problem in ergodic theory}, Invent. Math. \textbf{160} (2005), 417--446.
+
+\bibitem[D1]{D1} A. I. Danilenko, \href{https://ilt.kharkiv.ua/bvi/structure/depart_e/d25/danilenko/homogen-sp3.pdf}{Explicit solution of Rokhlin's problem on homogeneous spectrum and applications}, Ergodic Theory Dynam. Systems \textbf{26} (2006), 1467--1490.
+
+\bibitem[D2]{D2} A. I. Danilenko, \href{https://arxiv.org/abs/0908.1640}{New spectral multiplicities for mixing transformations}, Ergodic Theory Dynam. Systems \textbf{32} (2012), 517--534.
+
+\bibitem[D3]{survey} A. I. Danilenko, \href{https://arxiv.org/abs/1104.1961}{A survey on spectral multiplicities of ergodic actions}, Ergodic Theory Dynam. Systems \textbf{33} (2013), 81--117.
+
+\bibitem[DR]{DR} A. I. Danilenko and V. V. Ryzhikov, \href{https://arxiv.org/abs/0908.1643}{Mixing constructions with infinite invariant measure and spectral multiplicities}, Ergodic Theory Dynam. Systems \textbf{31} (2011), 853--873.
+
+\bibitem[FW]{FW} M. Foreman and B. Weiss, \href{https://ems.press/content/serial-article-files/31527}{An anti-classification theorem for ergodic measure preserving transformations}, J. Eur. Math. Soc. \textbf{6} (2004), 277--292.
+
+\bibitem[H]{Host} B. Host, \href{https://doi.org/10.1007/BF02773866}{Mixing of all orders and pairwise independent joinings of systems with singular spectrum}, Israel J. Math. \textbf{76} (1991), 289--298.
+
+\bibitem[KL]{KL} A. Katok and M. Lemańczyk, \href{https://impan.pl/shop/publication/transaction/download/product/88561}{Some new cases of realization of spectral multiplicity function for ergodic transformations}, Fund. Math. \textbf{206} (2009), 185--215.
+
+\bibitem[N]{Newton} D. Newton, \href{https://doi.org/10.1007/BF00533056}{On Gaussian processes with simple spectrum}, Z. Wahrscheinlichkeitstheorie verw. Geb. \textbf{5} (1966), 207--209.
+
+\bibitem[R1]{R1} V. V. Ryzhikov, \href{https://www.mathnet.ru/eng/sm7597}{Spectral multiplicities and asymptotic operator properties of actions with invariant measure}, Sb. Math. \textbf{200} (2009), 1833--1845.
+
+\bibitem[R2]{R} V. V. Ryzhikov, \href{https://arxiv.org/abs/1406.3321}{On spectral multiplicities of Gaussian actions}, arXiv:1406.3321 (2014).
+
+\bibitem[R3]{R3} V. V. Ryzhikov, \href{https://arxiv.org/abs/2405.03641}{Unsolved problems on joinings, multiple mixing, spectrum, and rank}, arXiv:2405.03641 (2024).
+
+\bibitem[Si]{Sinai} Ya. G. Sinai, \href{https://www.mathnet.ru/eng/sm4401}{On a weak isomorphism of transformations with invariant measure}, Mat. Sb. (N.S.) \textbf{63(105)} (1964), 23--42.
+
+\bibitem[S]{S} A. V. Solomko, \href{https://doi.org/10.4064/sm208-3-3}{New spectral multiplicities for ergodic actions}, Studia Math. \textbf{208} (2012), 229--247.
+
+\bibitem[T1]{Tik} S. V. Tikhonov, \href{https://doi.org/10.1070/SM2011v202n08ABEH004185}{Mixing transformations with homogeneous spectrum}, Sb. Math. \textbf{202} (2011), 1231--1252.
+
+\bibitem[T2]{Top} S. V. Tikhonov, \href{https://arxiv.org/abs/2412.12352}{Mixing actions of locally compact groups}, Math. Notes \textbf{117} (2025), 617--628.
+\end{thebibliography}
+\end{document}

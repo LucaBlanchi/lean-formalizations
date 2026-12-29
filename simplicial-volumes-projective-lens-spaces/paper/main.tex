@@ -1,0 +1,400 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Integral and p-Adic Simplicial Volumes of Real Projective Spaces and Lens Spaces}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\vol}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\sh}{\mathbin{\ast}}
+\begin{document}
+\title[Simplicial volumes]{Integral and p-Adic Simplicial Volumes of Real Projective Spaces and Lens Spaces}
+\author{Luca Blanchi}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 57N65; Secondary 55N10}
+\keywords{Simplicial volume, lens spaces, real projective spaces, cup products}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We prove that the integral simplicial volume of $\mathbb{RP}^{2k+1}$ is $2^k$, correcting an earlier computation in odd dimensions. For the standard lens space $L_m^{2k+1}$ with $4\mid m$ and $k\ge1$, we show that the weightless mod $2$ simplicial volume is $3\cdot 2^{k-1}$. The lower bounds follow from cup products of cohomologous cocycles with disjoint supports.
+
+For every prime $p$, we construct closed manifolds on which both inequalities in Question 1.3 of Kionke and Löh are strict. In particular, on $L_8^7$ the simplicial volumes over $\mathbb Q_2$, the trivially valued field $\mathbb F_2$, and $\mathbb Z_2$ are respectively $8$, $12$, and at least $16$. We also show that the weightless simplicial volume of $L_{p^a}^3$ modulo $p^b$ has order $\min(a,b)\log p$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How many singular simplices are needed to represent a fundamental class, and how much can one save by allowing coefficients of small absolute value? For a compact connected oriented manifold $M$, write $\vol{M,\partial M}{(R)}$ for the least support size of a relative fundamental cycle over $R$. This is the \emph{weightless simplicial volume}. Given an absolute value on $R$, write $\vol{M,\partial M}{R}$ for the infimum of $\sum_i |a_i|$ over such cycles $\sum_i a_i\sigma_i$, with the $\sigma_i$ distinct and outside the boundary. We omit the empty boundary and use $|p|_p=p^{-1}$. Over $\F_2$ no orientation is needed.
+
+For closed $M$, change of coefficients gives
+\[
+ \vol{M}{(\F_p)}\le \vol{M}{\Z_p},\qquad
+ \vol{M}{\Q_p}\le \vol{M}{\Z_p}\le \vol{M}{\Z}.
+\]
+The same comparisons hold in the relative case. For fixed $M$ the volumes over $\F_p$, $\Z_p$ and $\Q_p$ agree for almost all primes. Kionke and Löh ask for which manifolds and primes either comparison with the $p$-adic integers is strict, and how this is related to torsion in homology \cite[Theorem 1.1 and Question 1.3]{KL}.
+
+Let $L_m^{2k+1}$ be the quotient of the unit sphere in $\mathbb C^{k+1}$ by scalar multiplication by the $m$th roots of unity. Throughout, $k\ge1$ and $m\ge2$.
+
+\begin{theorem}\label{exact}
+The real projective spaces satisfy
+\begin{align*}
+ \vol{\RP^{2k+1}}{\Z}=\vol{\RP^{2k+1}}{\Z_2}
+ &=2^k,\\
+ \vol{\RP^{2k+1}}{(\F_2)}=\vol{\RP^{2k}}{(\F_2)}
+ &=2^k.
+\end{align*}
+If $4\mid m$, then
+\[
+ \vol{L_m^{2k+1}}{(\F_2)}=3\cdot 2^{k-1}.
+\]
+If $8\mid m$, then $\vol{L_m^{2k+1}}{\Z_2}\ge 2^{k+1}$. In particular, for $L=L_{2^a}^{2k+1}$ with $k\ge a\ge3$,
+\[
+ \vol{L}{\Q_2}=2^a < \vol{L}{(\F_2)}=3\cdot2^{k-1}
+ < 2^{k+1}\le\vol{L}{\Z_2}.
+\]
+\end{theorem}
+
+Löh proved that $\vol{\RP^3}{\Z}=\vol{L_3^3}{\Z}=2$ \cite[Proposition 4.4]{L}. The extension of the value two to higher odd dimensions in \cite[Example 2.7]{F} and \cite[Example 4.4]{KL} fails for the integral, weightless mod two and $\Z_2$ volumes from dimension five onwards. The value over $\Q_2$ remains two in odd dimensions at least three. Avvakumov and Karasev \cite[Corollary 1.2 and Example 1.3]{AK} obtain a sharp lower bound of $2^n$ top-dimensional faces for simplicial sets homotopy equivalent to $\RP^n$ with contractible closed faces. A model carrying a singular fundamental cycle need satisfy neither condition.
+
+The first discrepancy already appears on $\RP^5$. Let $x$ represent the degree-one generator mod two and put $b=x\smile x$. On the full singular complex the constant one-cochain $\mathbf1$ has coboundary one on every triangle. Thus $b$ and $b+\delta\mathbf1$ are cohomologous and have disjoint supports. Choosing either representative in each of the first two factors of $b\smile b\smile x$ gives four tests, all of value one on a fundamental cycle. A simplex can contribute to only one test, as the first two factors always use the faces $012$ and $234$.
+
+For general primes we vary the coefficient ring as well as the covering degree. Put
+\[
+ s_b(M)=\vol{M}{(\Z/p^b)},\qquad V_p(M)=\vol{M}{\Z_p}
+\]
+where $s_b$ counts terms without weights. We use relative cycles when $M$ has boundary. All logarithms below are to base two.
+
+\begin{theorem}\label{growth}
+Let $p$ be prime, $a,b\ge1$, $d=\min(a,b)$ and $L=L_{p^a}^{2k+1}$. Then
+\[
+ \begin{gathered}
+ 2^{k-1}\max\{2,d\log p-1\}\le s_b(L)\le C_k(d\log p)^k,\\
+ V_p(L)\le C_k(\log p)^k.
+ \end{gathered}
+\]
+In particular, with absolute implied constants,
+\[
+ s_b(L_{p^a}^3)\asymp d\log p,\qquad V_p(L_{p^a}^3)\asymp\log p.
+\]
+For fixed $k,p$ there is an $\eta_{k,p}>0$ such that $V_p(L)\ge s_1(L)+\eta_{k,p}$ for all sufficiently large $a$.
+\end{theorem}
+
+The distinction between support and norm comes from the successive reductions of a cycle. A growing number of terms is needed at higher precision, but each new term can be cheaper than the preceding ones. In Section~\ref{precision} we show that the number of distinct volumes obtained by varying $b$ is unbounded as $a$ grows, although each fixed level eventually stabilizes.
+
+For every prime both comparisons can be strict on a product of two lens spaces (Corollary~\ref{product}). The comparison with $\F_p$ can be strict even for a manifold with boundary whose absolute and relative integral homology groups are free (Theorem~\ref{discs}). In this example the torsion lies in the boundary.
+
+\section{Cup products and coverings}\label{cup}
+
+We retain degenerate simplices throughout. In particular $\delta\mathbf1$ takes the value $1-1+1=1$ even on a constant triangle.
+
+\begin{lemma}\label{rank}
+Let $M$ be a closed connected $\F_p$-orientable $n$-manifold. If $u\in H^2(M;\F_p)$ has a cocycle representative $b$ with values in $\{0,1\}$, then for $j+2r\le n$, with cohomology over $\F_p$,
+\[
+ s_1(M)\ge 2^r\operatorname{rank}
+ \bigl(u^r\smile - : H^j(M)\to H^{j+2r}(M)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Put $b_0=b$, $b_1=b-\delta\mathbf1$. For each binary word $e$ of length $r$ form the cup product $B_e$ of the indicated representatives. Choose cocycles $v_i,w_l$ representing bases in degrees $j,n-2r-j$. For every fundamental cycle $c$ the matrix
+\[
+ ((B_e\smile v_i\smile w_l)(c))_{i,l}
+\]
+has the asserted rank by Poincaré duality. Each simplex contributes a scalar times an outer product by the Alexander--Whitney formula. Its contribution has rank at most one. The $t$th binary factor uses the vertices $2t-2,2t-1,2t$ independently of $e$. Thus each simplex contributes to at most one matrix. Sum the ranks.
+\end{proof}
+
+\subsection{The carry cocycle}
+Choose paths from a base point to all points of $L=L_m^{2k+1}$. Closing edges with these paths gives a cocycle with values in $\Z/m$ inducing the identity on the fundamental group. Let $A$ be its lift to the least nonnegative residues. On a triangle with successive edge labels $u,v$,
+\[
+ Y=\delta A/m,\qquad Y(u,v)=\left\lfloor (u+v)/m\right\rfloor .
+\]
+This integral cocycle represents a generator of $H^2(L;\Z)$ by the connecting isomorphism for multiplication by $m$. The circle bundle over $\CP^k$ has Euler class $m$ times a generator up to sign. By the Gysin sequence the powers of $[Y]$ generate $H^{2i}(L;\Z)\cong\Z/m$ for $1\le i\le k$.
+
+For $p\mid m$ put $x=A\bmod p$ and $y=Y\bmod p$. We write juxtaposition for the cup product. The class of $y^k$ is nonzero by the coefficient sequence. As the groups in degrees one and $2k$ over $\F_p$ are one-dimensional, $x\smile y^k$ detects the fundamental class by duality. Lemma~\ref{rank} gives $s_1(L)\ge2^k$. For $\RP^{2k}$ the same bound follows from the square of the degree-one generator mod two.
+
+\subsection{Upper bounds from joins}
+Write $S^{2k+1}$ as the join of $k+1$ circles via the coordinates $(\sqrt{t_i}z_i)$ with $|z_i|=1$ and $\sum t_i=1$. Subdivide each circle into the $m$ positively oriented arcs between consecutive $m$th roots of unity, traversed at constant speed. Join one arc from each factor, ordering vertices by factor and then by arc orientation. The sum of the $m^{k+1}$ simplices is a cycle, since the two incidences at an endpoint give identical parametrized faces with opposite signs. An interior point of a top cell has one preimage of local degree $\pm1$.
+
+The action permutes these simplices freely. Projection gives $m$ times the sum of one projected simplex per orbit. This sum is a cycle because the chain groups are torsion-free, and is fundamental up to sign because the covering has degree $m$. Thus $\vol{L}{\Z}\le m^k$. For $m=2$ this proves the odd-dimensional projective formulas.
+
+For $\RP^{2k}$ use $S^0$ joined with $k$ circles, each divided into two arcs. Over $\F_2$ the faces opposite the $S^0$ vertices also cancel. The sum of one projected simplex per orbit transfers to the sphere's fundamental cycle. Transfer is injective on chains since different simplices have disjoint sets of lifts. Hence the projected sum is a cycle and cannot be a boundary. It has $2^k$ terms.
+
+\begin{proposition}\label{field}
+If $p^a$ is the exact power of $p$ dividing $m$, with $a\ge1$, then
+\[
+ \min(2^k,p^a)\le\vol{L_m^{2k+1}}{\Q_p}\le p^a .
+\]
+\end{proposition}
+\begin{proof}
+Collapsing the boundary of an odd-dimensional simplex gives a sphere cycle with one term, since its constant faces cancel. Project and divide by $m$.
+
+If a fundamental cycle $c$ costs less than $p^a$, then $p^{a-1}c$ has coefficients in $\Z_p$ and represents $p^{a-1}$ times the integral $p$-adic fundamental class by injectivity in top homology. Modulo $p^a$, take any product of $k$ choices of $Y$ or $Y-\delta\mathbf1$, followed by $A\bmod p^a$. Its value on the fundamental class is a unit by reduction modulo $p$. Hence it is nonzero on $p^{a-1}c$ modulo $p^a$. Each choice requires a coefficient of $c$ of absolute value at least one, on disjoint sets of simplices. Thus $c$ costs at least $2^k$.
+\end{proof}
+
+\section{The mod two calculation}\label{binary}
+
+\subsection{Words and singular simplices}
+Record a simplex by the word $[u_1,\ldots,u_j]$ of its successive edge labels in $\Z/m$. The boundary deletes the first letter, then merges each adjacent pair by addition in turn, then deletes the last letter, with alternating signs. In particular
+\[
+ \partial[u,v,w]=[v,w]-[u+v,w]+[u,v+w]-[u,v].
+\]
+This gives a chain map into the unnormalized bar complex, preserving evaluations of the edge and carry cocycles and never increasing support or norm.
+
+Conversely, we can realize all words coherently by singular simplices in $L_m^{2k+1}$ through dimension $2k+1$. Choose based loops for the letters and triangles for the addition relations. The prescribed faces of each subsequent simplex agree on intersections and extend because $\pi_i(L_m^{2k+1})=0$ for $2\le i\le2k$. A top cycle detected by $x\smile y^k$ has degree prime to $p$, so over $\Z_p$ or $\Z/p^b$ it can be made fundamental by scaling by a unit.
+
+\begin{lemma}\label{slice}
+For $p\mid m$ and $U=s_b$ or $V_p$,
+\[
+ U(L_m^{2k+1})\ge 2^{k-1} U(L_m^3).
+\]
+\end{lemma}
+\begin{proof}
+Cap a fundamental cycle with each of the $2^{k-1}$ products of $k-1$ factors $Y$ or $Y-\delta\mathbf1$. These operations select disjoint sets of terms with multipliers $\pm1$. Read the resulting 3-cycles as words and realize them in $L_m^3$. Their evaluations against $x\smile y$ are nonzero, since before capping we are evaluating the top class $y^{k-1}xy$ modulo $p$. Rescale and sum the costs.
+\end{proof}
+
+\subsection{An alternating cycle}
+Suppose $4\mid m$ and put $h=m/2$. In each of the following families let $u_i=1+\epsilon_i h$, where the bits $\epsilon_i$ in each word have even sum. The two families are
+\[
+ [u_0,h,u_1,h,\ldots,h,u_k],\qquad
+ [h,u_1,h,\ldots,u_k,h].
+\]
+Sum all these words modulo two. For each interior $h$, merging it to the left gives the same word as merging it to the right after toggling both adjacent bits. At either end of the second family, deleting $h$ yields all alternating lists of even bit sum beginning or ending there with a $u$. Merging that $h$ with its neighbour yields all such lists of odd sum. Together they cancel the deletion of the opposite endpoint of the first family, where the omitted bit is uniquely determined. Thus the sum is a cycle.
+
+Only the first family contributes to $xy^k$, as $h$ is even. Each pair $(h,u_i)$ for $1\le i\le k$ must give a carry, so all these bits are one and $\epsilon_0$ is forced. The cycle is fundamental and has $2^k+2^{k-1}$ terms.
+
+\subsection{Minimality}
+In dimension three the four tests $xy,x(y+1),yx,(y+1)x$ all evaluate to one, where $1$ in a triangle factor denotes $\delta\mathbf1$. With two words the first and last letters of both would therefore be odd. As $4\mid m$, $x^2$ is the coboundary of $u\mapsto\lfloor u/2\rfloor\bmod2$. Hence $x^3$ evaluates to zero, forcing the middle letters to have the same parity.
+
+Call the parity of a pair its type, with $0$ even and $1$ odd. In the boundary of $[u,v,w]$ with $u,w$ odd, the unique faces of types $01$ and $10$ are
+\[
+ \begin{cases}
+ [v,w],\ [u,v] &\text{if }v\text{ is even},\\
+ [u+v,w],\ [u,v+w] &\text{if }v\text{ is odd}.
+ \end{cases}
+\]
+Matching both faces forces identical words, a contradiction. Thus $s_1(L_m^3)=3$. Lemma~\ref{slice} proves minimality in every dimension.
+
+For $8\mid m$ we prove in Appendix~\ref{short} that $V_2(L_m^3)\ge4$. Lemma~\ref{slice} and Proposition~\ref{field} now complete the proof of Theorem~\ref{exact}. The bound is attained for $m=8$ in dimension three. Indeed
+\[
+ [1,4,5]+[1,1,4]+[4,5,5]+[2,2,2]
+\]
+has zero integral boundary and odd degree. For comparison, $[1,1,1]-[3,3,3]-[2,1,2]$ gives $V_2(L_4^3)=3$.
+
+\section{Support at finite precision}\label{support}
+
+Fix $m=p^a$ and write $R_b=\Z/p^b$. We first bound the number of tetrahedra needed to detect torsion, then construct cycles from addition chains.
+
+\begin{lemma}\label{torsion}
+Every fundamental cycle of $L_m^3$ over $R_b$ with $N$ terms satisfies
+\[
+ p^{\min(a,b)}\le 2^{N+1}.
+\]
+Over $\Z_p$ the same bound holds with $p^a$ on the left.
+\end{lemma}
+\begin{proof}
+We use the torsion detected by the integral connecting class, as in Babenko, Balacheff and Bulteau \cite[Lemma 6.1 and the following remark]{BBB}. For the relation between support and torsion see also Sauer \cite[Theorem 3.2 and Lemma 3.4]{S}.
+
+Take a fundamental cycle of minimum support $N$. Form the finite semi-simplicial set of its simplices and their faces, identifying equal singular simplices \cite[Lemma 3.1]{KL}. Write $X$ for its realization, $z$ for the corresponding cycle and $f:X\to L_m^3$ for evaluation. The integral torsion class $f^*[Y]$, reduced over $R_b$ and capped with $z$, maps to a generator of $H_1(L_m^3;R_b)$ by naturality and duality. Hence its integral order is at least $p^{\min(a,b)}$. Over $\Z_p$ the image has order $p^a$.
+
+The boundary matrix $\partial_3$ of $X$ has rational rank at least $N-1$. Otherwise its kernel over $\Z_p$ has rank at least two. The kernel is a direct summand since the image is free. The degree map on it, induced by $f$, then has a nonzero kernel vector with a unit coordinate. Take any nonzero vector of degree zero and divide out the common power of $p$. Subtracting a multiple of this vector from $z$, reducing the vector modulo $p^b$ when necessary, eliminates that coordinate without changing the image class. This contradicts minimality.
+
+Each triangle occurs at least twice among the $4N$ face incidences. Thus $\partial_2$ has rank at most $2N-(N-1)=N+1$. Every minor of order $r$ has absolute value at most $2^r$. Indeed, each column is a unit vector plus a difference of two unit vectors. Expand by multilinearity. Each resulting determinant is zero or $\pm1$ by expansion along a column with at most one nonzero entry, or because the rows sum to zero if no such column exists.
+
+By the universal coefficient theorem the torsion in $H^2(X;\Z)$ has the same order as that in $H_1(X;\Z)$, hence as that in the cokernel of $\partial_2$ since $\operatorname{im}\partial_1$ is free. This order divides each nonzero maximal-rank minor, proving the bound.
+\end{proof}
+
+\subsection{A short filling of a multiple of a loop}
+Choose an addition chain from $1$ to $p$ of length $\ell$. Each new entry is the sum of two earlier entries, possibly equal. The binary expansion gives $\ell\le2\log p$. For a label $h$ put $E_1(h)=0$ and at a step $i+j$ set
+\[
+ E_{i+j}(h)=E_i(h)+E_j(h)+[ih,jh].
+\]
+Then $\partial E_j(h)=j[h]-[jh]$. Put
+\[
+ B=[0,0]+\sum_{r=0}^{a-1}p^r E_p(p^{a-1-r}).
+\]
+The boundary telescopes to $m[1]$, since $\partial[0,0]=[0]$. Moreover $Y(B)=1$ over the integers. Only the last addition at $r=0$ gives a carry, and its coefficient is one. Repeated uses of the same step only change integer multiplicities. Thus $B$ has at most $1+d\ell$ terms modulo $p^b$, where $d=\min(a,b)$, and its $p$-adic cost is at most $1+\ell\sum_{r=0}^{a-1}p^{-r}$.
+
+\subsection{Passing to higher dimensions}
+Write $\sh$ for the signed shuffle product on words. It interleaves the letters in order, with the sign of the permutation. The Leibniz rule holds because mixed merges cancel in pairs by commutativity of the group, and the remaining faces give the two factor boundaries.
+
+Use the divided shuffle power (compare \cite{R}) to form
+\[
+ C_k=\frac{B^{\sh k}}{k!}\sh[1].
+\]
+The division takes place over $\Z$ before reduction modulo any prime power. Permuting the $k$ labelled blocks of two positions acts freely on their interleavings, preserves the sign and gives identical contributions after the chosen terms of $B$ are permuted with the blocks. This remains true for repeated letters. Since $\partial B=m[1]$ and $[1]\sh[1]=0$, the boundary of $k!C_k$ vanishes. The integral chain groups are free, so $C_k$ is a cycle.
+
+Evaluate $Y^k A$ on $k!C_k$ over the integers. If one of the $k$ consecutive pairs used by $Y$ comes from different blocks, counting the singleton as a block, interchange the letters of the first such pair. The sign changes, the carry is symmetric and the final letter stays fixed. All surviving shuffles have intact blocks followed by the singleton, with positive sign. The result is $k!Y(B)^k=k!$. Thus $Y^k A$ takes value one on $C_k$, even when $p\mid k!$.
+
+There are $D_k=(2k+1)!/(2^k k!)$ interleavings up to block permutation. Order blocks by first appearance and choose their terms independently. Scaling the realized cycle by a unit gives
+\[
+ \begin{aligned}
+ s_b(L_m^{2k+1})&\le D_k(1+d\ell)^k,\\
+ V_p(L_m^{2k+1})&\le D_k\left(1+\ell\sum_{r=0}^{a-1}p^{-r}\right)^k .
+ \end{aligned}
+\]
+For $k=1$ replace $[0,0]\sh[1]$ by $[1,0,1]$, which has the same boundary and zero evaluation under $YA$. This gives
+\begin{equation}\label{three}
+ s_b(L_m^3)\le1+3d\ell,\qquad
+ V_p(L_m^3)\le1+3\ell\sum_{r=0}^{a-1}p^{-r}.
+\end{equation}
+Together with Lemmas~\ref{rank}, \ref{slice} and \ref{torsion} these estimates give the bounds of Theorem~\ref{growth}.
+
+\section{Reduction and strict inequalities}\label{precision}
+
+For a $\Z_p$-fundamental cycle $c$ let $N_b$ count the terms surviving modulo $p^b$. A coefficient of valuation $j$ contributes to $N_b$ exactly when $b>j$. Summing the geometric series gives
+\[
+ |c|_{1,p}=(1-p^{-1})\sum_{b\ge1}p^{1-b}N_b .
+\]
+In particular, on any compact oriented manifold, including the relative case,
+\begin{equation}\label{cost}
+ V_p(M)\ge s_1(M)+p^{1-b}\bigl(s_b(M)-s_1(M)\bigr).
+\end{equation}
+Indeed $N_i\ge s_1$ for every $i$, and $N_i\ge s_b$ for $i\ge b$.
+
+For fixed $k,p$ choose $b$ with $2^{k-1}(b\log p-1)>D_k(1+\ell)^k$. Then $s_b>s_1$ for $a\ge b$, giving the last assertion of Theorem~\ref{growth} with $\eta_{k,p}=p^{1-b}$. In dimension three $b=6$ suffices for every prime. In fact, for $t=\lfloor\log p\rfloor$ the binary chain has length at most $2t-1$ unless all binary digits are one. In that case $\ell=2t$ and $\log p-t\ge\log(3/2)>1/3$. Thus $2+3\ell<6\log p$ in either case, and we can use \eqref{three}.
+
+\begin{proposition}\label{levels}
+Fix $p,k$ and set $L=L_{p^a}^{2k+1}$. For each $b$ both $s_b(L)$ and the volume over $R_b$ with the quotient $p$-adic absolute value eventually stabilize as $a$ increases. For either choice of absolute value the number of distinct volumes as $b$ varies is unbounded as $a$ increases.
+\end{proposition}
+\begin{proof}
+A nonzero residue of valuation $j<b$ costs $p^{-j}$ in the quotient absolute value \cite[Example 2.6]{KL}. At fixed $b$ the costs are discrete. A minimizer for the quotient norm has at most $p^{b-1}D_k(1+2\ell)^k$ terms, by reduction of the constructed $p$-adic cycle and the minimum nonzero cost $p^{1-b}$. For the weightless norm use the bound $D_k(1+b\ell)^k$. Thus in either case there are only finitely many models $(X,z)$ as in Lemma~\ref{torsion}, since all face counts are bounded and $R_b$ is finite.
+
+On such a model, any character $\chi:H_1(X;\Z)\to\Z/p^a$ is realized by a map to $L$, by the same extension over cells used in Section~\ref{binary}. Write $\delta_a$ for the integral connecting homomorphism for multiplication by $p^a$ and use bars for reduction modulo $p$. The image of $z$ has unit degree precisely when
+\[
+ \langle \bar\chi\smile(\overline{\delta_a\chi})^k,\bar z\rangle\ne0 .
+\]
+Write $H_1(X;\Z)=F\oplus T$ with $F$ free and $T$ finite. Once $p^{a-1}$ kills the $p$-primary part of $T$, every character on $T$ takes values in $pR_a$ and hence reduces to zero modulo $p$. By exactness, $\operatorname{im}\delta_a$ is the subgroup of $H^2(X;\Z)$ killed by $p^a$. By the universal coefficient theorem this is now the entire $p$-primary torsion subgroup. The component on $F$ lifts integrally, so changing it leaves $\delta_a\chi$ fixed and prescribes $\bar\chi$ arbitrarily on $F$. Thus the two entries in the test range independently over fixed sets.
+
+The minimum over models passing this test is the geometric minimum. Pushing forward and rescaling by a unit cannot increase cost, and every minimizing cycle supplies such a model.
+
+Finally, after fixing a level $b$, choose $b'>b$ so that $2^{k-1}(b'\log p-1)$ exceeds both support bounds at level $b$. For $a\ge b'$ a minimizer at level $b'$ has more terms than any minimizer at $b$. Equality of the two minimum costs would force reduction to preserve every term and give a minimizer at $b$, a contradiction. Iterating gives arbitrarily many distinct values.
+\end{proof}
+
+\begin{corollary}\label{product}
+For every prime $p$ there is a closed connected oriented manifold $M$ with
+\[
+ \vol{M}{\Q_p}<s_1(M)<V_p(M).
+\]
+\end{corollary}
+\begin{proof}
+Take $A=L_p^{2k+1}$, $B=L_{p^a}^3$, $M=A\times B$ and $H=\binom{2k+4}{3}$. The cross product uses $H$ shuffles per pair of simplices. With the sphere covering for $A$ and \eqref{three} for $B$ we get
+\[
+ \vol{M}{\Q_p}\le Hp(1+6\ell),\qquad s_1(M)\le Hp^k(1+3\ell).
+\]
+For weightless coefficients, capping with the pullback of a top class dual to one factor's fundamental class and projecting to the other factor gives its fundamental class up to sign, without increasing support \cite[Corollary 3.7]{KL}. Thus $s_1(M)\ge2^k$ and $s_a(M)\ge a\log p-1$. Choose $k$ so that $2^k>Hp(1+6\ell)$, then $a$ so that $a\log p-1>Hp^k(1+3\ell)$. Apply \eqref{cost}.
+\end{proof}
+
+\section{Disc bundles over the sphere}
+
+\begin{theorem}\label{discs}
+Let $W_a$ be the oriented disc bundle over $S^2$ of Euler number $p^a$ with fibre $D^2$. For each prime $p$ there exists $\eta_p>0$ such that $V_p(W_a)\ge s_1(W_a)+\eta_p$ for all sufficiently large $a$.
+\end{theorem}
+
+The bundle retracts onto $S^2$, and its relative integral homology is free by Poincaré--Lefschetz duality. Its boundary is $L_{p^a}^3$ up to orientation. To bound $s_1(W_a)$ we need to fill the projection of a boundary cycle with a number of terms independent of $a$.
+
+\begin{lemma}\label{fill}
+Let $X$ be the realization of a finite three-dimensional semi-simplicial set and $z$ a cycle of characteristic 3-simplices over $\F_p$. For maps $g:X\to S^2$ pulling the integral generator back to torsion, $g_*z$ admits a filling over $\F_p$ of uniformly bounded support.
+\end{lemma}
+\begin{proof}
+There are only finitely many torsion classes in $H^2(X;\Z)$. Choose one reference map for each pullback that occurs. On the 2-skeleton, equal pullbacks give homotopic maps into $\CP^\infty=K(\Z,2)$. After making the restrictions cellular in $S^2$, apply cellular approximation to the homotopy relative to its ends. The domain has dimension three, so the image lies in $\CP^1=S^2$. By homotopy extension we may arrange that $g$ agrees with its reference on the 2-skeleton. The prism of the homotopy costs at most four simplices per term.
+
+The reference cycles have fixed fillings since $H_3(S^2;\F_p)=0$. On each tetrahedron the two maps now agree on the boundary. Their difference as singular simplices is the image under some $f:S^3\to S^2$ of the cycle $D$ obtained by doubling a tetrahedron and subtracting the two characteristic simplices.
+
+Choose representatives $f_j$ of the integer multiples of a generator of $\pi_3(S^2)$. Write the class of $f$ as $r+pq$, $0\le r<p$. Precomposition with a fixed map $P:S^3\to S^3$ of degree $p$ multiplies the class by $p$. Thus $f$ is homotopic to the pinch map to $S^3\vee S^3$ followed by $f_r$ and $f_q\circ P$ on the two summands. Free and based classes agree since $S^2$ is simply connected.
+
+The prism cost is bounded. The pinched cycle differs from the sum of the two copies of $D$ by a fixed boundary, since both projections have degree one. Fix fillings of the $p$ possible cycles $(f_r)_*D$. On the other summand $P_*D$ bounds a fixed chain modulo $p$. Pushing this filling forward by $f_q$ does not increase its support.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{discs}]
+Put $P=\partial W_a$. By \eqref{three} choose a mod $p$ fundamental cycle $c$ on $P$ with at most $1+3\ell$ terms. Its models range over a finite list. The composite from each model through $P$ to $S^2$ pulls the generator back to torsion since $H^2(P;\Z)\cong\Z/p^a$. Lemma~\ref{fill} gives a uniformly bounded filling on the zero section. Adding the prism of fibrewise contraction gives a chain with boundary $c$. It is relatively fundamental since $H_4(W_a,P;\F_p)\to H_3(P;\F_p)$ is an isomorphism. Hence $s_1(W_a)\le K_p$ independently of $a$.
+
+A relative cycle of $N$ terms has boundary of at most $5N$ terms. Thus $5s_b(W_a)\ge s_b(P)\ge b\log p-1$ for $a\ge b$. Choose $b$ with $b\log p-1>5K_p$ and apply \eqref{cost}.
+\end{proof}
+
+\appendix
+\section{Three tetrahedra modulo two and four}\label{short}
+
+We prove $V_2(L_m^3)\ge4$ for $8\mid m$. Put $h=m/2$. We use types as in Section~\ref{binary}, so that $101$ denotes a word with odd, even and odd letters. For any odd $a$ we have $2a\ne0,h$ in $\Z/m$.
+
+\begin{lemma}\label{triple}
+Up to order, any three words forming a mod two cycle detected by $xy$ have the form
+\[
+ [a,h,c],\quad [a+h,h,c+h],\quad [h,s,h],
+\]
+where $a$ is odd and $c,s\in\{a,a+h\}$.
+\end{lemma}
+\begin{proof}
+The complementary tests of Section~\ref{binary} require exactly two odd first letters and two odd last letters. Since $x^3$ evaluates to zero, the number of words of type $111$ is even.
+
+\emph{One word with both ends odd.}
+It has type $101$, say $[a,b,c]$. If a word $[u,v,w]$ has type $001$, its three faces of type $01$ are
+\[
+ [v,w],\quad [u+v,w],\quad [u,v+w].
+\]
+Their sum must equal $[b,c]$ modulo two. A coincidence requires $u=0$ or $v=0$, leaving a face with first letter zero. Then $b=0$ and $yx$ vanishes on the cycle. Reversing words excludes $100$ as well, since reversal exchanges the two tests.
+
+The other types must therefore be $011$ and $110$. Matching the $01$ and $10$ faces gives $[b,c,w]$ and $[d,a,b]$. Matching the $00$ faces gives $w=b-c$ and $d=b-a$. In the same order as the three words, the faces of type $11$ are
+\[
+\begin{array}{ll}
+ [a+b,c], & [a,b+c],\\
+ {[c,w]}, & [b+c,w],\\
+ {[d,a+b]}, & [d,a].
+\end{array}
+\]
+Every pair must occur an even number of times. Counting first letters alone and discarding the two occurrences of $d$, we see that $a+b,a,c,b+c$ must occur with even multiplicities. If $b=0$ or $a=c$, the test $xy$ vanishes. The only other pairing gives $b=h$ and $c=a+h$. But the two $11$ faces starting with $c$ are then $[c,c]$ and $[c,-a]$, distinct since $2a\ne h$.
+
+\emph{Two words with both ends odd.}
+They have the same type, either $111$ or $101$. The remaining word has type $010$, say $[r,s,t]$, since a word of type $000$ would leave the other two identical by the two-term argument. Its $01$ faces are $[r,s+t],[r,s]$ and its $10$ faces are $[s,t],[r+s,t]$.
+
+For two words of type $111$, matching their $11$ faces $[v,w],[u,v]$ leaves only two possibilities besides identical words. If each pair cancels internally the words are $[a,a,a]$ and $[a',a',a']$ with $a\ne a'$. Matching the other faces gives $r=t=2a=2a'$ and $a-a'=\pm t$, forcing $2a=h$. Crossed matching gives $[a,b,a]$ and $[b,a,b]$ with $a\ne b$. Then $r=t=a+b$ and $a-b=\pm(a+b)$, forcing $2a=0$ or $2b=0$.
+
+For two words of type $101$, suppose first that $t=0$. Their $01$ faces must coincide, so their middle letters agree. If $r\ne0$, matching the $10$ faces forces both middle letters to be zero and $yx$ vanishes. If $r=0$, the words coincide. Reversal also excludes $r=0$ with $t\ne0$.
+
+Now the $01$ and $10$ faces of $[r,s,t]$ must all be matched externally. Thus both middle letters equal $r=t=b\ne0$. The $11$ faces of $[a,b,c]$ are $[a+b,c]$ and $[a,b+c]$. Matching in parallel would give identical words, so they match in crossed order. This gives $2b=0$, hence $b=h$, and the second word is $[a+h,h,c+h]$. The remaining matches give $\{s,s+h\}=\{a,a+h\}=\{c,c+h\}$.
+\end{proof}
+
+\begin{proof}[Proof of the norm bound]
+A fundamental cycle of cost less than four would give, on reading words and reducing modulo four, exactly three odd coefficients and at most one further coefficient equal to two. Indeed the mod two minimum is three. Give the words of Lemma~\ref{triple} coefficients $u,v,w\in\{1,-1\}$ in the displayed order. Each of the six distinct faces occurs twice. For example, the two faces of type $01$ are $[h,c]$ and $[h,c+h]$. Their coefficients from the first two words are $u,v$, and the third supplies $w,-w$ in some order. The same holds for type $10$ with $-u,-v$ in place of $u,v$. The two faces of type $11$ have coefficients $u-v$ and $v-u$. Thus the boundary is even. Dividing it by two and reducing modulo two gives a chain $E$ that must vanish or be the boundary of one word.
+
+If $u=v$, the $11$ faces cancel and $E$ consists of one $01$ face $[h,q]$ and one $10$ face $[q',h]$. Only types $010,101,111$ have both kinds of faces. Type $010$ has an even number of each. For $101$ cancellation of the $11$ faces requires middle letter zero, whereas the required middle letter is $h$. For $111$ it requires three equal odd letters $j$ with $2j=h$.
+
+If $u=-v$, both distinct $11$ faces survive. Within each of the types $01$ and $10$ either both faces survive or neither does, since the first two words now have opposite coefficients. Six faces are impossible. With two or four faces, types $101$ and $111$ would give exactly one of each mixed type. Types $011$ and $110$ have an uncancelled $00$ face, and no other type has any $11$ face. This excludes every possible correction.
+\end{proof}
+
+\begin{thebibliography}{BBB}
+\bibitem[AK]{AK}
+S. Avvakumov and R. Karasev. \href{https://doi.org/10.1007/s00454-026-00823-z}{Topological lower bounds on the sizes of simplicial complexes and simplicial sets}. \emph{Discrete Comput. Geom.} \textbf{75} (2026), 661--666.
+
+\bibitem[BBB]{BBB}
+I. Babenko, F. Balacheff and G. Bulteau. \href{https://doi.org/10.1515/crelle-2017-0041}{Systolic geometry and simplicial complexity for groups}. \emph{J. Reine Angew. Math.} \textbf{757} (2019), 247--277.
+
+\bibitem[KL]{KL}
+S. Kionke and C. Löh. \href{https://doi.org/10.1017/S0017089520000385}{A note on $p$-adic simplicial volumes}. \emph{Glasg. Math. J.} \textbf{63} (2021), 563--583.
+
+\bibitem[L]{L}
+C. Löh. \href{https://arxiv.org/abs/1509.00204}{Odd manifolds of small integral simplicial volume}. \emph{Ark. Mat.} \textbf{56} (2018), 351--375.
+
+\bibitem[F]{F}
+C. Löh. \href{https://arxiv.org/abs/1808.09497}{Simplicial volume with $\mathbb F_p$-coefficients}. \emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
+
+\bibitem[R]{R}
+B. Richter. \href{https://arxiv.org/abs/0811.4704}{Divided power structures and chain complexes}. \emph{Contemp. Math.} \textbf{504} (2009), 237--254.
+
+\bibitem[S]{S}
+R. Sauer. \href{https://doi.org/10.2140/gt.2016.20.1035}{Volume and homology growth of aspherical manifolds}. \emph{Geom. Topol.} \textbf{20} (2016), 1035--1059.
+\end{thebibliography}
+\end{document}

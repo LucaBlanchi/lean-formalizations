@@ -1,0 +1,229 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Arbitrarily Large Strong Sibling Families of Finite p-Groups}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{400pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Strong siblings among finite $p$-groups]{Arbitrarily Large Strong Sibling Families of~Finite~$p$-Groups}
+\author{Luca Blanchi}
+\date{December 17, 2026}
+\subjclass[2020]{Primary 20D15; Secondary 20C15, 20E07, 15A22}
+\keywords{Finite $p$-groups, strong siblings, Brauer pairs, subgroup conjugacy, alternating matrix pencils}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+For every prime $p$ we construct arbitrarily large families of pairwise non-isomorphic finite $p$-groups with the same proper subgroups and quotients up to isomorphism and multiplicity. The subgroup matching preserves conjugacy in both directions, and the complex character tables agree with all power maps. This answers the question of Eick and Schanze on strong siblings, including the case $p=2$. For odd primes we also deduce existence from earlier work of Lewis and Wilson. For $n\geq 3$ coprime to $p(p^2-1)$ our construction gives exactly $p^{n-3}$ isomorphism types of order $p^{4n+4}$. We lift a fixed irreducible polynomial over the field of $p$ elements to the integers modulo $p^2$. The Pfaffian of the commutator pencil determines the isomorphism type, although changing the lift leaves every maximal subgroup unchanged up to isomorphism.
+\end{abstract}
+\maketitle
+
+\section{Strong siblings}
+
+Eick and Schanze \cite[Question 4.1(a)]{ES} asked whether, for a fixed prime \(p\), there are arbitrarily long tuples of strong siblings among finite \(p\)-groups. We use their definitions \cite[§§1.1--1.2]{ES}. Two non-isomorphic groups are \emph{siblings} if they admit two independent matchings. The first pairs their nontrivial proper subgroups by isomorphism type. It preserves conjugacy in both directions and matches the Frattini subgroups and the corresponding terms of the upper and lower central series. The second pairs their proper quotients by isomorphism type, counting one quotient for each nontrivial normal subgroup.
+
+For \emph{strong siblings} one also requires a Brauer pair. The complex character tables must agree up to permutations of rows and columns, with the column correspondence commuting with every power map on conjugacy classes. A family of strong siblings satisfies these conditions pairwise.
+
+\begin{theorem}\label{main}
+Let \(p\) be prime and \(n\geq 3\). There is a family of pairwise strong siblings of class two and order \(p^{4n+4}\) with at least
+\[
+ \frac{p^{n-3}}{\gcd(n,p(p^2-1))}
+\]
+members. If the denominator is one, the construction gives exactly \(p^{n-3}\) isomorphism types.
+\end{theorem}
+
+Taking arbitrarily large primes \(n\) gives the asserted unboundedness. For instance, \(p=2\) and \(n=5\) give four strong siblings of order \(2^{24}\).
+
+Nenciu \cite{NT} constructed arbitrarily large Brauer tuples. For odd primes we deduce the strong sibling property for the Heisenberg quotients of Lewis and Wilson \cite{LW,W} by counting normalisers inside maximal subgroups (§6). The semidirect products of \cite[Theorem 2]{F} give siblings for every prime, but their character tables with power maps distinguish them \cite[Proposition 8]{F}.
+
+There is a particular obstruction at \(2\). For the Heisenberg quotients over finite fields considered in \cite[§6.1 of the preprint]{LW}, the square map recovers the quadratic map defining the group (see also \cite{NV}). We work over \(\mathbb Z/p^2\mathbb Z\). At \(p=2\), changing the lift can alter the central coordinate of a square by an element of \(2Z\), where \(Z\) is the centre. Whenever this happens, conjugation accounts for the change. The main step is to remove the change in the group law on each maximal subgroup while fixing the Frattini subgroup pointwise.
+
+\section{The groups and their isomorphism types}
+
+Put \(R=\mathbb Z/p^2\mathbb Z\), \(k=\mathbb F_p\), \(V=R^n\oplus R^n\) and \(Z=R^2\). Fix a monic irreducible polynomial \(f\in k[X]\) of degree \(n\). For each monic lift \(F\in R[X]\) of degree \(n\), let \(C\) be its companion matrix. All these matrices reduce to the same matrix \(A\) over \(k\). For \(v=(x,y)\), \(w=(x',y')\) in \(V\) put
+\[
+ c_C(v,w)=(x^t y',x^t C y').
+\]
+Define \(G_C\) on \(V\times Z\) by
+\[
+ (v,z)(w,u)=(v+w,z+u+c_C(v,w)).
+\]
+Bilinearity gives associativity, and the commutator is \(B_C(v,w)=c_C(v,w)-c_C(w,v)\). For related constructions over Artinian rings and the use of alternating pencils in group isomorphism see \cite{BMW}.
+
+Every nonzero linear combination over \(k\) of the two reduced commutator forms is nonsingular, since \(sI+tA\) is invertible for \((s,t)\ne(0,0)\). For \(v\notin pV\) the map \(B_C(v,-)\) is therefore onto modulo \(p\), hence onto over \(R\) by a unit minor. Multiplying by \(p\) gives the second case below.
+\begin{equation}\label{images}
+ I_v=B_C(v,V)=
+ \begin{cases}
+ Z & v\notin pV,\\
+ pZ & 0\ne v\in pV,\\
+ 0 & v=0.
+ \end{cases}
+\end{equation}
+Thus \(Z(G_C)=G_C'=Z\), identifying \(Z\) with the second factor. Since \(G_C/Z=V\), the Frattini subgroup is \(P=pV\times Z\). It is abelian, and the maximal subgroups are the inverse images of hyperplanes in \(V/pV\).
+
+\begin{proposition}\label{types}
+Two lifts give isomorphic groups if and only if their homogenisations \(P_F(s,t)=t^nF(s/t)\) agree up to a unit and a change of variables in \(\mathrm{GL}_2(R)\). The number of isomorphism types is as stated in Theorem~\ref{main}.
+\end{proposition}
+
+\begin{proof}
+An isomorphism induces \(R\)-linear maps on the centre and the central quotient and respects the commutator. Write
+\[
+ J(L)=\begin{pmatrix}0&L\\-L^t&0\end{pmatrix}.
+\]
+Up to a fixed sign the Pfaffian of \(J(sI-tC)\) is \(\det(sI-tC)=P_F(s,t)\). The identity
+\(\operatorname{pf}(T^tBT)=\det(T)\operatorname{pf}(B)\)
+is a polynomial identity over the integers, so it holds also modulo four. This proves necessity for formal binary forms.
+
+Conversely, an invertible change of central coordinates replaces the two cocycle matrices \(I,C\) by
+\[
+ U=aI+bC,\qquad D=cI+dC.
+\]
+The form becomes \(\det(sU-tD)=P_F(as-ct,dt-bs)\), so all variable changes occur. Since \(U\) is invertible modulo \(p\), replacing \(x\) by \(U^t x\) gives matrices \(I,U^{-1}D\). The reduction of \(U^{-1}D\) generates the field \(k[A]\) by the inverse fractional linear transformation. It therefore has a cyclic vector. Lifting that vector gives a cyclic basis over \(R\), since the determinant is a unit. Changing the basis of \(y\) and using the dual basis for \(x\) now gives the companion matrix of the monic polynomial \(\det(XU-D)/\det U\). This proves sufficiency.
+
+There are \(p^n\) lifts. A projective substitution relating two of them reduces to an element of \(\mathrm{PGL}_2(k)\) permuting the roots of \(f\). The action of this stabiliser on the roots is faithful since \(n\geq3\), and it commutes with the Frobenius \(n\)-cycle. Its order therefore divides both \(n\) and \(|\mathrm{PGL}_2(k)|=p(p^2-1)\). Each projectivity has \(p^3\) lifts, from four matrix entries modulo scalars. The leading coefficient after substitution is a unit since \(f\) has no root in \(k\). Normalising it gives a unique monic target. This proves the lower bound.
+
+The kernel of projective reduction acts freely on the lifts. Indeed, if \(I+pH\) preserves the form up to a unit, expand to first order modulo \(p^2\), divide the difference by \(p\) and evaluate at \((\alpha,1)\) for a root \(\alpha\) of \(f\). The scalar term vanishes and we obtain
+\[
+ f'(\alpha)\bigl(H_{12}+(H_{11}-H_{22})\alpha-H_{21}\alpha^2\bigr)=0.
+\]
+Separability and \(n\geq3\) force \(H\) to be scalar over \(k\). If the reduced stabiliser is trivial, each orbit thus has size \(p^3\).
+\end{proof}
+
+\section{Isomorphisms on maximal subgroups}
+
+Fix two lifts \(C,C'=C+pD\), where \(D\) is read over \(k\). Write \(\bar v\) for reduction modulo \(p\).
+
+\begin{lemma}\label{local}
+For every hyperplane \(W\leq V/pV\), the inverse images of \(W\) in \(G_C\) and \(G_{C'}\) are isomorphic by a map fixing \(P\) pointwise and inducing the identity on \(W\).
+\end{lemma}
+
+\begin{proof}
+We first match the commutators. In the target replace \(v\) by \((I+pS)v\), where \(S\) is a matrix over \(k\). The first-order change in each form is \(p\delta_L(S)\), where
+\[
+ \delta_L(S)=S^tJ(L)+J(L)S,\qquad L=I,A.
+\]
+We need \(\delta_I(S)\) and \(J(D)+\delta_A(S)\) to vanish on \(W\times W\). For \(S=\operatorname{diag}(-T^t,T)\) the two errors are \(0\) and \(J(D+AT-TA)\).
+
+First take \(W_0\) given by \(x_n=0\). Matrices supported on the last row contribute zero on restriction to \(W_0\). Together with the image of \(T\mapsto AT-TA\) they span the whole matrix space. Indeed, under the pairing \(\operatorname{tr}(XY)\) the annihilator of the image is the centraliser \(K=k[A]\) of the cyclic matrix \(A\). An element \(X\) of this field annihilating the last-row matrices satisfies \(Xe_n=0\), hence is zero. This proves the assertion about commutators on \(W_0\).
+
+For general \(W\), first add a commutator \(AT-TA\) to make \(D\) lie in \(K\). Indeed, the commutator image is \(K^\perp\), and the trace pairing on \(K\) is the nondegenerate field trace pairing since \(k^n\) is the regular \(K\)-module. Identify the second copy of \(k^n\) with \(K\) and the first with its trace dual. For \(L\in K\) the form \(J(L)\) is then
+\[
+ \operatorname{Tr}_{K/k}\bigl(L(xy'-x'y)\bigr).
+\]
+Thus \(\mathrm{SL}_2(K)\) preserves all three forms \(J(I),J(A),J(D)\) for the adjusted \(D\). It acts transitively on \(k\)-hyperplanes by duality under \(J(I)\) and transitivity on nonzero vectors. If \(gW=W_0\), conjugate the solution \(S_0\) for the adjusted error on \(W_0\) to \(g^{-1}S_0g\) and add it to the initial correction. The equations are linear in \(S\).
+
+It remains to match the group laws. On the inverse image of \(W\) we have
+\[
+ c_{C'}((I+pS)v,(I+pS)w)-c_C(v,w)=pE(\bar v,\bar w)
+\]
+for a symmetric bilinear map \(E:W\times W\to k^2\). We seek \(t:W\to Z\) satisfying
+\[
+ t(u+u')-t(u)-t(u')=pE(u,u').
+\]
+For odd \(p\) take \(t(u)=pE(u,u)/2\). For \(p=2\) choose a basis of \(W\), write \(E_{ij}=E(e_i,e_j)\) and use representatives in \(\{0,1\}\) for coordinates and entries. Set
+\[
+ t(u)=\sum_i E_{ii}u_i+2\sum_{i<j}E_{ij}u_i u_j\pmod4.
+\]
+The representative of the sum of two bits \(a,b\) is \(a+b-2ab\). Since \(-2=2\) modulo four, the first sum supplies the diagonal terms. The second supplies the mixed terms. In particular the first sum can take values outside \(2Z\). Now
+\[
+ (v,z)\longmapsto ((I+pS)v,z+t(\bar v))
+\]
+is the required isomorphism, with \(I+pS\) invertible and \(t(0)=0\).
+\end{proof}
+
+\section{Subgroups and quotients}
+
+\begin{proposition}\label{match}
+The groups \(G_C,G_{C'}\) have the same proper quotient types with multiplicity. Their nontrivial proper subgroups admit a matching as in the definition of siblings.
+\end{proposition}
+
+\begin{proof}
+We first count subgroups by isomorphism type and size of conjugacy class. Inside \(P\) the group law and the conjugation action are independent of the lift, since \(c_{C'}-c_C\) vanishes if either argument belongs to \(pV\). Match these subgroups identically, in particular \(Z\) and \(P\).
+
+For the remaining proper subgroups \(U\) fix
+\[
+ W=UP/P,\qquad B=U\cap Z.
+\]
+Both data are invariant under conjugacy. We have \(W\ne0\) since \(U\not\le P\), and \(W\ne V/pV\) by the Frattini property. If \(B=Z\), all such \(U\) are normal. Apply Lemma~\ref{local} to any hyperplane containing \(W\). The isomorphism fixes \(Z\) and induces the identity modulo \(P\), so it matches exactly the subgroups with data \(W,B\).
+
+Suppose \(B<Z\). We can choose a single maximal subgroup containing the full normaliser of every \(U\) with these data. Indeed, \(B+pZ<Z\) by the Frattini property in \(Z\). Take a nonzero functional \(\lambda\) on \(Z/pZ\) killing the image of \(B\), and fix \(0\ne w\in W\). If \(g\) normalises \(U\) and \(u\in U\) lifts \(w\), then \([u,g]\in B\). Thus the image of \(g\) lies in
+\[
+ \{v\in V/pV:\lambda(\overline{B}_C(w,v))=0\},
+\]
+where \(\overline{B}_C\) denotes the reduced commutator. By nonsingularity this is a hyperplane, independent of the lift and of \(U\) with the given data. It contains \(W\) since \(U\le N_{G_C}(U)\).
+
+The isomorphism of Lemma~\ref{local} for this hyperplane matches all subgroups with data \(W,B\) in both directions. Their full normalisers lie in the respective maximal subgroups, so their normaliser orders agree. This gives equal counts by subgroup type and class size. Dividing by the class size gives equal numbers of whole classes. Pair these classes and choose any bijection within each pair. The subgroups already matched inside \(P\) include all the required terms of the two central series.
+
+Finally let \(N\) be a nontrivial normal subgroup. If \(pZ\leq N\), the laws agree modulo \(pZ\) and the identical kernel gives the same quotient. Otherwise \(N\leq Z\) by \eqref{images}, and \(N\cap pZ\) is a line, since every nonzero subgroup of \(Z\) contains an element of order \(p\). Identify \(pZ\) with \(k^2\) by \(pa\mapsto\bar a\), and take a nonzero row \((a,b)\) annihilating the line. Set
+\[
+ T=-(aI+bA)^{-1}bD.
+\]
+The change \(y\mapsto(I+pT)y\), leaving \(x,z\) fixed, changes the target cocycle relative to the source by
+\[
+ p\bigl(\bar x^t T\bar y',\ \bar x^t(D+AT)\bar y'\bigr).
+\]
+The row \((a,b)\) kills the pair in parentheses, so the difference lies in \(N\cap pZ\). This gives an isomorphism modulo \(N\). The same kernels therefore work in both directions.
+\end{proof}
+
+\section{Characters and powers}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Propositions~\ref{types} and~\ref{match} it remains to compare the character tables and power maps. The class of \((v,z)\) is \(\{v\}\times(z+I_v)\) by \eqref{images}. Use the same class labels for all lifts.
+
+In the product of the class sums for \((v,z)\) and \((w,u)\), the first coordinate is \(v+w\). Each central coordinate in
+\[
+ z+u+c_C(v,w)+I_v+I_w
+\]
+occurs with multiplicity \(|I_v\cap I_w|\). The coset is unchanged by a change of lift. Indeed, if either vector is outside \(pV\) the sum of the two subgroups is \(Z\), and otherwise the cocycle vanishes.
+
+The induced algebra isomorphism of the centres of the complex group algebras matches primitive idempotents. In the idempotent for \(\chi\), the coefficient of \(g\) is \(\chi(1)\overline{\chi(g)}/|G_C|\). At \(g=1\) this gives the degree, hence we recover all character values.
+
+For \(m\in\mathbb Z\) the power \((v,z)^m\) has first coordinate \(mv\) and second coordinate \(mz+\binom{m}{2}c_C(v,v)\). The latter changes by an element of \(pZ\), zero for \(v\in pV\). If \(mv\ne0\), then \(I_{mv}\) contains \(pZ\). Otherwise, for \(v\notin pV\), we have \(p^2\mid m\), hence \(p\mid\binom m2\) even at \(p=2\). Thus every power map is preserved.
+\end{proof}
+
+\section{The odd-prime case from Wilson's construction}
+
+Fix an odd prime \(p\). For primes \(e>3\), quotienting the Heisenberg group over \(\mathbb F_{p^e}\) by subgroups of index \(p^2\) in its centre gives at least \(p^{e-3}/e\) isomorphism types with identical multisets of proper subgroup and quotient types \cite[Theorem 1.5]{W}. The character tables agree with all power maps \cite[Corollary 5.3(v) of the preprint]{LW}. It remains to match subgroup conjugacy.
+
+For each quotient \(G\), the determinant against a nonzero vector is surjective, so \(Z=Z(G)=G'=\Phi(G)\) has order \(p^2\) and \([x,G]=Z\) for \(x\notin Z\). Thus \(U\) is normal precisely when \(U\le Z\) or \(Z\le U\). Also \(\Phi(M)=M'=Z\) for every maximal subgroup \(M\). Indeed, each nonzero functional on \(Z\) gives a nondegenerate alternating form on \(G/Z\) via the commutator, and the hyperplane \(M/Z\) has dimension \(2e-1>e\), so cannot be totally isotropic.
+
+Fix the type of \(1<U<G\) and \(c=\log_p[G:UZ]\ge1\). Let \(x_b\) count such subgroups with \([G:N_G(U)]=p^b\), where \(0\le b\le c\) since \(UZ\le N_G(U)\). Put \(L_i=(p^i-1)/(p-1)\). Each \(U\) lies in \(L_c\) maximal subgroups. Inside each such \(M\) we recognise \(c\) from \([M:U\Phi(M)]=p^{c-1}\) and normality in \(G\) by comparability with \(\Phi(M)\). Thus the multiset of maximal subgroup types determines \(L_c x_0\).
+
+For the same type and \(c\), let \(y_j\) count pairs \(U\le M\) with \(M\) maximal and \([M:N_M(U)]=p^j\). Of the \(L_c\) maximal subgroups through \(U\), exactly \(L_b\) contain \(N_G(U)\), giving \(j=b-1\). The others give \(j=b\) since \(MN_G(U)=G\). Hence
+\[
+ y_j=(L_c-L_j)x_j+L_{j+1}x_{j+1}\qquad(0\le j<c).
+\]
+The maximal subgroup types determine the \(y_j\), so we recover all \(x_b\) successively. Pair the \(x_b/p^b\) conjugacy classes and match their members arbitrarily, reserving \(Z\) for its counterpart. This matches the Frattini subgroups and both central series, as required.
+
+\begin{thebibliography}{99}
+\bibitem{ES}
+B. Eick and H. Schanze. \href{https://doi.org/10.46298/jgcc.2026.18.2.17698}{The group identification problem for \(p\)-groups of small order}. \emph{Groups Complex. Cryptol.} \textbf{18} (2026), no. 2, 3:1--3:13.
+
+\bibitem{NT}
+A. Nenciu. \href{https://doi.org/10.1016/j.jalgebra.2009.04.019}{Brauer \(t\)-tuples}. \emph{J. Algebra} \textbf{322} (2009), 410--428.
+
+\bibitem{LW}
+M. L. Lewis and J. B. Wilson. \href{https://doi.org/10.1515/gcc-2012-0008}{Isomorphism in expanding families of indistinguishable groups}. \emph{Groups Complex. Cryptol.} \textbf{4} (2012), 73--110. \href{https://arxiv.org/abs/1010.5466}{arXiv:1010.5466}.
+
+\bibitem{W}
+J. B. Wilson. \href{https://doi.org/10.4086/toc.2019.v015a019}{The threshold for subgroup profiles to agree is logarithmic}. \emph{Theory Comput.} \textbf{15} (2019), no. 19, 1--25.
+
+\bibitem{F}
+L. Blanchi. \href{https://hexagonmath.org/abs/2612.03179v1}{Finite homomorphism tests for group extensions and subgroup profiles of \(p\)-groups}. Hexagon 2612.03179v1 (2026).
+
+\bibitem{NV}
+A. Nenciu. \href{https://doi.org/10.1142/S0219498808003065}{Brauer pairs of VZ-groups}. \emph{J. Algebra Appl.} \textbf{7} (2008), 663--670.
+
+\bibitem{BMW}
+P. A. Brooksbank, J. Maglione and J. B. Wilson. \href{https://doi.org/10.1016/j.jalgebra.2016.12.007}{A fast isomorphism test for groups whose Lie algebra has genus 2}. \emph{J. Algebra} \textbf{473} (2017), 545--590.
+\end{thebibliography}
+\end{document}

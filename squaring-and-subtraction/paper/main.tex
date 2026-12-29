@@ -1,0 +1,502 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Addition--Multiplication Chains for Integers and Their Squares}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Addition--multiplication chains and squaring]{Addition--Multiplication Chains for Integers and Their Squares}
+\author{Luca Blanchi}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 11Y16; Secondary 68Q17}
+\keywords{Addition--multiplication chains, stable length, defects, subtraction}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $\ell(n)$ be the minimum number of additions and multiplications needed to obtain $n$ from $1$. We prove that $\ell(n)-\ell(n^2)$ is unbounded even among integers whose squares have exactly seven ones in binary. Write $\ell_{\mathrm{st}}(n)$ for the eventual value of $\ell(n^{2^h})-h$. The number of squarings needed for stabilization is unbounded, and we give an effective upper bound in terms of the stable length and defect. For arbitrarily large $g$ there are infinitely many $n$ with $\ell(n)-\ell_{\mathrm{st}}(n)=g$.
+
+The proof uses the long runs of squarings forced by nearly maximal growth. For $T_t=2^{2^t}$ and a nonconstant monic integer polynomial $p$, we show that $\ell(p(T_t))-t$ is eventually constant if all coefficients of $p$ are nonnegative and tends to infinity otherwise. For $\ell_{\mathrm{st}}$ the corresponding criterion is that some positive integer power of $p$ have nonnegative coefficients.
+
+On $T_t-1$, subtraction saves at least $c\log t/\log\log t$ operations for all large $t$, giving a divergent lower bound for the gap studied by Saranurak and Jindal. Conversely, programs within a bounded number of steps of the growth bound admit linear-size simulations without subtraction. We also determine the order type $\omega^\omega$ of the defects $\ell(n)-1-\log_2\log_2 n$, answering a question of Altman.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The two integers $n$ and $n^2$ can have quite different arithmetic complexities. For example, put
+\[
+ T_t=2^{2^t},\qquad P(X)=1+2X-X^2+2X^3+X^4.
+\]
+We will show that $\ell(P(T_t))-t$ tends to infinity. Yet one can construct $P(T_t)^2$ in $t+O(1)$ operations, since
+\[
+ P(X)^2=1+4X+2X^2+11X^4+2X^6+4X^7+X^8.
+\]
+This quartic also occurs in You's study of Riordan arrays \cite[Example 5.2.1]{you}, where $f(X)=XP(X)/5$. The difficulty is to rule out short computations of the integer $P(T_t)$ that need not evaluate $P$ at all. Near the maximum possible growth, almost every operation is a squaring. We show that the long runs of squarings force a polynomial with nonnegative coefficients to appear at the end of the computation.
+
+An addition--multiplication chain starts with $1$ and appends the sum or product of two earlier entries, possibly equal. Write $\ell(n)$ for the fewest operations needed to obtain $n$. Deleting unused or repeated entries and sorting gives a strictly increasing chain. All logarithms are binary except $\ln$. The indices $t,h$ are nonnegative integers. For $n\ge2$ write
+\[
+ \delta(n)=\ell(n)-1-\log\log n,\qquad
+ \ell_{\mathrm{st}}(n)=\min_{h\ge0}\big(\ell(n^{2^h})-h\big).
+\]
+The largest value after $r\ge1$ operations is $T_{r-1}$. Thus the sequence in the minimum is nonincreasing, integral and bounded below. Set
+\[
+\begin{gathered} \delta_{\mathrm{st}}(n)=\ell_{\mathrm{st}}(n)-1-\log\log n,\quad
+ \Delta(n)=\ell(n)-\ell_{\mathrm{st}}(n),\\
+ H(n)=\min\{h:\ell(n^{2^h})=h+\ell_{\mathrm{st}}(n)\}.\end{gathered}
+\]
+An integer is stable if $H(n)=0$. Write $D,D_{\mathrm{st}}$ for the ranges of $\delta,\delta_{\mathrm{st}}$. The latter is also the set of defects of stable integers.
+
+\begin{theorem}\label{order}
+With $E=\overline D$ and prime denoting the set of accumulation points,
+\[
+ E=\overline{D_{\mathrm{st}}}=\bigsqcup_{j\ge0}(D_{\mathrm{st}}+j),\qquad E'=E+1.
+\]
+Each of $D,D_{\mathrm{st}},E$ is well-ordered of type $\omega^\omega$, and its portion below each positive integer $k$ has type $\omega^k$.
+\end{theorem}
+
+For $D$ this answers all three parts of Altman's Question 6.2.1 \cite[p.~180]{r1}. In addition chains, stabilization concerns repeated doubling \cite{r2,r5,r6}. Here squaring doubles the logarithm. For polynomial values at $T_t$, the signs of the coefficients determine whether the excess cost remains bounded.
+
+\begin{theorem}\label{polys}
+Let $p\in\mathbb Z[X]$ be monic of positive degree. The sequence $\ell(p(T_t))-t$ is eventually constant if $p\in\mathbb N_0[X]$ and tends to infinity otherwise. The same dichotomy holds for $\ell_{\mathrm{st}}(p(T_t))-t$, with the condition replaced by
+\[
+ \nu(p):=\min\{j\ge0:p^{2^j}\in\mathbb N_0[X]\}<\infty
+\]
+where $\min\emptyset=\infty$. In this case $H(p(T_t))$ is eventually constant and its eventual value is at least $\nu(p)$.
+\end{theorem}
+
+The condition $\nu(p)<\infty$ is equivalent to the existence of an integer $k\ge1$ for which $p^k$ has nonnegative coefficients. Indeed, such a power has no positive real zero, so monicity gives $p(1)>0$. Handelman's theorem \cite{handelman} (see also \cite[Theorem 22]{sch}) then gives nonnegative coefficients for every sufficiently high power. Michelen and Sahasrabudhe \cite[Theorem 3]{ms} characterize this property in terms of $p$ itself. We retain the dyadic index $\nu(p)$ to bound the number of squarings needed for stabilization.
+
+\begin{theorem}\label{gains}
+The set of integers $g$ for which $\Delta(n)=g$ for infinitely many $n$ is unbounded. The stabilization time $H$ is unbounded. Put $G_1(X)=\max_{2\le n\le X}(\ell(n)-\ell(n^2))$ and $G(X)=\max_{2\le n\le X}\Delta(n)$. Then
+\[
+ \frac{\log\log\log X}{\log\log\log\log X}\ll G_1(X)< G(X)\le(1+o(1))\frac{\log X}{\log\log X}.
+\]
+\end{theorem}
+Write $\tau(n)$ for the minimum cost when subtraction and negative intermediate values are allowed. Saranurak and Jindal \cite[Section 4]{r9} proved a saving of at least one operation on $T_t-1$ for large $t$. As a step towards deciding whether $\ell$ is polynomially bounded in $\tau$, they asked for a growing additive gap. We obtain a lower bound tending to infinity on the same sequence.
+
+\begin{theorem}\label{sub}
+For absolute constants $C,C'>0$,
+\[
+ \ell(T_t-1)-\tau(T_t-1)\gg\frac{\log t}{\log\log t},\qquad
+ \ell(n)\le C\tau(n)+2^{2^{C'(\tau(n)-\log\log n)}}.
+\]
+\end{theorem}
+Thus a program within a bounded number of steps of the growth bound admits a linear-size simulation without subtraction. The unrestricted polynomial comparison remains open.
+
+Section 2 proves the order theorem. Sections 3 and 4 isolate the long runs of squarings and prove the polynomial criterion. We apply it in Section 5 to construct large savings and in Section 6 to compare the cost of evaluating a polynomial with its monotone circuit size. Section 7 treats subtraction. Section 8 gives algorithms and counting estimates for the defect sets.
+
+\section{Finite descriptions and limits}
+After $1,2$ call a step exceptional if it does not square the preceding value. We use the following elementary variant of the bounds in \cite{r3,r10}.
+
+\begin{lemma}\label{runs}
+An increasing chain of length $r$ ending at $n$ has at most $1+2(r-1-\log\log n)/\log(4/3)$ exceptional steps. With $f$ such steps it can be described by $f$ ordinary instructions and at most $3f+1$ runs of squarings after $1,2$. Only the ends of runs need be stored.
+\end{lemma}
+\begin{proof}
+For an exceptional step $i\ge3$, $a_i\le a_{i-1}a_{i-2}\le a_{i-2}^3$. Thus the logarithm grows by at most $3$ in a pair of steps instead of $4$. Pair exceptional steps with their predecessors greedily from the right, obtaining at least $(f-1)/2$ disjoint pairs. Split the maximal squaring runs at the at most $2f$ operands of exceptional steps.
+\end{proof}
+
+A template fixes the operands and operations and lets the run lengths vary in $\mathbb N_0$. A run squares the current register repeatedly, appending its endpoint. Length zero gives an alias. We allow a final nonnegative integral cost penalty $j$. For now set $E_0=D+\mathbb N_0$. The formal defects $r+j-1-\log\log n$ of these programs, for $n>1$, belong to $E_0$ even when the programs cease to be increasing. Up to defect $B$ it suffices to enumerate $2^{O((B+1)\log(B+2))}$ templates with $O(B+1)$ instructions and $j\le B$, by applying Lemma~\ref{runs} to shortest chains.
+
+After $i$ steps keep $w=2^{1-i}$ and the coordinates $w\log a$ of all registers. A run of length $u$ scales the old coordinates and $w$ by $2^{-u}$ and appends the previous current coordinate. An ordinary operation halves the old state and appends respectively
+\[
+ (x+y)/2,\qquad F_w(x,y)=\tfrac w2\log(2^{x/w}+2^{y/w})
+\]
+for product and sum, using the old coordinates. The final coordinate times $2^{-j}$ is the normalized value $2^{-d}$ for formal defect $d$. Set $F_0=\max(x,y)/2$. The transitions are continuous and increasing in the state (in the weak sense). Indeed $\partial_w F_w$ is half a binary entropy. Each template value is therefore nonincreasing in every length on $(\mathbb N_0\cup\{\infty\})^m$. Changing $u$ to infinity costs at most $2^{1-u}$ in normalized value: the initial error is at most $2^{-u}$ in each coordinate, and the extra errors from $w$ at subsequent additions sum to at most $2^{-u}$ by geometric decay. The maps in the register coordinates are nonexpansive in the maximum norm.
+
+\begin{lemma}\label{limits}
+Suppose some lengths tend to infinity and all others are fixed. Let $K$ count the finite steps, including the initial $2$. The limiting normalized value is $2^{1-K-j}\log M$ for an integer constructible in at most $K$ steps. If the values are distinct and the limit positive, $K-1$ steps suffice.
+\end{lemma}
+\begin{proof}
+At an infinite run keep the current integer and replace earlier registers by $1$. After the first such run replace sums by selection of the larger operand. The coordinate rules show inductively that the simulated logarithms are scaled by $2^{1-k}$ after $k$ finite operations. A selection or multiplication by $1$ saves a step. Without any saving, after each reset every subsequent operation up to the next reset uses only the retained current value and its descendants. Actual values there equal the simulated ones raised to $2^U$, where $U$ is the sum of divergent lengths already passed. This makes the normalized output constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{order}]
+An infinite strictly decreasing sequence in $E_0$ would have a subsequence in one template with coordinatewise nondecreasing lengths, by successive subsequence extraction. This contradicts monotonicity. For distinct convergent defects the same extraction and Lemma~\ref{limits} give a limit in $E_0+1$. Conversely, given $d=\delta(n)+j$, append $t$ squarings and an addition of $1$, retaining the penalty. The resulting defects
+\[
+ d+1-\eta_t,\qquad \eta_t=\log\left(1+\frac{\log(1+n^{-2^t})}{2^t\log n}\right)
+\]
+increase strictly to $d+1$. Thus $E_0'=E_0+1$ and $E_0$ is closed.
+
+Two defects differ by an integer only within the same squaring orbit, allowing integral square roots. The least member of each residue class in $E_0$ is therefore its stable defect. For stable $n$ put $d=\delta(n)$. The stable defect of $n^{2^t}+1$ is $d+1-\eta_t-j_t$ with $j_t$ a bounded nonnegative integer. A positive $j$ recurring infinitely often would give $d+1-j\in E_0'$, contradicting minimality of $d$. Hence eventually
+\begin{equation}\label{stable}
+ n^{2^t}+1\text{ is stable},\qquad \ell(n^{2^t}+1)=\ell(n)+t+1.
+\end{equation}
+Iterating the closure inclusion $D_{\mathrm{st}}+1\subset\overline{D_{\mathrm{st}}}$ gives both closure identities.
+
+The $k$th derivative is $E+k$, with minimum $k$. Restricting to $[0,k]$ gives $k$th derivative $\{k\}$, since there is no accumulation from the right. The compact initial segment is order-homeomorphic to a closed ordinal interval, as each limit element is the supremum of its predecessors. In such an interval the $k$th derivative consists of the nonzero multiples of $\omega^k$ (by induction). Thus its last index is $\omega^k$. The isolated points, exactly $D_{\mathrm{st}}$, already have type $\omega^k$ below $k$, being zero and the successor indices. Take the supremum over $k$.
+\end{proof}
+
+\section{Dominant monomials and a bound on stabilization}
+We need an effective way to separate long runs. In this section the chain is shortest and increasing. Retain $m$ runs of lengths $u_i$ in chronological order, expand the others into ordinary steps, and write $K=r-\sum u_i$, $S=r-K$, $u=\min u_i$. Suppose $u>2K+4$. Denote the retained endpoints by
+\[
+ X_i=F_i(X_1,\ldots,X_{i-1})^{2^{u_i}},\qquad n=F_{m+1}(X_1,\ldots,X_m).
+\]
+Here and below the same letters denote indeterminates and their evaluations. Cutting the circuit at these endpoints gives nonnegative polynomials of total degree at most $2^K$ and coefficient sum at most $2^{2^K}$, by evaluation at all ones. Each $F_{i+1}$ depends on $X_i$: otherwise its value is at most the value just before that run raised to $2^K$, too small. This includes the case $F_{i+1}=X_i$.
+
+\begin{lemma}\label{mono}
+Take in each $F_i$ the lexicographically largest monomial, prioritizing the latest variable, with its coefficient $c_i$. Evaluate these monomials recursively in place of the $F_i$, obtaining $P_0$. Then
+\[
+\begin{gathered} P_0=\prod_{i=1}^{m+1}c_i^{e_i},\quad 0\le e_i\le2^{S+(m+1)K},\\
+ 0\le\ln(n/P_0)\le(m+1)2^{S+(m+1)K+2^{K+1}-2^u}.\end{gathered}
+\]
+Equality $n=P_0$ forces every $F_i$ to be a monomial.
+\end{lemma}
+\begin{proof}
+At the latest differing variable $X_j$, a smaller term loses a factor $X_j$ and can gain at most $A^{2^K}$ from earlier variables, where $A\ge2$ starts run $j$. Since $X_j=A^{2^{u_j}}$, the total relative error is at most $\varepsilon=2^{2^{K+1}-2^u}$. In logarithms each substitution multiplies the largest previous error by at most $2^K$, adds at most $\varepsilon$ before powering, and then scales by $2^{u_i}$ (use $u_{m+1}=0$). The same recursion with unit insertions bounds exponents. Strict losses propagate through the latest variable at each stage.
+\end{proof}
+
+We give details of the size estimates used with Matveev's theorem \cite{r8}. For positive integer bases $b_i\ge2$, integer exponents $z_i$ of absolute value at most $B\ge2$ and $\Lambda=\prod_{i=1}^l b_i^{z_i}-1\ne0$, its real rational case gives
+\[
+ \log|\Lambda|\ge-2^{O(l\log(l+1))}(1+\log B)\prod_i\log b_i.
+\]
+Unit factors may be discarded. All constants in this section are effective.
+
+\begin{lemma}\label{retain}
+Let $a\ge2$ and $v\ge0$ be integers. Set $L=1+\log\log a+\log(r+v+2)$ and let $f$ count the exceptional steps. Put $F(f)=2^{C(f+1)\log(f+2)}$ with $C$ sufficiently large. If $r>F(f)L$, one can retain at least one run so that
+\[
+ n=a^{2^v}\implies P_0=n.
+\]
+One may additionally require $u>1+\log\log a$. For fixed $a$, if $v>F(f)L$ and $|n/a^{2^v}-1|\le C_0 2^{-c_0 2^v}$ for fixed $C_0,c_0>0$, then $P_0=a^{2^v}$, enlarging $C$ in terms of these constants.
+\end{lemma}
+
+
+\begin{proof}
+Start with all positive runs, $m_0\le3f+1$, $K=1+f$. Absorb a shortest remaining run whenever its length is at most
+\[
+ W=A((m_0+2)K+(m_0+2)\log(m_0+2)+L)
+\]
+for a sufficiently large absolute $A$. At each absorption $K+L+(m_0+2)\log(m_0+2)$ grows by a factor at most $1+A(m_0+2)$. Consequently $K$ and even the final $W$ are at most $F(f)L/2$ by increasing $C$. Exhaustion would give $K=r$.
+
+For $\Lambda=P_0/a^{2^v}-1\ne0$ the displayed logarithm bound and Lemma~\ref{mono} give $\log|\Lambda|\ge-B_0$, where
+\[
+ B_0=2^{O((m_0+2)\log(m_0+2))}(r+v+2)(\log a)\,2^{(m+1)K}.
+\]
+Thus $2^{W-3}>B_0+(m+2)(r+2)+10$ for large $A$. The logarithmic error in Lemma~\ref{mono} is below $2^{-B_0-3}$. In the second case $v>2W$ makes the target's relative error smaller than this as well, increasing $A,C$ if necessary. Since $P_0\le n$, either case contradicts the lower bound.
+\end{proof}
+
+\begin{theorem}\label{bound}
+Writing $s=\ell_{\mathrm{st}}(n)$ and $d=\delta_{\mathrm{st}}(n)$, we have
+\[
+ H(n)\le(s+1)2^{O((d+1)\log(d+2))}.
+\]
+\end{theorem}
+\begin{proof}
+Take $h=H(n)$, $r=s+h$ and a shortest chain for $n^{2^h}$. By Lemma~\ref{runs}, $f=O(d+1)$. Apply Lemma~\ref{retain} with $a=n,v=h$, increasing $L$ to $L+s$ throughout the proof and hypothesis. If the size hypothesis fails then $r\le F(f)(2s+1+\log(2r+2))$, giving the assertion by $\log(2r+2)=O(\sqrt r)$. Otherwise all cut polynomials are monomials and the shortest retained length $u$ exceeds both $K$ and $s$.
+
+For each prime $q$ expand the output valuation as a polynomial in $z_i=2^{u_i}$. It is multiaffine with nonnegative integral coefficients: monomial substitution adds valuations with multiplicities and a run multiplies by its own $z_i$. At all $z_i=1$ the coefficient sum is at most $2^K$ by growth. Terms missing at least one variable therefore sum at the actual parameters to at most $2^{K+S-u}<2^{\min(S,h)}$. This sum is divisible by $2^{\min(S,h)}$, since the output valuation is divisible by $2^h$ and the full term by $2^S$. Hence it vanishes. Shortening any run by one halves every valuation, giving $n^{2^{h-1}}$ at cost $r-1$, a contradiction.
+\end{proof}
+
+\section{Polynomial values and their square roots}
+We compare the cumulative number of squarings with $t$. A lower term introduced too early would produce a detectable error in the leading term of $p(T_t)$. A lower term introduced too late would be too small to change an integer. This leaves at most one run at whose end a lower term can occur.
+
+\begin{lemma}\label{scale}
+Let $p$ be monic of degree $D>0$. Suppose $h=O(t)$ and a shortest chain for $p(T_t)^{2^h}$ has length $t+h+C$ for a fixed integer $C$. If $h$ is the first stabilizing exponent, it is bounded. For $h=0$ such an infinite sequence of chains forces $p\in\mathbb N_0[X]$ and yields a chain of length at most $t'+C$ for $p(T_{t'})$ for every sufficiently large $t'$.
+\end{lemma}
+\begin{proof}
+Pass to a common template by Lemma~\ref{runs}, absorbing constant lengths and taking every remaining length to infinity. Now $K,m$ are fixed and $S=t+h+C-K$. Put $U_i=\sum_{j\le i}u_j$, $U_0=0$. Let $B_0$ start the first run and $B_i$ be the value just before the next run, with $B_m$ the output. Thus
+\[
+ X_i=B_{i-1}^{2^{u_i}},\qquad B_i=Q_i(X_i)
+\]
+where $Q_i$ has degree $d_i\ge1$ independent of $t$, and coefficients made from earlier registers, each at most $B_{i-1}^{2^K}$ (enlarging the exponent by a fixed factor if needed). In particular $\log B_i\asymp2^{U_i}$ by growth and monotonicity. Write
+\[
+ \log B_i=d_i2^{u_i}\log B_{i-1}+e_i,\qquad e_i\ge0.
+\]
+Here $e_i=O(2^{U_{i-1}})$, since the number of terms is bounded. Dividing the iterated equation by $2^S$ and taking limits gives the exact identity
+\[
+ (\prod_i d_i)\log B_0=D2^{K-C}.
+\]
+Indeed $B_0$ and the degrees are fixed and all $e_i/2^{U_i}$ tend to zero. Subtracting the main term now gives
+\begin{equation}\label{errors}
+ \sum_i e_i\,2^{S-U_i}\prod_{j>i}d_j=2^h\log(p(T_t)/T_t^D)=O(2^h/T_t).
+\end{equation}
+All $Q_i$ are monic at their numerical specialization for large $t$, since a larger leading coefficient gives $e_i\ge1$. A nonleading term implies $e_i\ge2^{-O(2^{U_i})}$ by integrality and the size of $X_i$.
+
+Pass to a subsequence so each $U_i-t$ is fixed or tends to either infinity. Let $i$ be the first index for which it does not tend to $-\infty$; it exists since $S-t=h+C-K$. Every earlier $e_j$ vanishes by \eqref{errors}. For $U_j-t\to+\infty$ monicity and the coefficient bound give
+\[
+ e_j\le2^{-c2^{U_j}}
+\]
+with fixed $c>0$, since $2^{U_{j-1}}=o(2^{U_j})$. If $U_i-t\to+\infty$, the right side of \eqref{errors} must vanish: otherwise its absolute value is at least $2^{-O_p(2^t)}$ by integrality. Thus all $e_j=0$ and a run can be shortened if $h>0$.
+
+In the remaining case $U_i=t+b$ for fixed $b$. Put $a=\prod_{j>i}d_j$. Then
+\[
+ \left|a\,2^{C-K-b}\log B_i-\log p(T_t)\right|\le 2^{-\omega(2^t)}
+\]
+by retaining only the errors after $i$ and dividing by $2^h$. Here the notation means a bound $2^{-M_t2^t}$ with $M_t\to\infty$, including zero error. Clearing the fixed denominator compares logarithms of two integers of size at most $2^{O(2^t)}$. Distinct such logarithms differ by at least $2^{-O(2^t)}$, so equality holds. All later errors vanish. If $h\to\infty$, then $S-U_i\to\infty$ and at least one later run exists. Each later $Q_j$ is a pure power even before specialization. Indeed, its coefficients are polynomials with nonnegative integer coefficients in earlier endpoints, all greater than one. A zero coefficient must vanish identically, and a leading coefficient equal to one must be constant. Shortening a later run by one squaring therefore halves the output exponent. This contradicts first stabilization.
+
+For $h=0$ necessarily $i=m$. We have $X_m^{d_m}=T_t^D$ from the main term identity. Thus $X_m=2^e$ with $d_m e=D2^t$. Each coefficient of $Q_m$ has bit length $o(2^t)$, since $U_{m-1}-t\to-\infty$. Binary digits of $Q_m(X_m)$ lie in a bounded number of intervals of length $o(2^t)$ starting at multiples of $e$. A negative coefficient of $p$, taking the lowest such index, would give a base-$T_t$ digit $T_t-c$ with $c>0$ fixed, containing $2^t-O_p(1)$ consecutive ones. This is impossible.
+
+Finally for $p\ge0$ coefficientwise, the two sets of starting positions $je$ and $k2^t$ either coincide or are separated by at least $2^t/d_m$. Hence corresponding coefficients agree and all unmatched coefficients vanish. Freeze one sufficiently late chain and extend only its last retained run by $t'-t$ squarings. Its earlier registers stay fixed and the positions scale together, proving the last assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{polys}]
+Both offsets are bounded below by the growth bound. If $p$ has nonnegative coefficients, direct evaluation gives an upper bound for the ordinary offset. Lemma~\ref{scale} applied to its least recurrent value proves eventual constancy and rules out any bounded subsequence for a polynomial with a negative coefficient. If $\nu(p)$ is finite, evaluating $p^{2^{\nu(p)}}$ bounds the stable offset. Conversely, on any bounded subsequence of stable offsets pass to a fixed offset. Theorem~\ref{bound} gives $H=O_p(t)$ there, and Lemma~\ref{scale} bounds $H$. A fixed recurring $H$ now gives the ordinary criterion for $p^{2^H}$. When $\nu(p)$ is finite the horizons are uniformly bounded on the whole tail by the same contradiction argument. Taking the minimum of the finitely many offsets for these powers, each eventually constant or divergent, proves both assertions including constancy of the first minimizer.
+\end{proof}
+
+\begin{corollary}\label{ordinary}
+The ordinary-length assertion of Theorem~\ref{polys} holds for any nonconstant integer polynomial of positive leading coefficient.
+\end{corollary}
+\begin{proof}
+Suppose the offset is fixed along a sequence, and write $c$ for the leading coefficient. Use Lemma~\ref{retain} with $a=2^D,v=t$ and target $c\,a^{2^t}$. The proof is identical with the additional fixed base $c$ in Matveev's bound (omit it if $c=1$). Thus $P_0=c\,2^{D2^t}$. The cut has $K=O_p(\log t)$ for fixed offset, and $u>2K+4$, $u\to\infty$.
+
+As in Theorem~\ref{bound}, expand $v_q(P_0)$ in the run variables using the leading monomials. The coefficient sum is at most $2^K$, by evaluating with all runs deleted and using positivity. All terms except the full term sum to less than $2^{S-1}$. The full term is divisible by $2^S$. For $q=2$, $D2^t$ is a multiple of $2^S$ if $S\le t$. In general, $S-t$ is bounded above by the fixed offset, so any nonzero residue of $D2^t$ modulo $2^S$ is at least $2^{S-O(1)}$, whereas the omitted sum is $o(2^S)$. Therefore the omitted sum equals $v_q(c)$ for every prime, for large $t$. All omitted terms involving at least one variable vanish since $u\to\infty$.
+
+Let the last run start at $A$ and end at $X$. Its starting value agrees with its monomial evaluation by the ratio argument of Lemma~\ref{negative}: a strict increase gives relative excess at least $1/A$, whereas $\log A=o(2^t)$. If $d$ is the degree in $X$ of the suffix, the terms involving the last run give $X^d=2^{D2^t}$. Indeed its leading coefficient depends only on earlier variables. Put $X=2^e$. The suffix coefficients have bit length at most $1+2^K\log A=o(e)$. The positions $je$ and $k2^t$ are separated, when unequal, by at least $2^t/d=e/D$. A negative digit is impossible as in Lemma~\ref{scale}, and otherwise coefficients match and the final run can be extended. Taking the least recurrent offset concludes the proof.
+\end{proof}
+
+\section{Large gains and delayed drops}
+\begin{lemma}\label{negative}
+For fixed monic $p$ of degree $D>0$ with a negative coefficient,
+\[
+ \ell(p(T_t))-t\gg_p\log t/\log\log t.
+\]
+\end{lemma}
+\begin{proof}
+Suppose $r=\ell(p(T_t))\le2t$ and $f\le c\log t/\log\log t$ for a sufficiently small absolute $c$. Lemma~\ref{retain} with $a=2^D,v=t$ gives $P_0=T_t^D$, since the relative error is $O_p(2^{-2^t})$ and $F(f)L=o(t)$. In the notation of that lemma all retained lengths exceed $2K+4$, and $K=o(t)$. Let $A$ start the last retained run of length $v_0$, and $\widetilde A$ be its monomial evaluation. The output shadow contains $\widetilde A^{2^{v_0}}$ as a factor, so $\widetilde A$ is a power of two. If $A>\widetilde A$, positivity gives
+\[
+ p(T_t)/P_0\ge(A/\widetilde A)^{2^{v_0}}\ge1+1/A.
+\]
+But $\log A\le(D2^t+O(1))2^{-v_0}=o(2^t)$, an impossibility. Thus the last endpoint is $2^e$ with $e=2^{v_0}\log A$. The suffix polynomial has coefficients of bit length at most $1+2^K\log A$ by evaluating the suffix with this endpoint replaced by one. This is $o(\min(e,2^t))$ as $v_0-K\to\infty$. Its binary expansion therefore cannot contain the long run of ones forced by the first negative coefficient. This contradiction and Lemma~\ref{runs} prove the claim, the case $r>2t$ being immediate.
+\end{proof}
+
+\begin{proposition}\label{constant}
+For fixed monic $q\in\mathbb N_0[X]$ of degree $D>0$ with $q(0)=b\ge2$, write $\ell(q(T_t))=t+C_q$ eventually. Then
+\[
+ C_q\ge\ell(b)-\log\log b-O(1)
+\]
+with absolute implied constant.
+\end{proposition}
+\begin{proof}
+Use the final run and suffix from the ordinary part of Lemma~\ref{scale}, with endpoint $X=2^e$, suffix length $k$, and degree $d$. We have $ed=D2^t$ and $d\le2^k$. One must allow for the cost of the suffix when recovering the constant. In the suffix mark the gates whose polynomial has positive constant term. Among these, distinguish gates having at least one operand with zero constant term. Such a gate must be a sum, and evaluation at zero skips it. Gates with zero constant term can all be skipped as well.
+
+Let $l$ be the number of suffix operations needed after specializing $X=0$, ignoring aliases and zeros. The constant may itself have been built by multiplying polynomials of positive degree. We therefore first use the rough inequality
+\[
+ \ell(b)\le i+l,\qquad i=\#\{\text{prefix operations with value at most }b\}.
+\]
+It holds because any prefix input contributing to $b$ is at most $b$, and the prefix is increasing. From the last such prefix value to $X$ requires at least $\log e-\log\log b$ steps. Consequently
+\[
+ C_q\ge\ell(b)-\log\log b+\log D-\log d+k-l.
+\]
+Every used suffix register has its support translatable into the output support: follow one path to the output, choosing a monomial of the other input at each product. Distinct output exponents are separated by at least $d/D$ by the matching of positions in Lemma~\ref{scale}. Hence every register of degree strictly between zero and $d/D$ is a monomial with zero constant term. If $d/D>1$, reaching degree $d/D$ for the first time requires at least $\lceil\log(d/D)\rceil$ strict increases of the running maximum degree, including the crossing product. Each is skipped at zero, including that product as its positive-degree inputs are monomials. Thus $k-l\ge\log(d/D)$ in all cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gains}]
+For the quartic $P$ of the introduction the square has nonnegative coefficients. Thus $\ell(P(T_t)^2)\le t+O(1)$ and Lemma~\ref{negative} gives the lower bound on $G_1$, taking the largest $t$ with $P(T_t)\le X$. Since $\ell_{\mathrm{st}}(n)\le\ell(n^2)-1$, we have $G_1(X)+1\le G(X)$. In fact both the one-step saving $1+\ell(P(T_t))-\ell(P(T_t)^2)$ and the total gain differ from the ordinary defect by $O(1)$.
+
+For persistence, let $q_s(X)=P(X+T_s)$. Its coefficients are positive for large $s$ by Taylor expansion. For each fixed such $s$, Theorem~\ref{polys} gives an eventual gain $g_s$ independent of $t$. The stable offset is bounded above uniformly in $s$, since $T_s$ is available while constructing $T_t$ for $t>s$ and $P^2(T_t+T_s)$ costs $t+O(1)$. Proposition~\ref{constant} and Lemma~\ref{negative} therefore give
+\[
+ g_s\ge\ell(P(T_s))-s-O(1)\gg\log s/\log\log s.
+\]
+The stabilization threshold in $t$ here may depend on $s$.
+
+For the upper bound put $b=\lceil\log(X+1)\rceil$, $k=\lfloor\log b-3\log\log b\rfloor$, $R=2^k$, $w=\lfloor\log\log b\rfloor$. For large $b$ tabulate $dR^j$ for $1\le d<R$, $0\le j<w$ by successive additions of $R^j$, constructing also $R^w$. This costs $O(wR+kw)=o(b/\log b)$. Sum the shifted digits in groups of $w$ and combine the groups by Horner's rule in base $R^w$, omitting zeros. The cost is at most $\lceil b/k\rceil+2\lceil b/(kw)\rceil$ beyond the table.
+
+Finally choose $L\ge4$ and consider
+\[
+ R_L=1+A(X+X^2+X^{2L-2}+X^{2L-1})-X^L+X^{2L}.
+\]
+
+For $2j<L$ the coefficient of $X^L$ in $R_L^j$ is $-j$. Choose a power of two $k\ge2L-4$. In degrees $k\le n\le(2L-1)k$ the coefficient in $R_L^k$ has positive leading term in $A$ of degree $k$: using $i$ high choices realizes every degree in $[k+i(2L-3),2k+i(2L-3)]$, and these intervals leave no gaps. For $n<k$ the leading degree in $A$ is $n$, attained with $n$ linear terms and constants, and symmetry handles the other end. Thus $A>7^k$ suffices by the absolute coefficient sum bound. The finite indices $\nu(R_L)$ are unbounded, proving the horizon claim by Theorem~\ref{polys}. For any prescribed $J\ge1$ choose such an index $v\ge J$ and replace $R_L$ by $R_L^{2^{v-J}}$. The ordinary defect then first becomes bounded at squaring $J$, with an unbounded drop at that step as $t\to\infty$.
+\end{proof}
+
+\paragraph{Squares with seven ones.}
+The saving $\ell(n)-\ell(n^2)$ can tend to infinity even when $\delta(n^2)$ stays bounded and the binary expansion of $n^2$ has exactly seven ones. Indeed, put
+\[
+ F(X)=1+2X-2X^2+4X^3+4X^4.
+\]
+Then $F(X)^2=1+4X+28X^4+32X^7+16X^8$. At $X=T_t$ the five binary blocks are disjoint for large $t$, and $28=16+8+4$. Corollary~\ref{ordinary} gives $\ell(F(T_t))-t\to\infty$, whereas $\ell(F(T_t)^2)=t+O(1)$.
+
+\paragraph{Small examples.}
+Our computations suggest that the least $n\ge2$ for which $\ell(n)-\ell(n^2)\ge j$ is $267$, $203\,963$ and $228\,055\,139$ for $j=0,1,2$, respectively. The corresponding pairs of chain lengths $(\ell(n),\ell(n^2))$ appear to be $(8,8)$, $(11,10)$ and $(13,11)$.
+
+\section{Positive circuits and the cost of the input scale}
+Let $M_+(q)$ be the minimum gate count over $+,\times$ from $1,X$ for a polynomial $q\in\mathbb N_0[X]$ of positive degree. Define
+\[
+ \rho(q)=\min_{h\ge0}\{M_+(q(X^{2^h}))-h\}.
+\]
+The minimum exists by degree growth.
+
+\begin{theorem}\label{positive}
+For monic $q$, $M_+(q)/2\le\rho(q)\le M_+(q)$. If the coefficients are zero or one and the linear coefficient is one, then eventually
+\[
+ \ell(q(T_t))=t+1+\rho(q).
+\]
+\end{theorem}
+
+\begin{proof}
+Put $N=2^h$. By the support translation argument of Proposition~\ref{constant}, each used register of a circuit for $q(X^N)$ has the form $X^aG(X^N)$ with $0\le a<N$. Computing just $G$ costs one gate at sums and at most two at products, where a residue carry can require multiplication by $X$.
+
+To see the saving, trace the leading coefficient from the output, following both inputs of a product and the highest-degree input of a sum. The latter is unique since the leading coefficient is one, and all traced registers are monic. In this subgraph the running maximum degree must increase at least $h$ times to reach $N$. Up to but excluding the crossing, these record gates are pure monomials by support spacing. The crossing is a product of pure monomials of degree below $N$, with output degree below $2N$. Their normalized outputs are therefore free ($1$ or $X$). This proves the factor two, and $h=0$ gives the other inequality.
+
+For the exact identity, a minimizing $h$ gives the upper bound by starting with $T_{t-h}$. For the reverse use the last endpoint $2^e$ in Lemma~\ref{scale}. The linear term forces $2^t$ to be an integral multiple of $e$, hence $e=2^{t-h}$ for some $h\ge0$. The suffix computes exactly $q(X^{2^h})$. No earlier numerical register larger than one can contribute as a coefficient input since positivity would give an output coefficient at least two. The prefix costs at least $1+t-h$ and the suffix at least $M_+(q(X^{2^h}))$.
+\end{proof}
+
+\begin{corollary}
+There are monic zero-one polynomials $q_m$ with linear coefficient one and degree $2^{O(m)}$ such that, for each $m$ and all sufficiently large $t$,
+\[
+ \ell(q_m(T_t))-t\ge2^{\Omega(m)},\qquad \tau(q_m(T_t))-t\le m^{O(1)}.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix a sufficiently large even integer $d$. By Friedman \cite[Corollary 1.4]{friedman}, for every sufficiently large $m$ there is a simple $d$-regular graph on $m$ vertices with second eigenvalue at most $3\sqrt d$. Replace each edge by both directed arcs and use the directed spanning tree polynomials of Chattopadhyay et al.\ \cite[Theorem 1.1]{r7}, with $l=O(m)$ arc variables. They require monotone size $2^{\Omega(m)}$ and have polynomial-size signed circuits from the directed matrix-tree determinant (use division-free determinant computation \cite{r4}). Substitute $X^{5^i}$ for arc variable $i$, $0\le i<l$, and add $1+X$. For $m\ge3$ this gives the stated coefficient pattern and signed upper bound.
+
+Here are details of the reverse substitution. Let $w(a)=\sum_i5^ia_i$. At each gate, translate its support into the final support by a fixed context monomial. Decode the translated exponents into binary vectors, then subtract their coordinatewise minimum. The decoded vectors $a$ thus satisfy $e=w(a)+b$ for a common integer $b$ at that gate. Pairwise differences are independent of context by uniqueness of signed digits in $\{-1,0,1\}$. At a product, differences between output vectors equal sums of the corresponding input differences: the discrepancy has digits of absolute value at most three and weight zero, so vanishes by reduction modulo five and induction. The output vectors are therefore sums up to a common translation, which is zero by coordinatewise minima. At a sum each input is translated by a nonnegative binary vector, again by taking minima within its image. Consequently the decoded polynomials, with the original coefficients, cost $O(l)$ gates per gate, using monomial shifts at sums. The output contains the constant so has zero minimum vector. Taking its homogeneous component of degree $m-1$ removes both added terms, with $O(m^2)$ overhead per gate by convolution. The lower bound follows from Theorem~\ref{positive}. The threshold for $t$ depends on $m$, so this is a separation of residual costs only.
+\end{proof}
+
+\begin{proposition}
+For monic $q$ of positive degree the least minimizing $h$ in $\rho(q)$ is at most $2^{O(\rho(q)+1)}$.
+\end{proposition}
+
+\begin{proof}
+Write $b=\rho(q)$ and take an optimal circuit of size $h+b$. In the leading subgraph used above, list the distinct positive degrees up to and including the first degree at least $2^h$, in increasing order. Here take the smallest such degree in the subgraph; its operands have smaller degree, ignoring multiplication by one. Up to this crossing each new degree comes from a product of pure unit monomials, since a sum cannot first create a degree and the inputs have degree below $2^h$. Thus the list is an addition chain from one of length between $h$ and $h+b$. We can identify duplicate monomials and use one gate per listed degree. The pair argument of Lemma~\ref{runs}, now applied to degree growth by addition, gives $O(b+1)$ steps other than doubling. At most $b$ gates are outside the list. Split doubling runs at all external references and at operands of exceptional steps. There are $O(b+1)$ pure runs and $k=O(b+1)$ other gates.
+
+Consider any output monomial with a choice of summand at sums and both factors at products, unfolding sharing. Its exponent is a sum of at most $2^k$ powers of two: collapse each pure run into multiplication of the exponent by $2^u$ and count the leaves of the remaining binary tree. Every summand is divisible by $2^{h-2^k}$ if $h>2^k$, since merging equal powers until the binary representation is reached takes fewer than $2^k$ merges and the final exponent is divisible by $2^h$. A path missing a run of length $u>b+2^k$ contributes at most $2^{h+b-u}$, impossible for a positive summand. Thus every positive contribution passes through any such run. Shortening it halves every output exponent, preserving all coefficients by the same formal expansion. This contradicts minimality of $h$. Summing the run bounds proves the claim (the case $h=0$ is immediate).
+\end{proof}
+
+\section{Eliminating subtraction near the growth bound}
+\begin{proof}[Proof of Theorem~\ref{sub}]
+Apply Lemma~\ref{negative} to $X-1$ and use $\tau(T_t-1)\le t+2$. We give the simulation in detail, since redoing long squarings at each recursive call would lose linearity.
+
+Let $r=\tau(n)$ and $d=r-1-\log\log n$. Insert an initial $2$ and track the running maximum $M$ of absolute values. A product of two values of maximum magnitude is a record square. All other steps are exceptions. For an exception with two previous maxima available, $M_i\le M_{i-1}M_{i-2}\le M_{i-2}^3$: a smaller factor is at most $M_{i-2}$, and a sum or difference has magnitude at most $2M_{i-1}$. Pairing gives $f=O(d+1)$ exceptions, since the final maximum is at least $n$. Fix the signs of all registers in advance. If several registers attain the maximum magnitude, a record square uses just that magnitude, regardless of which two registers occur in the signed program. We need only the existence of the simulation.
+
+Split runs at referenced operands as before, using magnitudes. Starting at $K=1+f$, absorb a shortest run whenever its length is at most $8K$. Thus $K\le(1+f)9^{3f+1}$ and every remaining run has length $u_j>8K$. Its output is $X_j=A_j^{2^{u_j}}$, where $A_j$ is the current maximum and dominates all earlier $X_i$. The bases and final output are signed polynomials in earlier endpoints, of degree at most $2^K$ and coefficient $1$-norm at most $2^{2^K}$ by the cut circuit. Put
+\[
+ D=2^{K+1},\quad W=2^{2^{K+2}},\quad B=\log W+2,\quad E=D+B.
+\]
+These bounds on degree and norm allow also differences $A_j-X_i$, $A_j-1$, $A_j-2$ and a unit borrow at each recursive level: there are at most $3f+1$ levels. We treat zero as an absent summand and omit products with zero.
+
+Process the endpoints in order. With the evaluation procedure below on earlier variables, construct the nonnegative values $A_j,A_j-1,A_j-2,A_j-X_i$ for $i<j$. Construct $X_j$ and store once
+\[
+ L_j=X_j-A_j^E=A_j^E(A_j^{2^{u_j}-E}-1).
+\]
+Here $E<2^{u_j}$. Given $a,b,a-b$ for $a\ge b$, binary powering computes $a^v,b^v,a^v-b^v$ in $O(1+\log(v+1))$ steps by
+\[
+ a^{s+t}-b^{s+t}=(a^s-b^s)a^t+b^s(a^t-b^t).
+\]
+Hence the long computations together cost $O(\sum_j u_j)$.
+
+For evaluation through variable $X_j$, choose the overall sign so the desired value is nonnegative. At level zero use binary construction. Otherwise write the polynomial in $X_j$, setting $A=A_j$. Each evaluated coefficient, even after a borrow, has absolute value at most $WA^D+1<A^E<X_j$. Starting at the low end, subtract the incoming unit borrow. A nonnegative result is evaluated recursively. A negative result $-Q$ sends a unit borrow to the next place and requires the digit $X_j-Q$. After $k$ digits the digits already produced represent a number in $[0,X_j^k)$. A borrow past the last digit would subtract $X_j^k$ from this number, contradicting nonnegativity.
+
+Write $Q=Q_+-Q_-$ by splitting the formal coefficients into positive and negative parts. For $Q_+=\sum c_iM_i$ and $C_0=\sum c_i$ use
+\[
+ X_j-Q=L_j+(A^B-C_0)A^D+\sum_i c_i(A^D-M_i)+Q_-.
+\]
+All summands are nonnegative. Obtain $A^B-C_0$ as $(A^B-2^B)+(2^B-C_0)$, using paired powering and binary construction. For $A^D-M_i$ compare each $X_l^{a_l}$ with $A^{a_l}$, padding by $1$ versus $A^{D-\deg M_i}$. Telescope the product difference with the displayed identity in its two-factor form, using the stored differences. Horner evaluation assembles the digits.
+
+There are at most $(D+1)^m$ monomials for $m$ retained runs and at most $(m+1)(D+1)^m$ recursive calls per initial request. Per monomial the remaining cost is polynomial in $m,D,\log W$ by binary construction and paired powering. Including the $O((m+1)^2)$ initial requests, the cost outside the stored long computations is $2^{O(K(m+1))}=2^{2^{O(d+1)}}$. This gives the asserted estimate.
+\end{proof}
+
+In particular $\ell(n)=O(\tau(n))$ if $d\le c\log\log(\tau(n)+4)$ for a sufficiently small absolute $c$. Also every fixed monic $p$ satisfies $\ell(p(T_t))\le3t+O_p(1)$. Choose $A\ge2$ with $p(X+A)$ coefficientwise nonnegative and iterate $u_{t+1}=u_t(u_t+2A)+A^2-A$ from a fixed positive $u_{t_0}=T_{t_0}-A$. Thus a fixed polynomial on this scale cannot separate the two costs superpolynomially.
+
+\begin{proposition}[A single subtraction]
+If $U>V\ge1$ and $\ell(U)=r$, then $\ell(U-V)=O(r(1+\log V))$.
+\end{proposition}
+
+\begin{proof}
+Construct $V$ in binary. Along a chain for $U$ maintain also $a-1$ for each register $a$, using $(ab-1)=(a-1)b+(b-1)$ and the analogous sum identity. Maintain $a-V$ whenever $a>V$. If one input $a>V$, use $(a-V)+b$ or $(a-V)b+V(b-1)$. Otherwise the new register is at most $\max(2V,V^2)$ and its positive difference is built in binary. Omit zeros. The cost is charged once per register irrespective of reuse.
+\end{proof}
+
+\section{Effective order and counting}
+\begin{theorem}
+The increasing enumeration of $E$ by ordinals below $\omega^\omega$ is computable in both directions. Membership in $E,D,D_{\mathrm{st}}$ is decidable for inputs $d$ specified by $2^{-d}=2^{-R}\log M>0$, $R\in\mathbb N_0$, $M\in\mathbb N$. One can compute $\ell_{\mathrm{st}},\Delta,H$ and a threshold in \eqref{stable}.
+\end{theorem}
+
+\begin{proof}
+Normalized values of the indicated form admit exact comparison by powering integers. On any extended template face (some parameters fixed), compute the minimum $I$ by setting the remaining parameters to infinity. To test equality to $c>0$, stop if $I\ge c$, answering yes exactly at equality. Otherwise find $U$ with value $q_U<c$ when every free coordinate equals $U$. A solution must fix at least one free coordinate below $U$. Recurse over this finite list of faces. The same procedure finds the largest value strictly below $c$: if $I\ge c$ none exists, otherwise include $q_U$ among the candidates and recurse, since it dominates the remaining tail. Evaluate directly at dimension zero.
+
+For $E$ use Section 2 with a bound exceeding the target by more than one. This suffices also for the strict successor in defect order since $E$ contains the nonnegative integers. Extended parameters introduce only members of $E$ by closedness. Translation gives strict successor in $E+k$ as well, using its minimum if necessary. Starting at zero, for each term $\omega^ka_k$ of a Cantor normal form in descending order take $a_k$ strict successors in $E+k$. The derivative description in Theorem~\ref{order} proves correctness. Conversely start with $k>d$ and descend through integer levels, taking as many such successors as do not exceed $d$. Each count is finite since the remaining ordinal part is below $\omega^{k+1}$ at level $k$.
+
+To test $D_{\mathrm{st}}$ remove $E+1$ from $E$. For $D$ the candidate integers must be in the squaring orbit of $M$. Start at its primitive integral root and compute lengths by finite search through first stabilization, using Theorem~\ref{bound} with $\ell$ and $\delta$ in place of their stable counterparts. Compare the resulting finite defect list. This also computes the three numerical functions.
+
+For \eqref{stable} test the finitely many possible positive savings $j\le d+1$ in its proof. The candidate limit $d+1-j$ is outside $E'$. In normalized coordinates $c=2^{j-1-d}$ find an empty interval $(c,c+2^{-v})$ by successive maximum-below tests, taking a defect bound with $2^{-B}<c$. The upper endpoint has the permitted form by multiplying the underlying integer by a power of two after clearing dyadic denominators. Exact comparison gives the entrance time of the decreasing normalized candidates into this interval.
+\end{proof}
+
+\begin{proposition}
+A shortest chain for a binary integer of bit length $b$ can be found in time $f(p)b^{O(1)}$ for computable $f$, where $p=\lceil\delta(n)\rceil$.
+\end{proposition}
+
+\begin{proof}
+Try lengths $r$ from $\lceil1+\log\log n\rceil$ upwards. Enumerate unpenalized templates with bound $r-1-\lfloor\log\log n\rfloor$ and all lengths of total cost $r$. Stop a computation if it exceeds $n$. Before success the parameter bound is at most $p$, and $r=O(1+p+\log b)$. The number of vectors per template is at most $(1+r)^{O(p+1)}$, absorbed into $f(p)b$ since $\sup_{b\ge2}(1+\log b)^a/b$ is effectively bounded for each integer $a$. Arithmetic and threshold comparisons use polynomial time in $b$ per step.
+\end{proof}
+
+For a fixed integer $a\ge2$ and real $C\ge1$ there is an effective $\gamma>0$ such that $\ell(m)\le t+C$ and $2\le m<a^{2^t}$ imply $m\le a^{(1-\gamma)2^t}$. Since $\ell(m)-t$ is integral, replace $C$ by $b=\lfloor C\rfloor$. The formal defect $t+b-1-\log\log m$ belongs to $E$ and is at least the strict successor in $E$ of $d=b-1-\log\log a$ (use zero for $d<0$). If this successor is $e$, take $\gamma=1-2^{d-e}$.
+
+\begin{theorem}
+Let $\mathcal K=\{0\}\cup2^{-E}$ and let $N_A(\varepsilon)$ count the least number of closed intervals of length $\varepsilon$ covering $A$. Then $\mathcal K'=\mathcal K/2$ and
+\[
+ \log N_{\mathcal K}(2^{-r})=r-\Theta(r/\log r),\qquad
+ N_{\mathcal K\cap[2^{-B},1]}(2^{-r})\le2^{O((B+1)\log(r+B+2))}.
+\]
+Thus every neighborhood of zero in $\mathcal K$ has box dimension one, while each part bounded away from zero has box dimension zero.
+\end{theorem}
+
+\begin{proof}
+The derivative follows from Theorem~\ref{order}, including accumulation at zero. In a template with $m$ parameters replace lengths above $r+\lceil\log(m+1)\rceil+3$ by infinity. The error bound in Section 2 gives error below $2^{-r-1}$, proving the local estimate by counting vectors. Choose $B=\lfloor cr/\log r\rfloor$ with small $c>0$. The local part requires at most $2^{r/2}$ intervals and the remainder at most $1+2^{r-B}$.
+
+Conversely all $n\in[2^{m-1},2^m]$ cost at most $R=O(m/\log m)$ by the digit construction. Hence $\mathcal K$ contains $2^{1-R}\log n$ for each such $n$, at mutual distance at least $2^{-m-R}$. Take $m=\lfloor r-Cr/\log r\rfloor$ with $C$ sufficiently large. This proves the reverse bound. Every neighborhood contains a scaled copy by the derivative identity.
+\end{proof}
+
+\begin{proposition}
+Writing $A_B(X)=\#\{2\le n\le X:\delta(n)\le B\}$ and $T=\log\log X$, one has $A_B(X)=O_B((1+T)^{O(B+1)})$ and
+\[
+ A_1(X)=T^3/3+O(T^2),\qquad N_{\mathcal K\cap[1/2,1]}(2^{-r})=r+O((\log r)^2).
+\]
+\end{proposition}
+
+\begin{proof}
+The general bound counts template parameters at most $1+B+T$. The only integral ordinary defect is zero, by maximal growth on $T_a$. For $0<\delta<1$ use \cite[Theorem 1.2]{r10}. Besides powers of three of the forms $3^{2^a},27^{2^a}$, the families are $(T_a+1)^{2^c}$, $2^{2^a+2^b}$, and
+\[
+ (T_a+T_b)^{2^c},\qquad (T_a^2+T_aT_b)^{2^c},\qquad a>b\ge0.
+\]
+Only the last two contribute beyond $O(T^2)$. Discard $b=0$ at the same cost. The odd part before powering is $1+2^{2^a-2^b}$, one more than a positive square, hence nonsquare. Thus $c$ is recovered uniquely. The valuations before powering are $2^b$ and $2^a+2^b$, distinguishing the families and recovering the parameters with the odd part. Each count is bounded between the counts for $a+c\le T-2$ and $a+c\le T$, both $T^3/6+O(T^2)$.
+
+The pure powers of two with two exponent bits yield normalized values $1/2+2^{-j-1}$ for $j=a-b\ge1$, requiring $r+O(1)$ intervals by their spacings. The remaining nonconstant families differ from $1/2$ by $O(2^{-2^{a-1}})$, by factoring out the leading power of two. There are only $O((\log r)^2)$ parameter pairs with $a\le\log r+O(1)$, and the rest fit in one interval next to $1/2$. The powers of three and the two endpoints add only bounded cost.
+\end{proof}
+
+\section{Further questions}
+Does every nonnegative integer occur as a stabilization gain? The persistent gains in Section 5 are unbounded, but the one-step drops are themselves unbounded, so an intermediate-value argument along a squaring orbit is unavailable. What is the order of $G(X)$? Finally, is $\ell(n)$ polynomially bounded in $\tau(n)$? The dependence on the defect in Theorem~\ref{sub} and the dependence on the input scale in Section 6 leave this last question open.
+
+\begin{thebibliography}{99}
+
+\bibitem{r1} H. Altman, \emph{Integer complexity, addition chains, and well-ordering}, Ph.D. thesis, University of Michigan, 2014. \url{https://hdl.handle.net/2027.42/108986}.
+
+\bibitem{r2} H. Altman, Internal structure of addition chains: well-ordering, Theoret. Comput. Sci. \textbf{721} (2018), 54--69.
+
+\bibitem{r3} H. M. Bahig, On a generalization of addition chains: addition--multiplication chains, Discrete Math. \textbf{308} (2008), 611--616.
+
+\bibitem{r4} S. J. Berkowitz, On computing the determinant in small parallel time using a small number of processors, Inform. Process. Lett. \textbf{18} (1984), 147--150.
+
+\bibitem{r5} L. Blanchi, \href{https://hexagonmath.org/2612.03038v1}{Self-similarity and order types of addition chain defects}, Hexagon 2612.03038v1, 2026.
+
+\bibitem{r6} L. Blanchi, \href{https://hexagonmath.org/2612.08720}{Stabilization and the distribution of addition chain lengths}, Hexagon 2612.08720, 2026.
+
+\bibitem{r7} A. Chattopadhyay, R. Datta, U. Ghosal and P. Mukhopadhyay, Monotone complexity of spanning tree polynomial re-visited, ITCS 2022, LIPIcs \textbf{215}, Article 39. \href{https://doi.org/10.4230/LIPIcs.ITCS.2022.39}{doi:10.4230/LIPIcs.ITCS.2022.39}.
+
+\bibitem{friedman} J. Friedman, A proof of Alon's second eigenvalue conjecture and related problems, \href{https://arxiv.org/abs/cs/0405020}{arXiv:cs/0405020}, 2004.
+
+\bibitem{handelman} D. Handelman, Polynomials with a positive power, in \emph{Symbolic Dynamics and its Applications}, Contemp. Math. \textbf{135} (1992), 229--230.
+
+\bibitem{r8} E. M. Matveev, An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers. II, Izv. Math. \textbf{64} (2000), 1217--1269.
+
+\bibitem{ms} M. Michelen and J. Sahasrabudhe, \href{https://doi.org/10.19086/da.18560}{A characterization of polynomials whose high powers have non-negative coefficients}, Discrete Anal. (2020), Paper No. 20.
+
+\bibitem{r9} T. Saranurak and G. Jindal, Subtraction makes computing integers faster, \href{https://arxiv.org/abs/1212.2549}{arXiv:1212.2549}, 2012.
+
+\bibitem{sch} M. Schweighofer, A criterion for membership in archimedean semirings, \href{https://arxiv.org/abs/math/0409443}{arXiv:math/0409443}, 2004.
+
+\bibitem{r10} S. Tarek, H. M. Bahig and M. Anwar, Addition-multiplication chains with one small step, AIMS Math. \textbf{11} (2026), 16235--16263. \href{https://doi.org/10.3934/Math.2026667}{doi:10.3934/Math.2026667}.
+
+\bibitem{you} Z. You, \href{https://escholarship.org/uc/item/2gn1v28z}{Some models for dependence in stochastic processes}, Ph.D. thesis, University of California, Berkeley, 2022.
+
+\end{thebibliography}
+\end{document}

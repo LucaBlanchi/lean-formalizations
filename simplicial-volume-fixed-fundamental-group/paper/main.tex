@@ -1,0 +1,370 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Dense Spectra of Simplicial Volume with Fixed Fundamental Group}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\SV}{\operatorname{SV}}
+\newcommand{\scl}{\operatorname{scl}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\SL}{\operatorname{SL}}
+\begin{document}
+\title[Dense spectra of simplicial volume]{Dense Spectra of Simplicial Volume with Fixed Fundamental Group}
+\author{Luca Blanchi}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 57R19; Secondary 20J06, 55N10, 57K40}
+\keywords{simplicial volume, bounded cohomology, stable commutator length, graphs of groups}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+In every dimension at least four there is a fixed fundamental group for which the simplicial volumes of closed oriented manifolds are dense in $[0,\infty)$. The group can be chosen linear with a finite classifying space. This answers a question of Löh. In dimension four we compute entire spectra, including one consisting of the numbers $48|m+n\tau|$ with $m,n$ integral and $\tau=(\sqrt5-1)/2$, and another in which every positive value is transcendental. The construction uses commuting elements with rationally independent translation numbers to compute the homology seminorm of a graph of groups. It also gives negative answers to both rationality questions of Frigerio and Sisto in degree two.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a group $\Gamma$ let $\SV_\Gamma(d)$ be the set of simplicial volumes of oriented closed connected $d$-manifolds with fundamental group isomorphic to $\Gamma$. The simplicial volume of such a manifold is the $\ell^1$-seminorm of its real fundamental class. Löh \cite[Question 1.2]{L} asked whether this set has a gap at zero whenever $\Gamma$ is finitely presented and $H_d(\Gamma;\R)$ is finite-dimensional.
+
+\begin{theorem}\label{main}
+For every $d\ge4$ there is a complex linear group $\Gamma$ with a finite classifying space such that $\SV_\Gamma(d)$ is dense in $[0,\infty)$.
+\end{theorem}
+
+With varying fundamental group, the spectrum in dimension four contains all nonnegative rationals \cite{HL}, a dense set of transcendental numbers \cite{HT} and algebraic irrational numbers \cite{FL}. In particular, Fournier-Facio and Lodha \cite[Section 7]{FL} realised the numbers $48|m+n\tau|$ individually, where $\tau=(\sqrt5-1)/2$. We obtain precisely this set as the spectrum of one group.
+
+The distinction can be seen in the doubling construction of Heuer and Löh \cite[Corollary 6.16]{HL}. Doubling along a cyclic subgroup encodes the stable commutator length of a single element. Instead, take two commuting elements $a,b$ and double along the free abelian group they generate. When both lie in the commutator subgroup, the Mayer--Vietoris boundary of a two-class can be any $a^mb^n$. In the examples below the seminorm of the class is four times the absolute value of the translation number of this element. Thus one can vary the two integers while keeping the group fixed.
+
+\subsection{Exact spectra}
+Besides $\Z[\tau]$ we use the following additive subgroups of $\R$. Choose distinct primes $p_1,\ldots,p_k$ congruent to $1$ modulo $4$, with $k\ge1$, and Gaussian primes $\pi_j$ of norm $p_j$. Put
+\[
+ \theta_j=\frac{1}{\pi}\arg(\pi_j/\overline{\pi_j}),\qquad
+ L=\Z+\sum_{j=1}^k\Z\theta_j,
+\]
+using arguments in $(-\pi,\pi)$. We refer to these groups as Gaussian coefficient groups. A group of type $F$ has a finite classifying space. Type $F_\infty$ requires a classifying space with finite skeleta.
+
+\begin{theorem}\label{matrix}
+For $L=\Z[\tau]$ or any of the Gaussian coefficient groups there is an integer $c>0$ with the following property. For every $s\times r$ matrix $M$ over $L$, with $s,r\ge1$, some group $\Gamma$ of type $F_\infty$ satisfies
+\[
+ \SV_\Gamma(4)=\{c\|Mx\|_\infty:x\in\Z^r\}.
+\]
+For $\Z[\tau]$ one can take $c=48$. For the other coefficient groups one can choose $c$ so that all the groups $\Gamma$ are of type $F$.
+\end{theorem}
+
+The row $(1,\tau)$ gives the algebraic example above. For a purely transcendental positive spectrum take the row $(\theta_1,\theta_2)$ with $\pi_1=2+i$ and $\pi_2=3+2i$. Indeed $1,\theta_1,\ldots,\theta_k$ are linearly independent over the algebraic numbers. To see this, exponentiate an integral relation among $i\pi,i\pi\theta_1,\ldots,i\pi\theta_k$. Taking valuations at the $\pi_j$ kills every coefficient except the first, which then vanishes too. Baker's theorem on logarithms \cite{B} gives the assertion. Both spectra are dense because the two entries have irrational ratio.
+
+\subsection{Rationality}
+A real cohomology class is bounded if it lies in the image of the comparison map from bounded cohomology. It is integral if it comes from integral cohomology. A weakly bounded two-class admits a group cocycle $f$ for which $d\mapsto f(d,s)$ is bounded for every fixed $s$.
+
+Löh \cite[Theorem 1.7]{L} related the gap in dimension $d\ge4$ to rationality of the comparison image in degree $d$. In degree two we obtain the following answers to Frigerio and Sisto \cite[Question 1.16]{FS}.
+
+\begin{theorem}\label{rat}
+There is a complex linear group $J$ of type $F$ for which the image of $H_b^2(J;\R)\to H^2(J;\R)$ is a nonzero line containing no nonzero rational class. There is also a finitely generated group with a bounded real two-class outside the real span of all weakly bounded integral classes.
+\end{theorem}
+
+We first compute the seminorm and spectra in Theorem~\ref{matrix}. Section~4 fixes the integral cohomology ring on bounded parts of the spectrum. Section~5 proves Theorem~\ref{main} and the first assertion of Theorem~\ref{rat}. Section~6 treats weak boundedness. The appendix gives a matrix construction with residually finite groups.
+
+\section{Computing the seminorm}
+
+Write $\|\cdot\|_1$ for the homology seminorm with real coefficients. For an integral two-class $\alpha$ in a classifying space it is the infimum of $2\chi^-(S)/n$ over closed oriented surfaces representing $n\alpha$, $n>0$, where $\chi^-$ sums $\max(0,-\chi)$ over components \cite[Proposition 2.7 and Remark 2.8]{HL}. Torsion makes no difference after taking multiples. We use
+\[
+ \scl_G(g)=\lim_{n\to\infty}\cl_G(g^n)/n\qquad(g\in[G,G]),
+\]
+where $\cl$ denotes commutator length.
+
+\begin{lemma}\label{cut}
+Let $D$ be the fundamental group of a finite connected graph of groups with free abelian edge groups of finite rank. Suppose the second homology seminorm vanishes at every vertex. At each nonabelian vertex $G_v$ fix a finite nonempty family of homogeneous quasimorphisms $\rho_{vi}$ of defect at most one. Suppose all incident edge images there lie in an abelian subgroup $A_v$ on which
+\[
+ 2\scl_{G_v}(a)=\max_i|\rho_{vi}(a)|\qquad(a\in A_v\cap[G_v,G_v]).
+\]
+For $\alpha\in H_2(D;\Z)$ let $x_e$ be the edge coordinates of its Mayer--Vietoris boundary. Write $a_v$ for the product of their incident images at $v$, with incidence signs and both ends of each loop counted. Then
+\[
+ \|\alpha\|_1=2\sum_v\max_i|\rho_{vi}(a_v)|,
+\]
+where the sum runs over the nonabelian vertices.
+\end{lemma}
+
+\begin{proof}
+For a single vertex without edges the assertion is the hypothesis. Otherwise exactness gives $a_v\in[G_v,G_v]$ and shows that classes with the same boundary have equal seminorm. Represent $n\alpha$ by a surface and cut it transversely along the middle sections of the edge cylinders. Discard spheres. An innermost inessential cut circle maps trivially in the edge group by injectivity. Fill it in the middle section and push the disk to the other side. Asphericity justifies the replacement relative to the boundary. Repeating this leaves only pieces of nonpositive Euler characteristic.
+
+On a piece $S$ at $v$ with oriented boundary elements $b_j$, cutting into pairs of pants gives
+\[
+ \left|\sum_j\rho_{vi}(b_j)\right|\le-\chi(S).
+\]
+Indeed each pair of pants costs at most one unit of defect and internal loops cancel by conjugacy invariance and homogeneity. Annuli cost zero. A homogeneous quasimorphism is additive on commuting elements, so summing at $v$ bounds $n|\rho_{vi}(a_v)|$ by the total $\chi^-$ there. Take the maximum at each vertex and add.
+
+Conversely, prescribe one loop for $nx_e$ at each end of every edge, with opposite signs. At an abelian vertex their product is trivial and they bound a planar surface. At $v$ their product is $a_v^n$, so they bound a surface of genus $\cl_{G_v}(a_v^n)$. Gluing gives a class with boundary $nx$ and hence seminorm $n\|\alpha\|_1$. The number of boundary circles is fixed, so
+\[
+ n\|\alpha\|_1\le4\sum_v\cl_{G_v}(a_v^n)+O(1).
+\]
+Division by $n$ gives the reverse inequality.
+\end{proof}
+
+\subsection{Passing to manifolds}
+Let $D$ be finitely presented with zero fourth homology seminorm and let $\Sigma$ be a closed oriented surface of genus two. Then
+\begin{equation}\label{pass}
+ \SV_{D\times\pi_1(\Sigma)}(4)=
+ \{6\|\alpha\|_1:\alpha\in H_2(D;\Z)\}.
+\end{equation}
+Indeed the integral Künneth decomposition has no torsion terms from $\Sigma$. The summands from $H_4(D)$ and $H_3(D)\otimes H_1(\Sigma)$ have zero seminorm, the latter by the cross-product inequality. On the remaining summand Heuer and Löh \cite[Corollary 7.2]{HL} give $\|\alpha\times[\Sigma]\|_1=6\|\alpha\|_1$. Gromov's mapping theorem identifies the volume of a manifold with the seminorm of its class in group homology.
+
+For the converse, represent $\alpha$ by a map of a connected oriented surface to $BD$, gluing triangles of an integral cycle and joining components by tubes. Take its product with $\Sigma$. In any dimension $d\ge4$, a map to the classifying space of a finitely presented group can be modified by oriented bordism to induce an isomorphism on fundamental groups \cite[Section 8]{HL}. Add copies of $S^1\times S^{d-1}$ by connected sum to hit the generators. The kernel is finitely normally generated since both groups are finitely presented. Perform surgery on disjoint embedded circles representing normal generators. The circles have codimension at least three, so removing them does not change the fundamental group. Gluing in $D^2\times S^{d-2}$ kills precisely their normal closure by van Kampen. Their images are null-homotopic, so the map extends over the trace and the homology class is unchanged.
+
+\section{Rotation numbers and matrix spectra}
+
+We use the translation number $\rho(f)=\lim_{n\to\infty}f^n(0)/n$ on lifts of orientation-preserving circle homeomorphisms. It is a continuous homogeneous quasimorphism of defect at most one \cite{C}. On the universal cover of $\SL_2(\R)$ we use the action on the projective line, so rotation through angle $\pi$ has a lift of translation number one. The kernel over $\SL_2(\R)$ therefore translates by $2\Z$. We always use real translation numbers, before reduction modulo one.
+
+\begin{lemma}\label{vertices}
+For each $L$ in Theorem~\ref{matrix} there are a group $G$ of type $F_\infty$ with finite abelianization and an integer $K>0$ such that
+\begin{itemize}
+\item the seminorms on $H_2(G;\R)$ and $H_4(G;\R)$ vanish,
+\item $[G,G]$ contains an abelian subgroup mapped isomorphically by $\rho$ to $KL$, and an infinite-order element $u$ with $\rho(u)=0$,
+\item $2\scl_G(g)=|\rho(g)|$ for $g\in[G,G]$.
+\end{itemize}
+For $\Z[\tau]$ take $K=2$. For the Gaussian rotations we can take $G$ perfect with $\cl_G$ bounded on each set $|\rho|\le B$, or take $G$ of type $F$ after possibly increasing $K$.
+\end{lemma}
+
+\begin{proof}
+For $\Z[\tau]$ use the full lift $E_\tau$ of the golden ratio Thompson group $T_\tau$. Its elements downstairs are the orientation-preserving piecewise linear circle maps preserving $\Z[\tau]/\Z$, with breakpoints there and slopes in $\tau^\Z$. Fournier-Facio and Lodha \cite[Proposition 6.8, Lemma 6.9 and proof of Theorem 6.10]{FL} give type $F_\infty$, abelianization of order two and the formula for $\scl$. In particular all translations by $2\Z[\tau]$ lie in the derived group. Take for $u$ a nontrivial commutator of lifts fixing zero in the interval subgroup. It fixes zero and has infinite order.
+
+By \cite[Corollary 5.35 and Example 5.36]{CF}, the real bounded cohomology ring of $T_\tau$ is generated by the bounded Euler class. The central kernel of the lift is amenable, so pullback is an isomorphism in bounded cohomology. The ordinary Euler class pulls back to zero. Thus comparison vanishes in degrees two and four, which gives the seminorm assertion by duality.
+
+\emph{Arithmetic groups.} Set $S=\{2,3,p_1,\ldots,p_k\}$, $R=\Z[S^{-1}]$, $Q=\SL_2(R)$, and let $E$ be its preimage in the universal covering group. The kernel is infinite cyclic. By Borel--Serre \cite{BS}, $Q$ is of type $F_\infty$, hence so is $E$ by the circle fibration. Every element of $Q$ is a product of at most nine elementary matrices \cite[Theorem 1.1]{MRS}. Conjugation by $\operatorname{diag}(2,1/2)$ multiplies the upper unipotent parameter by four, and the inverse does the same for lower unipotents. As $3$ is a unit, every elementary matrix is a commutator.
+
+Thus $Q$ is perfect. The same commutator identities lift continuously from the identity, so the canonical elementary lifts belong to $[E,E]$. Each fixes a point and has translation number zero. Let $x,y$ be the canonical lifts of the upper and lower unipotents with parameters $3,-3$, respectively. Their product projects to a matrix of trace $-7$. On a lift of a real eigenline it acts by an odd integer translation, since the eigenvalue is negative. The defect bound gives $|\rho(xy)|=1$.
+
+Write the projection of $(xy)^9$ as a product of at most nine elementary matrices. The product of their canonical lifts has absolute translation number at most eight. It therefore differs from $(xy)^9$ by a nontrivial central element in $[E,E]$. Hence $G=[E,E]$ has finite index and projects onto $Q$. Since $E$ is the product of $G$ and the central kernel, $G$ itself is perfect.
+
+We treat $G$ and its finite-index variant together. Let $P$ be $Q$ or the kernel of reduction modulo seven in $Q$, let $H$ be its preimage in $G$, and put $C=\ker(H\to P)$. The latter choice of $P$ is torsion-free since a finite-order element has integral trace in $[-2,2]$ congruent to two modulo seven and hence is the identity. Here $7\notin S$. In this case $BP$ has finite CW type \cite{BS}, and so does the circle bundle $BH$.
+
+Both choices of $P$ are irreducible lattices in
+$\SL_2(\R)\times\prod_{p\in S}\SL_2(\Q_p)$. Indeed passing to finite index preserves density of the projections to proper subproducts since these have no proper finite-index subgroups, being generated by divisible unipotent groups. By Burger--Monod \cite[Corollary 24 and proof of Corollary 33]{BuM}, $P$ has finite abelianization and $H_b^2(P;\R)$ is spanned by the bounded Euler class. Also $H_b^4(P;\R)=0$. Indeed the proof of \cite[Corollary 4]{BM} applies to either irreducible lattice, identifying bounded cohomology in degrees below $2|S|+2$ with continuous bounded cohomology of $\SL_2(\R)$, which vanishes in degree four \cite{HO}.
+
+The extension $G\to Q$ has nonzero real extension class by the five-term sequence and perfectness. Restriction to $P$ is injective by transfer, so the five-term sequence gives $H_1(H;\R)=0$. Thus $H$ has finite abelianization. Pullback to $H$ preserves bounded cohomology and kills the ordinary Euler class. This proves the two seminorm assertions. The coboundary of $\rho$ represents the pulled-back bounded Euler class up to sign. The defect is one on $H$ by the example $x,y$ above, continuity and density. Indeed $Q$ is dense by elementary matrices, so $E$ is dense, and a connected group has no proper closed subgroup of finite index. As $H$ has no nonzero real characters, every homogeneous quasimorphism is a multiple of $\rho$ by the exact sequence for quasimorphisms \cite{C}. Bavard duality gives the claimed equality.
+
+The matrices of rotation by $\arg(\pi_j/\overline{\pi_j})$ have entries in $R$. Their lifts of translation number $\theta_j$ and the lift of rotation by $\pi$ of translation number one commute in the lifted rotation subgroup $\R$. Taking common powers puts them in $[H,H]$ and yields $KL$. A nontrivial canonical unipotent lift has translation number zero and some positive power belongs to $[H,H]$.
+
+Finally take $H=G$. The canonical elementary lifts are commutators in $G$ since $E$ is generated by $G$ and its central kernel. Every element differs from a product of at most nine of them by a central power. The product has bounded translation number by the defect inequality, so for $|\rho|\le B$ only finitely many central corrections occur. All lie in the perfect group $G$, proving the uniform bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{matrix}]
+Write $a_\lambda$ for the element of the abelian subgroup in Lemma~\ref{vertices} with translation number $K\lambda$. In $P_0=G^{s+1}$ put
+\[
+ b_j=(a_{M_{1j}},\ldots,a_{M_{sj}},u)\qquad(1\le j\le r).
+\]
+These commute, and the last coordinate ensures infinite order even for zero columns. Join a vertex $V=\Z^r$ to each of two copies of $P_0$ by $r$ cyclic edges. The $j$th generators map to $b_j$ in the two copies and to $e_j,-e_j$ respectively in $V$. Let $D$ be the resulting fundamental group.
+
+Since $b_j$ lies in the derived group, the only constraints on the integral Mayer--Vietoris boundary are equality of the two coordinates for each $j$. Denote the resulting surjection by $p:H_2(D;\Z)\to\Z^r$. In a direct product commutator length is the maximum of the coordinate lengths, by projection and padding shorter decompositions with trivial commutators. The same holds for stable commutator length. The product vertex has zero second and fourth seminorms by Künneth, since $H_1(G;\R)=0$ and products of two second homology classes have zero seminorm by the cross-product inequality. Applying Lemma~\ref{cut} to the coordinate quasimorphisms gives
+\begin{equation}\label{norm}
+ \|\alpha\|_1=4K\|Mp(\alpha)\|_\infty.
+\end{equation}
+The product at either nonabelian vertex has first $s$ coordinates $a_{(Mp(\alpha))_i}$ and last coordinate a power of $u$, which contributes zero. The edge groups have zero third homology, so fourth homology comes from the vertices and has zero seminorm. Equation~\eqref{pass} gives $c=24K$. The graph of classifying spaces and the product with $\Sigma$ preserve the stated finiteness properties.
+\end{proof}
+
+In particular the image of the unit ball of $H_b^2(D;\R)$ under comparison is
+\[
+ 4Kp^*\operatorname{conv}\{\pm\ell_1,\ldots,\pm\ell_s\},
+\]
+where $\ell_i$ are the rows of $M$. Indeed \eqref{norm} extends to real classes by continuity. The displayed polytope consists exactly of functionals dominated by this seminorm. Such a functional on cycles extends by Hahn--Banach to a bounded cochain of norm at most one, and is a cocycle since it vanishes on boundaries.
+
+\section{Fixing the integral cohomology ring}
+
+\begin{theorem}\label{ring}
+Use the perfect arithmetic group in Theorem~\ref{matrix}. For every $T>0$ the values in $\SV_\Gamma(4)\cap[0,T]$ can all be realised by smooth spin manifolds with one integral cohomology ring, fixed Euler characteristic and signature zero.
+\end{theorem}
+
+\begin{proof}
+If $24K\|Mx\|_\infty\le T$, the coordinate commutator lengths in the proof of Lemma~\ref{cut} at $n=1$ are uniformly bounded by Lemma~\ref{vertices}. The last coordinate is a power of a canonical unipotent lift and hence a single commutator or trivial. Adding handles mapped to a point, we obtain a connected surface of fixed genus $h$ with boundary vector $x$.
+
+Apply the construction of \eqref{pass} to $\Sigma_h\times\Sigma$. Add one generator for each generator of a fixed presentation of $\Gamma$, impose its relators and identify each old generator with a word in the new ones. Only the words vary. Thus the numbers of connected sums and surgeries, and hence the Euler characteristic, are fixed. Choose the framings extending the spin structure across the trace, possible since the two framing classes induce opposite spin structures on a circle. Oriented bordism preserves the zero signature.
+
+The underlying graph has free fundamental group $F_b$ of rank $b=2r-2$. Collapse onto the graph induces an isomorphism on $H_1$ because the product vertices are perfect and the edges generate $V$. Stable letters give a section. Thus the induced map
+\[
+ f:X\longrightarrow Y=BF_b\times\Sigma
+\]
+is an integral $H_1$-isomorphism and an $H_2$-surjection, the latter by the Hopf surjection onto group homology and the section. In particular $H_1(X;\Z)$ is free. Duality and universal coefficients give torsion-free integral homology. The intersection lattice is even unimodular of fixed rank and signature zero. The image of $f^*$ in degree two is primitive by surjectivity on $H_2$, isotropic since $H^4(Y;\Z)=0$, and generated by products of degree-one classes.
+
+Any ordered basis of a primitive isotropic subgroup in this lattice extends to hyperbolic pairs. Choose a vector pairing to one with the first basis vector and to zero with the rest, using primitivity and unimodularity. Subtract half its square times the first vector to make it isotropic. Split off this plane and repeat. The remaining even unimodular lattice of signature zero is determined by its rank \cite{MH}. Thus the intersection lattices can be identified preserving the chosen basis from $Y$ and all degree-one products. Identifying degree three by duality with degree one then preserves every remaining product by associativity.
+\end{proof}
+
+\section{Linear groups}
+
+We now work downstairs in the torsion-free congruence subgroup $P$ of Section~3. Passing from $H$ to $P$ removes the central kernel $C$ but may introduce absolute two-classes of positive seminorm. We keep track of these using relative classes.
+
+Set $T=P\cap\mathrm{SO}(2)$ and let $B$ be its preimage in $H$. The rotation subgroup in $Q$ consists of the norm-one units of $\Z[i,S^{-1}]$. Unique factorization gives generators $i,\pi_j/\overline{\pi_j}$ since the valuations above two and three vanish and those over each $p_j$ are opposite. Thus $T$ is free abelian of rank $k$. The full lifted rotation subgroup over $Q$ maps isomorphically by $\rho$ to
+\[
+ L_0=\tfrac12\Z+\sum_j\Z\theta_j.
+\]
+Put $U=\rho(B\cap[H,H])$ and $\kappa\Z=\rho(C\cap[H,H])$. Since $H$ has finite abelianization and finite index in $E$, $U$ has finite index in $L_0$ and $\kappa$ is a positive integer. Moreover $U\cap\Q=\kappa\Z$, since a rational rotation projects to a torsion element of $T$.
+
+\subsection{Relative classes}
+For a finite nonempty family of subgroups $T_e\le T$ write $B_e$ for their full preimages in $H$. Use disjoint mapping cylinders for the corresponding boundary spaces. We give relative groups the notation $H_2(H,\{B_e\})$.
+
+\begin{lemma}\label{rel}
+The quotient $q:H\to P$ induces a surjection on integral relative second homology. If $\eta$ has boundary $(b_e)$, then
+\begin{equation}\label{relative}
+ \|\eta\|_1=\|q_*\eta\|_1=2\left|\rho\left(\prod_e b_e\right)\right|.
+\end{equation}
+The signed value inside the absolute value depends only on $q_*\eta$. The same assertions hold after taking the product of every group with $\Z$ and ignoring that coordinate in $\rho$.
+\end{lemma}
+
+\begin{proof}
+Double a relative cycle with reversed sign on the other copy. This gives an absolute cycle of norm at most twice the original norm in the double with one edge for each $B_e$. Lemma~\ref{cut} gives the lower bound. Conversely the $b_e^n$ bound a surface of genus $\cl_H((\prod_e b_e)^n)$, since the product lies in $[H,H]$. Its class differs from $n\eta$ by an absolute class of seminorm zero. Dividing by $n$ gives the upper bound.
+
+For both pairs the maps from relative to absolute bounded cohomology in degree two are isometric isomorphisms by amenability of the boundary components \cite[Theorem 1.2]{BB}. The absolute pullback is an isometric isomorphism by amenability of $C$. Duality gives equality of the seminorms, and applying it to the difference of two lifts proves the assertion about signs.
+
+Represent a relative integral class downstairs by a surface, obtained by gluing an integral relative cycle. Puncture any closed component after homotoping a disk to a point of a boundary space. The circle fibration over $BP$ restricts over each $BT_e$ to the corresponding fibration for $B_e$. Its pullback to each punctured or bordered surface has a section since absolute second cohomology vanishes. No boundary lift is prescribed, so this gives an integral relative lift. The product version follows by the same argument since the extra factor is amenable, the extra boundary coordinates sum to zero and commutator lengths are unchanged.
+\end{proof}
+
+We use two consequences for graphs of spaces with amenable edge groups. First, if the fourth bounded cohomology of every vertex vanishes, the fourth homology seminorm of the graph vanishes. Indeed take the disjoint union of the middle sections of the edge cylinders as relative subspace. By \cite[Theorem 1.2]{BB} bounded classes lift to relative classes and their restrictions to the vertex pairs are zero. Ordinary relative cohomology splits over these pairs by excision. Naturality makes the absolute comparison map zero.
+
+Second, an absolute two-class restricts, after passing to relative homology, to a tuple of relative vertex classes with cancelling boundaries. Every such tuple occurs and the kernel comes from the middle sections, by the exact sequence of the pair. Cutting surfaces as in Lemma~\ref{cut} bounds the absolute seminorm below by the sum of the relative seminorms. For the upper bounds below, use the surfaces of Lemma~\ref{rel} for multiples of the chosen lifts. At each $P$ vertex the error in the prescribed relative class comes from a projected absolute class of $H$, of seminorm zero. At an amenable vertex any absolute correction also has zero seminorm. After these corrections the remaining error comes from the middle sections, again of seminorm zero. Thus when the boundary loops glue, the resulting surfaces give upper bounds for the original class.
+
+\subsection{The double}
+Put $D'=P*_T P$. To embed it in $\SL_2(\mathbb C)$, diagonalize the quarter turn using conjugate eigenvectors over $\Q(i)$. Real matrices then have conjugate diagonal entries and conjugate off-diagonal entries. Both off-diagonal entries are nonzero outside $T$ in $P$. Conjugate the second copy by $\operatorname{diag}(t,1)$ for an indeterminate $t$. This preserves the common torus. For a cyclically reduced word $g_1h_1\cdots g_lh_l$ alternating between the copies outside $T$, the coefficient of $t^l$ in its trace is
+\[
+ \prod_{j=1}^l(g_j)_{21}(h_j)_{12}\ne0.
+\]
+Indeed each conjugated $h_j$ must contribute its upper-right entry. The normal form theorem and specialization at a transcendental complex number give faithfulness.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $k=1$. The group $D'$ has a finite classifying space by the graph construction. For $s\in U$ choose $b\in B\cap[H,H]$ with $\rho(b)=s$. Bound $b$ in $H$ and double the resulting surface along its boundary. Project the class from $H*_B H$ to a class $\alpha$ in $D'$. Upstairs the seminorm is $4|s|$ by Lemma~\ref{cut}. Downstairs the two relative classes each have seminorm $2|s|$ by Lemma~\ref{rel}. Cutting gives the reverse inequality to functoriality, so $\|\alpha\|_1=4|s|$.
+
+As $U$ contains two numbers of irrational ratio, these seminorms take arbitrarily small positive values. Let $N$ be a closed oriented hyperbolic $(d-2)$-manifold. The group $D'\times\pi_1(N)$ is linear of type $F$. The cross-product inequality gives arbitrarily small seminorms for $\alpha\times[N]$, and bounded classes detecting the factors have cup product detecting the product. Thus the seminorms remain positive. The surface and surgery argument of \eqref{pass} realizes all positive integral multiples, which gives density.
+\end{proof}
+
+We now compute the whole spectrum in dimension four for arbitrary $k$. For an integral two-class let $s_1,s_2$ be the signed rotation values of its two relative components. Lemma~\ref{rel} gives
+\[
+ \|\alpha\|_1=2(|s_1|+|s_2|),\qquad
+ (s_1,s_2)\in U^2,\quad s_1+s_2\in\kappa\Z.
+\]
+Indeed the two lifted boundaries multiply into $C\cap[H,H]$, and their projections are inverse loops, so the two one-boundary surfaces glue. Conversely every such pair occurs because $\rho$ is injective on $B$ and their sum is a central rotation. Bounding the lifts in $H$ and projecting gives the required class. Hence by \eqref{pass}
+\[
+ \SV_{D'\times\pi_1(\Sigma)}(4)
+ =\{12(|s|+|\kappa n-s|):s\in U,\ n\in\Z\}.
+\]
+This is dense by taking $n=0$. Its rational values are exactly $12\kappa\Z_{\ge0}$ and every other value is transcendental by Baker's theorem and $U\cap\Q=\kappa\Z$. Over $\R$ the seminorm formula extends by homogeneity and continuity. By duality the comparison image is the annihilator of the seminorm kernel, so it is spanned by the two independent functionals $s_1,s_2$. On pairs $(s,-s)$ any rational class must vanish, since $U$ contains two elements of irrational ratio. Thus its rational classes span just the line of $s_1+s_2$.
+
+\subsection{A single irrational line}
+To obtain the first assertion of Theorem~\ref{rat}, let $\sigma$ exchange the factors of $D'$ and conjugate each by $\operatorname{diag}(1,-1)$. This preserves $P$ and inverts $T$. Set $J=D'\rtimes_\sigma\langle t\rangle$ with $t$ of infinite order. Its index-two subgroup $D'\times\langle t^2\rangle$ is linear, so induction gives a faithful finite-dimensional representation of $J$. Eliminating the second copy of $P$ gives
+\[
+ J=(P\times\langle z\rangle)*_{T\times\langle z\rangle}
+ (T\rtimes_{-1}\langle t\rangle),\qquad z=t^2.
+\]
+All groups in this graph have finite classifying spaces, the second vertex being a torus mapping torus group. Both vertex groups have vanishing fourth bounded cohomology.
+
+In additive notation an edge boundary $(u,m)$ maps to $(u\bmod 2T,2m)$ at the second vertex, so $u\in2T$ and $m=0$. A lift at the first vertex has boundary $(b,0)$ with $b\in B\cap[H,H]$ projecting to $u$. Its signed rotation defines a homomorphism on integral two-classes with image
+\[
+ W=\rho\{b\in B\cap[H,H]:q(b)\in2T\}.
+\]
+Indeed every such $b$ bounds in $H$ and every element of $2T$ is a single commutator at the other vertex, by inversion. This also holds for all multiples, so the extra genus costs at most one. Lemma~\ref{rel} and gluing give seminorm $2|\rho(b)|$. As $W$ contains $2U$ and $\kappa\Z$, it is dense and contains two numbers of irrational ratio. Duality now gives exactly the irrational line of Theorem~\ref{rat}, and \eqref{pass} gives
+\[
+ \SV_{J\times\pi_1(\Sigma)}(4)=\{12|w|:w\in W\}.
+\]
+
+\section{Weakly bounded classes}
+
+\begin{proof}[Proof of the second assertion of Theorem~\ref{rat}]
+Write $A=2\Z[\tau]$ as a group of translations in $E_\tau$. We enlarge $E_\tau$ inside the group of lifts of orientation-preserving circle homeomorphisms so that only multiples of $\rho|_A$ are Lipschitz for the ambient word metric.
+
+By strong distortion \cite[Appendix, Remark A.3]{CFD} there are positive integers $w_j$ such that any sequence of circle homeomorphisms can be expressed in one finite set of generators with the $j$th word of length at most $w_j$. For orientation-preserving elements, Schreier rewriting in the subgroup of index at most two gives orientation-preserving generators without increasing these bounds. Let $\tau'=(-1-\sqrt5)/2$ and choose increasing $n_j$ with $|\tau'|^{n_j}\ge j(w_j+1)$. Apply this to rotations by $2\tau^{n_j}$ modulo one. Let $G$ be generated by lifts of the finite set, $E_\tau$ and the unit translation.
+
+The lifted words translate by $2\tau^{n_j}+k_j$ for integers $k_j$. The defect bound gives $|k_j|=O(w_j+1)$, so after correction by unit translations,
+\[
+ |2\tau^{n_j}|_G=O(w_j+1).
+\]
+Every real homomorphism on $A$ is a linear combination of the restrictions of the two real embeddings of $\Q(\sqrt5)$. The displayed estimate forces the coefficient of the conjugate embedding to vanish for any homomorphism of at most linear growth in $|\cdot|_G$.
+
+Put $D=G*_A G$. As $A\le[G,G]$, the boundary $H_2(D;\Z)\to A$ is onto. In real cohomology the connecting map $\delta$ identifies $\operatorname{Hom}(A,\R)$ with the kernel $K$ of restriction to the two vertices. The class $c=\delta(\rho|_A)$ is bounded. Indeed the lower bound in Lemma~\ref{cut} uses only the defect inequality, so $\|\alpha\|_1\ge4|\rho(\partial\alpha)|$ for rational classes. Rational cycles are dense among real cycles on each fixed finite support by rationality of the boundary equations. Hahn--Banach therefore gives a bounded representative of $c$.
+
+Conversely, let $\delta\varphi\in K$ have a normalized weakly bounded representative $f$. In the extension with product
+\[
+ (v,d)(w,s)=(v+w+f(d,s),ds)
+\]
+the restrictions split over the two vertex groups. The first coordinates of homomorphic sections are primitives of $-f$. Their difference on $A$ is $\varphi$ up to sign by the connecting map, independently of the sections since characters vanish on $A$. Right multiplication by each lifted generator changes the first coordinate by a bounded amount. Thus $|\varphi(a)|=O(|a|_G+1)$ and the weakly bounded classes in $K$ form exactly $\R c$.
+
+This line contains no nonzero integral class by evaluation on integral lifts of $2$ and $2\tau$. If $c$ were a real combination of finitely many weakly bounded integral classes, the condition that a combination restrict to zero at both vertices would be a system of integral linear equations, obtained by evaluation on integral two-cycles. The universal coefficient theorem makes these equations sufficient. Finitely many rows span the row space, so the solution space has an integral spanning set. This would express $c$ as a combination of weakly bounded integral classes in $K$, a contradiction.
+\end{proof}
+
+\appendix
+\section{Residually finite groups}
+
+\begin{theorem}
+For each Gaussian coefficient group $L$ there are positive integers $a,\kappa$ such that for every $s\times r$ matrix $M$ over $L$, $r,s\ge1$, there is a residually finite group $\Gamma$ of type $F$ with
+\[
+ \SV_\Gamma(4)=\{12\kappa\|aMx+y\|_1:x\in\Z^r,\ y\in\Z^s\}.
+\]
+Here the vector norm is the sum of absolute values. If an entry is irrational the spectrum is dense. Its rational part is $12\kappa\Z_{\ge0}$ and every irrational value is transcendental.
+\end{theorem}
+
+\begin{proof}
+Adjoin a further prime and its angle $\xi$ to the list and form $P,H,T,B,U,\kappa$ as in Section~5. Choose $K>0$ with $K(L+\Z\xi)\subset U$, so $\kappa\mid K$. Use one vertex $P_i=P$ per row and a common vertex $V=\bigoplus_{j=1}^r\Z^{4s-1}$. For each $(i,j)$ take four cyclic edges between $P_i$ and $V$. At $P_i$ project elements of $B\cap[H,H]$ with rotations
+\[
+ K(M_{ij}+\xi),\quad K(M_{ij}+\xi),\quad -K\xi,\quad -K\xi.
+\]
+All projections have infinite order by independence. At $V$ send the $4s$ generators of column $j$ to the basis of its summand and the negative of their sum. Denote these images by $v_e$ and the graph group by $D_M$.
+
+The only boundary constraints are that the coordinates in each column agree, say with value $x_j$. At row $i$ the actual boundary lifts differ from the prescribed powers by central elements whose product lies in $C\cap[H,H]$. Thus the signed rotation is $2K(Mx)_i+\kappa y_i$ for some integer $y_i$. Conversely all choices occur by multiplying one lift per row by a central element of rotation $\kappa y_i$, bounding in $H$ and projecting. The opposite loops at $V$ bound a planar surface. By \eqref{relative} and the gluing argument of Section~5 the seminorm is twice the sum of the absolute row rotations. The fourth seminorm vanishes as in Section~5, hence \eqref{pass} gives the formula for $\Gamma=D_M\times\pi_1(\Sigma)$ with $a=2K/\kappa$.
+
+To prove residual finiteness we first separate any cyclic edge image in $P$ by congruence quotients. An element outside $T$ fails to commute with the quarter turn in $Q$, detectable modulo some integer prime to $S$. Write $V_S$ for the $S$-unit group of $\Q(i)$. For any subgroup $A\le V_S$ and $m>0$, Smith normal form gives $n$ with $A\cap nV_S\subseteq mA$ in additive notation, for instance by taking $n$ divisible by $m$ times the exponent of the torsion of $V_S/A$. Chevalley's theorem \cite[Theorem 1]{Ch}, in the form of \cite[Theorem 3.1]{AF}, gives a congruence kernel contained in $nV_S$ with integer modulus prime to $S$. For $A=T$ this suffices since subgroups of finitely generated abelian groups are separable. Applied to the cyclic edge image itself the theorem also makes its order divisible by any prescribed integer in a finite quotient.
+
+Fix a reduced word. Preserve the finitely many non-memberships in edge images required by the normal form theorem, or nontriviality for a vertex word. First choose a finite quotient $V_0$ preserving the conditions at $V$. At each row choose a product of congruence quotients preserving the row conditions and making each edge order $m_e$ divisible by the exponent of $V_0$. Replace $V_0$ by the finite group
+\[
+ V_1=V/\sum_e\Z m_ev_e,
+\]
+which maps onto $V_0$. The order of $v_e$ is exactly $m_e$: map it to one, its duplicate at the row to minus one and the other generators to zero modulo $m_e$. The duplicates have equal orders and the column relations are respected. These compatible quotients preserve the word in a graph of finite groups, whose fundamental group is virtually free and residually finite. This proves the claim. The finite graph of finite classifying spaces gives type $F$.
+
+Finally simultaneous approximation modulo $\Z^s$ of multiples of a column with an irrational entry yields arbitrarily small positive norms. Their multiples give density. After choosing signs each norm lies in $L$, so is either integral or transcendental, and $x=0$ gives every nonnegative integer.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AF} R. Alperin and B. Farb, \href{https://math.uchicago.edu/~farb/papers/separable.pdf}{Separability of solvable subgroups in linear groups}, preprint, 2004.
+
+\bibitem{B} A. Baker, \emph{Transcendental Number Theory}, Cambridge University Press, 1975.
+
+\bibitem{BS} A. Borel and J.-P. Serre, Cohomologie d'immeubles et de groupes S-arithmétiques, \emph{Topology} \textbf{15} (1976), 211--232.
+
+\bibitem{BB} M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, \href{https://arxiv.org/abs/1305.2612}{Isometric embeddings in bounded cohomology}, \emph{J. Topol. Anal.} \textbf{6} (2014), 1--25.
+
+\bibitem{BM} M. Bucher and N. Monod, \href{https://arxiv.org/abs/1609.05013}{The bounded cohomology of $\SL_2$ over local fields and S-integers}, \emph{Int. Math. Res. Not.} (2019), 1601--1611.
+
+\bibitem{BuM} M. Burger and N. Monod, Continuous bounded cohomology and applications to rigidity theory, \emph{Geom. Funct. Anal.} \textbf{12} (2002), 219--280.
+
+\bibitem{C} D. Calegari, \emph{scl}, MSJ Memoirs \textbf{20}, Mathematical Society of Japan, 2009.
+
+\bibitem{CFD} D. Calegari and M. H. Freedman, with an appendix by Y. de Cornulier, \href{https://www.normalesup.org/~cornulier/CaFr.pdf}{Distortion in transformation groups}, \emph{Geom. Topol.} \textbf{10} (2006), 267--293.
+
+\bibitem{CF} C. Campagnolo, F. Fournier-Facio, Y. Lodha and M. Moraschini, \href{https://arxiv.org/abs/2311.16259}{An algebraic criterion for the vanishing of bounded cohomology}, \emph{Compos. Math.} (2026).
+
+\bibitem{Ch} C. Chevalley, \href{https://doi.org/10.2969/jmsj/00310036}{Deux théorèmes d'arithmétique}, \emph{J. Math. Soc. Japan} \textbf{3} (1951), 36--44.
+
+\bibitem{FL} F. Fournier-Facio and Y. Lodha, \href{https://arxiv.org/abs/2111.07931}{Second bounded cohomology of groups acting on 1-manifolds and applications to spectrum problems}, \emph{Adv. Math.} \textbf{428} (2023), 109162.
+
+\bibitem{FS} R. Frigerio and A. Sisto, \href{https://doi.org/10.5802/ahl.164}{Central extensions and bounded cohomology}, \emph{Ann. H. Lebesgue} \textbf{6} (2023), 225--258.
+
+\bibitem{HO} T. Hartnick and A. Ott, \href{https://arxiv.org/abs/1310.4806}{Bounded cohomology via partial differential equations, I}, \emph{Geom. Topol.} \textbf{19} (2015), 3603--3643.
+
+\bibitem{HL} N. Heuer and C. Löh, \href{https://arxiv.org/abs/1904.04539}{The spectrum of simplicial volume}, \emph{Invent. Math.} \textbf{223} (2021), 103--148.
+
+\bibitem{HT} N. Heuer and C. Löh, \href{https://arxiv.org/abs/1911.06386}{Transcendental simplicial volumes}, \emph{Ann. Inst. Fourier} \textbf{74} (2024), 763--782.
+
+\bibitem{L} C. Löh, \href{https://arxiv.org/abs/2205.14877}{The spectrum of simplicial volume with fixed fundamental group}, \emph{Geom. Dedicata} \textbf{217} (2023), Paper No. 16.
+
+\bibitem{MH} J. Milnor and D. Husemoller, \emph{Symmetric Bilinear Forms}, Springer, 1973.
+
+\bibitem{MRS} A. V. Morgan, A. S. Rapinchuk and B. Sury, \href{https://arxiv.org/abs/1708.09262}{Bounded generation of $\SL_2$ over rings of S-integers with infinitely many units}, \emph{Algebra Number Theory} \textbf{12} (2018), 1949--1974.
+\end{thebibliography}
+\end{document}

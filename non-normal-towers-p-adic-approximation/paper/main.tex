@@ -1,0 +1,150 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={p-Adic Approximation of Betti Numbers and Torsion in Non-Normal Towers}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title[Non-normal towers]{p-Adic Approximation of Betti Numbers and Torsion in Non-Normal Towers}
+\author{Luca Blanchi}
+\date{December 15, 2026}
+\subjclass[2020]{Primary 20E18; Secondary 20J06}
+\keywords{p-adic approximation, non-normal towers, homology}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Kionke's approximation theorem for $p$-adic Betti numbers and torsion extends to non-normal towers with trivial intersection when the completion is compact $p$-adic analytic. We prove sharp congruences in terms of the power filtration of a uniform open subgroup. For general pro-$p$ completions, the behavior can be entirely different. For each prime $p$, we construct a finite aspherical two-complex for which the simultaneous limits of the second rational Betti number and the order of the prime-to-$p$ torsion in first homology range over $\mathbb Z_p\times(1+p\mathbb Z_p)$. Every pair occurs along a descending chain with trivial intersection in the full pro-$p$ completion, even when each subgroup has index $p$ in an open normal subgroup tending to the identity. Answering a question of Kionke, we give a sufficient condition for approximation in virtually pro-$p$ groups in terms of fixed points on finite transitive sets.
+\end{abstract}
+\maketitle
+
+\section{Approximation without normality}
+
+Let \(X\) be a connected finite CW-complex and \(\varphi:\pi_{1}(X) \rightarrow G\) a dense homomorphism to a virtually pro-\(p\) group. For an open subgroup \(H\) write \(X_{H}\) for the connected cover associated to \(\varphi^{- 1}(H)\). Put
+\[
+  b_{j}(H;k) = \dim_{k}H^{j}\left( X_{H};k \right),\quad T_{j}(H) = |\operatorname{tors}H^{j}\left( X_{H};{\mathbb{Z}}\lbrack 1/p\rbrack \right)|,
+\]
+where \(k\) is \(\mathbb{Q}\) or a finite field of characteristic different from \(p\). Along any descending chain of open normal subgroups with trivial intersection these numbers converge in \({\mathbb{Z}}_{p}\) to limits \(\beta_{j}(k)\) and \(\tau_{j}\) independent of the chain \cite[Theorem 1.1]{ref1}.
+
+Kionke \cite[§1.6.4]{ref1} asks for a \(p\)-adic analogue of the Farber condition permitting non-normal chains. For analytic groups it suffices that the subgroups eventually lie in every neighbourhood of the identity. This is automatic for descending chains with trivial intersection, by compactness.
+
+\noindent\textbf{Theorem 1.} Suppose \(G\) is compact \(p\)-adic analytic. Fix an open uniform pro-\(p\) subgroup \(U\) and put \(U_{d} = U^{p^{d}}\). For every open \(H \subseteq U_{d}\), \(d \geq 0\),
+\[
+  \begin{aligned}
+v_{p}\left( T_{j}(H) - \tau_{j} \right) & \geq d + 1, \\
+v_{p}\left( b_{j}(H;{\mathbb{Q}}) - \beta_{j}({\mathbb{Q}}) \right) & \geq d, \\
+v_{p}\left( b_{j}\left( H;{\mathbb{F}}_{\ell} \right) - \beta_{j}\left( {\mathbb{F}}_{\ell} \right) \right) & \geq v_{p}\left( \operatorname{ord}_{p^{d + 1}}(\ell) \right),
+\end{aligned}
+\]
+where \(\ell \neq p\) is prime and \(\operatorname{ord}\) denotes multiplicative order. All three bounds are sharp already for \(G = {\mathbb{Z}}_{p}\).
+
+For the Frattini series of a uniform group, the divisibility argument in Kionke's proof of Theorem 7.7 \cite[Proposition 7.6 and §7.7]{ref1} already gives the rational bound and a bound of the form \(d+1-c_{\ell,p}\) over finite fields. For arbitrary \(H\subseteq U_d\) a simple module may have a proper nonzero space of \(H\)-invariants. A cyclic action controls its codimension and also gives the torsion congruence.
+
+The last bound tends to infinity for fixed \(\ell\), since the prime-to-\(p\) part of the order divides \(p - 1\) and \(\ell\) has infinite order in \({\mathbb{Z}}_{p}^{\times}\). Extension of the coefficient field leaves ranks unchanged.
+
+\noindent\textbf{Theorem 2.} For each prime \(p\) there is a finite aspherical two-complex \(X\) with residually \(p\) fundamental group \(\Gamma\) such that, for the canonical embedding into its pro-\(p\) completion, the normal limits are \(\left( \beta_{2}({\mathbb{Q}}),\tau_{2} \right) = (0,1)\). The set of limits of \(\left( b_{2}\left( H_{i};{\mathbb{Q}} \right),T_{2}\left( H_{i} \right) \right)\) over descending chains of open subgroups with trivial intersection is exactly
+\[
+  {\mathbb{Z}}_{p} \times \left( 1 + p{\mathbb{Z}}_{p} \right).
+\]
+Every pair is attained with \(H_{i}\) non-normal in \(G\) and of index \(p\) in an open normal subgroup \(N_{i}\) tending to the identity.
+
+In particular, each nonidentity element eventually fixes no coset of \(H_{i}\), since it eventually lies outside \(N_{i}\). Even this strengthening of the usual Farber condition does not suffice. Section 3 gives a sufficient condition answering \cite[§1.6.4]{ref1}. It is also necessary if one requires approximation for every admissible discrete \(G\)-set.
+
+\section{A cyclic action at the last nontrivial level}
+
+For uniform \(U\), every element of \(U_{i}\) is a \(p^{i}\)-th power and \(\left\lbrack U_{i},U_{j} \right\rbrack \subseteq U_{i + j + 1}\) by the lower \(p\)-series description \cite[Theorem 3.6]{ref2}. Indeed \(U_i=P_{i+1}\) in the lower \(p\)-series and \([P_a,P_b]\subseteq P_{a+b}\). These properties hold at two as well.
+
+\noindent\textbf{Lemma.} For any finite continuous \(U\)-set \(\Omega\) and \(H \subseteq U_{d}\),
+\[
+  |\Omega^{H}| \equiv |\Omega|\operatorname{mod}p^{d + 1}.
+\]
+
+\emph{Proof.} Work on a transitive orbit. Let \(t\) be least such that \(U_{t}\) acts trivially. If \(t \leq d\) every point is fixed by \(H\). Otherwise take \(g \in U_{t - 1}\) acting nontrivially. Its image is central of order \(p\), hence has no fixed points. Write \(g = x^{p^{d}}\) with \(x \in U_{t - 1 - d}\). Then \(x\) commutes with \(H\) in this action. Its image generates a cyclic group of order \(p^{d + 1}\) acting freely, since every nontrivial subgroup contains the image of \(g\). It preserves \(\Omega^{H}\), proving the congruence. \qed
+
+For a finite-dimensional representation \(W\) factoring through a finite quotient of \(U\), the same argument gives
+\[
+  \dim W - \dim W^{H} \equiv 0\operatorname{mod}D,\quad D = \begin{cases}
+\phi(p^{d + 1}) & k = {\mathbb{Q}} \\
+\operatorname{ord}_{p^{d + 1}}(\ell) & k = {\mathbb{F}}_{\ell}
+\end{cases}.
+\]
+Indeed reduce by Maschke's theorem to a simple module, with \(t > d\) as above. The kernel of \(g - 1\) is a proper submodule, hence zero. The operator \(x\) preserves \(W^{H}\), and \(g - 1\) remains invertible on \(W/W^{H}\). Every eigenvalue of \(x\) on this quotient therefore has order \(p^{d + 1}\). The irreducible factors of the corresponding cyclotomic polynomial have degree \(D\).
+
+\emph{Proof of Theorem 1.} For an open normal \(J\) of \(G\) contained in \(H\), the covering \(X_{J} \rightarrow X_{H}\) has deck group \(H/J\), a finite \(p\)-group. Transfer identifies cohomology downstairs with the invariants upstairs for either coefficient ring, since \(p\) is invertible. Taking torsion commutes with invariants. Apply the lemma to the finite torsion subgroup upstairs and the dimension congruence to cohomology over \(k\), restricting the deck action of \(G/J\) to \(U\). Let \(J\) decrease to the identity along a normal chain. \qed
+
+\subsection{Sharpness}
+
+For rational coefficients take a torus wedged with a circle and map to \({\mathbb{Z}}_{p}\) by the circle alone. The cover at depth \(d\) contains \(p^{d}\) tori, each contributing one to \(b_{2}\), whose limit is zero.
+
+Over \({\mathbb{F}}_{\ell}\) the example depends on the prescribed depth \(d\). Lift the companion matrix of one irreducible factor of the \(p^{d + 1}\)-st cyclotomic polynomial modulo \(\ell\) to an integral matrix. Realize it on the second homology of a bouquet of two-spheres by a self-map. Take its mapping torus with the projection onto \({\mathbb{Z}} \subset {\mathbb{Z}}_{p}\). By the Wang sequence the second Betti number at depth \(n\) is the nullity of the \(p^{n}\)-th power of the matrix minus the identity. It vanishes at \(d\) and equals the factor degree at every greater depth.
+
+For torsion take the mapping torus of the circle map of integer degree \(A>1\), with the same projection. Suppose \(c = v_{p}(A - 1) \geq 1\), with \(c \geq 2\) at two. Abelianization and lifting the exponent give
+\[
+  \begin{gathered}
+    T_{2}\left( U_{n} \right) = t_{n}(A) := \left( A^{p^{n}} - 1 \right)/p^{n + c},\\
+     t_{n + 1}(A)/t_{n}(A) = \left( (1 + z)^{p} - 1 \right)/(pz),\quad z = A^{p^{n}} - 1.
+  \end{gathered}
+\]
+Here \(T_{2}\) is the order of the prime-to-\(p\) torsion in first integral homology by universal coefficients. Take \(A = 1 + p\) for odd \(p\) and \(A = 5\) at two. The ratio minus one has valuation \(n + 1\). At two it is \(z/2\). For odd \(p\) the linear term \((p - 1)z/2\) dominates except at \(p = 3,n = 0\), when the difference is \(3 + 3 = 6\). Since the \(t_{n}\) are units, successive differences have strictly increasing valuations, giving \(v_{p}\left( t_{d} - \tau_{2} \right) = d + 1\).
+
+\section{A condition on transitive actions}
+
+Let \(G\) be finitely generated and virtually pro-\(p\). A discrete \(G\)-set \(\Omega\) is admissible if stabilizers are open and \(\Omega^{H}\) is finite for every open \(H\). Its \(p\)-adic cardinality is the sum of its orbit sizes in \({\mathbb{Z}}_{p}\) \cite[§4]{ref1}. Indeed only finitely many orbits have bounded size by finite generation and admissibility, and the prime-to-\(p\) parts of their sizes are bounded by the index of an open normal pro-\(p\) subgroup.
+
+\noindent\textbf{Proposition.} For a sequence of open subgroups \(H_{i}\), convergence of \(|\Omega^{H_{i}}|\) to the \(p\)-adic cardinality for every admissible \(\Omega\) is equivalent to the following condition. For each \(m\) and all sufficiently large \(i\),
+\[
+  |(G/L)^{H_{i}}| \equiv \lbrack G:L\rbrack\operatorname{mod}p^{m}\quad\text{ for every open }L \subseteq G.\tag{1}
+\]
+This condition suffices for approximation of both topological invariants.
+
+\emph{Proof.} Sum (1) over the orbits for sufficiency. Conversely, testing \(G/N\) for open normal \(N\) shows \(H_{i} \rightarrow 1\), since either all cosets or none are fixed. If (1) fails for some \(m\), choose successive failures \(\left( i_{j},L_{j} \right)\) with strictly increasing indices \(\left\lbrack G:L_{j} \right\rbrack\) divisible by \(p^{m}\) and larger than every preceding \(\left\lbrack G:H_{i_{h}} \right\rbrack\). Require also that \(H_{i_{j}}\) fix each earlier action pointwise. This is possible since every bounded collection of indices yields only finitely many actions up to isomorphism, eventually fixed pointwise.
+
+The disjoint union of the \(G/L_{j}\) is admissible, since an orbit with an \(H\)-fixed point has size at most \(\lbrack G:H\rbrack\). At \(i_{j}\) all later orbits have no fixed points and contribute zero modulo \(p^{m}\) to the cardinality. The discrepancy on orbit \(j\) contradicts convergence.
+
+Finally (1) itself implies \(H_{i} \rightarrow 1\), so eventually \(H_{i}\) is pro-\(p\). As in §2 use transfer from a normal cover inside \(H_{i}\). Condition (1) applies to any finite action, in particular to torsion and to the underlying set of a cohomology space over \({\mathbb{F}}_{\ell}\). Thus the difference of the two Betti numbers is divisible by \(\operatorname{ord}_{p^{m}}(\ell)\). For rational Betti numbers choose a prime avoiding the finitely many exceptional characteristics of both covers, congruent to \(1 + p\) modulo \(p^{2}\) for odd \(p\) or to \(5\) modulo eight for \(p = 2\), by Dirichlet's theorem. The order has valuation at least \(m - 2\) by lifting the exponent. Uniformity in \(L\) allows the prime to depend on the covers. Passing to normal limits proves the assertion. \qed
+
+\section{Prescribing two limits in one tower}
+
+\emph{Proof of Theorem 2.} Take the wedge of a torus and the mapping tori of §2 for the following degrees:
+\[
+  A = 1 + p^{2}(1 + p)\quad\left( p\text{  odd} \right),\quad A = 49,81\quad(p = 2).
+\]
+The limiting units \(u_{A} = \lim\limits_{n}t_{n}(A)\) generate a dense subgroup of \(1 + p{\mathbb{Z}}_{p}\). Indeed the ratio in §2 is one modulo \(p^{2}\) for the odd choice and one modulo eight for both choices at two. Thus \(u_{A} \equiv 1 + p\operatorname{mod}p^{2}\) for odd \(p\), while at two the residues are \(3,5\) modulo eight. Lifting the exponent proves density, since the unit congruent to five generates \(1 + 4{\mathbb{Z}}_{2}\) topologically.
+
+Each mapping torus is aspherical by its infinite cyclic cover, a telescope of circles. Its group
+\[
+  B_{A} = \langle x,t~|~txt^{- 1} = x^{A}\rangle \simeq {\mathbb{Z}}\lbrack 1/A\rbrack \rtimes {\mathbb{Z}}
+\]
+embeds in \({\mathbb{Z}}_{p} \rtimes {\mathbb{Z}}_{p}\) with action by \(A^{z}\) for \(z \in {\mathbb{Z}}_{p}\), hence is residually \(p\). The wedge is aspherical and its fundamental group is residually \(p\) by Gruenberg \cite{ref3}. Let \(G\) be its pro-\(p\) completion.
+
+For a subgroup of \(p\)-power index in \(B_{A}\) projecting to \(p^{k}{\mathbb{Z}}\), its intersection with \({\mathbb{Z}}\lbrack 1/A\rbrack\) is \(p^{h}{\mathbb{Z}}\lbrack 1/A\rbrack\) for some \(h\), since the intersection has \(p\)-power index, say \(p^{h}\), and the quotient by multiples of \(p^{h}\) is cyclic of that order. Lifting a generator of the projection splits the extension, with action by \(A^{p^{k}}\). The abelianization is therefore \({\mathbb{Z}} \oplus {\mathbb{Z}}/\left( A^{p^{k}} - 1 \right){\mathbb{Z}}\). The corresponding cover has second rational Betti number zero by Euler characteristic and contributes \(t_{k}(A)\) to the torsion order.
+
+For normal open \(N\) there are \(m_{B} = \left\lbrack G:N\overline{B} \right\rbrack\) components above a wedge factor with group \(B\), all isomorphic. These counts tend to infinity through powers of \(p\), since a different factor surjects onto \(\mathbb{Z}\) and hence gives a dense map to \({\mathbb{Z}}_{p}\) killing \(B\). For a mapping torus, \(k\) also tends to infinity by its own stable-letter projection. The cover is a graph of spaces with the components as vertex spaces and trivial edge groups. Their second Betti numbers add and their first homology torsion orders multiply. Thus the rational second Betti number is the torus count, tending to zero in \({\mathbb{Z}}_{p}\). Each torsion contribution \(t_{k}(A)^{m_{B_{A}}}\) tends to one since \(t_{k}(A)\) tends to a principal unit.
+
+Fix \(i \geq 1\). Choose \(N_{i}\) open normal inside \(H_{i - 1}\), starting with \(H_{0} = G\), and inside the \(i\)-th member of a descending neighbourhood base. Take it small enough that every \(m_{B} > p^{i}\) and both \(t_{k}(A),t_{k + 1}(A)\) agree with \(u_{A}\) modulo \(p^{i}\). On \(r_{B}\) of the components of each type choose a character onto \({\mathbb{Z}}/p{\mathbb{Z}}\), using the stable-letter projection divided by \(p^{k}\) for mapping tori. Use zero on the others. The covering group is the free product of the component groups and a free group from the underlying graph. Extend the characters independently, taking zero on this free factor.
+
+The character extends continuously to \(N_{i}\). Indeed its kernel in the discrete covering group has index \(p\) there. Its core in \(\Gamma\) still has \(p\)-power index, since the finitely many conjugates are normal of index \(p\) in that same normal covering group. The resulting kernel \(H_{i}\) in \(N_{i}\) defines a cyclic cover of degree \(p\). A component with zero character splits into \(p\) copies, while a nonzero character gives one connected lift and increases \(k\) by one for a mapping torus. Thus the new counts and torsion contributions are
+\[
+  e_{B} = pm_{B} - (p - 1)r_{B},\quad t_{k}(A)^{p\left( m_{B} - r_{B} \right)}t_{k + 1}(A)^{r_{B}} \equiv u_{A}^{e_{B}}\operatorname{mod}p^{i}.
+\]
+Taking \(1 \leq r_{B} \leq p^{i}\) gives every residue of \(e_{B}\) modulo \(p^{i}\). For each factor both kinds of lifts occur, whereas a normal cover would have isomorphic components over that factor by deck transitivity. Thus \(H_{i}\) is not normal in \(G\). Choose the torus count and the unit exponents independently to attain the desired pair modulo \(p^{i}\), since principal units raised to \(p^{i}\) are one at this precision. This works even for targets varying with \(i\).
+
+Conversely, for any open \(H\) transfer from a deeper normal cover gives \(T_{2}(H) \equiv 1\operatorname{mod}p\) by counting orbits of a finite \(p\)-group on the torsion upstairs and using the normal limit. This proves exactness. \qed
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+S. Kionke. \href{https://doi.org/10.1112/jlms.12326}{On \(p\)-adic limits of topological invariants}. \emph{J. Lond. Math. Soc.} \textbf{102} (2020), 498--534.
+
+\bibitem{ref2}
+J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal. \emph{Analytic pro-\(p\) groups}. 2nd ed., Cambridge University Press, 1999.
+
+\bibitem{ref3}
+K. W. Gruenberg. Residual properties of infinite soluble groups. \emph{Proc. London Math. Soc.} (3) \textbf{7} (1957), 29--62.
+\end{thebibliography}
+\end{document}

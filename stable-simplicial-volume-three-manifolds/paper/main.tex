@@ -1,0 +1,274 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Non-Archimedean Simplicial Volume of Three-Manifolds and Approximation in Towers}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\vol}[2]{\lVert #1,\partial #1\rVert_{#2}}
+\begin{document}
+\title[Simplicial volume in finite covers]{Non-Archimedean Simplicial Volume of Three-Manifolds and Approximation in Towers}
+\author{Luca Blanchi}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 57K30; Secondary 55N10, 57K32, 20E26}
+\keywords{Simplicial volume, finite covers, $p$-adic coefficients, JSJ decomposition, Farber chains}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+For every prime $p$, the stable mod-$p$ and $p$-adic simplicial volumes of a compact oriented prime $3$-manifold with empty or toroidal boundary agree with its real simplicial volume unless it is covered by $S^3$. This answers a question of Kionke and L\"oh. The same formula gives the limit along every cofinal tower. We prove the lower bound before passing to covers. After straightening, the simplices with coefficient of norm at least one cover almost every point of the hyperbolic JSJ pieces. Each simplex contributes positive volume to at most one lifted piece. For towers assumed only to have trivial intersection the limit of normalised mod-$p$ volumes can depend on the tower. On reducible three-manifolds the ratio of two positive limits can be arbitrarily large as $p$ varies.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Kionke and L\"oh \cite[Remark~4.9]{KL} asked whether, for every closed oriented aspherical $3$-manifold $M$ and every prime $p$,
+\[
+ \lVert M\rVert_{(\F_p)}^\infty
+ =\lVert M\rVert_{\Z_p}^\infty=\lVert M\rVert.
+\]
+We prove this equality also for coefficients in $\Q_p$ and allow torus boundary. The same formula holds over any commutative ring with a normalised non-Archimedean seminorm.
+
+Let $R$ be a commutative ring with unit and a submultiplicative seminorm satisfying $|1|=1$ and $|a+b|\le\max\{|a|,|b|\}$. For a compact connected oriented manifold $M$, let $\vol M R$ be the infimum of $\sum_i |a_i|$ over relative singular cycles $\sum_i a_i\sigma_i$ representing the image of the integral fundamental class. We collect equal simplices and omit those in the boundary. Put
+\[
+ \vol M R^\infty=\inf_{f:N\to M}\frac{\vol N R}{\deg f},
+\]
+over connected finite covers with the induced orientation. We use parentheses for the trivial norm, which counts support, and the usual $p$-adic norm on $\Z_p$ and $\Q_p$. The unsubscripted volume uses real coefficients with the ordinary absolute value.
+
+\begin{theorem}\label{main}
+Let $M$ be a compact connected oriented prime $3$-manifold with empty or toroidal boundary. For every $R$ as above,
+\[
+ \vol M R^\infty =
+ \begin{cases}
+  \vol M{} & \text{if } M\text{ is not covered by }S^3,\\
+  1/|\pi_1(M)| & \text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+In particular the stable weightless volumes over $\F_p$ and $\Q$ agree for every prime $p$ on every closed oriented prime $3$-manifold, giving an answer in this class to L\"oh's approximation problem \cite[Question~1.10]{Loh}.
+
+There is an equivalent description in terms of towers. A descending chain of finite-index subgroups of $\pi_1 M$ is cofinal if every finite-index subgroup contains a term of the chain. Transfer lifts a relative fundamental cycle to a fundamental cycle at a cost at most the covering degree times the original cost. Thus the normalised volumes are nonincreasing along any tower and converge to the stable volume along a cofinal one. In Section~\ref{chains} we show that trivial intersection alone does not ensure this conclusion, already for mod-$p$ coefficients on reducible three-manifolds.
+
+\subsection{Reduction to a local estimate}
+Write $V(M)$ for the sum of the complete hyperbolic volumes of the hyperbolic pieces of the JSJ decomposition, and $v_3$ for the volume of a regular ideal tetrahedron. For a hyperbolic manifold we take its entire volume, and for $S^1\times S^2$ and the solid torus we set $V(M)=0$. By Soma's formula \cite{Soma} and the integral approximation theorem of Fauser, L\"oh, Moraschini and Quintanilha \cite[Theorem~1]{FLMQ}, in the non-spherical case
+\[
+ \vol M\Z^\infty=\vol M{}=V(M)/v_3,
+\]
+where $\Z$ carries its usual norm. Thus it suffices to prove a lower bound.
+
+\begin{theorem}\label{count}
+Let $M$ be a compact connected oriented irreducible $3$-manifold whose boundary is empty or consists of incompressible tori. Every relative $R$-fundamental cycle $\sum_i a_i\sigma_i$ satisfies
+\[
+ v_3\,\#\{i:|a_i|\ge1\}\ \ge\ V(M).
+\]
+\end{theorem}
+
+For closed hyperbolic manifolds Bertolotti and Frigerio \cite[Proposition~1.16]{BF} bounded the weightless volume over a principal ideal domain below by the real volume using the covering of the manifold by straight simplices. Together with integral approximation, their estimate already gives the stable mod-$p$ equality in the closed hyperbolic case. Two issues arise here. A simplex can cross the JSJ tori many times, and coefficients of small norm can have large support. We straighten separately at every lift of every hyperbolic piece. The tree argument of Bucher et al.~\cite[proof of Theorem~4.1]{BBF} prevents double counting. Local homology then detects coverage by the terms of norm at least one.
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{count}]
+The coefficient map $\Z\to R$ is contractive, giving the upper bound by integral approximation when $M$ is not spherical. If the real volume is zero this suffices. Otherwise $M$ is irreducible with incompressible boundary: the prime exception $S^1\times S^2$ and the solid torus both have zero volume. Each connected finite cover $N$ is again irreducible with incompressible or empty boundary, since asphericity and boundary injectivity lift. Hence
+\[
+ \vol N R\ge V(N)/v_3=\vol N{}=\deg(N\to M)\,\vol M{}.
+\]
+The last equality follows by transfer and push-forward over the reals.
+
+If $M$ is covered by $S^3$, the universal cover has degree $|\pi_1(M)|$ and admits a fundamental cycle obtained by collapsing the boundary of a single tetrahedron. On any cover an integral orientation cocycle evaluates on an $R$-fundamental cycle to $1_R$. As $|m1_R|\le1$ for every integer $m$, at least one coefficient has norm at least one. No connected cover has larger degree than the universal cover.
+\end{proof}
+
+\section{Straightening at a hyperbolic piece}
+
+We may assume $V(M)>0$. Cutting the universal cover $\widetilde M$ along the lifts of the JSJ tori gives a tree $T$ of spaces. Indeed each lifted torus is a separating plane, and incompressibility identifies each lifted piece $X_v$ with the universal cover of the corresponding cut piece. The lifts form a locally finite family by the collar neighbourhoods downstairs. We use the ordinary singular chain complex, including degenerate simplices.
+
+Fix a hyperbolic piece $P$. Let $P^c$ be obtained by collapsing each boundary torus of $P$ to a separate point, and write $A$ for these points. For a vertex $v$ over $P$, identify $X_v$ with hyperbolic space truncated along a family of disjoint horoballs. Add their centres at infinity to $\HH^3$ to obtain $Y_v$. At each added point the open horoballs centred there, each enlarged by the point itself, form a neighbourhood basis. The projection to the complete interior extends continuously to
+\[
+ \pi_v:Y_v\longrightarrow P^c
+\]
+because each neighbourhood of a cusp point downstairs contains a whole cusp tail.
+
+Stretch each boundary collar of $P$ out to the corresponding cusp, leaving the complement fixed. In cusp coordinates this keeps the horizontal coordinate fixed and increases the height from its initial value to infinity. Lifting gives an orientation-preserving homeomorphism $\operatorname{int}X_v\to\HH^3$. It extends to
+\[
+ r_v:\widetilde M\longrightarrow Y_v
+\]
+by sending each boundary plane and the entire branch beyond it to its horoball centre. External boundary planes have no branch beyond them. Continuity at the planes follows from the height description. The map is equivariant for the stabiliser of $v$, and we transport the construction by deck transformations to all lifts of $P$.
+
+\begin{lemma}\label{convex}
+The space $Y_v$ and the convex hull of any nonempty finite set of its points, with the induced topology, are contractible.
+\end{lemma}
+\begin{proof}
+Use the Klein ball, taking the ordinary convex hull in the closed ball. Its only ideal points are among the given vertices. Apart from a singleton at infinity, each set in the statement contains a point of $\HH^3$. Move it to the origin by an isometry and contract by $x\mapsto(1-t)x$.
+
+To check continuity at an ideal point $\xi$ when $t=0$, recall that horoballs there are sublevel sets of
+\[
+ h_\xi(x)=\frac{1-\xi\cdot x}{\sqrt{1-|x|^2}},\qquad h_\xi(\xi)=0,
+\]
+as follows by lifting $x$ to $(1,x)/\sqrt{1-|x|^2}$ in the hyperboloid model. For $x$ in the open ball or $x=\xi$ and $0<t<1$,
+\[
+ h_\xi((1-t)x)\le (1-t)h_\xi(x)+\frac{t}{\sqrt{2t-t^2}} .
+\]
+Indeed the new denominator is at least both the old one and $\sqrt{2t-t^2}$. The topology on $Y_v$ is finer than the ball topology, which suffices for continuity whenever the image is in the open ball.
+\end{proof}
+
+\begin{lemma}\label{straight}
+There are chain maps
+\[
+ C_P,S_P:C_*(M,\partial M;R)\longrightarrow C_*(P^c,A;R)
+\]
+with the following properties. For a lift $\widetilde\sigma$ of a simplex, $C_P$ sums the projections of $r_v\widetilde\sigma$ over all $v$ above $P$. The map $S_P$ replaces each such simplex before projection by one in the convex hull of its vertices. The maps are chain homotopic.
+\end{lemma}
+\begin{proof}
+For each pair $(v,\widetilde\sigma)$ construct a simplex $s_v(\widetilde\sigma)$ in $Y_v$ and a homotopy from $r_v\widetilde\sigma$ to it. Require compatibility with faces and with the simultaneous deck action on the pairs. At vertices keep the original map and take the constant homotopy. Inductively the prescribed faces lie in the convex hull of the images of the vertices, so Lemma~\ref{convex} extends them over the simplex in this hull. The two end maps and the homotopies on the faces now prescribe a map on the boundary of a prism. Extend over the prism in $Y_v$ by the same lemma. When $r_v\widetilde\sigma$ is constant, choose both extensions constant, as is already the case on all faces.
+
+Make these choices on orbit representatives and transport them by deck transformations. This is well defined because a deck transformation fixing a parametrised simplex fixes its first vertex and is therefore the identity. The induced identifications of the $Y_v$ are isometries on hyperbolic space and preserve convex hulls.
+
+Project by $\pi_v$ and sum over $v$ above $P$. Changing the lift permutes the terms. Only finitely many $X_v$ meet the compact image of $\widetilde\sigma$. For every other $v$ the image lies in a single branch, so the entire prism projects into $A$. The same holds for all $v$ if $\sigma$ lies in $\partial M$, since its lift lies in a single external boundary plane. Thus the sums are finite in the relative complex. Face compatibility gives the chain maps and the prism formula gives the chain homotopy.
+\end{proof}
+
+\section{Local degrees and volume}
+
+\begin{lemma}\label{degree}
+For a relative fundamental cycle $c$ of $M$ and a point $y\in P^c\setminus A$, the image of $S_P(c)$ in $H_3(P^c,P^c\setminus\{y\};R)$ is the local orientation class.
+\end{lemma}
+\begin{proof}
+The collar stretching induces an oriented homeomorphism $h$ from the interior of the cut piece in $M$ onto $P^c\setminus A$. Put $x=h^{-1}(y)$. If a simplex misses $x$, every term of $C_P$ misses $y$, since the branches map to cusps. Thus $C_P$ induces a map on local homology at $x$ and $y$. On a small ball about $x$ inside the piece just one term survives modulo $A$, and it is induced by $h$. Excision gives the claim for $C_P(c)$. The homotopy in Lemma~\ref{straight} gives equality of the two classes already relative to $A$, hence also relative to $P^c\setminus\{y\}$.
+\end{proof}
+
+\begin{lemma}\label{tree}
+For any lifted tetrahedron $\widetilde\sigma$, at most one hyperbolic vertex $v$ of $T$ gives a three-dimensional convex hull of the vertices of $r_v\widetilde\sigma$.
+\end{lemma}
+\begin{proof}
+For two distinct vertices $v,w$, cut at an edge of the path between them. Assign the four vertices of $\widetilde\sigma$, counted with multiplicity, to the two sides of the separating plane, breaking ties arbitrarily. All vertices on the $w$ side map under $r_v$ to one ideal point, including any on the plane. Two such vertices force the hull at $v$ to have dimension at most two. The same holds with the sides exchanged, and one side contains at least two vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+Choose one lift of each $\sigma_i$ for use in all pieces. In the complete interior of $P$ discard the projections of all face hulls and all hulls of dimension at most two arising in $S_P(c)$. These form a null set: only finitely many terms meet the interior and projection is locally isometric there. We keep the terms separate even if they cancel as chains.
+
+At any remaining point $y$, each projected straight simplex separately defines an integral local class, since its boundary misses $y$. Denote its local degree by $d_{iv}(y)$, zero if it misses $y$. Lemma~\ref{degree} gives in $R$
+\[
+ 1_R=\sum_i a_i\sum_{v\text{ over }P} d_{iv}(y)\,1_R .
+\]
+If all terms meeting $y$ had $|a_i|<1$, the right hand side would have seminorm less than one. Thus the projected hulls from coefficients of norm at least one cover almost every point.
+
+A tetrahedron with finite or ideal vertices has hyperbolic volume at most $v_3$ \cite[Theorem~1]{HM}, and projection cannot increase the volume of its image. By Lemma~\ref{tree} each index $i$ contributes at most one such volume across all lifts of all pieces. Summing the covering estimates proves the theorem.
+\end{proof}
+
+\section{Towers with trivial intersection}\label{chains}
+
+We now drop primeness and consider closed manifolds. In the examples below the cofinal limit is positive. Along a second chain, a positive proportion of the sheets retain a lens space summand, forcing a larger limit when the order or the dimension is large.
+
+Let $W_p(M)$ be the least support size of a mod-$p$ fundamental cycle of a closed connected oriented manifold $M$. For a descending chain $H=(H_j)$ of finite-index subgroups of $G=\pi_1 M$, put
+\[
+ \lambda_p(M;H)=\lim_j\frac{W_p(M_{H_j})}{[G:H_j]},
+\]
+where $M_{H_j}$ is the corresponding connected cover. L\"oh \cite[Question~1.11]{Loh} asks how the limit depends on the chain when $G$ is residually finite.
+
+A chain is Farber if every nonidentity element fixes a proportion tending to zero of the cosets in $G/H_j$. Normal chains with trivial intersection are Farber. We compare such a chain with one that has trivial intersection but fails the fixed point condition.
+
+\begin{theorem}\label{tower}
+Let $p$ be prime, $k\ge1$, $n=2k+1$ and
+\[
+ M=L^n(p;1,\ldots,1)\ \#\ (S^1\times S^{n-1}).
+\]
+There are chains $N,H$ with trivial intersection in $C_p*\Z$, independent of $k$, with $N$ normal and cofinal, such that
+\[
+ 1-1/p\le\lambda_p(M;N)\le 3n(n+1)(1-1/p),
+ \qquad
+ \lambda_p(M;H)\ge 2^{k-2}\log_2 p.
+\]
+\end{theorem}
+
+The ratio $\lambda_p(M;H)/\lambda_p(M;N)$ is unbounded both for $k=1$ as $p$ varies and for fixed $p$ as $k$ varies. In the latter case the fundamental group is fixed. The theorem leaves open the comparison of two Farber chains. The construction of the actions is closely related to that of \'Ab\'ert and Nikolov \cite[Proposition~14 in the preprint]{AN} for rank gradient. The large ratio here comes from the cost of representing many cup products on a single fundamental cycle.
+
+\subsection{Fixed points and lens spaces}
+
+Write $G=\langle a,t\mid a^p=1\rangle$. It is residually finite, since the kernel of the retraction onto $C_p$ is free of finite index. Enumerate the finite-index normal subgroups of $G$ and let $N_j$ be the intersection of the first $j$. This gives a normal chain with trivial intersection. It is cofinal since each finite-index subgroup contains its normal core.
+
+\begin{lemma}
+For $0<\theta<1$ there is a chain $H$ with trivial intersection such that $a$ fixes at least a fraction $\theta$ of $G/H_j$ for every $j$.
+\end{lemma}
+\begin{proof}
+Enumerate the nonidentity elements as $w_j$. Starting with a point, construct finite transitive pointed $G$-sets mapping to their predecessors. At stage $j$ require $w_j$ to move the new basepoint and the fixed fraction to drop by at most $(1-\theta)2^{-j}$.
+
+Given $(X,x)$, choose a finite quotient $Y$ of $G$ acting on $X$ in which $w_j$ survives and whose order exceeds the length of a chosen word for $w_j$. This is possible by intersecting the action kernel with sufficiently deep terms of $N$. Regard $Y$ as a regular $G$-set mapping to $X$ by evaluation at $x$. Adjoin $q$ copies of $X$ over $X$. Choose a directed $t$-edge in $Y$ unused in either direction by the word path from the identity. Select the corresponding edge in every copy of $X$ and cyclically permute the heads of these $q+1$ edges.
+
+This still defines a permutation over the action of $t$ on $X$, and $a$ is unchanged. Removing one edge of a permutation cycle leaves its endpoints connected, so the new action is transitive. The identity still moves under $w_j$. As $q$ grows, the fixed fraction tends to the old one. Taking the stabilisers of the successive basepoints gives the chain.
+\end{proof}
+
+Write $L=L^n(p;1,\ldots,1)$ and $Q=S^1\times S^{n-1}$. In a transitive action of degree $d$ with $s$ fixed points of $a$, the associated cover is
+\[
+ X=\#^s L\ \#\ \#^r Q,\qquad r=1+(1-1/p)(d-s),
+\]
+omitting empty sums. Indeed, lift the separating sphere. The pieces on the lens side are punctured copies of $L$ or $S^n$ according to whether the orbit has size one or $p$. On the other side each cycle of $t$ gives a punctured $Q$. If there are $b$ such cycles, the gluing graph has $d$ edges and $s+(d-s)/p+b$ vertices. Gluing along a spanning tree takes connected sums, and each remaining edge adds a handle. This gives the formula including the $b$ original handles.
+
+Along $N$ we eventually have $s=0$. The first Betti number $r$ bounds $W_p(X)$ from below by cap product \cite[Proposition~2.6]{Loh}. Triangulate $Q$ by shuffling the three edges of a triangle boundary with the $n+1$ facets of an $n$-simplex boundary, using global vertex orders. This gives $3n(n+1)$ top simplices. Deleting a top simplex on each side and identifying the boundaries by an orientation-reversing simplicial map gives connected sums with at most $3n(n+1)r$ simplices. Division by $d$ proves both bounds for $N$.
+
+\subsection{A simultaneous support estimate}
+
+We extend the disjoint cocycle and torsion arguments of \cite[Proposition~4 and Lemma~6]{Lens} to the $s$ lens summands at once. For $s>0$ we claim
+\[
+ W_p(X)\ge 2^{k-1}s\log_2 p.
+\]
+Taking $\theta=1/2$ proves the remaining assertion of Theorem~\ref{tower}.
+
+Let $x_i$ be the degree-one mod-$p$ generator from the $i$th lens summand, $Y_i$ its integral Bockstein and $y_i$ the reduction of $Y_i$. Set $x=\sum_i x_i$, $u=\sum_i y_i$. By the lens space cohomology ring and the collapse maps to the summands,
+\[
+ \bigl(\langle y_i\smile x_j\smile u^{k-1},[X]\rangle\bigr)_{i,j}
+\]
+is diagonal with nonzero diagonal entries. This also holds for $p=2$, when $y_i=x_i^2$.
+
+Lift a cocycle for $x$ to an integral cochain $A$ with values in $\{0,\ldots,p-1\}$. On triangles $\delta A/p$ takes only the values zero and one by the addition law modulo $p$. Its reduction $b$ represents $u$. The cocycles $b$ and $b-\delta\mathbf1$, where $\mathbf1$ is the constant one-cochain of value one, have disjoint supports and represent the same class. Form all $2^{k-1}$ ordered cup products of $k-1$ such choices, including the empty product for $k=1$.
+
+Cap each product with a fixed fundamental cycle. The resulting three-cycles use disjoint sets of input terms, by the front-face formula for cap product. For each resulting cycle $z$ the pairing matrix of $y_i\smile x_j$ on $z$ has rank $s$. Write $z=\sum_{t=1}^m c_t\sigma_t$ in reduced form.
+
+For an integral two-cochain $a$ let $E(a)_t=a(\sigma_t[012])$ and let $B\subset\Z^m$ be the image under $E$ of integral coboundaries. Choose integral cocycles representing the $Y_i$. Their evaluation vectors give classes killed by $p$ in $\Z^m/B$. For each $j$ the functional
+\[
+ v\longmapsto\sum_t c_t(v_t\bmod p)\,x_j(\sigma_t[23])
+\]
+annihilates $B$, since $x_j$ is represented by a cocycle and $z$ is a cycle modulo $p$. On the evaluation vectors these functionals give the nonsingular pairing matrix above. Thus $(\Z/p)^s$ embeds in $\Z^m/B$.
+
+The matrix of $E\delta$ has one column per distinct edge of the front triangles. Each row is a coordinate vector plus a difference of two coordinate vectors. Hence every minor of order $l$ has absolute value at most $2^l$. Expand by multilinearity. Each resulting determinant is zero or a sign, by expansion along rows with at most one nonzero entry until all remaining row sums vanish. By Smith normal form the torsion order is the greatest common divisor of the nonzero minors of maximal order, so $p^s\le 2^m$. Summing $m\ge s\log_2 p$ over the disjoint input sets proves the claim.
+
+\begin{thebibliography}{99}
+\bibitem{AN} M. \'Ab\'ert and N. Nikolov, \href{https://arxiv.org/abs/math/0701361}{Rank gradient, cost of groups and the rank versus Heegaard genus problem}, J. Eur. Math. Soc. 14 (2012), 1657--1677.
+
+\bibitem{BF} F. Bertolotti and R. Frigerio,
+\href{https://doi.org/10.5802/aif.3610}{Length functions on mapping class groups and simplicial volumes of mapping tori},
+\emph{Ann. Inst. Fourier} \textbf{74} (2024), 1383--1406.
+
+\bibitem{Lens} L. Blanchi, \href{https://hexagonmath.org/2612.03086v1}{Integral and $p$-adic simplicial volumes of real projective spaces and lens spaces}, 2026.
+
+\bibitem{BBF} M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti,
+\href{https://doi.org/10.1142/S1793525314500058}{Isometric embeddings in bounded cohomology},
+\emph{J. Topol. Anal.} \textbf{6} (2014), 1--25.
+
+\bibitem{FLMQ} D. Fauser, C. L\"oh, M. Moraschini and J. P. Quintanilha,
+\href{https://doi.org/10.1112/topo.12193}{Stable integral simplicial volume of 3-manifolds},
+\emph{J. Topol.} \textbf{14} (2021), 608--640.
+
+\bibitem{HM} U. Haagerup and H. J. Munkholm,
+Simplices of maximal volume in hyperbolic $n$-space,
+\emph{Acta Math.} \textbf{147} (1981), 1--11.
+
+\bibitem{KL} S. Kionke and C. L\"oh,
+\href{https://doi.org/10.1017/S0017089520000385}{A note on $p$-adic simplicial volumes},
+\emph{Glasg. Math. J.} \textbf{63} (2021), 563--583.
+
+\bibitem{Loh} C. L\"oh,
+\href{https://doi.org/10.1007/s10998-019-00298-x}{Simplicial volume with $\F_p$-coefficients},
+\emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
+
+\bibitem{Soma} T. Soma, The Gromov invariant of links,
+\emph{Invent. Math.} \textbf{64} (1981), 445--454.
+\end{thebibliography}
+\end{document}

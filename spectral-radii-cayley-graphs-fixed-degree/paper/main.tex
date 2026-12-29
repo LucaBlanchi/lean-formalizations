@@ -1,0 +1,345 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Spectral Radii of Cayley Graphs of Fixed Degree}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[Spectral radii of Cayley graphs]{Spectral Radii of Cayley Graphs of Fixed Degree}
+\author{Luca Blanchi}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 60B15; Secondary 20F65, 05C81}
+\keywords{Cayley graph, spectral radius, simple random walk, residually finite group, graph product}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+For every sufficiently large integer $d$, the spectral radii of simple random walk on $d$-regular Cayley graphs of infinite residually finite groups fill the interval $[2\sqrt{d-1}/d,1]$. This answers a question of Kassabov and Pak, who asked whether every number in $(0,1]$ occurs when the degree is allowed to vary. Near the tree bound we vary commutation relations in graph products and compare the resulting return series. Near $1$ we use a cyclic shift and two projections. A comparison with a walk on a finite path shows that, after taking a fixed number of direct products, varying the angle between the two ranges compensates for the change in cycle length.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $S=S^{-1}$ be a finite generating set of a group $G$, with $1\notin S$, and let $d=|S|$. Write $\lambda(G,S)$ for the norm of the adjacency operator on $\ell^2(G)$. The spectral radius of simple random walk is
+\[
+\rho(G,S)=\frac{\lambda(G,S)}d=\lim_{k\to\infty}p_{2k}(1,1)^{1/(2k)},
+\]
+where $p_j$ is the $j$-step transition kernel. Indeed the spectral measure at the identity has full spectral support, since spectral projections commute with left translations. The norm is the top of the spectrum by positivity of the matrix entries.
+
+Kassabov and Pak \cite[Theorems 1.1 and 1.2]{KP} proved that the set of spectral radii has cardinality continuum already in degree four and that for each $d\ge3$ it has no isolated points. They asked whether, as the degree varies, every number in $(0,1]$ occurs \cite[Open Problem 7.1]{KP}. For fixed $d$ the universal covering tree gives the lower bound $2\sqrt{d-1}/d$ since distinct closed walks from a fixed vertex of the tree project to distinct closed walks by uniqueness of path lifting.
+
+\begin{theorem}\label{main}
+For every sufficiently large $d$,
+\[
+\{\rho(G,S): |S|=d,\ G\text{ infinite and residually finite}\}
+=\left[\frac{2\sqrt{d-1}}d,1\right].
+\]
+\end{theorem}
+
+It follows in particular that every $x\in(0,1]$ occurs in every sufficiently large degree, with the threshold allowed to depend on $x$.
+
+We work with adjacency norms. Write $a_d=2\sqrt{d-1}$ and let $Y_d$ be the set of adjacency norms in the theorem. Two assertions suffice.
+\begin{equation}\label{tree}
+\text{For every fixed } C>0,\quad [a_d,a_d+C]\subset Y_d\quad\text{for all sufficiently large }d.
+\end{equation}
+\begin{equation}\label{amen}
+\text{For some }D\text{ and }\varepsilon>0,\quad [D-\varepsilon,D]\subset Y_D.
+\end{equation}
+In fact direct products with the union of the two generating sets add both degrees and norms. For the latter, take tensor products of approximate maximizing vectors. Thus by taking a fixed number of copies in \eqref{amen} we may assume $\varepsilon\ge1$. For $d>D$ supplement the degree $D$ marking by $j$ free involutions in a separate factor and by all nonidentity elements of a cyclic group of order $d-D-j+1$ in a third factor. Here $0\le j\le d-D$, and a factor with no generators is omitted. The resulting intervals have right endpoints
+\[
+d-j+a_j,\qquad a_0=0,\quad a_1=1.
+\]
+Consecutive endpoints differ by at most one. In fact, taking just the last two factors with $D=0$ and $2\le j\le d$ already gives a $1/d$-net of normalized radii in $[a_d/d,1]$. For exact realization we use the full intervals with $D$ fixed. They cover $[D+a_{d-D},d]$ for $d-D\ge2$, so \eqref{tree} with $C=D$ proves the theorem.
+
+We adapt the comparison of one orbit of commutators with a whole family used for random walk speed in \cite{Blanchi}. Here we count closed walks in graph products. A single new commutation can only affect walks that visit two specified vertices alternately. There are enough pairs at the next distance to outweigh this change. We first make this comparison for return series. Free products then give an interval at the tree bound. For \eqref{amen} we need a second use of the comparison, with a cyclic symmetry on the generators.
+
+\section{Return series and free products}
+
+For a marked group $A$ put $G_A(t)=\sum_{k\ge0}c_k(A)t^k$, where $c_k$ counts words of length $k$ equal to the identity. Write $t_A(w)$ for the inverse of $t\mapsto tG_A(t)$ on its positive interval of convergence and set
+\[
+R_A(w)=1/t_A(w)-1/w.
+\]
+We recall the free product formula in a form convenient for comparing factors. See Cartwright and Soardi \cite{CS} for the first-return method and Woess \cite[Eq.~(9.21) and Thm.~9.22]{Woess} for the formula in random walk normalization.
+
+\begin{lemma}\label{free}
+With the union of the markings on a free product of finitely many groups $A_i$, the adjacency norm is
+\[
+\inf_{w>0}\left(\frac1w+\sum_i R_{A_i}(w)\right)
+\]
+on the common domain of the inverses. Each $R_A$ is nonnegative and nondecreasing. Uniformly over markings of bounded degree, as $w\to0$,
+\[
+R_A(w)=c_2(A)w+c_3(A)w^2+O(w^3).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $f_i=1-1/G_{A_i}$ be the first-return series and let $u_i(z)$ count first returns in the free product starting in factor $i$. Put $h=1-\sum_i u_i$. Free product normal form gives
+\[
+u_i=(h+u_i)f_i\bigl(z/(h+u_i)\bigr).
+\]
+Indeed each internal vertex of a first return of length $k$ in $A_i$ admits a sequence of excursions starting in other factors, with series $(h+u_i)^{-1}$. Below the radius of convergence of the free product series, $h>0$ and $t_i=z/(h+u_i)$ satisfies $t_iG_{A_i}(t_i)=z/h=w$. Thus $u_i=zR_{A_i}(w)$ and $1/z=1/w+\sum_i R_{A_i}(w)$. Endpoint values, if needed, follow by taking limits.
+
+Conversely, given $w$ in the common domain define $z$ by this last equality and set $u_i=zR_{A_i}(w)$. These numbers solve the recursions with $h=z/w>0$. Each term of length $k$ on the right is proportional to $z^k(1-\sum_{j\ne i}u_j)^{1-k}$ and hence nondecreasing in the other variables. Iteration from zero, counting excursions of bounded nesting depth, shows convergence of the full return series at $z$. Its radius is the reciprocal of the norm, giving the formula. Finally $R_A(w)=f_A(t_A(w))/t_A(w)$, so monotonicity follows from nonnegative coefficients. For degree at most $B$, the bound $c_k\le B^k$ gives $G_A(t)=1+O_B(t^2)$ for $0\le t\le1/(2B)$. Hence $t_A(w)=w(1+O_B(w^2))$ for $w$ in the same interval, and expanding $f_A$ gives the estimate.
+\end{proof}
+
+We will use products of total degree $d$ with factors of bounded degree, at least $d/2$ of the generators being separate free involutions. The bound on the degrees is fixed while $d$ tends to infinity. In all such products the infimum is a minimum on
+\[
+J_d=[1/(4\sqrt d),10/\sqrt d].
+\]
+Indeed at $w=1/\sqrt d$ the expression is $2\sqrt d+O(1)$, uniformly by the geometric bound on return counts. Below $J_d$ the first term suffices, and above $J_d$ the involutions alone contribute at least $(d/2)R_{C_2}(10/\sqrt d)>3\sqrt d$ by monotonicity. All inverses are defined on $J_d$ for large $d$.
+
+\subsection{Independent commutations}
+
+Let $P$ be the free product of five groups of order two, with generators $a,b,c,e,f$. For each sufficiently large $n$ let $q_n$ be the largest partial sum $\sum_{j=1}^k j!$ not exceeding $n/8$. Thus $1\le q_n\le n/8$ and $q_n$ converges in $\widehat{\mathbb Z}$ to an element outside $\mathbb Z$. The residues of the limit modulo $(k+1)!$ are these partial sums for large $k$, and their distances from both ends of the residue interval tend to infinity. Let
+\[
+U_n=\{(ab)^{q_n}v:v\text{ reduced in }c,e,f,\ |v|=n-2q_n\}.
+\]
+Thus $|U_n|\ge 2^{3n/4}$, and the union $U$ is disjoint from its inverse.
+
+For $E\subseteq U$ take involutions $u_x$, $x\in P$, with the sole additional relations $[u_x,u_{xv}]=1$ for $x\in P$, $v\in E$. Let $A_E$ be the semidirect product of this graph product by $P$ acting by left translation. Mark it by the five generators of $P$ and $u_1$. For $E=\varnothing$ these are free involutions, as is seen by eliminating the conjugates $u_x$.
+
+The groups $A_E$ are residually finite. We give the separation argument here for this special case of Needham's criterion for graph wreath products \cite[Thm.~1.1]{Needham}. Killing $c,e,f$ maps the words at level $n$ to $(ab)^{q_n}$ in the infinite dihedral group. Reduction in finite dihedral groups separates any fixed element of $P$ from all sufficiently late levels and their inverses. Residual finiteness of $P$ then separates each element outside $E\cup E^{-1}$ from that set in a finite quotient. For a word in the graph product choose a finite quotient of $P$ injective on its support, separating $1$ from $E$ and preserving all nonedges on the support, by applying this separation to the finitely many differences. The graph product on the quotient, with edges given by the images of $E$, contains the original subgroup on this support since full subgraphs give retracts. Its extension by the finite quotient is residually finite by Green \cite[Ch.~5]{Green} and stability under finite extensions. Words projecting nontrivially to $P$ are detected in $P$ itself.
+
+We also need a marking on which a cyclic group acts transitively. Put the six generators at positions $1,2,4,8,16,32$ in a list $(g_j)_{j\in\mathbb Z/65}$, with identities elsewhere. In $A_E^{65}$ let $B_E$ be generated by the involutions
+\[
+s_i=(g_{i+j})_{j\in\mathbb Z/65},\qquad i\in\mathbb Z/65.
+\]
+They are distinct and permuted cyclically by the coordinate shift. Two different positions in the list of generators are simultaneously nontrivial in at most one coordinate, since the nonzero ordered differences of the six powers of two are distinct modulo $65$. Indeed the positive differences are distinguished by their $2$-adic valuations and odd parts, and are at most $31$.
+
+\begin{lemma}\label{compare}
+Let $F_E$ denote either $A_E$ or $B_E$. For $v\in U_n\setminus E$, $V\subseteq U_n\setminus E$ and $0<t\le10^{-3}$,
+\[
+\begin{aligned}
+0\le G_{F_{E\cup\{v\}}}(t)-G_{F_E}(t)&\le Kt^{4n+4}(11/10)^{4n},\\
+G_{F_{E\cup V}}(t)-G_{F_E}(t)&\ge |V|t^{4n+4},
+\end{aligned}
+\]
+with an absolute constant $K$.
+\end{lemma}
+
+\begin{proof}
+In $A_E$ the words $[u_1,vu_1v^{-1}]$ give the lower bound, since two nonadjacent vertices generate a free product. For $B_E$ use the letters of the specified coordinate $j=0$. In any other coordinate either the letter for $u_1$ disappears or all letters of $v$ disappear, by the difference property. Thus these words give the same lower bound.
+
+In the upper bound choose a coordinate in which the projected word has just become trivial. Its path in the tree of $P$ records a letter $u_x$ each time $u_1$ is used at $x$. By graph product normal form \cite[Thm.~3.9]{Green}, a trivial recorded word can be paired into equal letters so that interleaving pairs commute. Indeed one cancels equal letters separated only by letters commuting with them and records each cancellation. Conversely such a pairing suffices, by removing a pair of shortest span first. Hence two interleaving pairs must use a new edge. In cyclic order there are four occurrences at
+\[
+x,\quad xv,\quad x,\quad xv.
+\]
+Rotate the word to start at the first occurrence and translate the path to start at $1$. A path of length $\ell$ between $1$ and $v$ in either direction contains the prescribed geodesic as a subsequence. Including idle steps, there are at most $\binom{\ell}{n}65^{\ell-n}$ possibilities. Thus each intervening segment has series bounded by $s^n/(1-65s)^{n+1}$. The choice of coordinate costs at most $65$ and undoing the rotation costs at most the length of the word. Taking $s=1.01t$ absorbs the latter factor into an absolute constant, since $\sup_k k(1.01)^{-k}<\infty$. The claim follows from $1.01/(1-65s)<1.1$.
+\end{proof}
+
+\begin{lemma}\label{interval}
+For sufficiently large $d$ (depending only on the degree bound for the factors), consider a product as in Lemma~\ref{free} with at least $d/2$ separate free involutions. Vary one factor $A_E$ or a positive number of identical factors $B_E$. Keep all other factors fixed. Put $N=\lceil100\log d\rceil$. As $E$ varies over subsets of $\bigcup_{n\ge N}U_n$, the norms fill a nondegenerate closed interval.
+\end{lemma}
+
+\begin{proof}
+At fixed $w\in J_d$, an increase of the return series at $t=t_{F_E}(w)$ decreases the inverse and increases $R$. To compare two extensions, evaluate both series at the inverse for the first extension. All such arguments belong to $[1/(8\sqrt d),10/\sqrt d]$ for large $d$. By Lemma~\ref{compare} the gain from one word of level $n$ is smaller than the gain from all words of level $n+1$ whenever both are available. Indeed the ratio is bounded by
+\[
+K(8\sqrt d)^4\bigl((11/10)^4/2^{3/4}\bigr)^n<1\qquad(n\ge N)
+\]
+for large $d$. Thus at the inverse for the single-word extension, the return series for the whole next level is strictly larger. Its inverse is smaller, so its objective is strictly larger throughout $J_d$. Evaluating at the minimizer of this larger objective gives the same strict ordering of the minima.
+
+Decide membership one word at a time in order of increasing length. Associate to each finite choice the interval between the norms obtained by omitting or including all undecided words. The two resulting intervals overlap by the comparison just proved. Their endpoints along any branch converge to the same limit, since each return count depends on finitely many choices and the series converge uniformly on the indicated range. This gives continuity of the inverses and of the minima. Following a child containing a prescribed point proves the assertion. Strict increase follows already from one commutator.
+\end{proof}
+
+\section{An interval at the tree bound}
+
+The interval in Lemma~\ref{interval} can be very short. To enlarge it, we use cycles of successive lengths. In the following comparisons all factors have bounded degree and the estimates hold uniformly on $J_d$.
+
+If a change of factor increases a return series $G$ to $\widetilde G$, the corresponding change of $R$ satisfies
+\begin{equation}\label{change}
+\widetilde R(w)-R(w)=(1+O(w^2))\frac{\widetilde G(t)-G(t)}w,\qquad t=t_G(w).
+\end{equation}
+Indeed both inverse arguments are $w(1+O(w^2))$, and the derivative of $s\widetilde G(s)$ between them is $1+O(w^2)$. Apply the mean value theorem and subtract the reciprocals.
+
+Compare the cycle of length $\ell\ge3$ with the line, both of degree two. For $r=(1-\sqrt{1-4t^2})/(2t)$ the Green function of the line from $0$ to $j$ is $r^{|j|}/\sqrt{1-4t^2}$, by the second-order recurrence. Summing over the nonzero multiples of $\ell$ gives the increase
+\[
+\frac{2r^\ell}{(1-r^\ell)\sqrt{1-4t^2}}.
+\]
+Thus for $3\le\ell\le4N+6$ the change in $R$ is between $w^{\ell-1}$ and $3w^{\ell-1}$ for large $d$, since $\ell w^2=o(1)$.
+
+For an integer $b\ge3$ compare $b$ free involutions with the complete graph on $b+1$ vertices, realized by a cyclic group with all nonidentity elements. The return counts of length three change from zero to $b(b-1)$. By \eqref{change} the increase in $R$ lies between $\tfrac12 b(b-1)w^2$ and $2b(b-1)w^2$ for large $d$ depending on $b$.
+
+\begin{proposition}
+Assertion \eqref{tree} holds.
+\end{proposition}
+
+\begin{proof}
+Fix $b$ so large that $(b-1)/160>C$. In a free product of total degree $d$, reserve the following factors.
+\begin{itemize}
+\item $\lfloor d/(4b)\rfloor$ groups of $b$ free involutions each, which may be replaced by complete graphs as above,
+\item $\lceil3b^2\rceil$ copies of the line which may be replaced by triangles, and $\lceil20\sqrt d\rceil$ copies for each cycle length $4\le\ell\le4N+6$,
+\item one copy of $A_E$ as in Lemma~\ref{interval}.
+\end{itemize}
+Fill the remaining degree with separate free involutions. There are at least $d/2$ of them since the cycles require $O_b(\sqrt d\log d)$ generators. Initially the graph is a tree, because a line is also the Cayley graph of two free involutions.
+
+Make the replacements one at a time in the order listed, by increasing length for cycles, and finally choose $E$. Each single increase of the objective of Lemma~\ref{free} is bounded above by the sum of the available increases in the next family, pointwise on $J_d$. For complete graphs use the triangles, and for cycles use $20\sqrt d\,w\ge5$. For the last cycle, one commutator of level $N$ increases $R_{A_\varnothing}$ by at least $\tfrac12 w^{4N+3}$ by \eqref{change}, since $Nw^2=o(1)$. This exceeds $3w^{4N+5}$.
+
+Taking minima preserves each comparison between the two resulting objectives. Thus the same interval subdivision as in Lemma~\ref{interval} applies, with that lemma supplying the final intervals. The complete graphs alone raise the minimum by at least
+\[
+\left\lfloor\frac d{4b}\right\rfloor\frac{b(b-1)}{32d}>C
+\]
+for large $d$. All the free products are infinite and residually finite.
+\end{proof}
+
+\section{An interval at the amenable endpoint}
+
+We first realize an interval of angles between two subspaces of a regular representation. We then let a cyclic shift bring each subspace into play in turn. The relevant comparison will be between a change of angle and a change of cycle length.
+
+\begin{lemma}\label{angle}
+There exist $0<c_-<c_+<1$ and arbitrarily large integers $R$ with the following property. For every $c\in[c_-,c_+]$ there is an infinite residually finite group $\Gamma$ with a subgroup $K$ of order $R$ and an involution $x$ such that, writing $P$ for averaging over $K$ and $Q=xPx$ in the regular representation, one has $\|PQ\|=c$.
+\end{lemma}
+
+\begin{proof}
+Fix a sufficiently large $m$ and take $B=B_E^{*m}$. Lemma~\ref{interval} applies here with the following minor change to the localization of the minimum. With $d=65m$, all $m$ terms are equal to $65w+O(w^2)$ near zero, so the same comparison at $10/\sqrt d$ works without separate involutions. The pointwise comparison is unchanged on multiplying by $m$. The normalized norms contain a fixed nondegenerate interval inside $(0,1)$, since evaluating the objective at $w=1/\sqrt d$ gives $2\sqrt d+O(1)$.
+
+Cycling the factors and applying the coordinate shift at the last transition gives an automorphism transitive on the $65m$ generators. Let $K$ be cyclic of any order $R$ divisible by $65m$, acting by this automorphism, and put $\Gamma=B\rtimes K$. Let $x$ be one of the marked involutions. In the left regular representation, identify the normalized indicators of the cosets $Ky$ with the basis vectors $\delta_y$ of $\ell^2(B)$. Then
+\[
+PxP\delta_y=\frac1R\sum_{k\in K}\delta_{(k^{-1}xk)y}.
+\]
+Each generator appears equally often. Hence $\|PQ\|=\|PxP\|=\rho(B)$. Finite extensions preserve residual finiteness.
+\end{proof}
+
+\subsection{The cyclic shift}
+
+For $n\ge3$ let $t$ generate $C_{2n}$ acting on $\Gamma^n$ by shifting the factors cyclically and conjugating by $x$ on passing from the last to the first. In $\Gamma^n\rtimes C_{2n}$ take the subgroup generated by $t,t^{-1}$ and the $R-1$ nonidentity elements of $K$ in the first factor. Its degree is $R+1$. It is residually finite, and infinite since $\langle K,xKx\rangle$ would otherwise be finite, forcing $\|PQ\|=1$.
+
+We may compute the norm in the ambient group by the coset decomposition. Inversion intertwines the left and right regular representations. Add the identity to the adjacency operator. In coordinates $gt^j$ with right multiplication as the walk, the resulting operator has the form
+\begin{equation}\label{operator}
+T+T^{-1}+R\operatorname{diag}(P_1,\ldots,P_n,Q_1,\ldots,Q_n),
+\end{equation}
+where $T$ shifts the $2n$ sites and subscripts indicate tensor coordinates.
+
+\begin{lemma}\label{model}
+For $0<c<1$ the top of \eqref{operator} equals $L_n(c)$, the top obtained by using rank-one projections in $\mathbb R^2$ onto unit vectors $e,f$ with $\langle e,f\rangle=c$ in each coordinate. The function $L_n$ is continuous and nondecreasing on $[0,1]$, and $s\mapsto\log L_n(e^s)$ is convex for $s<0$.
+\end{lemma}
+
+\begin{proof}
+Expand a power in paths between sites. In each coordinate the product of projections has norm at most $c^j$ if there are $j$ changes after consecutive repetitions are removed. This follows by factoring an alternating product into successive two-projection maps between their ranges. In the rank-one model its matrix coefficient at $(e+f)/\|e+f\|$ is at least $c^j/2$, including the empty product. Thus each block norm of the original power is bounded by $2^n$ times the corresponding scalar compression of the model power at the tensor product of these vectors. Applying this scalar matrix to the vector of norms of the input blocks bounds the norm of the $k$-th power by $2^n L_n(c)^k$. Taking $k$-th roots at fixed $n$ gives the upper bound. Both operators have norm equal to their top, since their lower spectral bounds are $-2$ and their tops are at least $R$.
+
+Conversely, for $0<c<1$ take unit vectors $v$ in the range of $P$ with $PQPv-c^2v\to0$. Then $u=Qv/\|Qv\|$ satisfies $\langle v,u\rangle\to c$, $Pu-cv\to0$ and $Qv-cu\to0$. Their spans, after orthonormalization, give compressions converging to the two model projections. Taking tensor products proves the reverse inequality.
+
+In the finite model the trace of each even power is a polynomial in $c$ with nonnegative coefficients. Indeed in each coordinate a nonempty cyclic product contributes one factor $c$ for each change of vector, and an empty product contributes $2$. Taking roots and passing to the limit proves monotonicity and logarithmic convexity by Hölder's inequality. Continuity follows from the matrix entries.
+\end{proof}
+
+\subsection{Comparison with a path}
+
+Write $B_n=R+2\cos(\pi/(n+1))$. Restricting to the first $n$ sites with tensor $e^{\otimes n}$ gives $L_n(c)\ge B_n$. The boundary values of the normalized first Dirichlet eigenvector are of order $n^{-3/2}$. The square of this quantity governs the variation of the spectral top.
+
+\begin{lemma}\label{bounds}
+There are absolute constants $a,A>0$ such that
+\[
+L_n(c)\ge B_n+ac^2n^{-3}.
+\]
+If $b=c+2\sqrt{2/(R+2)}\le1/2$, then
+\[
+L_n(c)\le B_n+Abn^{-3}.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $u_j=\sqrt{2/(n+1)}\sin(\pi j/(n+1))$. Compress to the span of the preceding Dirichlet vector with coefficients $u_j$ and a vector at site $n+1$ with tensor $f\otimes e^{\otimes(n-1)}$. The matrix is
+\[
+\begin{pmatrix} B_n&cu_n\\cu_n&R\end{pmatrix}.
+\]
+Its largest eigenvalue exceeds $B_n$ by at least $c^2u_n^2/3$. Since $u_n^2\ge8/(n+1)^3$, we may take $a=1$.
+
+For the upper bound let $M_n(b)$ be the adjacency matrix of the path on $n$ vertices with diagonal entries $b$ at its two ends and zero elsewhere. We claim that
+\begin{equation}\label{path}
+L_n(c)\le R+\|M_n(b)\|.
+\end{equation}
+Let $\lambda=L_n(c)$ and write $D$ for the block diagonal projection in \eqref{operator}. Since $\lambda>R$, the eigenvalue equation implies that
+\[
+(\lambda-R)(\lambda-RD)^{-1}(T+T^{-1})
+\]
+has eigenvalue $\lambda-R$. The diagonal multiplier has blocks
+\[
+H_j=pI+(1-p)D_j,\qquad p=1-R/\lambda\le2/(R+2).
+\]
+In the row expansion of the $k$-th power, each path of $k$ steps contributes the product of the $H_j$ at its successive departure sites. Group the factors by tensor coordinate, preserving their order within each coordinate.
+
+Each switch between the two projections in one coordinate costs a factor of at most $b$ in norm. Indeed put $S_j=H_j^{1/2}=\sqrt p\,I+(1-\sqrt p)D_j$. For successive visits $i,j$ to that coordinate with different projections,
+\[
+\|S_iS_j\|\le (1-\sqrt p)^2c+2\sqrt p-p\le b.
+\]
+These bounds multiply even for switches sharing a visit, since
+\[
+H_{j_1}\cdots H_{j_r}
+=S_{j_1}(S_{j_1}S_{j_2})\cdots(S_{j_{r-1}}S_{j_r})S_{j_r}
+\]
+and all the $S_j$ are contractions.
+
+Lift the path to the line and place its initial site at the left endpoint of an interval of $n$ consecutive integers. Whenever a step leaves the interval, shift the interval one place in the same direction. Each residue modulo $n$ has one representative in the interval. Once visited, that residue is always represented by its most recently visited site, since a representative changes only when the walk steps onto its replacement. The old and new representatives differ by $n$, so they carry the two different projections in the same coordinate.
+
+Thus each shift gives a distinct switch except possibly on the first visit to a residue or on the final step, whose arrival is unrecorded. There are at most $n-1$ such first visits after the initial site. For $h$ shifts the path contribution therefore has norm at most $b^{h-n}$. Relative to the interval, the walk takes nearest-neighbour steps on $[1,n]$ with a loop at each end. Each loop records one shift and its endpoint determines the direction, so the relative path determines the lifted path given its start.
+
+Weighting each loop by $b$ now gives the matrix $M_n(b)$. The sum of block norms in any row of the $k$-th power is bounded by
+\[
+b^{-n}\sum_{j=1}^n (M_n(b)^k)_{1j}
+\le b^{-n}\sqrt n\,\|M_n(b)\|^k.
+\]
+Apply this bound at a block of maximal norm of an eigenvector for $\lambda-R$. Taking $k$-th roots and letting $k\to\infty$ at fixed $n$ proves \eqref{path}.
+
+Finally, with $\theta=\pi/(n+1+4b)$, the positive vector $v_j=\sin((j+2b)\theta)$ satisfies $M_n(b)v\le2\cos\theta\,v$. At either endpoint the required inequality is $b\sin((1+2b)\theta)\le\sin(2b\theta)$, by concavity of sine and $1+2b\le2$. Now $2\cos\theta-2\cos(\pi/(n+1))\le 8\pi^2 b/n^3$ by the mean value theorem.
+\end{proof}
+
+\subsection{Overlapping intervals}
+
+\begin{proposition}
+Assertion \eqref{amen} holds.
+\end{proposition}
+
+\begin{proof}
+Choose $c_-,c_+$ as in Lemma~\ref{angle}. Take $0<c_0<c_-$ small and then $R$ large enough that $b_0=c_0+2\sqrt{2/(R+2)}\le1/2$ and $Ab_0<ac_-^2/2$. Lemma~\ref{bounds} gives
+\[
+L_n(c_-)-L_n(c_0)\ge ac_-^2/(2n^3).
+\]
+The auxiliary value $c_0$ is used only in the matrix model. By Lemma~\ref{model}, $\log L_n(e^s)$ is convex, hence so is $L_n(e^s)$. Comparing its secant slopes gives
+\[
+L_n(c_+)-L_n(c_-)\ge\frac{\eta}{n^3},\qquad
+\eta=\frac{ac_-^2}{2}\frac{\log(c_+/c_-)}{\log(c_-/c_0)}>0.
+\]
+Thus the attainable defects (degree minus adjacency norm) include
+\[
+[l_n,h_n]=[R+2-L_n(c_+),R+2-L_n(c_-)],\qquad h_n\le\pi^2/(n+1)^2.
+\]
+
+In particular $h_3\ge\eta/27$ since $L_3(c_+)\le R+2$. We compare cycles of consecutive sizes at $c_-$. In the model of size $2N$, $N=n+1$, take a unit minimizing vector for the energy
+\[
+\sum_j\|v_{j+1}-v_j\|^2+R\sum_j\|(I-D_j)v_j\|^2.
+\]
+Its value is $h_N$. Delete a pair of opposite sites and join their neighbours. The unused tensor coordinate is now a multiplicity space. Relabelling the remaining coordinates gives exactly the model of size $2n$. At a deleted site the new edge costs at most twice the sum of the two old edge energies. For each deletion the remaining vector $v^{\prime}$ has energy at least $h_n\|v^{\prime}\|^2$. Averaging over the $N$ possible pairs, the remaining squared norm averages $1-1/N$, and the energy averages at most $(1+2/N)h_N$, since each old edge is involved twice. Hence
+\[
+h_n\le(1+3/n)h_{n+1},\qquad h_n-h_{n+1}\le3\pi^2/n^3.
+\]
+
+Take $m$ fixed with $m\eta>24\pi^2$. In a direct product of $m$ factors, replace factors of size $2n$ by factors of size $2(n+1)$ one at a time. At each stage the attainable defects contain the sum of the corresponding intervals. Its width is at least $m\eta/(n+1)^3$. Its right endpoint drops by at most $3\pi^2/n^3$ in one step. Starting from $mh_3$, these right endpoints tend to zero. Every positive number below $mh_3$ thus belongs to the interval just before the first crossing below it. This argument needs no monotonicity in $n$.
+
+The degree is always $D=m(R+1)$. Defect zero is realized by an infinite abelian group of this degree, using pairs of powers of a generator of $\mathbb Z$ and, for odd degree, an extra involution in a direct factor. This proves \eqref{amen} and completes the proof of Theorem~\ref{main}.
+\end{proof}
+
+The argument leaves open whether the same interval occurs for each $d\ge3$, in particular whether every number in $[2\sqrt2/3,1]$ occurs in degree three.
+
+\begin{thebibliography}{9}
+
+\bibitem{Blanchi} L. Blanchi, \href{https://hexagonmath.org/2612.03720v1}{The joint range of Cheeger constants and random walk speeds on Cayley graphs}, preprint, Hexagon 2612.03720v1 (2026).
+
+\bibitem{CS} D. I. Cartwright and P. M. Soardi, Random walks on free products, quotients and amalgams, Nagoya Math. J. \textbf{102} (1986), 163--180.
+
+\bibitem{Green} E. R. Green, Graph products of groups, Ph.D. thesis, University of Leeds, 1990.
+
+\bibitem{KP} M. Kassabov and I. Pak, Monotone parameters on Cayley graphs of finitely generated groups, Groups Geom. Dyn. \textbf{20} (2026), 1493--1521.
+
+\bibitem{Needham} A. Needham, \href{https://arxiv.org/abs/2509.11170}{Residual finiteness of graph wreath products}, arXiv:2509.11170 (2025).
+
+\bibitem{Woess} W. Woess, \emph{Random Walks on Infinite Graphs and Groups}, Cambridge Tracts in Mathematics 138, Cambridge University Press, Cambridge, 2000.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,646 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Range of Sofic Measure Entropy}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Range}{\mathcal R}
+\begin{document}
+\title{The Range of Sofic Measure Entropy}
+\author{Luca Blanchi}
+\date{December 18, 2026}
+\subjclass[2020]{Primary 37A35; Secondary 37A15, 94B05}
+\keywords{sofic entropy, Rokhlin entropy, measure-preserving actions, sparse linear systems, expander graphs}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Bowen asked whether two positive values of the sofic measure entropy of a given action must coincide. We construct a single probability-preserving action whose sofic measure entropy takes every value in $\{-\infty\}\cup[0,+\infty]$ as the sofic approximation varies. The group is finitely generated and residually finite, and the action is essentially free with spectral gap. For actions with a finite generating partition, the range can contain any prescribed bounded interval of nonnegative reals. We also realize every pair of entropy values by relabeling the edges of a single sequence of expander graphs and show that sofic measure entropy need not be upper semicontinuous in the edit pseudodistances. The construction uses sparse binary linear systems with different normalized ranks. For systems of size $N$, the joint laws of the coefficients and a uniform random solution agree on every set of at most $\varepsilon N$ coordinates, for a constant $\varepsilon>0$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Sofic entropy counts finite models of an action along a sequence of approximations to the acting group. Some approximations may admit no good models at all. Bowen \cite[Problem 1]{B} asked whether the entropy can depend on the approximation when both values are positive. Airey, Bowen and Lin \cite[Theorem 1.1 and Remark 2]{ABL} constructed a mixing shift of finite type with two different positive topological sofic entropies. A measure accounting for the higher entropy could still have no models along the other approximation.
+
+For a probability-preserving action $\Gamma\curvearrowright(X,\mu)$ write
+\[
+ \Range(X,\mu)=\{h_{\Sigma,\mu}(X,\Gamma):\Sigma\text{ a sofic approximation of }\Gamma\},
+ \qquad \mathcal E=\{-\infty\}\cup[0,+\infty].
+\]
+We use natural logarithms and $\log 0=-\infty$.
+
+\begin{theorem}\label{range}
+There is a finitely generated residually finite group $\Gamma$ with the following actions, all essentially free and with spectral gap.
+\begin{enumerate}
+\item For every $L>0$ there is an invariant probability measure on a finite-alphabet shift with $[0,L]\subseteq\Range(X,\mu)$.
+\item There is an invariant probability measure on a shift over a Cantor alphabet such that $\Range(X,\mu)=\mathcal E$.
+\end{enumerate}
+The indicated values are attained by transitive finite actions whose Schreier graphs form expanders. They are unchanged if the upper limit in the entropy formula is replaced by a lower limit.
+\end{theorem}
+
+This also answers a question of Bowen on Rokhlin entropy \cite[Problem 2]{B}. Spectral gap implies ergodicity, and Rokhlin entropy bounds every sofic measure entropy from above \cite[Section 1.7]{B}. In the first example it is finite by the coordinate generator and at least $L$, although some approximation gives zero. In the second it is infinite even though every finite positive sofic entropy occurs.
+
+We can also vary the entropy by relabeling the edges of a single sequence of graphs. We retain directions, loops and multiplicities when forgetting generator labels.
+
+\begin{theorem}\label{graphs}
+There are a finitely generated residually finite group $G$, a finite generating set $S$, an involutive automorphism $\tau$ permuting $S$, and an essentially free probability-preserving action $G\curvearrowright(X,\nu)$ with spectral gap such that every pair
+\[
+ (h_{\Sigma,\nu},h_{\Sigma\circ\tau,\nu})\in\mathcal E^2
+\]
+is realized on the same sequence of unlabeled expander graphs. Here $\Sigma$ consists of transitive actions and $\Sigma\circ\tau=(\sigma_n\circ\tau)_n$. For every $L>0$ the same conclusion holds on a finite alphabet for all pairs in $(\{-\infty\}\cup[0,L])^2$, allowing the action and graphs to depend on $L$.
+\end{theorem}
+
+For approximations on the same sets $V_n$, Bowen \cite[Section 2.2.4]{B} uses the edit pseudodistances
+\[
+ d^F(\Sigma,\Sigma')=\limsup_n\frac{|\{v:\sigma_n(g)v\ne\sigma'_n(g)v
+ \text{ for some }g\in F\}|}{|V_n|}
+\]
+for finite $F\subset G$. The next consequence answers the measure-theoretic part of \cite[Problem 10]{B}.
+
+\begin{corollary}\label{edit}
+Sofic measure entropy need not be upper semicontinuous even among approximations giving finite positive entropy. In the Cantor example of Theorem~\ref{graphs} there are approximations $\Sigma^{(j)}$ converging to $\Sigma$ in every $d^F$ with
+\[
+ 0<h_{\Sigma,\nu}<\infty,\qquad
+ h_{\Sigma^{(j)},\nu}=(j+1)h_{\Sigma,\nu}.
+\]
+\end{corollary}
+
+\subsection{Method}
+Austin, Bowen and Shriver \cite{ABS} used low-density parity-check codes to study clustering in model spaces. Here we vary the exponential growth rate of the number of models. Our starting point is Yoshida's construction of sparse matrices with the same local limit and different normalized ranks \cite{Y}, using the cup products of Li, Li, Han and Liu \cite{Li}.
+
+There are two obstacles. The model includes a solution as well as the coefficients, and even a few solution bits can detect long linear relations. In Section 2 we use local testability in one block and distance in another to reduce each such test to boundedly many coefficient bits. These bits need not be close in the underlying graph. Conversely, counting solutions at fixed coefficients gives no upper bound if a model may freely change the coefficients. We encode them by permutations that expand inside each color class. For infinitely many layers an additional permutation recovers the colors from the distribution of its endpoints.
+
+\subsection{Counting names}
+All our approximations are homomorphisms $\sigma_n:\Gamma\to\Sym(V_n)$ for which the fraction of points fixed by each $g\ne e$ tends to zero. Write $gv=\sigma_n(g)v$. Use the shift $(gx)(h)=x(hg)$ on $X=A^\Gamma$, where $A$ is finite or a countable product of finite sets. For $f:V_n\to A$ let $P_f$ be the law of $(f(gv))_{g\in\Gamma}$ at a uniform site. Let $\pi_p$ retain the first $p$ factors, or all symbols in the finite case. Then
+\begin{equation}\label{names}
+ h_{\Sigma,\mu}=\sup_p\inf_{U\ni\mu}\limsup_n
+ \frac1{|V_n|}\log|\{\pi_p f:P_f\in U\}|,
+\end{equation}
+where $U$ runs over weak-$*$ neighborhoods of $\mu$.
+
+Indeed, use the compatible metric formulation of Kerr \cite[Theorem 3.1]{K}. Names give exactly equivariant maps, and distinct projected labelings are separated in the uniform metric at any scale below the minimum distance for disagreement in the prefix at $e$. Conversely, for an approximate model $\phi$ put $f(v)=\phi(v)(e)$. On any finite window $F$ and prefix $p$, the names agree with $\phi$ off at most $\delta|V_n|$ sites for arbitrarily small $\delta$ by testing equivariance at $e$ for each $g\in F$. Testing cylinder frequencies and further equivariances ensures $P_f\in U$. At a given separation scale choose $F,p$ so agreement there implies distance less than half that scale. At fixed $\pi_p f$ a separated family has size at most
+\[
+ \sum_{j\le\delta|V_n|}\binom{|V_n|}{j}|\pi_p A|^{j|F|},
+\]
+by recording the exceptional sites and the window patterns there. Its normalized logarithm tends to zero with $\delta$, independently of the further tests for $U$. This argument also works with lower limits.
+
+\section{Matching marginals on a linear number of coordinates}
+
+\subsection{The underlying linear codes}\label{input}
+We separate the linear algebra needed for the counting argument from the geometry needed to read the equations in a fixed window (Section~\ref{reading}).
+
+\medskip\noindent\textbf{Code parameters.}
+Put $R=2^r$ and $N=R^2-1$. For every sufficiently large even $r$ there are three pairs of binary spaces of coboundaries and cocycles
+\[
+ B_i\subseteq Z_i=\ker H_i\subseteq\F_2^{n_i},\qquad i=1,2,3,
+\]
+with $n_i=\Theta(N)$ and $\Theta(N)$ checks of bounded row and column weights. The following constants are uniform in $N$.
+\begin{enumerate}
+\item For $v\in\im H_1$ there is an $x$ with $H_1x=v$ and $\wt(x)\le C\wt(v)$.
+\item For $i=2,3$ every member of $B_i^\perp\setminus Z_i^\perp$ has weight at least $\delta N$.
+\item There is a trilinear form $T(x,y,b)=x^{\mathsf T}D_b y$ with each coordinate in boundedly many monomials. On $Z_1\times Z_2\times Z_3$ it vanishes when any argument is a coboundary. For some $b_*\in Z_3$,
+\begin{equation}\label{rank}
+ \operatorname{rank}\big(T(\cdot,\cdot,b_*)|_{Z_1\times Z_2}\big)\ge cN.
+\end{equation}
+\end{enumerate}
+
+\medskip\noindent\textbf{Construction.}
+Lemma~\ref{slice} in Appendix~\ref{pairing} gives the pairing over a fixed finite field. We describe the passage to binary coordinates using \cite[Sections 2.2 and 3.3--3.4]{Li}. Take the three degree-two blocks before the repetition step for transversal gates. In binary coordinates $H_i=H_{Z,i}$ is the degree-two coboundary and $B_i=\im H_{X,i}^{\mathsf T}$. Use dual bases for the field trace pairing when passing to dual coordinates. The field and stalk dimensions are fixed. The cell counts in \cite[(3.2)]{Li} in degrees two and three give the size bounds, retaining the full check lists.
+
+Apply \cite[Theorem 4.12]{GJ} with $t=6$, $k=2$. In the trace-dual bases, \cite[Lemma 10.1 and Proposition 10.2]{GJ} give both the binary distance and the soundness inequality. For $H_1x=v$, the latter bounds the distance from $x$ to $\ker H_1$ by $C\wt(v)$. Subtracting a nearest cocycle gives the first property. The distance bound for the dual coordinates gives the second.
+
+For the third property take the cup product on cochains paired with the cycle of Lemma~\ref{slice}, followed by the field trace. The product descends to cohomology on cocycles, and bounded incidence gives the monomial bound. With the third input fixed at $b_*$, the bilinear form and its trace have the same radicals. Indeed, a nonzero value can be scaled in either argument to have nonzero trace. The binary rank is therefore the rank over $E$ times $[E:\F_2]$, giving \eqref{rank}. See also \cite[Appendix A]{Y}.
+
+\subsection{The two distributions}
+For type $i\in\{0,1\}$ choose $b$ uniformly in $ib_*+B_3$ and, conditionally on $b$, choose $(y,z)$ uniformly in
+\begin{equation}\label{system}
+ K_b=\{(y,z):H_2y=0,\ D_b y+H_1^{\mathsf T}z=0\}.
+\end{equation}
+Here $z$ is indexed by the rows of $H_1$. Since $\im H_1^{\mathsf T}=Z_1^\perp$, the projection onto $y$ is the right radical $Y_i$ of $T(\cdot,\cdot,b)$ on $Z_1\times Z_2$. It depends only on the coset of $b$. We have $Y_0=Z_2$ and
+\[
+ r_N:=\dim Y_0-\dim Y_1\ge cN
+\]
+by \eqref{rank}. Each nonempty fiber of this projection is a translate of $W=\ker H_1^{\mathsf T}$.
+
+\begin{lemma}\label{small}
+There is an $\varepsilon>0$ independent of $N$ such that the two laws of $(b,y,z)$ agree on every set of at most $\varepsilon N$ coordinates.
+\end{lemma}
+\begin{proof}
+Let $\Delta$ bound the number of monomials of $T$ containing any one coordinate of $x$. Choose $\varepsilon>0$ with $(1+C\Delta)\varepsilon<\delta$. Consider a character with frequencies $(w,u,v)$ on $(b,y,z)$ of total weight $q\le\varepsilon N$.
+
+Given $b$, the mean of $(-1)^{u^{\mathsf T}y+v^{\mathsf T}z}$ is the indicator that
+\[
+ H_1x=v,\qquad u+D_b^{\mathsf T}x\in Z_2^\perp
+\]
+for some $x$, by the row space of \eqref{system}. If the first equation is insoluble the mean is zero. Otherwise choose a solution $x_0$ of weight at most $Cq$, independently of $b$. For any other solution $x$, $D_b^{\mathsf T}(x-x_0)$ annihilates $B_2$ since $x-x_0$ is a cocycle and $T$ vanishes on coboundaries in the second slot. Thus existence of a simultaneous solution implies
+\[
+ u+D_b^{\mathsf T}x_0\in B_2^\perp.
+\]
+Its weight is at most $\wt(u)+\Delta\wt(x_0)\le(1+C\Delta)q<\delta N$. The second property puts it in $Z_2^\perp$, so it suffices to test $x_0$.
+
+The conditional mean depends only on the $b$-coordinates in monomials meeting the support of $x_0$. Including the support of $w$ gives at most $\Delta\wt(x_0)+\wt(w)<\delta N$ coordinates, chosen independently of $b$. On this set $B_3$ and $Z_3$ have equal projections, since a separating functional would contradict the second property for $i=3$. The two uniform coset laws therefore give the same expectation after multiplication by $(-1)^{w^{\mathsf T}b}$. Fourier inversion proves the claim.
+\end{proof}
+
+Choose coordinate sets $I,J$ giving isomorphisms of $Y_1,W$ onto $\F_2^I,\F_2^J$. For either type the map $(y,z)\mapsto(y_I,z_J)$ on $K_b$ is onto. First realize the prescribed $y_I$ inside $Y_1$, then adjust $z$ by $W$. Thus after recording these bits the number of completions is
+\begin{equation}\label{fibers}
+ 2^{r_N}\quad(i=0),\qquad 1\quad(i=1).
+\end{equation}
+The same coordinate sets $I,J$ work for both types. Pass to a subsequence with $r_N/N\to d>0$ and put $\beta=d\log 2$.
+
+\section{Finite actions and their labels}
+
+\subsection{Reading the equations}\label{reading}
+Bounded incidence alone would not ensure that the rows of \eqref{system} can be read in a fixed window of actions of one group. We use the covers in \cite[Proposition 3.1 and Lemma 3.12]{Li}. Before taking the quotient by the stabilizer $U_R$ of $e_1$, the varying-place cover is principal with group $G_R=\mathrm{SL}_2(\F_R)$. The base has bounded size, including the factor three in \cite[(3.2)]{Li}. Fix its incidence data along a subsequence. Our sites are
+\[
+ V_R^0=U_R\backslash G_R\simeq\F_R^2\setminus\{0\},
+ \qquad U_Rg\longmapsto g^{-1}e_1.
+\]
+Choose one lift of each base cell. Each incidence then takes a lift indexed by $g$ to one indexed by $ga$ for a fixed $a\in G_R$, by translating the incidence at the identity. On sites this is the linear map $a^{-1}$.
+
+Group all coordinates over the base cells by site. Coboundaries follow incidences and transposes follow them backwards. Each monomial of the cubical cup product uses faces of a single cube. From a row of $D_b$ one can go to the incident cubes and then to the faces carrying $y,b$. Thus fixed finite lists of paths suffice. Store the coefficients, including the local entries of the evaluating cycle, at the sites and require unused slots to be zero.
+
+After extraction, every word in the incidence matrices is eventually the identity or eventually different from it. Let $\Lambda$ be the free group on the list modulo the former words. All sufficiently late tuples define actions of $\Lambda$ simultaneously. Indeed, in the coordinate ring over $\F_2$ of the product of copies of $\mathrm{SL}_2$, the entries of $w-1$ for the former words generate an ideal. Inversion is polynomial, so by Noetherianity finitely many of these entries generate the ideal and they vanish eventually. A nonidentity matrix fixes at most $R-1$ nonzero vectors. Hence the actions are asymptotically free. Put
+\[
+ \Gamma=\Lambda*F(a_1,a_2,s,t_1,t_2).
+\]
+
+\subsection{Copies and colors}
+Let $\Lambda$ act on the first coordinate of $V=V_R^0\times\{1,\ldots,M\}$. Start with $k$ layers. In layer $j$ use type zero in the first $M_j=\lfloor M\theta_j\rfloor$ copies and type one in the others, with $0\le\theta_j\le1$. Draw independent triples $(b,y,z)$ over copies and layers. The color of a site consists of the local coefficients and, in each layer, $b$, the indicators of membership in $I,J$, the recorded bits $y_I,z_J$ and a fair bit. These bits of extra randomness are independent across sites, copies and layers and independent of the triples. The label also gives all of $y,z$. It gives neither the type nor the copy index.
+
+For fixed $k$ pass to a subsequence along which the expected color frequencies converge with type one throughout. Lemma~\ref{small} gives the same limits for every type assignment. Split each color of positive limiting mass in two by an independent coin at each site, including the outcome in the color. Choose the biases successively to make all positive limiting masses distinct. Only finitely many biases are excluded at each step.
+
+Choose $a_1,a_2$ as independent uniform permutations within each color class, independently across classes. Choose $s,t_1,t_2$ independently and uniformly on $V$. Given the colors, the permutations use no further solution bits. Conditional on the colors and permutations, the labeling is therefore uniform on
+\begin{equation}\label{count}
+ 2^{r_N\sum_{j=1}^k M_j}
+\end{equation}
+completions by \eqref{fibers}.
+
+\subsection{Local convergence}
+We first let $M$ grow at fixed $R,k$. For a finite window trace the paths of its reduced words from a uniform root, sharing common initial segments in order of application. Each portion connected by $\Lambda$-steps calls for a list of labels at finitely many translates of an entering site. If the paths have total length $m$ in the fixed generators, record all translates by $\Lambda$-words of length at most $m$ and their coincidences. This covers any continuation within that portion, including paths that meet again. The frequency of each possible list has variance at most $1/M$ by independence across copies. Its expectation is the same for every type assignment once $N$ is large enough for Lemma~\ref{small}. The number of coordinates read per layer is bounded in terms of the window alone. At a fixed starting site the comparison applies separately to each layer, and the layers are independent.
+
+Condition on the labels and reveal permutation edges only when needed, storing both orientations. A fresh endpoint is uniform among unused sites in the entering color class for $a_i^{\pm1}$ and in $V$ for the other letters. At fixed $R,k$ every class of positive expected frequency has size of order $M$ with probability tending to one. The others are empty. At most $m+1$ copies have been visited. If the sampling set initially has size $a$, the chance of returning to a visited copy on a fresh draw is at most $(m+1)N/(a-m)$ for $a>m$. At fixed $R,k$ this tends to zero uniformly in the assignments, since the positive expected frequencies are common to them all. Consequently each new list is sampled in the limit from its empirical law, conditioned on the entering color for $a_i^{\pm1}$. For a prescribed entering color the conditional frequencies are ratios of joint to marginal frequencies, with positive limiting denominator. Reuse the stored edges at repeated sites. Induction over the draws gives the same limiting window law for all assignments at this $R,k$.
+
+Two independent roots have disjoint explorations with probability tending to one, since the same bound applies to the copies used by the first exploration. Sampling without replacement and concentration of the list frequencies thus give asymptotic independence of their windows. This proves concentration of empirical window laws. Accidental coincidences of distinct $\Lambda$-translates have probability $O_F(1/R)$ for a fixed window $F$. Indeed, even conditional on the permutations each prescribed path sends a uniform root to a uniform site. Apply the fixed point bound to the finitely many differences of translates. In the absence of collisions a reduced word using a free letter cannot return to its root. This proves asymptotic freeness in the iterated limit.
+
+Take a subsequential limit $\mu$ of the reference window laws with type one throughout as $R$ grows. It is invariant since empirical name laws are invariant. For the first $n$ window tests choose $R$ on this subsequence large enough for the list comparisons and the required accuracy, then $M$ large enough for concentration and the desired proportions. The reference subsequence works for all proportions since the comparison precedes the limit in $R$.
+
+\subsection{Fixing the permutations}
+Two independent uniform permutations on $m$ points expand with probability tending to one. For fixed $j$, the probability that some $j$-set, $1\le j\le m/2$, has at most $\epsilon j$ exits under each permutation is at most
+\[
+ \binom mj^{-1}\left(\sum_{i\le\epsilon j}\binom ji\binom{m-j}i\right)^2
+ \le (j+1)^2\left[(e^2/\epsilon^2)^{2\epsilon}(j/m)^{1-2\epsilon}\right]^j .
+\]
+For small fixed $\epsilon$ the bound is dominated by a summable sequence and tends to zero for each $j$. Apply this to $t_1,t_2$ globally and $a_1,a_2$ in every class, increasing $M$ for the finitely many classes at each stage. The conditional fraction of completions failing the window tests has expectation tending to zero. By Markov's inequality we can fix colors and permutations with the expansion and fixed point bounds such that a fraction $1-o(1)$ of \eqref{count} passes the tests.
+
+Global expansion gives transitivity, and asymptotic freeness separates the elements of $\Gamma$ in finite quotients. The Poincar\'e inequality for $t_1,t_2$ passes to cylinder functions under $\mu$ by convergence of good names, then to $L^2(\mu)$ by density. Finally write $t=t_1$. The first fair bits along $t^j$, $j\ge0$, are independent by global sampling. For $g\notin\langle t\rangle$ write $g=t^\ell h$ with $h$ beginning outside $\langle t\rangle$. By the free product normal form the rays $t^j$ and $t^jg$ have disjoint tails. Beyond any shared initial path the exploration samples fresh global edges, so any $m$ successive pairs sufficiently far out agree with probability $2^{-m}$. A fixed point of $g$ would require agreement throughout. A nontrivial power of $t$ would require periodicity. Both events are null.
+
+\section{The finite-alphabet count}
+
+Call the fixed colors true and the colors of a trial labeling proposed. Along any subsequence with $P_f\to\mu$, proposed colors disagree across only $o(|V|)$ edges of $a_1,a_2$. Within each true class replace the proposed color by its most frequent value. This changes only $o(|V|)$ sites in total, by summing the expansion bound over all other parts, each of size at most half the class. Discard classes of vanishing mass. On a subsequence where the resulting map of positive classes is fixed it preserves the limiting distribution. It must be onto, hence a permutation, and distinct masses force the identity.
+
+The proposed colors therefore have $\exp(o(|V|))$ possibilities. All but $o(|V|)$ rows of \eqref{system}, the recorded-bit constraints and the padding rules hold since they are local. Substituting true colors affects only $o(|V|)$ further rows by bounded incidence. For this fixed affine system each attainable error vector has as many preimages as zero. There are at most
+\[
+ \sum_{i\le o(|V|)}\binom{C_k|V|}{i}=\exp(o(|V|))
+\]
+error vectors, with $C_k$ a fixed bound on the number of rows per site. The estimates are uniform as neighborhoods shrink, since failure would give a contradicting sequence along a decreasing neighborhood basis. Thus \eqref{count} gives the upper bound in \eqref{names} up to a subexponential factor. The fraction of good completions gives the matching lower bound even for a lower limit. As $|V|=NM$, we obtain
+\begin{equation}\label{rate}
+ h_{\Sigma,\mu}=\beta\sum_{j=1}^k\theta_j.
+\end{equation}
+Taking $k\beta\ge L$ gives the finite interval in Theorem~\ref{range}.
+
+\section{One action with all entropy values}
+
+At stage $n$ take $n$ layers, padding later layers with fixed symbols. Put common finite data in the first factor. Omit the splitting of colors but keep the independent fair bits, so every limiting color law $\lambda$ on the product space $C$ is nonatomic. The permutations $a_1,a_2$ preserve the entire current color. Expansion now recovers a proposed prefix only as a function of that color. To identify the function we use $s$.
+
+\subsection{Encoding a color by a probability}
+Fix a continuous injection $p:C\to[1/4,3/4]$, for example by encoding bits in ternary. In each class $c$ of size $m_c$ mark a uniform subset of size $\lfloor m_cp(c)\rfloor$. Permute each marked subset uniformly within itself and permute the union $B$ of all unmarked sites uniformly as a single set. These independent permutations define $s$.
+
+At fixed $n,R$ the marks on any bounded list of distinct sites have conditional law within $o(1)$ of independent marks with probabilities $p(c)$ as $M$ grows, by sampling without replacement in each growing class. Applying this to pairs of lists gives concentration of marked list frequencies. On traversing a fresh $s$-edge in either direction, sample from the unused sites of the marked class or of $B$ according to the current mark. The mark persists along a run of $s$-edges. All sampling sets grow, so the collision and two-root estimates of Section 3 apply.
+
+For each window compare the lists with all $n$ layers present, before taking limits. Lemma~\ref{small} requires the same threshold in $N$ for each layer. For each $n$ choose $R_n$ increasing so that the comparison holds for the first $n$ windows. With $n,R_n$ fixed, take the limiting reference laws as $M\to\infty$ with type one throughout. Extract a single subsequence in $n$ on which these laws converge on every finite window and prefix. For each profile choose $M$ along this subsequence large enough for the required accuracy and proportions. This gives one $\mu$ for all $(\theta_j)_{j\ge1}$ without taking limits of conditional laws given an infinite color. Expansion, spectral gap and freeness follow as before.
+
+Write $D$ for the number of classes. By increasing $M$ arrange $D=o(|V|)$ and require, uniformly for unions $E,F$ of classes,
+\begin{equation}\label{mix}
+ |E\cap B\cap s^{-1}F|=\frac{|E\cap B|\,|F\cap B|}{|B|}+o(|V|).
+\end{equation}
+Given the marks the count is hypergeometric. The probability of an error exceeding $\epsilon|V|$ is at most $2\exp(-2\epsilon^2|V|)$ by \cite[Section 6]{Hoeff}. Take $\epsilon=(D/|V|)^{1/4}$ and sum over at most $4^D$ pairs. Thus the unions may be chosen after seeing the permutations.
+
+\subsection{Recovery}
+Let $\Delta(c)=(c,c)$, $\rho=(1-p)\lambda$ and $q=\rho(C)$. By \eqref{mix} on cylinders, the limiting law of the true colors at the ends of an $s$-edge is
+\begin{equation}\label{edge}
+ \Delta_*(p\lambda)+q^{-1}\rho\otimes\rho.
+\end{equation}
+Rounding costs at most $D/|V|$ in mass.
+
+Take trial labelings with $P_f\to\mu$. Pass to any subsequential joint limit $(X,Y)$ of the true and proposed colors at a uniform site. Both marginals are $\lambda$. By within-class expansion, each fixed proposed prefix agrees off $o(|V|)$ sites with a function of the full true color. Thus for clopen $E\subset C$ the fraction of all sites marked and having proposed color in $E$ tends to
+\[
+ \eta(E)=\E[p(X)\mathbf 1_{\{Y\in E\}}].
+\]
+Indeed, replace proposed membership by a union of true classes and use the prescribed marked proportion in each. On marked sites both ends have equal proposed prefixes up to vanishing error. On $B$ make the same replacements at both ends and apply \eqref{mix}. The limiting joint law of proposed endpoints is therefore
+\[
+ \Delta_*\eta+q^{-1}(\lambda-\eta)\otimes(\lambda-\eta).
+\]
+It agrees with \eqref{edge} on all clopen rectangles. Since $\eta\le\lambda$ and $\lambda$ is nonatomic, both product terms give zero mass to the diagonal. Restriction to the diagonal gives $\eta=p\lambda$, hence $\E[p(X)\mid Y]=p(Y)$. Equality of the two $L^2$ norms implies $p(X)=p(Y)$ almost surely. Injectivity gives $X=Y$. As this holds in every subsequential limit, each fixed prefix agrees off $o(|V|)$ sites.
+
+\subsection{Counting prefixes}
+At resolution $k$ the upper bound of Section 4 now applies to the first $k$ layers, even if recovery requires testing longer prefixes. For the lower bound the completions form a product over the layers. All fibers of projection onto the first $k$ layers have equal size, so the good fraction projects onto at least the same fraction of prefixes. The inner expression of \eqref{names} is precisely \eqref{rate} at this resolution. Consequently
+\[
+ h_{\Sigma,\mu}=\beta\sum_{j\ge1}\theta_j.
+\]
+Use finitely many ones and one fractional term for finite values, and all ones for infinity.
+
+Finally choose all five free generators independently and uniformly on $V$, keeping the $\Lambda$-actions. The exploration still gives asymptotic freeness, but $a_1,a_2$ now expand globally. The first fair bit under either measure is invariant under both. Good names would yield sets of density tending to $1/2$ with vanishing relative boundary. Thus the entropy is $-\infty$, completing Theorem~\ref{range}.
+
+\section{Changing the edge labels}
+
+Write $H$ for $\Gamma$ and take either measure $\mu$ of Theorem~\ref{range}. Set
+\[
+ G=H_1*\cdots*H_6*F(u,v),\qquad H_i\simeq H.
+\]
+Use the same finite generating set in each copy together with $u,v$. Let $\tau$ swap $H_1,H_2$ and fix the remaining factors. Take the coinduced law $\nu$ on $A^G$. On distinct right cosets $H_1g$ the restrictions, read at $hg$ as functions of $h$, are independent with law $\mu$. Invariance of $\mu$ gives independence of the representatives and invariance of $\nu$. For a related direct product calculation see \cite[Section 1.3]{A}. The law is essentially free. An element outside $H_1$ moves the identity coset to an independent copy with nonatomic law, by the fair bits along powers of $t_1$. For elements of $H_1$ use freeness on the identity coset.
+
+\subsection{Blocks}
+Give block $i\ge1$ limiting weight $w_i=2^{-i}$. On a finite alphabet put $l_i=k$ with $k\beta\ge L$. For the Cantor alphabet put
+\[
+ l_{2j-1}=2^{2j-1},\qquad l_{2j}=2^j\qquad(j\ge1).
+\]
+On each block take two copies of each of three finite $H$-actions of equal size.
+\begin{enumerate}
+\item Choice $0$ uses type one throughout and has a unique completion.
+\item Choice $+$ uses type zero in the first $l_i$ layers present and type one thereafter. At resolution $p$ its limiting rate is $\beta\min(p,l_i)$, with $p=k$ for the finite alphabet.
+\item Choice $-$ uses the global expansion of $a_1,a_2$ at the end of Section 5.
+\end{enumerate}
+For $0,+$ uniform completions project uniformly onto the possible prefixes and their empirical laws converge in probability to $\mu$.
+
+At stage $n$ take blocks $V_{n,i}$ of size $N2^{n-i}M$ for $1\le i\le n$. Conjugate the six actions in each block by independent uniform bijections onto the block. Assign them bijectively to the six factors, separately in each block. Choose independent uniform global permutations for $u,v$, fixed across assignments. Every assignment gives a homomorphism, and the sum of the permutation matrices of the generators is unchanged. This fixes the directed multigraph including loops and multiplicities. Having two copies of each choice lets us prescribe the first two factors independently.
+
+\subsection{Simultaneous choices}
+Suppose the first factor uses only $0,+$. In each block transport an independent uniform completion of that factor by its bijection. We show that its empirical law on any fixed window in $G$ approaches the corresponding marginal of $\nu$.
+
+Trace the reduced words and all their initial segments in order of application from a uniform vertex, treating $u,v$ as generators of separate cyclic factors. Whenever a new $H_1$-coset is reached, read the whole required portion of it before continuing. More generally a fresh portion of a factor starts by taking the inverse image of the entering vertex under its block bijection. This is uniform among unused sites. Translate there by the prescribed factor elements and expose their images without replacement. Distinct translates coincide with probability tending to zero by asymptotic freeness. Hitting a previously exposed site in the original action excludes only boundedly many starting sites by bijectivity. For $H_1$, conditional on the completion, the list at the sampled start therefore has its empirical law up to an error $O_F(1/|V_{n,i}|)$ from excluded sites. For other factors read no labels. Reveal $u,v$ and their inverses globally.
+
+Distinct factor cosets meet in at most one element, and a cycle through successive distinct factors would give a reduced relation. Coincidences within a factor cost $o(1)$ by asymptotic freeness. All other unintended identifications cost $O_F(1/\min_i|V_{n,i}|)$ by the fresh draws. The successive $H_1$-lists converge jointly to independent samples from $\mu$, even within a block, since the empirical laws concentrate there. Two roots give concentration as in Section 3. The same exploration without labels proves asymptotic freeness even with choice $-$.
+
+Fix $n$, the finite tests and their tolerances first. There are at most $(6!)^n$ assignments. Take $R$ along the common reference subsequence, in the Cantor case together with its layer cutoff at least $n$, then increase $M$. In each block require the window and expansion estimates of Sections 3--5, including \eqref{mix} in the Cantor case. For fixed $n$ the block sizes differ by fixed factors, so a common $M$ suffices for the finitely many profiles and tests. We can make the probability of failure for each assignment less than $1/(n^3(6!)^n)$. A union bound and Markov's inequality for the conditional fractions of bad completions give deterministic bijections and global permutations with all fixed point tests satisfied and a fraction $1-o(1)$ of good completions for every eligible assignment. Require also expansion of $u,v$. Increasing the tests and shrinking tolerances gives transitive sofic approximations for all assignments, proving residual finiteness. Expansion passes to spectral gap for $\nu$ using any eligible assignment.
+
+\subsection{Entropy of an assignment}
+Fix choices $e_i\in\{0,+\}$ for the first factor and use their initial segments. At resolution $p$ the product count and equal projection fibers give a lower bound
+\begin{equation}\label{weighted}
+ \beta\sum_{i:e_i=+}w_i\min(p,l_i).
+\end{equation}
+Indeed, the stage weights are $w_i/(1-2^{-n})$ and the summands are bounded by a constant times $pw_i$ for fixed $p$.
+
+Conversely, for any sequence of names converging in law to $\nu$, restriction to $H_1$ gives empirical laws tending to $\mu$. They do so on every fixed block. Otherwise separating that block from its complement and taking subsequential limits gives
+\[
+ \mu=w_i\mu_i+(1-w_i)\mu_i',\qquad\mu_i\ne\mu,
+\]
+with both laws invariant since $H_1$ preserves each block. This contradicts ergodicity. Thus on any fixed first $J$ blocks the upper bounds of Sections 4 and 5 apply separately, uniformly for sufficiently good names by the same subsequence argument. On the tail use $\log|\pi_p A|$ per site. Letting $J\to\infty$ at fixed $p$ gives \eqref{weighted}. The same extremality argument precludes models if a fixed block has choice $-$ at all sufficiently late stages.
+
+Taking the supremum over $p$ gives $\beta\sum_{i:e_i=+}w_i l_i$. In the finite case binary expansions give $[0,k\beta]$. In the Cantor case odd blocks contribute units of $\beta$ and even blocks contribute $\beta 2^{-j}$, giving all nonnegative values including infinity. Use $-$ throughout for $-\infty$. Precomposition with $\tau$ exchanges the first two assignments, proving Theorem~\ref{graphs}.
+
+\begin{proof}[Proof of Corollary~\ref{edit}]
+In the Cantor case choose $+$ for the first factor on block 1 alone and $0$ elsewhere, giving entropy $\beta$. For fixed $j\ge1$ exchange the first assignment with a $+$ copy on the odd blocks $2j+1,2j+3,\ldots,4j-1$ whenever present. Each of these $j$ blocks adds $\beta$ after taking the limit in $n$. Yet the changed blocks have total limiting weight at most $2^{-2j}$. By bi-invariance of normalized Hamming distance and a union bound,
+\[
+ d^F(\Sigma^{(j)},\Sigma)\le 2^{-2j}\sum_{g\in F}|g|_S.
+\]
+The extra contributions disappear at each fixed resolution by \eqref{weighted}. It is the supremum over resolutions that permits the divergence.
+\end{proof}
+
+\appendix
+\section{A bilinear pairing of linear rank on cubical codes}\label{pairing}
+
+\subsection{The required pairing}\label{required}
+
+The rank bound \eqref{rank} in Section~\ref{input} requires only one choice of the third cocycle and the evaluating cycle. In the proof of \cite[Theorem 3.11]{Li}, Li, Li, Han and Liu construct many such inputs to implement transversal gates. We follow their argument up to (3.214), where the first two inputs can be chosen to give an identity matrix over a splitting field. Since rank is invariant under scalar extension, we need neither the descent of the individual point indicators nor the subsequent multiplication embeddings.
+
+We use the notation of \cite{Li}. Equation numbers beginning with $3$ refer to Section 3 of that paper, version 3. In particular $h$ is a multiple of four, $2h\mid\mu_i$, $e_i=(2^{\mu_i}-1)/(2^h+1)$ and $\ell=(2^h-4)/6$.
+
+Let $R=2^r$ with $r$ even. Write $E$ for the fixed coefficient field, $\mathcal F_a$ for the three sheaves in (3.20) and $Z_a$ for their degree-two cocycles. We use the blocks before the repetition construction.
+
+\begin{lemma}\label{slice}
+For all sufficiently large even $r$ one can choose the varying place, a cocycle $b_*\in Z_3$ and a top cycle $\xi$ over $E$ such that
+\[
+ (x,y)\longmapsto\langle x\smile y\smile b_*,\xi\rangle
+ \quad (x\in Z_1,\ y\in Z_2)
+\]
+has rank at least $cR^2$, with $c>0$ independent of $r$. The blocks have length $\Theta(R^2)$ and the distance and soundness bounds of \cite[Theorem 4.12]{GJ}.
+\end{lemma}
+
+Summing the third inputs and the dual cycles in (3.122) would give the rank bound directly. To justify the steps needed here, we first verify the spectral estimate for the parallel walks and specify compatible frames on neighboring cubes (Sections~\ref{arithmetic}--\ref{transport}). Section~\ref{seed} gives a nonzero pairing. We then specialize the trace and prove the rank estimate over a splitting field, replacing the coefficient calculation in (3.196)--(3.201) (Sections~\ref{specialization}--\ref{splitting}). Section~\ref{parameters} checks that the parameters can be chosen simultaneously.
+
+\subsection{The arithmetic quotient}\label{arithmetic}
+
+\medskip\noindent\textbf{Vertices and levels.}
+Let $K=\F_2(T)$, $L=\F_4(T)$ and let a bar conjugate the constants. Use the algebra
+\[
+ D=L+L\Pi,\quad \Pi^2=T,\quad \Pi a=\bar a\Pi,\qquad
+ N(a+b\Pi)=a\bar a+Tb\bar b .
+\]
+It is division at zero and infinity, since norms from the unramified quadratic extension have even valuation there. At all other places it splits, since $T$ is a unit and a norm from the unramified quadratic algebra. The polynomial order is maximal there by the same unit norm description.
+
+Let $p_i$ be six distinct binary primes of even degrees $\mu_i$, put $s_i=2^{\mu_i}$ and write $S$ for the six places. The group $\Lambda$ consists of rational projective classes in $D^\times$ integral off $S$, with unit representatives at zero and infinity and residue one at zero. Write $\chi$ for the residue at infinity. Both residues are well defined in $\F_4^\times$ since central units have residue one.
+
+The action on vertices of the product of the six trees is simply transitive. Indeed the skew polynomial order $\mathcal O=\F_4[T]+\F_4[T]\Pi$ admits right division with remainder. Modulo $p_i$ take the matrices with image in a specified line. Their inverse image is a right ideal $g\mathcal O$ of index $s_i^2$. The index is also $4^{\deg_\Pi g}$, so $\deg_\Pi g=\mu_i$. The monic norm is divisible by $p_i$ and has degree $\mu_i$, hence equals $p_i$. Normalize $g$ on the right by a constant to have residue one at zero. Its image lattice gives the requested neighbor and it fixes all other origins. The even degree gives a projective unit at infinity. These steps reach every vertex. Conversely a stabilizer of the origin scales by a rational function to a unit at every finite place, by prescribing the finitely many nonzero valuations. Its coefficients are polynomial and its norm constant. The two summands of the norm have different degree parities when nonzero, forcing the element to be constant, hence trivial after normalization.
+
+Let $\Gamma_0$ impose even parity in every direction and $\chi=1$. Every class of even parities has a unique norm-one representative, since a rational function with all valuations even is a square over $\F_2$. At a further prime of degree $r$ let $\psi$ be projective reduction, identified with $\mathrm{SL}_2(\F_R)$ by determinant normalization. With $U$ the stabilizer of the first basis vector, take
+\[
+ \widehat\Gamma=\Gamma_0\cap\ker\psi,\qquad
+ \Gamma=\Gamma_0\cap\psi^{-1}(U).
+\]
+Strong approximation \cite{P} for $\mathrm{SL}_1(D)$ away from any one place in $S$ allows arbitrary reductions at finitely many other split places, with integrality outside the prescribed set and residue one at zero. The omitted group is noncompact. At infinity every nonzero residue has a constant norm-one lift. Thus $\chi$ on the even subgroup and $\psi$ on $\Gamma_0$ are onto. In particular there are $3(R^2-1)$ vertices of each type in the $\Gamma$ quotient and the fiber is $Ug\mapsto g^{-1}e_1$ as in (3.1).
+
+Even for this nonnormal subgroup fixed-radius balls embed uniformly as $r$ grows. Conjugate their centers to the origin by $\Lambda$. Only finitely many nonidentity elements of the normal subgroup $\Gamma_0$ have bounded displacement there. Their norm-one lifts have nonzero trace, since otherwise $(g-1)^2=0$ in a division algebra. At the varying place an identification would make one of them conjugate to a member of $U$, of trace zero. Each nonzero rational trace has only finitely many zeros.
+
+\medskip\noindent\textbf{The parallel walks.}
+Fix the directions $I$ of a face and a walking direction $j\notin I$. The other $5-|I|$ bits remain fixed. In (3.3) simplicity of the extreme eigenvalues must be understood on each such class. For example, on vertices the whole walk has at least $32$ independent constant-on-component vectors.
+
+Fix transverse data $D_0$ consisting of a type-oriented edge in each direction in $I$ and a vertex of the prescribed parity in every other transverse direction. Local special linear groups act transitively on each of these sets. For vertices this follows by scaling a basis and correcting its determinant by a unit, and the vertex stabilizer acts transitively on the residue lines. Strong approximation away from $j$ realizes the five open transporter conditions together with all outside levels. Thus the class is precisely the connected graph $\Gamma(D_0)\backslash\mathcal T_j$, where $\Gamma(D_0)$ stabilizes the data. The same description of edges preserves multiplicities.
+
+Here is the congruence detail needed for the spectral bound. In $\mathrm{PGL}_1(D)$ take the compact open conditions away from $j$ just described, using pointwise edge stabilizers and the level $U$. At zero require also that the norm of a unit representative be a square modulo $T^a$, with $a>\deg p_j$. This finite test is independent of the unit representative. All norm valuations away from $j$ are even, so the only possible rational square classes are $1,p_j$. The latter fails the test since a separable $p_j$ has a nonzero odd coefficient. Thus the rational intersection is exactly $\Gamma(D_0)$. Evenness at $j$ would not follow from the degree formula alone.
+
+In the adelic double quotient by these levels and the maximal compact at $j$, the classes represented by adeles trivial away from $j$ therefore give this graph. They are preserved by the spherical double coset of $\operatorname{diag}(p_j,1)$, acting by the neighbor sum. Extend functions by zero to the double quotient. The spectrum is discrete by anisotropy. Pulling back to $D^\times$ gives trivial central character. Global Jacquet--Langlands \cite[Theorem 3.2]{BR} transfers the spectrum with matching split components. Cuspidal components give absolute eigenvalues at most $2\sqrt{s_j}$ by the function field Ramanujan theorem \cite[Theorem 4.1]{LSV}. The remaining discrete representations are determinant characters \cite[Section 4.1]{LSV}, giving only $\pm(s_j+1)$ by triviality on the center. Connectedness and bipartiteness give simplicity on this class. The normalized bound $2\sqrt{s_j}/(s_j+1)$ is exactly what is needed in \cite[Definition 4.5]{GJ}.
+
+\subsection{Transport of the determinant sections}\label{transport}
+
+Use (3.45) directly. For a list of columns $(z,(U,V)^{\mathsf T})$, its determinant $\Delta$ has rows $z^iU$ for even $i$ and $z^iV$ for odd $i$, starting at zero. The change-of-basis rule (3.55) for a scalar Moore determinant does not give the required multiplier for these columns. We compute it.
+
+\medskip\noindent\textbf{Coherent frames.}
+At a vertex use the translate of the origin frame by the unique element of $\Lambda$ taking the origin there. For each $\Gamma_0$-orbit of top cubes in the product of trees choose a representative. In each direction choose a basis adapted to its projected edge, shared by all parallel edges of this cube. Extend by $\Gamma_0$-translation. A cube stabilizer fixes the vertex of type zero and is therefore trivial. These choices descend to the fixed base and pull back to every cover. In particular the fixed-place data used in Section~\ref{specialization} are independent of $r$.
+
+A basis may depend on the containing cube. In (3.27) its selected column is $c_i(v,Q)r_{a_i}$, with $r_{a_i}$ the fixed representative of the residue line. In a frozen direction the same scaling occurs outside the polynomial. Thus both endpoints must use the same adapted basis before expressing it in their respective vertex frames.
+
+For a step $\gamma\mapsto\gamma g$ in direction $j$ write $g=a+b\Pi$, $p=p_j$, $\mu=\deg p=2m$, and $A_0$ for the leading coefficient of $a$. Then $\chi(g)=A_0$. With $T=z^2$, put
+\[
+ G(z)=\begin{pmatrix}a&zb\\z\bar b&\bar a\end{pmatrix},
+ \qquad S=\begin{pmatrix}1&\omega\\1&\omega^2\end{pmatrix},
+ \qquad J=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+where $\omega^2+\omega+1=0$. We have $\det G=p$, $G(0)=1$ and leading matrix $\operatorname{diag}(A_0,A_0^2)$ in degree $\mu$. The coefficients of $S^{-1}GS$ are binary. Use this splitting on residue planes. It lifts to an integral matrix order isomorphism by conjugating a given one, since automorphisms of the residue matrix algebra are inner and invertible residue matrices lift.
+
+At a transverse place the new coordinates of a fixed vector are obtained by applying $g^{-1}$. On residue planes we normalize a change of basis $U$ by $(\det U)^{-1/2}U$. Thus in split coordinates, at the relevant node,
+\[
+ x'= \sqrt{p(z^2)}\,G(z)^{-1}x .
+\]
+For the level columns in (3.127) put $\tau_j=\zeta^{2^{j+1}}$ as in \cite{Li} and reduce at $T=\tau_0^2=\zeta^4$, a conjugate of the root used after (3.204). The level coordinate changes from $\psi(\gamma)$ to $\psi(\gamma)\psi(g)$. Its inverse acts on parameters, giving the same transition at each Frobenius conjugate.
+
+At the walking place let $V$ be the adapted basis in the initial frame. Then $W=g^{-1}V\operatorname{diag}(1,p)$ in the final frame satisfies $\det W=\det V$. Reduce $gW=V\operatorname{diag}(1,p)$ at $\theta_b=z_b^2$ and normalize both bases by the same scalar. In split coordinates $G(z_b)$ sends the first final column to the first initial column $v_b$ and kills the second final column $w_b$. Since the final pair has determinant one,
+\[
+ G(z_b)=v_b w_b^{\mathsf T}J,
+\]
+where $w_b^{\mathsf T}J$ is the functional dual to the first final column. Consecutive columns satisfy $w_{b+1}=Jw_b^{[2]}$ and likewise for $v$, where brackets denote entrywise powers. This follows from $S^{[2]}=JS$.
+
+\medskip\noindent\textbf{The multiplier.}
+Let $E_0,E_1$ be the two halves in (3.46), with root polynomials $p_0,p_1$. In a determinant of size $n$ replace the $m$ columns $v_b$ for $b\in E_0$ by the $w_b$ for $b\in E_1$, and transform the other columns as above. Write $\Delta'$ for the result. Then
+\[
+ \Delta'= A_0^{2-(n\bmod 2)}
+ \left(\prod_{b\in E_1} p'(\theta_b)z_b\right)
+ \left(\prod_{\mathrm{other}}\frac{p_1(z^2)}{\sqrt{p(z^2)}}\right)\Delta .
+\]
+
+To prove this, let $L_d$ be the span of the first $d$ alternating monomial rows. Evaluation of $L_\mu$ on all $w_b$ has nonzero determinant $\delta$. Indeed a row $r$ in its kernel makes $r\operatorname{adj}G$ vanish at every node. Its entries are even and odd respectively. Dividing the latter by $z$ leaves two polynomials in $T$ of degree less than $\mu$, hence zero. Thus $r=0$.
+
+Squaring $\delta$ and cycling columns swaps the components. Extract $z_b$ from every column, with product one. The row indices now run from $-1$ to $\mu-2$. The second row of $Gw=0$ divided by $z$ expresses the first row $z^{-1}V$ as $A_0^2$ times row $\mu-1$ plus a combination of rows $0$ through $\mu-2$. Hence $\delta^2=A_0^2\delta$.
+
+Evaluate $L_{n+\mu}$ on all $w_b$, on complementary columns $c_b$ with $\det(w_b,c_b)=1$ at $E_0$, and on the remaining transformed columns. Write $H$ for this determinant. In the basis $l+rG$ with $l\in L_\mu$, $r\in L_n$, the triangular leading determinant is $A_0^{n\bmod 2}$. The $rG$ rows vanish on $w_b$ and recover $v_b$ at $c_b$. In the monic basis $l+p_0r$, the paired evaluations at $E_0$ give two Vandermondes, one with extra factors $z_b$. Thus
+\begin{align*}
+ H A_0^{n\bmod 2}&=\delta\Delta\prod_{\mathrm{other}}\sqrt{p(z^2)},\\
+ H&=Z_0\operatorname{Van}(\theta_{E_0})^2
+ \operatorname{Res}(p_0,p_1)\Delta'\prod_{\mathrm{other}}p_0(z^2),
+\end{align*}
+where $Z_i=\prod_{b\in E_i}z_b$. The reciprocal of the three fixed factors on the second line is $\prod_{b\in E_1}p'(\theta_b)z_b$ since $Z_0Z_1=1$ and the binary discriminant is one. This proves the formula even for vanishing determinants.
+
+\medskip\noindent\textbf{Gluing.}
+The chart Frobenius in (3.27) cancels the exponent shift in (3.49), since $(X^{2^h})^{2^{b-h}}=X^{2^b}$ on the upper half. Thus the columns above are precisely those in the chart, including their scalings. Write $\rho_e=\chi(\gamma)/\chi(\gamma g)=A_0^{-1}$. The leading factor is $\rho_e$ for even $n$ and $\rho_e^2$ for odd $n$. The substitution $(X,Y)\mapsto(X+Y,Y)$ interchanges the split entries, since $\omega+1=\omega^2$. For the swapped columns the step matrix is $JGJ$, with leading coefficient $A_0^2$ in its first entry. The same calculation interchanges the two powers of $\rho_e$ and leaves all root factors unchanged.
+
+In the notation of (3.56)--(3.60), the walking roots give $\kappa^\Delta_j$ and each transverse half gives $R^\epsilon_{ji}$. For a lower endpoint of type $O$ their product is $K_{0,j}(O)$. The level columns with index set $T$ contribute $L_j(T)$ of (3.123)--(3.125). The fixed column count $\sum_i\mu_i/2$ is even. Hence the multiplier is $K_{0,j}(O)L_j(T)\rho_e^{a(c,T)}$, where $a(D,T)$ is $1$ for even $|T|$ and $2$ for odd $|T|$, and $a(C,T)=3-a(D,T)$.
+Indeed $\chi$ contributes $\rho_e^{-a(c,T)}$ to the normalization ratio in (3.124), while $\eta_{O,T}$ contributes $K_{0,j}(O)^{-1}L_j(T)^{-1}$ by (3.60). The denominators in (3.128) are independent of the vertex. Thus the normalized sections agree on every edge, and the normalization ratios telescope around squares. Parameter columns transform as in (3.129), so contractions invariant under $U$ descend to the varying-place quotient.
+
+For (3.52) the active directions use the upper half in the switched determinant. Across an inactive edge the root factors are therefore $(K^{(a)}_{A,j})^2 K^{(a)}_{S,j}$ of (3.61). The square contributes $\rho_e^2$ and the remaining determinant contributes $\rho_e$ for $a=1$ or $\rho_e^2$ for $a=2,3$. Equations (3.63) and (3.65) cancel both factors, giving (3.70).
+
+\subsection{A nonzero pairing}\label{seed}
+
+Use the cubical diagonal obtained by tensoring the interval diagonal $[0]\otimes[01]+[01]\otimes[1]$. It agrees on cohomology with (2.37). Indeed both diagonals are carried on each face times itself and agree on vertices. Inductively their difference corrected by the homotopy on the boundary bounds inside that product by contractibility. Restricting the two inputs to the output face gives the same homotopy with sheaf coefficients.
+
+Only one allocation of directions to the three polarized faces survives. Move each evaluation to the zero corner by opposite-face equalities (3.70), keeping both active bits zero. The character exponent is $2^h+5$, divisible by three. The chart exponents sum in direction $i$ to $(2^h+1)e_i=s_i-1$. The active specialization in (3.52) has one extra $s_i-1$, invisible on nonzero scales. The same cancellation on each five-face reduces the dual condition to the projective sum of a form of degree $s_i-1$, which vanishes. Thus \cite[Lemma 3.8]{Li} suffices to obtain the cycle. No pairing between a code and its orthogonal complement is needed.
+
+Before specialization the product in (3.90) has degree $2(s_i-1)$ in each pair. Projective summation selects exactly the middle coefficient, since infinity cancels the highest power. The multiplicity $3(R^2-1)$ is odd. Each fixed root occurs twice. At a binary position $b$ let $t_b$ count choices of the first variable. Successive reduction modulo two of $\sum t_b2^b=2^{\mu_i}-1$ forces $t_b=1$ throughout. This contracts paired columns by the alternating form, preserved by $S$. In (3.95) the selected set indexes the $U$ components, hence the odd rows of the two swapped determinants. With this convention the Vandermonde reduction (3.97)--(3.101) applies unchanged.
+
+For completeness, write $P_i=p_{2i-1}p_{2i}=a_i b_i=A_i^2+TB_i^2$ as in (3.92) and (3.102), and $C_{ij}=A_iA_j+TB_iB_j$. If $C_{12},C_{13}$ are coprime, the two expressions for the preimage $(W,Z)$ in (3.106) give polynomials of degree less than $n_\Delta/2$. By (3.107) each $a_i$ divides $W^2+TZ^2$, since $P_i'=B_i^2$ is a unit modulo $a_i$. Their product has degree $n_\Delta$, so both polynomials vanish.
+
+It remains to choose the primes so that $C_{12}$ and $C_{13}$ are coprime. Let $m=\min\mu_i$, $\max\mu_i<2m$ and choose independently in distinct degree classes. Modulo $g^2$, for an irreducible $g\ne T$ of degree $d$, the parity pair $(A,B)$ of $A^2+TB^2$ modulo $g$ determines the residue bijectively, by differentiation. Units exclude the line $A+\sqrt T B=0$. For a unit pair the line $AX+TBY=0$ is different, so a uniform unit lies on it with probability $2^{-d}$. Given $P_1$, the tests for $P_2$ and $P_3$ are independent under the uniform law on units. Thus the probability that $g$ divides both $C_{12}$ and $C_{13}$ under this law is $2^{-2d}$. Up to $l=\lfloor m/16\rfloor$ the total probability is at most $\log 2+o(1)$ by \cite[Lemma 3.1]{Go}, since the total residue error is $O(\sum_{d\le l}2^{3d-m/2})$.
+
+For larger factors of $C_{12}$ fix the first five primes. The parity pair of $P_1p_5$ cannot vanish modulo $g$ by squarefreeness. Varying one free parity block of the monic $p_6$ gives rank at least $\min(d,\mu_6/2)$ for the remaining test. Restriction to primes costs at most $2\mu_6$. There are fewer than $64$ candidates by degree, so their total probability is $o(1)$. The factor $T$ is impossible. This proves the required existence.
+
+\subsection{Specialization of the trace}\label{specialization}
+
+\medskip\noindent\textbf{The connection.}
+We use the global minor sections of \cite[Proposition 3.13]{Li}. Compute on each top cube at the zero corner, absorbing its lift into the input vector. In particular $P=P_{\mathrm{ref}}$ uses the lower halves. Write $\sigma$ for squaring coefficients while fixing the variable. In (3.137)--(3.138) put
+\[
+ L(t)=\begin{pmatrix}\chi&0\\\kappa\chi&\chi^2\end{pmatrix}M(t),
+ \quad Q(z)=\operatorname{diag}(1,z^{-1})L(z^2)
+                  \operatorname{diag}(1,z)S/P(z).
+\]
+Here $\kappa$ is the shear parameter. Clearing the outer diagonal factors and denominator of $\mathcal R=\sigma(Q)Q^{-1}$ gives the core
+\[
+ \sigma(L)(t)\begin{pmatrix}0&1\\t&0\end{pmatrix}
+ \operatorname{adj}L(t),\qquad t=z^2.
+\]
+At a shared root $\beta$ of $P,\sigma(P)$ a kernel vector of $L(\beta^2)$ is $\operatorname{diag}(1,\beta)Sp$. The squared predecessor gives $\operatorname{diag}(1,\beta)JSp$ in the kernel of $\sigma(L)(\beta^2)$. The middle matrix sends the first to $\beta$ times the second. Hence the core vanishes at $t=\beta^2$, cancelling $(z+\beta)^2$. The leading triangular matrix of $L$ gives the monic off-diagonals of (3.155). With $b=\sum_i\mu_i/(2h)$ this gives
+\[
+ \mathcal R(z)=\frac{1}{z^2 B(z)}
+ \begin{pmatrix}zF_{00}(t)&z^2F_{01}(t)\\F_{10}(t)&zF_{11}(t)\end{pmatrix},
+ \qquad \det F(t)=t B(z)^2,
+\]
+where $\deg B=2b$, $B(0)\ne0$, and numerator degrees in $z$ are at most $d_c=2b+2$.
+
+For the adjacent samples $z,z^2$ in (3.169) the Gram identity is
+\[
+ W_\kappa(z)=A^3 K_\kappa^3 Q(z)^{[2]}Q(z^2)^{-1}
+            =A^3 K_\kappa^3\mathcal R(z^2).
+\]
+Use the argument $z^2$ also when clearing the denominator and interpolating. Take only $2b+3$ distinct adjacent pairs for samples and chart indices, in the fixed orbit of length $2h$. The upper-right entry is invariant under the lower shear. Before shearing it equals $K_\kappa/A^3$ at the corresponding second node. Extracting the monic coefficient of its numerator proves (3.171), including at vanishing $K_\kappa$ after multiplication by $A$. Thus some chart is available whenever $A=1$. The complete orbits in the interpolation of minors and the cyclic system are retained.
+
+\medskip\noindent\textbf{The origin.}
+It suffices to retain the following polynomial relations in the apolar construction. Let $v$ be the first column of $L(0)/P(0)$. Evaluating the core at zero and using $\det L(0)=P(0)^2$ gives
+\[
+ F(0)=B(0)v^{[2]}v^{\mathsf T}J.
+\]
+In fact the scalar is $P(0)^3/\gcd(P,\sigma P)(0)^2=B(0)$. In the order $01,00,11,10$ the four entries are proportional to $a^3,a^2c,ac^2,c^3$ for $v=(a,c)^{\mathsf T}$. Impose the three two-row minors of the matrix with rows $(x_0,x_1,x_2)$ and $(x_1,x_2,x_3)$ for these four entries. Use the cleared coordinates (3.170) and multiply by $AK_\kappa$ to obtain identities also off the chart. These equations suffice in place of (3.173). At specialization $F(0)$ cannot vanish since $\det F$ has a simple zero. The minors give the same parametrization by successive ratios if $x_0\ne0$, and otherwise only $x_3$ can be nonzero. Taking a cube root in a fixed extension recovers $v$.
+
+Now choose $L_0\in\mathrm{SL}_2(E)$ sending $v$ to $e_1$, enlarging $E$ once if needed. The transformed matrix $L_0^{[2]}FL_0^{-1}$ has only the upper-right entry $B(0)$ nonzero at zero. Its lower-left derivative there equals $B(0)$ by the determinant. Thus (3.174) gives a regular connection with value $J$ at zero. Cancelling $z^2$ restores the degree bound $d_c$. Use this gauge only for the rank estimate. In (3.189)--(3.190) evaluate the original sections in the original coordinates, composing with the inverse gauge if the solutions have been relabeled. By (3.176) the change in the matrix of minors factors through two columns, so each transformed minor uses at most four additional coordinate factors.
+
+\medskip\noindent\textbf{Uniform degree and the apolar point.}
+Use the ungauged coefficient ring in (3.156), with all diagonal coefficients variable. The trace computation in (3.160)--(3.167) works before any choice of splitting field. The leading squares give a free basis of squarefree monomials, and the linear Jacobian has determinant one. After a faithfully flat splitting extension the separator (3.162) vanishes on every other solution by application of its matrix to the difference of the two solutions. Its top coefficient is one. This proves (3.161) over the coefficient ring.
+
+For clarity, the rows of the low rank update in (3.163) are
+\[
+ \frac{\sqrt{\tau_i}}{D(\tau_i)}
+ (1,\tau_i,\ldots,\tau_i^{d_c-1})\otimes w_i^{\mathsf T}.
+\]
+Write $\mathcal R=N/D$ and $J$ for the alternating matrix. Over the coefficient ring the polynomial
+\[
+ N(x)^{\mathsf T}JN(y)+D(x)D(y)J
+\]
+vanishes at $x=y$ by $\det N=D^2$. Its quotient by $x+y$ has degree at most $d_c-1$ in each variable and coefficient degree at most two. Its coefficient blocks form the middle matrix in (3.163). On the diagonal, differentiating in $y$ gives (3.165), since $zN'$ retains just the diagonal entries of $N$ and $w^{\mathsf T}Jw=0$. Thus the update holds over the coefficient ring, with only the nonzero node denominators inverted.
+
+Take $W_{u,a}$ over the constant field containing the nodes. If $M_a$ bounds the trace degrees for at most $u$ minors and coordinate degree $a$, put $c=4ud_c$. By \cite[Lemma 3.14]{Li} and (3.166), $2M_a\le M_{a+c}+a+c$ for the least such bounds. Iteration from $M_a\le 2ur+a$ gives
+\[
+ M_a\le a+2c+2^{-k}(2ur-2c).
+\]
+Let $k$ tend to infinity at fixed $r$. The result is independent of $r$, also after adding the value at zero to delete that solution.
+
+Use $d_*=140$, $s_*=2^{22}$ and $d_{\mathrm{prod}}=d_*s_*$. Write $P_i$ for formal products of $s_*$ expressions (3.151), of weight $d_{\mathrm{prod}}$ in units of $e_j$ in direction $j$. Together four such products use at most $28s_*$ minors and $112s_*$ coordinate factors.
+
+\medskip\noindent\textbf{Clearing denominators.}
+Use the weighted polynomial ring of \cite[Lemma 3.15]{Li} on the fixed base. Its generators are $A$, the $K_\kappa$ and the interpolated coefficients $W_{\kappa,\mu}$ of (3.170), of weights $1,3,12$ respectively. For each chart write $K=K_\kappa$. On $AK\ne0$ the coefficients of $F$ are $W_{\kappa,\mu}/(A^3K^3)$. Let $\mathcal T$ be a polynomial representative of the trace, with the zero solution removed, of the product of the four normalized expressions (3.152). It is polynomial in these coefficients and $K/A^3$, of bounded degree by the preceding calculation.
+
+Choose nonnegative $a_0,e_0$ uniformly so that $A^{4d_{\mathrm{prod}}+a_0}K^{e_0}\mathcal T$ is polynomial after substitution. Put
+\[
+ \mathcal Q= A^{4d_{\mathrm{prod}}+a_0+1}K^{e_0+1}\mathcal T,\qquad
+ d_{\mathrm{ch}}=4d_{\mathrm{prod}}+a_0+3e_0+4 .
+\]
+Every coefficient of $F$ has weight zero after substitution, as does $K/A^3$. Thus $\mathcal Q$ is homogeneous of weight $d_{\mathrm{ch}}$ and divisible by $AK$. On each base cube in the chart the matrices $Q_j=Q(\tau_j)$ satisfy (3.179). Hence $v\mapsto(Q_jv^{[2^j]})_j$ identifies the nonzero vectors over $\F_R$ with the nonzero cyclic solutions. Applying the inverses of $Q_j$ reduces the closing condition to $v^{[R]}=v$. Each word contributes $A^{d_{\mathrm{prod}}}$ times its normalized value. Consequently, writing $\rho_X$ for evaluation on the cover, we have on every base cube
+\[
+ A^{a_0+1}K^{e_0+1}\sum_{\text{fiber}}\prod_{i=1}^4\rho_X(P_i)=\mathcal Q.
+\]
+Both sides vanish off the chart.
+
+\medskip\noindent\textbf{Transfer to the apolar point.}
+Choose $d_{\mathrm{alg}}\ge d_{\mathrm{ch}}$ also bounding the weights of (3.171) and the cleared determinant and origin relations, multiplying chart relations by $AK$ as above. With $2b+3$ samples and charts there are $O((b+1)^2)$ generators. Their number and the degree bound depend only on $b$.
+
+Set $D_0=2^{h-1}-4+3d_{\mathrm{prod}}$. On the base define $\Lambda$ as in (3.182) by pairing $\gamma_1\smile\gamma_2\smile\gamma_3$ with $A^{3(\ell-d_{\mathrm{prod}})}f\frown[X_{\mathrm{base}}]$ for $f$ of weight $D_0$. Section~\ref{seed} gives $\Lambda(A^{D_0})\ne0$ since $3(\ell-d_{\mathrm{prod}})+D_0=2^h-6$ and the covering degree is odd. For $h$ as in Section~\ref{parameters}, \cite[Lemma 3.15]{Li} gives a point $\alpha$ with $A(\alpha)=1$ and a form $g_\alpha$ of weight $D_0-d_{\mathrm{alg}}$ such that
+\[
+ \Lambda(g_\alpha f)=f(\alpha)\qquad(\deg f=d_{\mathrm{alg}}).
+\]
+Here and below degrees in this ring are weighted. In the Nullstellensatz step of that lemma, replace variables of weight $w$ by $w$-th powers before applying the ordinary affine bound. This map is surjective over the algebraic closure. Homogenize and project onto the free summand with exponents divisible by the respective weights.
+
+If a homogeneous form $H$ of weight $d\le d_{\mathrm{alg}}$ represents the zero section, then
+\[
+ H(\alpha)=\Lambda(g_\alpha A^{d_{\mathrm{alg}}-d}H)=0.
+\]
+First apply this to (3.171) to select a chart with $K(\alpha)\ne0$, then to its cleared relations. We can now divide by $A$ and $K$ at $\alpha$. Thus the specialized coefficients satisfy the determinant and origin conditions even though $\alpha$ need not come from a cube. The fixed sections, $d_{\mathrm{alg}}$ and $\Lambda$ are independent of $r$, so the same $\alpha,g_\alpha$ work for all varying primes under consideration. The evaluation identity extends by linearity to any extension of the coefficient field.
+
+\medskip\noindent\textbf{The pairing.}
+Pull the base sections back to the cover. Put $c_\alpha=K(\alpha)^{-(e_0+1)}$ and
+\[
+ G=c_\alpha A^{a_0+1+d_{\mathrm{alg}}-d_{\mathrm{ch}}}K^{e_0+1}g_\alpha .
+\]
+Its weight is $D_0-4d_{\mathrm{prod}}$, so $\rho_X(P_4)G$ has the complementary weight $2^{h-1}-4$ in (3.119). For $i=1,2,3$ set $u_i=A^{\ell-d_{\mathrm{prod}}}\rho_X(P_i)\gamma_i$. Write
+\[
+ \mathcal B=\langle u_1\smile u_2\smile u_3,\rho_X(P_4)G\frown[X]\rangle .
+\]
+Summing first over the fibers gives
+\begin{align*}
+ \mathcal B&=c_\alpha\Lambda(g_\alpha A^{d_{\mathrm{alg}}-d_{\mathrm{ch}}}\mathcal Q)\\
+ &=c_\alpha\mathcal Q(\alpha)\\
+ &=\sum_{\omega\in\Omega_R}\prod_{i=1}^4\rho_\alpha(P_i)(\omega).
+\end{align*}
+The three $u_i$ supply the factor $A^{3(\ell-d_{\mathrm{prod}})}$ in the definition of $\Lambda$. The second equality uses the weight $d_{\mathrm{alg}}$ of $A^{d_{\mathrm{alg}}-d_{\mathrm{ch}}}\mathcal Q$. For the last, $A(\alpha)=1$ and the remaining $K(\alpha)^{e_0+1}$ cancels. The finite free algebra and the trace of multiplication in its squarefree basis commute with specialization. Thus $\mathcal T(\alpha)$ is the sum over the nonzero geometric solutions $\Omega_R$, with $\rho_\alpha$ given by (3.152). This proves (3.190) by multilinearity.
+
+\subsection{Rank over a splitting field}\label{splitting}
+
+Work over a finite extension containing $E\F_R$ and all specialized solutions. The system is finite étale, which alone does not imply splitting over $E\F_R$. We compute the leading coefficients in this extension.
+
+Put $m=\lfloor(r-13)/3\rfloor$, $M=2^m$, $b'=3M-3$. Use the recursive frames (3.192) after the origin gauge, with $\zeta$ first an indeterminate. They reduce to $S$ modulo $\zeta$ since $JS^{[2]}=S$. For $Q=x^2+xy+y^2$ the diagonal entries of (3.149) reduce to $Q^{2^i}$. Here $x,y$ are the starting variables of (3.192)--(3.194). An off-diagonal entry has valuation at least $|2^i-2^j|$. After division by the corresponding power of $\zeta$ it reduces to
+\[
+ x^{2^i}y^{2^j}+y^{2^i}x^{2^j}.
+\]
+
+For the binary support $I_n$ of $n$, let $P_n,G_n$ be the minors on rows $I_n$ and columns $I_n,I_n+1$, respectively, as in (3.195). Thus $P_n$ reduces to $Q^n$. In the shifted minor $G_n$ each determinant term has valuation at least $n$, the sum of column weights minus the sum of row weights. Let $H_n$ be the reduction of $\zeta^{-n}G_n$. At $(\omega,1)$ the diagonal terms vanish and a backwards assignment costs strictly more than $n$. The only strictly forward assignment is $i\mapsto i+1$, forced from the largest row downwards. Its factors all evaluate to one. Hence $H_n(\omega,1)=1$.
+
+It follows that the $M$ reductions of
+\[
+ \zeta^{-4t-2}P_{2b'-6t}G_{4t+2},\qquad 0\le t<M,
+\]
+are $Q^{2b'-6t}H_{4t+2}$. At $y=1$ their orders at $\omega$ are distinct. Thus some coefficient minor is nonzero. All the forms before reduction have degree $D=12M-6$ in $x,y$.
+
+For the three starting indices $0,m+4,2m+8$ use (3.202)--(3.204). The largest index is at most $3m+10\le r-3$. In each pulled-back block of length $m+3$ the frame degrees are bounded by $d_c j2^{j+1}$ at offset $j$. Each index occurs at most twice in a minor, so (3.203) squared clears a two-minor product. The resulting coefficient determinant has degree $O((d_c+1)(m+3)M^2)$. For a start at $s$ first twist the coefficients back by $s$ Frobenius steps, choose the nonzero minor there, then transport independence by the invertible change of starting variables. The particular minor need not survive that change. Even excluding all conjugates of the roots and poles costs $O(r^2M^2)=o(R)$, leaving an element of exact degree $r$.
+
+The shifted spaces consist of Frobenius powers of forms of degree $D$. Their products have distinct monomial indices $a_0+16Ma_1+(16M)^2a_2$ for $0\le a_i\le D<16M$. Thus multiplication is injective on their tensor product, giving dimension $M^3$ in degree $D(1+16M+256M^2)<3R/8$.
+
+Multiply by each principal minor indexed by an even subset of $\{0,\ldots,r-3\}$. In (3.208) each determinant factor is multilinear and takes value one when all coordinates are one. Independent invertible changes of coordinates preserve nonvanishing, and the subsequent Frobenius substitution sends distinct multilinear choices to distinct binary exponents. The $R/8$ minors therefore give nonzero multipliers of distinct degrees below $R/2$. All resulting degrees are less than $R$. The two closing equations have leading monomials $x^R,y^R$ after row reduction, so no relation arises upon evaluation. All products vanish at zero. Undoing the gauge costs at most $28$ row factors for the seven minors. Their span lies in (3.151) since $8\cdot7+3\cdot28=140$.
+
+The full span of (3.152) on $\Omega_R$ contains the constant $1$ and, up to nonzero scalars, every coordinate function. It therefore separates points and has dimension at least $RM^3/8\ge 2^{-18}R^2$. By \cite[Lemma 3.16]{Li}, using \cite[Theorem 3.3]{MZ}, its $s_*$-th power contains at least $cR^2$ point indicators for an absolute $c>0$.
+
+\subsection{Parameters and conclusion}\label{parameters}
+
+Take $\mu_i=2h(B_*+i-1)$ with $B_*>5$ fixed and $h$ a multiple of four. Then $b=6B_*+15$. Set
+\[
+ \tau=\frac{s_6}{s_1}=2^{10h},\qquad \frac{s_6+1}{s_1+1}\le\tau .
+\]
+This bounds the ratio of field sizes in \cite[Section 12]{GJ} and that of code lengths in \cite[Theorem 4.12]{GJ}. Take $E$ to contain all six fields $\F_{s_i^2}$. The rates in (3.20) lie between $1/10$ and $9/10$ for large $h$. A fractional linear map $x\mapsto(x-\alpha)/(x-\alpha^{s_i})$ for $\alpha\in\F_{s_i^2}\setminus\F_{s_i}$ identifies the projective line with the norm-one grid. Thus \cite[Theorem 13.1]{GJ} applies up to monomial changes, also to duals. For Definition 4.8 there, fix a vertex in the bottom face of each upper star. Divide each array by the same full product of chart scalings at that vertex, including fixed directions. All restrictions become evaluations in these coordinates.
+
+We first choose $B_*$ so that the spectral bound dominates the losses in the expansion estimates. The recurrence in the proof of \cite[Theorem 12.2]{GJ} gives $p_4=41$, hence $C=O(\tau^{165})$. Equation (13.1) there gives $\rho^{-1}=O(\tau^{996})$. In (6.1) the reciprocal exponent at most doubles and increases by one at each of five steps. Thus the quantity $L$ of Section 8 there is $O(\tau^{191424})$. The spectral bound of Section~\ref{arithmetic} is at most $2^{1-B_*h}$. Taking, for example, $B_*=2000000$ makes $\lambda L\le 1/2$ for large $h$ as required by \cite[Theorem 4.12]{GJ}.
+
+Now fix $h$ large enough for Section~\ref{seed}, for $h\ge b+2$, for $\ell\ge d_{\mathrm{prod}}$ and for the apolar bound in (3.182), whose left side grows with $h$ and whose required threshold is bounded in terms of $b$. Fix the final extension of the coefficient field after specialization. Only then let $r$ grow.
+
+\begin{proof}[Conclusion of Lemma~\ref{slice}]
+In the pairing identity of Section~\ref{specialization} take the last two words to be $P=A^{d_{\mathrm{prod}}}$, whose normalized evaluation is $1$. Thus $b_*=A^\ell\gamma_3$ and $\xi=PG\frown[X]$. Over a splitting field, (3.214) supplies lifts of at least $cR^2$ distinct point indicators on the set $\Omega_R$ of nonzero geometric solutions of (3.150). Inserting these lifts in the first two slots gives the identity matrix, since
+\[
+ \sum_{\omega\in\Omega_R}\mathbf 1_{\{s\}}(\omega)\mathbf 1_{\{t\}}(\omega)
+ =\mathbf 1_{\{s=t\}}.
+\]
+The pairing on the full cocycle spaces is defined over $E$, so its rank is unchanged by scalar extension. This gives the asserted rank over $E$ without descending individual indicators. The cell counts (3.2) give the asserted lengths.
+\end{proof}
+
+\begin{thebibliography}{ABL}
+\raggedright
+
+\bibitem[ABL]{ABL} D. Airey, L. Bowen and F. Lin,
+\href{https://arxiv.org/abs/1911.08272}{A topological dynamical system with two different positive sofic entropies}, Trans. Amer. Math. Soc. Ser. B \textbf{9} (2022), 35--98.
+
+\bibitem[A]{A} T. Austin,
+\href{https://arxiv.org/abs/1701.08723}{An asymptotic equipartition property for measures on model spaces}, Trans. Amer. Math. Soc. \textbf{371} (2019), 1379--1402.
+
+\bibitem[ABS]{ABS} T. Austin, L. Bowen and C. Shriver,
+\href{https://arxiv.org/abs/2312.17387}{Algebraic dynamical systems from LDPC codes satisfy a strong negation of the weak Pinsker property}, J. Inst. Math. Jussieu \textbf{24} (2025), 2317--2385.
+
+\bibitem[BR]{BR} A. I. Badulescu and Ph. Roche,
+\href{https://arxiv.org/abs/1302.5289}{Global Jacquet--Langlands correspondence for division algebras in characteristic $p$}, Int. Math. Res. Not. IMRN (2017), no. 7, 2172--2206.
+
+\bibitem[B]{B} L. Bowen,
+\href{https://arxiv.org/abs/1704.06349}{Examples in the entropy theory of countable group actions}, Ergodic Theory Dynam. Systems \textbf{40} (2020), 2593--2680.
+
+\bibitem[GJ]{GJ} W. Gay and F. G. Jeronimo,
+\href{https://arxiv.org/abs/2609.20780v2}{Asymptotically good quantum locally testable codes}, arXiv:2609.20780v2.
+
+\bibitem[Go]{Go} O. Gorodetsky,
+\href{https://arxiv.org/abs/1810.00483}{Mean values of arithmetic functions in short intervals and in arithmetic progressions in the large-degree limit}, Mathematika \textbf{66} (2020), 373--394.
+
+\bibitem[H]{Hoeff} W. Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem[K]{K} D. Kerr,
+\href{https://arxiv.org/abs/1111.1345}{Sofic measure entropy via finite partitions}, Groups Geom. Dyn. \textbf{7} (2013), 617--632.
+
+\bibitem[Li]{Li} Y. Li, Z. Li, Z. Han and Z.-W. Liu,
+\href{https://arxiv.org/abs/2609.26691v3}{Parallelizable and addressable transversal non-Clifford gates on good quantum LDPC codes}, arXiv:2609.26691v3.
+
+\bibitem[LSV]{LSV} A. Lubotzky, B. Samuels and U. Vishne,
+\href{https://arxiv.org/abs/math/0406208}{Ramanujan complexes of type $\widetilde A_d$}, Israel J. Math. \textbf{149} (2005), 267--299.
+
+\bibitem[MZ]{MZ} D. Mirandola and G. Z\'emor,
+\href{https://arxiv.org/abs/1501.06419}{Critical pairs for the Product Singleton Bound}, IEEE Trans. Inform. Theory \textbf{61} (2015), 4928--4937.
+
+\bibitem[P]{P} G. Prasad,
+\href{https://doi.org/10.2307/1970924}{Strong approximation for semi-simple groups over function fields}, Ann. of Math. \textbf{105} (1977), 553--572.
+
+\bibitem[Y]{Y} Y. Yoshida,
+\href{https://hexagonmath.org/pdf/2611.01037v1}{Local graph limits do not determine normalized adjacency rank over $\F_2$}, Hexagon 2611.01037v1 (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1183 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Optimality and Rigidity of the MANOVA Law for Random Subframes}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{400pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\title[Optimality and rigidity of the MANOVA law]{Optimality and Rigidity of the MANOVA Law for Random Subframes}
+\author{Luca Blanchi}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 42C15; Secondary 60B20, 94A15}
+\keywords{Random subframes, MANOVA law, erasures, minimum mean square error, tight frames}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+
+\begin{abstract}
+Suppose that each column of a frame is retained independently with probability $p$.
+Under a total energy constraint, the MANOVA law gives a lower bound for
+the mean square error and an upper bound for the Shannon transform
+in every dimension. We show that either gap at a single positive
+signal-to-noise ratio measures both the departure from tightness and
+the concentration of the entries of the row projection. Near equality
+at one density forces convergence to the MANOVA law at every density.
+We follow the resolvent as $p$ varies. For unit norm tight frames this gives
+a sharp linear bound on moment errors in terms of the average fourth coherence,
+answering a question of Shmalo. In proportional dimensions the smallest
+gaps under independent sampling have order $1/n$. For equiangular tight
+frames we compute the leading corrections under both independent and
+fixed-size sampling. The capacity bound and rigidity extend to independent
+identically distributed powers with a finite logarithmic moment, provided
+the power distribution is nonconstant.
+\end{abstract}
+\maketitle
+
+\section{Random erasures}
+
+Suppose that a receiver knows which columns of a signalling matrix are active.
+With independent standard Gaussian inputs and noise, the error covariance
+at signal-to-noise ratio $\rho$ is $(I+\rho F_S^*F_S)^{-1}$, where $S$ indexes
+the active columns. How small can the average error be? How much of
+the geometry of $F$ can one recover from near equality at a single $\rho$?
+
+Let $F$ have $n$ columns in $\mathbb K^m$, with $\mathbb K=\R$ or
+$\mathbb C$, $m<n$, and $\|F\|_F^2=n$. Include each column independently
+with probability $p$, or sample $k$ columns uniformly and put $p=k/n$.
+Write $\gamma=m/n$, $q=1-p$, $G=F^*F$, and $G_S=F_S^*F_S$. Set
+\[
+ M_\rho=\frac{\E\tr(I+\rho G_S)^{-1}}{np},\qquad
+ C_\rho=\frac{\E\log\det(I+\rho G_S)}{np}.
+\]
+The denominators are deterministic in both models. Write $M_*,C_*$
+for the integrals of $(1+\rho x)^{-1}$ and $\log(1+\rho x)$ against
+the mean-one MANOVA law $\mu_{p,\gamma}$ at the \emph{current} ratios.
+We specify the normalization below.
+
+For a frame of full row rank let $P=F^*(FF^*)^{-1}F$. Define
+\[
+ \begin{aligned}
+ E(P)&=\frac1n\sum_i(P_{ii}-\gamma)^2+
+         \frac1n\sum_{i\ne j}|P_{ij}|^4,\\
+ D(F)&=\frac1n\sum_{j=1}^m(\sqrt{\gamma\lambda_j(FF^*)}-1)^2+E(P).
+ \end{aligned}
+\]
+The first term of $D$ measures the cost of making the frame tight
+without changing its row space. For unit columns the diagonal term of
+$E$ may be dropped up to a constant factor.
+
+\begin{theorem}\label{main}
+Under independent sampling, $M_\rho\ge M_*$ and $C_\rho\le C_*$
+for $0<p<1$ and $0<\rho<\infty$, under the energy constraint alone.
+For full row rank and either $\Delta=M_\rho-M_*$ or $\Delta=C_*-C_\rho$,
+\begin{equation}\label{gap}
+ cD(F)\le\Delta\le C D(F).
+\end{equation}
+The constants are uniform on compact subsets of
+$0<p,\gamma<1$, $0<\rho<\infty$. In these ranges, under independent
+sampling, the infimum of either gap among unit column frames is of order
+$1/n$, even over $\R$.
+For uniform sampling of $k$ columns and full row rank,
+\[
+ cD(F)-C'/n\le\Delta\le C D(F)+C'/n .
+\]
+\end{theorem}
+
+For example, at $k=1$ the active Gram matrix of a unit column frame is
+always $[1]$, so the Bernoulli lower bound for $M_\rho$ need not hold
+at fixed size. No restriction $p<\gamma$ is needed for either estimate.
+
+Haikin, Zamir and Gavish \cite{HZG,HZ} observed MANOVA spectra
+in deterministic frames and identified the fourth-power term in
+the fourth moment. Kunisky \cite[Theorem 1.9]{K} proved convergence
+under an entrywise moment condition. Shmalo \cite[Theorems 1.1 and 1.3]{S}
+characterized convergence for unit norm tight frames and, more generally,
+asymptotic freeness from a random diagonal matrix. For projections his
+criterion is exactly $E(P)\to0$. His proof estimates graph sums.
+We obtain a quantitative bound from a single resolvent, including a
+converse for frames with arbitrary singular values.
+
+For a unit norm tight frame put $Z=\gamma F_S F_S^*$ and
+$\varepsilon=n^{-1}\sum_{i\ne j}|\langle f_i,f_j\rangle|^4$.
+Let $\nu_{p,\gamma}$ be the unscaled MANOVA law on the $m$-dimensional
+space. Shmalo bounds the error in each moment by a constant times the
+maximum coherence and asks whether one can use a power of $\varepsilon$
+with exponent independent of the order \cite[Section 7, question 1]{S}.
+
+\begin{theorem}\label{mom}
+For independent sampling and every integer $r\ge1$,
+\[
+ \left|\frac1m\E\tr(Z-pI)^r-\int(x-p)^r\,d\nu_{p,\gamma}(x)\right|
+ \le A^r p^2q^2\gamma^3\varepsilon
+\]
+with an absolute constant $A$. The exponent of $\varepsilon$ is optimal.
+\end{theorem}
+
+The optimization problems of Haikin, Gavish, Mixon and Zamir
+\cite[Section 11]{H} include criteria that are singular at zero.
+Jiang and Xu \cite[Theorem 1.1]{JX} determined the optimal asymptotic
+log noise amplification and the spanning log determinant. Here the
+regularization permits estimates uniform over all frames, including
+those with singular subframes. For independent random powers, Theorem~\ref{powers} extends capacity
+rigidity to any nonconstant law with finite logarithmic moment.
+Proposition~\ref{powererror} shows why the corresponding error bound
+requires care even for two positive power levels.
+We return to log noise amplification
+in Section~\ref{conseq}.
+
+Jiang and Xu \cite[Theorem 1.1]{FM} found that the first expected
+moment that can distinguish equiangular tight frames of equal size
+is the sixth over $\mathbb C$ and the tenth over $\R$. See also
+Shmalo \cite{SW} on the sixth moment. In Section~\ref{bias} we
+sum the leading corrections of all orders. Doubled cycles retain
+the squared phases, while doubled paths account for the difference
+between independent and fixed-size sampling. Theorem~\ref{first}
+gives the resulting bias at every positive signal-to-noise ratio.
+
+\subsection{Normalizations}
+Put $b_\pm=(\sqrt{q\gamma}\pm\sqrt{p(1-\gamma)})^2$.
+The law $\sigma$ on selected coordinates before rescaling is
+\[
+ \frac{(p-\gamma)_+}{p}\delta_0+
+ \frac{(p+\gamma-1)_+}{p}\delta_1+
+ \frac{\sqrt{(b_+-x)(x-b_-)}}{2\pi p x(1-x)}
+ \mathbf1_{(b_-,b_+)}(x)\,dx .
+\]
+Then $\mu_{p,\gamma}$ is the law of $x/\gamma$ for $x\sim\sigma$,
+and $\nu_{p,\gamma}=(1-p/\gamma)\delta_0+(p/\gamma)\sigma$,
+accounting for the change of dimension. For $L_*=\int(1+ux)^{-1}d\sigma(x)$,
+\begin{equation}\label{quadratic}
+ w(1+w)=-u(\gamma+w)(p+w),\qquad w=p(L_*-1),\quad w(0)=0.
+\end{equation}
+Indeed, with $u=-1/z$ the branch vanishing at infinity is
+\[
+ w=\frac{p+\gamma-z+\sqrt{(z-b_-)(z-b_+)}}{2(z-1)},
+\]
+where the square root is asymptotic to $z$. Stieltjes inversion of
+$(1+w/p)/z$ gives the displayed density and the residues at zero
+and one give the atoms. The identity holds near zero in $u$ and
+along the positive real axis. In particular $M_*=L_*(\rho/\gamma)$.
+
+\section{The energy constraint}
+
+We first control the singular values without making any assumptions
+on the row space. Throughout, $\lesssim$ allows constants as in
+Theorem~\ref{main} unless stated otherwise.
+
+\begin{lemma}\label{sv}
+Under independent sampling $M_\rho\ge M_*$ and
+\[
+ \sum_j(\sqrt{\gamma\lambda_j(FF^*)}-1)^2
+ \lesssim n(M_\rho-M_*).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $B=\sqrt\rho F=[b_i]$, $W=(I+B_SB_S^*)^{-1}$ and $T=\E W$.
+Subscripts $+i,-i$ force the $i$th bit to one or zero. Set
+$u_i=W_{+i}b_i$, $y_i=b_i^*u_i$, $H=[\E u_i]$ and $y=n^{-1}\sum_i\E y_i$.
+Then $0\le y_i<1$ and
+\[
+ pHB^*=I-T,\qquad t=\tr T/m=1-py/\gamma,\qquad M_\rho=1-y .
+\]
+For $g(v)=v(1-v)/(1-pv)$ the rank-one inverse formula gives
+\[
+ T=\E\left[W_{+i}+\frac{q u_i u_i^*}{1-y_i}\right]
+ \succeq\E\frac{u_i u_i^*}{g(y_i)} .
+\]
+Here $W_{+i}\succeq u_i u_i^*/y_i$ by Cauchy--Schwarz, and zero
+columns contribute zero. Testing against $T^{-1}\E u_i$ and applying
+weighted Cauchy--Schwarz gives $(\E u_i)^*T^{-1}\E u_i\le\E g(y_i)$.
+Since $g''(v)=-2q/(1-pv)^3$, we get $\|T^{-1/2}H\|_F^2\le ng(y)$.
+
+The function $j(v)=(1-v)/\sqrt v$ is strictly convex. Thus
+\[
+ n\sqrt{\rho g(y)}\ge\tr(T^{-1/2}HB^*)=\tr j(T)/p\ge ny/\sqrt t .
+\]
+Equivalently $y(1-py)\le\rho(1-py/\gamma)(1-y)$.
+The quotient of the left side by $(1-py/\gamma)(1-y)$ increases
+strictly from zero to infinity on $(0,\min(1,\gamma/p))$.
+By \eqref{quadratic} its value is $\rho$ at $y_*=1-M_*$.
+This proves the sign of the gap.
+
+Write $\Delta=y_*-y$. The claim is immediate for $\Delta$ bounded
+below, by the energy constraint. Otherwise $y,t$ stay in compact
+subintervals of $(0,1)$. Put $c=y/(\rho\sqrt t)$, $R=T^{-1/2}H-cB$.
+Expanding the square gives
+\[
+ \|R\|_F^2+\frac{2c}p(\tr j(T)-mj(t))
+ \le n\left(g(y)-\frac{y^2}{\rho t}\right)\lesssim n\Delta .
+\]
+The last bound follows by smoothness and equality at $y_*$.
+For $J=j(T)/p$ and $a=j(t)/p$ we obtain
+$\|\sqrt J-\sqrt a I\|_F^2\lesssim n\Delta$. Indeed
+\[
+ (\sqrt{j(v)}-\sqrt{j(t)})^2
+ \lesssim j(v)-j(t)-j'(t)(v-t)
+\]
+on $0<v\le1$. The ratio tends to one at zero, is bounded near $t$
+by Taylor's formula and is bounded elsewhere by compactness.
+
+Take orthonormal singular vectors $B^*s_i=\sigma_i v_i$.
+Since $J=(cB+R)B^*$,
+\[
+ d_i=s_i^*Js_i=c\sigma_i^2+\sigma_i s_i^*Rv_i,\qquad
+ |\sigma_i-\sqrt{d_i/c}|\le |s_i^*Rv_i|/c .
+\]
+This follows by rationalization and holds also at zero.
+By convexity of $(\sqrt x-\sqrt a)^2$,
+$\sum_i(\sqrt{d_i}-\sqrt a)^2\le\|\sqrt J-\sqrt a I\|_F^2$.
+Now $a/c=\rho/\gamma$, proving the lemma.
+\end{proof}
+
+\section{Resolvents of sampled projections}\label{transport}
+
+We now keep the singular values fixed. As in the analysis of spectral
+edges in \cite[Section 2]{Edges}, we vary the spectral parameter to cancel
+the leading drift of the resolvent. Here we vary the Bernoulli density
+and track two sums of entrywise errors in both directions. For an orthogonal projection $P$
+of rank $m$ let $D$ be the diagonal mask of independent bits and put
+\[
+ Y=P(I+uPDP)^{-1}P,\qquad L=\frac1{np}\E\tr(I+uP_S)^{-1}.
+\]
+Here $P_S$ is the principal submatrix. Write $e$ for the solution of
+\[
+ H(e)=\gamma,\qquad H(x)=qx+\frac{p(1+u)x}{1+ux}.
+\]
+For $u\ge0$ this root is unique in $[0,1]$. Near zero take its analytic
+continuation. Substitution in \eqref{quadratic} yields $L_*=(1+ue)^{-1}$.
+
+\subsection{An exact identity}
+For an independent uniform index $i$ let $X=(Y_{-i})_{ii}$.
+On adding $i$ the diagonal becomes $X/(1+uX)$. Since
+$(I+uP_S)^{-1}=I-uY_{SS}$, we have
+\[
+ L=\E(1+uX)^{-1},\qquad
+ \frac1n\E\tr Y=\E\left(qX+\frac{pX}{1+uX}\right)=\gamma-p(1-L).
+\]
+The last equality follows by taking traces in $Y+uPDY=P$.
+Thus $\E H(X)=H(e)$. Subtracting and writing
+$X-e=(1+ue)(X-e)/(1+uX)+u(X-e)^2/(1+uX)$ gives
+\begin{equation}\label{identity}
+ L-L_*=\frac{qu^2}{q(1+ue)^2+p(1+u)}
+              \E\frac{(X-e)^2}{1+uX}.
+\end{equation}
+Only diagonal entries with the corresponding bit absent occur here.
+Their fluctuations are generated by the off-diagonal entries when a
+new bit is added. We estimate the two quantities together.
+
+\subsection{Varying the sampling density}
+Put
+\[
+ U=\sum_{i\ne j}|Y_{ij}|^4,\qquad
+ V=\sum_{i\notin S}|Y_{ii}-e|^2,\qquad
+ \E V=nq\,\E|X-e|^2.
+\]
+We work either with $0\le u\le u_0$, $p\le p_0<1$, or with
+$|u|\le1/32$, $p\le1/2$. Constants in this section depend only on
+$u_0,p_0$ in the first case and are absolute in the second.
+
+\begin{lemma}\label{flow}
+In both ranges,
+\[
+ \E(U+V)\asymp n E(P),\qquad
+ \E V\lesssim\sum_i(P_{ii}-\gamma)^2+p|u|^2 n E(P).
+\]
+For real $p,u$ bounded away from zero in the first range,
+$\E V\gtrsim n E(P)$ as well.
+\end{lemma}
+
+\begin{proof}
+At density zero only $Y,e,U,V$ are needed.
+Vary the density along a curve ending at the prescribed $(p,u)$.
+Use $p$ also for the running density, with a prime denoting differentiation
+along the curve. Set $\beta=u/(1+ue)$ and solve backwards
+\begin{equation}\label{path}
+ q u'=\beta(1+u),\qquad q e'=-\beta e(1-e).
+\end{equation}
+The second equation follows by differentiating $H(e)=\gamma$.
+In fact $a=(1+u)e/(1+ue)$ is constant along the curve by \eqref{path}.
+Since $\gamma=(1-p)e+pa$, the values at density $0\le s\le p$ are
+\begin{equation}\label{explicitpath}
+ e_s=\frac{\gamma-sa}{1-s},\qquad
+ u_s=\frac{a-\gamma}{(1-a)(\gamma-sa)} .
+\end{equation}
+For real $u\ge0$, $a<1$ and $\gamma-pa=qe>0$.
+In the complex disk the map $x\mapsto\gamma-pux(1-x)/(1+ux)$
+is a contraction of $|x|\le2$ into itself, with derivative of modulus
+less than $1/4$. Thus $e$ is analytic there and
+$\Re((1+u)/(1+ue))>0$. In either range $|u|$ decreases backwards
+unless it is zero, so the curve extends to density zero. On the positive
+real axis $u$ stays within a constant factor of its terminal value by
+the first equation.
+
+For any differentiable function of the mask and the parameters, write
+\[
+ \mathcal T f=q f'+\sum_{l\notin S}(f_{+l}-f),\qquad
+ q(\E f)'=\E\mathcal T f .
+\]
+In the first expression the derivative holds the mask fixed and is
+taken along the real parameter of the curve, also for functions of
+complex moduli. The second identity follows by differentiating the
+product probabilities. For $l\notin S$, with $\beta_l=u/(1+uY_{ll})$
+and $E_{ll}$ the coordinate projection,
+\[
+ Y_{+l}-Y=-\beta_l YE_{ll}Y,\qquad
+ Y(I-D)Y=Y-(1+u)YDY .
+\]
+As $\partial_uY=-YDY$, the choice of characteristic cancels $YDY$,
+leaving
+\begin{equation}\label{drift}
+ \mathcal T Y=-\beta Y+R,\qquad
+ R=Y\sum_{l\notin S}(\beta-\beta_l)E_{ll}Y,\qquad
+ \|R\|_F\lesssim |u|^2\sqrt V .
+\end{equation}
+Indeed $\|Y\|\le1$ for positive $u$ and $\|Y\|\le32/31$ on the disk.
+All denominators are bounded away from zero.
+
+Put $A_{ij}=|Y_{ij}|^2$. Both row and column sums are bounded,
+so $\|A\|\lesssim1$. Writing $A_0$ for its diagonal part gives
+$\|(A^2)_{\mathrm{off}}\|_F\le\|A(A-A_0)+(A-A_0)A_0\|_F\lesssim\sqrt U$.
+For $|z|^4$ the remainder after the linear term
+$4|z|^2\Re(\bar z h)$ is $O(|z|^2|h|^2+|h|^4)$.
+Thus the sum of absolute remainders for $U$ is at most a constant times
+\[
+ \sum_{i\ne j}\big[A_{ij}(A^2)_{ij}+((A^2)_{ij})^2\big]\lesssim U .
+\]
+The linear terms from \eqref{drift} are $O(U+\sqrt{UV})$ by
+Cauchy--Schwarz and boundedness of the entries. Hence
+$|\mathcal T U|\lesssim U+V$.
+
+In $V$ the summand at $i$ disappears when its own bit is added.
+Removing that jump from the linear term gives exactly
+\[
+ \begin{aligned}
+ \mathcal T V={}&-V+2\Re\sum_{i\notin S}\overline{(Y_{ii}-e)}
+ [-\beta Y_{ii}+R_{ii}+\beta_iY_{ii}^2+\beta e(1-e)]\\
+ &+\sum_{\substack{i,l\notin S\\i\ne l}}|\beta_l Y_{il}Y_{li}|^2 .
+ \end{aligned}
+\]
+Apart from $R_{ii}$ the bracket is Lipschitz in $Y_{ii}$ and vanishes
+at $e$. The linear sum is therefore $O(V)$. The last sum is
+$O(|u|^2 U)$ by $2|Y_{il}Y_{li}|^2\le |Y_{il}|^4+|Y_{li}|^4$.
+At density zero, $Y=P$, $e=\gamma$. Integrating
+$|\mathcal T(U+V)|\lesssim U+V$ in expectation gives the two-sided
+estimate by Gronwall's inequality. Integrating the upper estimate for
+$V$ alone gives the second bound.
+
+For positive real $u$ bounded below, the last sum dominates a constant
+times the fourth-power sum over inactive pairs. Conditional on the
+other bits, adding either endpoint divides $Y_{il}$ by a number at
+least one in modulus. The expected restricted sum is therefore at
+least $q^2\E U$. With $v=\E V$ we obtain
+\[
+ qv'\ge -C v+cq^2\E U\ge -C'v+c'n E(P).
+\]
+Integration to a density bounded below proves the remaining assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mom}]
+For tight unit columns $P=\gamma G$, $P_{ii}=\gamma$ and $E(P)=\gamma^4\varepsilon$.
+Take $p\le1/2$. On $|u|\le1/32$ the denominator in \eqref{identity}
+is bounded away from zero. The square there is algebraic, so its
+absolute value gives, by Lemma~\ref{flow},
+\[
+ |L-L_*|\lesssim |u|^2\E V/n\lesssim p|u|^4\gamma^4\varepsilon .
+\]
+The normalized resolvent trace on the range has expectation
+$1+(p/\gamma)(L-1)$ by equality of the nonzero spectra. Its error
+is therefore $O(p^2|u|^4\gamma^3\varepsilon)$, uniformly even as
+$\gamma\to0$. Cauchy's estimate on the circle bounds each raw moment
+error by $C32^r p^2\gamma^3\varepsilon$. Centering by the binomial
+formula replaces $32$ by $33$, and $q^2\ge1/4$. For $p>1/2$ pass to
+the complement, which replaces $Z$ by $I-Z$ and reflects the reference
+law about $1/2$. At order four the error is exactly
+$p^2q^2\gamma^3\varepsilon$ by \cite[(1.1)]{S}. The union of the
+standard and Fourier bases has $\gamma=1/2$ and $\varepsilon=1/m$,
+so no larger uniform exponent is possible.
+\end{proof}
+
+\section{From projections to frames}
+
+\subsection{Comparison with the polar factor}
+Put $F_0=\gamma^{-1/2}(FF^*)^{-1/2}F$. Then $F_0^*F_0=P/\gamma$ and
+\[
+ D(F)=\gamma\|F-F_0\|_F^2/n+E(P).
+\]
+For unit columns $|P_{ii}-\gamma|\le2\sqrt\gamma\|(F-F_0)_i\|$.
+By \eqref{identity} and Lemma~\ref{flow}, the Bernoulli error gap
+$\Delta=M_\rho-M_*$ satisfies $\Delta(F_0)\asymp E(P)$ at $u=\rho/\gamma$.
+Its upper bound improves to $C\rho^2 E(P)$ as $\rho\downarrow0$.
+
+A first-order perturbation estimate for $\Delta$ would lose a square
+root. Instead we use nonnegativity on the entire sphere $\|F\|_F=\sqrt n$.
+For a selected matrix $X$ and $R=(I+\rho X^*X)^{-1}$ the real gradient
+of $\tr R$ is $-2\rho XR^2$. Its derivative has norm $O(\rho)$
+in Frobenius metric. Indeed
+\[
+ d(XR^2)[J]=JR^2-\rho XR(J^*X+X^*J)R^2
+                 -\rho XR^2(J^*X+X^*J)R ,
+\]
+and $\|XR\|\le1/(2\sqrt\rho)$, $\|XRX^*\|\le1/\rho$.
+After averaging and dividing by $np$, the ambient gradient is bounded
+by $2\rho/(p\sqrt n)$. The acceleration of a unit speed great circle
+is $1/\sqrt n$, so along it $|\Delta''|\le K=C\rho/(np)$.
+
+Taylor's upper bound at displacement $-\Delta'/K$ and Lemma~\ref{sv}
+give $|\Delta'|^2\le2K\Delta$. Integrate the derivative of
+$\sqrt{\Delta+\eta}$ and let $\eta\downarrow0$. The shorter arc has
+length at most $\pi/2$ times the chord, whence
+\[
+ |\sqrt{\Delta(F)}-\sqrt{\Delta(F_0)}|
+ \lesssim \sqrt{\rho/n}\,\|F-F_0\|_F .
+\]
+This gives $\Delta(F)\lesssim D(F)$, with bound $O(\rho D(F))$ near
+zero. Conversely Lemma~\ref{sv} controls the squared chord by
+$Cn\Delta(F)$, hence $E(P)\lesssim\Delta(F)$. This proves
+\eqref{gap} for $M_\rho$. For $C_\rho$ integrate the error gap against
+$d\rho/\rho$ from zero, using just the upper half of the interval for
+the lower bound.
+
+\subsection{The smallest gap}
+Let $a=\sum_i(P_{ii}-\gamma)^2$. Cauchy--Schwarz gives
+\[
+ nE(P)\ge a+\frac{[n\gamma(1-\gamma)-a]^2}{n(n-1)}\gtrsim1 .
+\]
+For the converse choose $\lfloor m/2\rfloor$ distinct frequencies
+uniformly from $1,\ldots,\lfloor(n-1)/2\rfloor$ and take both normalized
+real sine and cosine rows at each frequency on the cyclic group of order
+$n$. Add the constant unit row for odd $m$. The row projection has
+constant diagonal $\gamma$. For $i\ne j$, $P_{ij}$ is $2/n$ times
+a sample sum of cosines with an additional term of at most $1/n$.
+The sum over the whole population is bounded by the geometric series
+identity. Hoeffding's inequality for sampling without replacement
+\cite[Section 6]{Hoe} gives $\E|P_{ij}|^4=O(n^{-2})$ by integration.
+Some choice therefore has $E(P)=O(1/n)$. Scaling the rows by
+$\gamma^{-1/2}$ gives unit columns.
+
+\subsection{Fixed sample size}
+For $B=\sqrt\rho F$ and $W_J=(I+B_JB_J^*)^{-1}$ let $f(l)$ be the
+mean over $|J|=l$ of either $\tr(I-W_J)$ or $-\log\det W_J$.
+The first gives $1-M_\rho$ after division by the sample size, the
+second gives $C_\rho$. Their expected increments are bounded by
+$1$ and $\rho$ respectively, by the rank-one formulas and uniformity
+of the next index. We claim
+\begin{equation}\label{second}
+ |f(l+2)-2f(l+1)+f(l)|\le C(\rho)/(l+1).
+\end{equation}
+
+Fix $J$ of size $l+2$ and delete two distinct indices $i,j$.
+Write $K=I-B_J^*W_J B_J=(I+B_J^*B_J)^{-1}$ and
+$V=B_J^*W_J^2B_J=K-K^2$. For a deletion set $I'$ the decrease
+in the two statistics is respectively
+$\tr(K_{I'}^{-1}V_{I'})$ and $-\log\det K_{I'}$ by the inverse and
+determinant lemmas. Put $d=K_{ii}K_{jj}-|K_{ij}|^2$.
+Subtracting the double decrease from the sum of the two single decreases
+gives respectively
+\[
+ \frac{2\Re(K_{ij}V_{ji})-|K_{ij}|^2(V_{ii}/K_{ii}+V_{jj}/K_{jj})}{d},
+ \qquad \log\frac{d}{K_{ii}K_{jj}} .
+\]
+Both absolute values are at most $(3|K_{ij}|^2+|V_{ij}|^2)/d$.
+Orient each pair so $K_{ii}\le K_{jj}$. By the Schur complement,
+\[
+ 1/d=(K_{\{i,j\}}^{-1})_{ii}/K_{jj}
+ \le (1+\|b_i\|^2)/K_{ii}.
+\]
+As $K^2,V^2\preceq K$, summing over partners of $i$ costs at most
+$4(1+\|b_i\|^2)$. Averaging over $J$ and dividing by $\binom{l+2}2$
+proves \eqref{second}.
+
+For $N\sim\operatorname{Bin}(n,k/n)$ subtract
+$f(k)+(N-k)(f(k+1)-f(k))$ from $f(N)$. For $N\ge k/2$
+the remainder is $O_\rho(((N-k)^2+|N-k|)/k)$ by \eqref{second}.
+Otherwise it is $O_\rho(k)$ on an exponentially unlikely event.
+Taking expectations and dividing by $k$ proves the fixed-size assertion
+of Theorem~\ref{main}.
+
+\section{The first correction for equiangular tight frames}\label{bias}
+
+For an equiangular tight frame (ETF) the fourth powers in $E(P)$ are
+fixed by the dimensions. To compute the leading error we need the
+phases as well. Write
+\[
+ P=\gamma G=\gamma I+\sqrt{\frac{\gamma(1-\gamma)}{n-1}}\,Q,
+ \qquad W_{ij}=Q_{ij}^2/n .
+\]
+Thus $Q$ is Hermitian with zero diagonal and unimodular off-diagonal
+entries. The square in $W$ is taken without conjugation. Put
+\[
+ y=1-M_*,\qquad t=\frac{y}{\gamma(1-py)},\qquad
+ x=pq\gamma(1-\gamma)t^2 .
+\]
+By \eqref{quadratic},
+$y(1-py)=\rho(1-py/\gamma)(1-y)$.
+In particular $y$ increases from zero towards $\min(1,\gamma/p)$,
+so $0<x<1$ at finite positive $\rho$.
+
+\begin{theorem}\label{first}
+For independent sampling set
+\[
+ L_n(x)=\frac{x^3}{2(1-x)}-\frac12\log\det(I-xW).
+\]
+For uniform sampling of $k$ columns subtract $x/[2(1-x)]$ from
+this expression. In the respective models,
+\[
+ np(C_*-C_\rho)=L_n(x)+o(1),\qquad
+ np(M_\rho-M_*)=\rho x'(\rho)L_n'(x)+o(1).
+\]
+The errors tend to zero uniformly over ETFs and on compact subsets
+of $0<p,\gamma<1$, $0<\rho<\infty$.
+\end{theorem}
+
+For real ETFs $W$ is fixed by $n$. For complex ETFs even the order
+of the fixed-size bias can depend on the frame, as we show below.
+The subtraction in Theorem~\ref{first} quantifies the difference
+between sampling models asked about in \cite[Section 11.2, Question 3]{H}
+for these two means. It does not determine the fluctuations studied
+in connection with Question 7.
+
+\begin{proof}
+\textit{Centering the determinant.}
+Let $D$ be the diagonal mask. We claim that
+\begin{equation}\label{centered}
+ np(C_*-C_\rho)=-\E\log\det(I+t(P-\gamma I)(D-pI)).
+\end{equation}
+Indeed, put $h=1-py/\gamma$ and $b=py/h$. Extracting $I+bG$
+from $I+\rho GD$ leaves $I+hG(\rho D-bI)$ since $G^2=G/\gamma$.
+Its diagonal part is $J=(1-py)(I-yD)^{-1}$ and
+$h(\rho D-bI)J^{-1}=\gamma t(D-pI)$. The two extracted factors
+contribute in expectation, per column,
+\[
+ -\gamma\log h+\log(1-py)-p\log(1-y)=p C_* .
+\]
+Both sides vanish at zero and have derivative $py/\rho$ by the
+equation for $y$. This proves \eqref{centered} in both models.
+
+\medskip\noindent\textit{Which words contribute?}
+We first compare Taylor coefficients at zero. In the logarithm series,
+a cyclic word of length $j$ contributes the product of its $Q$ entries,
+the expected product of the centered bits at its vertices, and the factor
+\[
+ \frac{(-1)^j}{j}\left(t\sqrt{\frac{\gamma(1-\gamma)}{n-1}}\right)^j .
+\]
+Words have a distinguished starting position and no equal neighbors,
+including across the closing edge. Since $t(0)=0$, only finitely many
+lengths enter any given coefficient.
+
+Fix a pattern of equalities with $v$ vertices, of which $s$ occur once.
+For independent bits a singleton kills the expectation. At fixed size,
+write $Z_i=D_{ii}-p$. For distinct indices, summing over the first
+index gives
+\[
+ (n-v+1)\E Z_1\prod_{i=2}^v Z_i^{a_i}
+ =-\sum_{i=2}^v\E Z_i^{a_i+1}
+        \prod_{\substack{2\le l\le v\\l\ne i}} Z_l^{a_l}.
+\]
+Each step removes at most two singletons, giving $O_j(n^{-\lceil s/2\rceil})$.
+Without singletons the expectation differs from its independent value
+by $O_j(1/n)$ by coupling draws with and without replacement.
+Summing labels costs at most $n^v$. Since $j\ge2v-s$, only $j=2r$
+with even $s$ and all multiplicities one or two can contribute in the limit.
+
+If an unoriented edge occurs only once, fix all labels except its
+endpoints. The remaining sum is a bilinear form in $Q$ or its transpose
+with entries of both vectors bounded by one. Previously used labels are
+excluded by zeroing entries, and $Q_{ii}=0$ excludes coincident endpoints.
+Thus $\|Q\|=O(\sqrt n)$ saves a factor $n^{-1/2}$.
+The remaining connected graph has between $v-1$ and $r=v-s/2$
+distinct edges. Write $(n)_j=n(n-1)\cdots(n-j+1)$.
+
+\smallskip\noindent
+(i) For $s=2$ the graph is a tree with doubled edges, hence a path
+by the degrees. There are $(n)_{r+1}/2$ labeled paths and $2r$
+starting positions on each out-and-back walk. At fixed size the
+recurrence gives $-(pq)^r/n+O_r(n^{-2})$, since only merging the two
+singletons contributes at first order. This gives $-x^r/2$ for each
+$r\ge1$, accounting for the entire change of sampling model.
+
+\smallskip\noindent
+(ii) For $s=0$ each vertex has degree four counting repetitions.
+A leaf forces four traversals of its edge, exhausting the degree of
+its neighbor. This gives $n(n-1)$ words at $r=2$, contributing $x^2/4$
+in the limit.
+
+\smallskip\noindent
+(iii) Otherwise the underlying graph is a cycle of length $r\ge3$
+with doubled edges. Conservation of flow allows one traversal each
+way or two in the same direction. In the first case each of the
+$(n)_r/(2r)$ cycles gives $2r^2$ words with phase one. Indeed, choose
+one of $2r$ first arcs. The last exits at the other vertices form a
+tree directed toward the start, since exit times strictly increase
+along them until reaching the start. Conversely each of the $r$ trees
+fixes the order of the two exits at every vertex. Following these orders
+uses every arc, since after closing at the start any unused exits would
+propagate along the tree back to the exhausted start by balance.
+In the second case summing the phases gives $n^r\tr W^r+O_r(n^{r-1})$,
+where the error removes repeated labels. Together the contributions are
+\[
+ \frac{x^r}{2r}(r+\tr W^r)+o(1).
+\]
+Since $\tr W=0$ and $\tr W^2=1-1/n$, these terms give the asserted
+log determinant and rational term coefficient by coefficient.
+
+\medskip\noindent\textit{Extension to positive signal-to-noise ratios.}
+Fix compact ranges for $p,\gamma$ in $(0,1)$ and a segment $[0,R]$
+of values of $\rho$. On a common complex neighborhood, $y$ is analytic
+by \eqref{quadratic} and $|x|$ stays strictly below one. Thus $L_n$
+is uniformly bounded there by $\|W\|\le1$ and $|\tr W^j|\le1$ for $j\ge2$.
+
+For independent sampling the upper estimate of Lemma~\ref{flow}
+extends to a sufficiently thin complex neighborhood of the real
+$u$-segment $[0,R/\min\gamma]$. On this segment $H'(e)\ge q$, so $e$ and
+$a$ extend analytically. Both $1-a$ and $\gamma-sa\ge qe$ are
+bounded away from zero there, uniformly for $0\le s\le p$.
+By \eqref{explicitpath} the complex trajectories thus stay uniformly
+close to the real ones. The inverses and scalar denominators remain
+bounded away from singularity since $0\le PDP\le I$.
+The estimates of absolute values in \eqref{drift} and the two remainder
+bounds then apply unchanged. As $nE(P)=O(1)$, \eqref{identity} gives
+$n|M_\rho-M_*|=O(|\rho|^2)$. Integration gives a uniform bound for
+$np(C_*-C_\rho)$.
+
+At fixed size, \eqref{second} for the log determinant extends to the
+same neighborhood after shrinking it. Indeed $K=(I+\rho G_J)^{-1}$
+has spectrum bounded away from zero on the real segment and varies
+uniformly in norm since $\|G_J\|\le1/\gamma$. The mixed difference
+$\log(1-K_{ij}K_{ji}/(K_{ii}K_{jj}))$ is therefore bounded in modulus
+by $C(|K_{ij}|^2+|K_{ji}|^2)$, with the logarithm continued from the
+real axis. Sum using $\|K\|_F^2=O(|J|)$. The same binomial averaging
+argument as before gives an $O(1)$ change in the unnormalized expectation.
+
+By Montel's theorem every sequence of differences $np(C_*-C_\rho)-L_n(x)$
+has a locally convergent subsequence. All Taylor coefficients of the
+limit vanish at zero, so it vanishes throughout the connected neighborhood.
+This proves uniform convergence on compact sets. Cauchy's formula and
+$\rho C_\rho'=1-M_\rho$ give the second assertion.
+\end{proof}
+
+\subsection{Dependence on the phases}
+
+\begin{proposition}\label{match}
+Let $n=42\cdot2^a$ and $p=\gamma=1/2$. In either sampling model
+a continuous family of complex ETFs gives a continuum of limiting
+coefficients in Theorem~\ref{first} at every $\rho>0$, for both means.
+At fixed size, for each mean separately, there is an open interval
+of $\rho$ on which, for every sufficiently large $a$, some ETF attains
+the MANOVA mean exactly and others lie on either side of it.
+The choice of ETF may depend on $a$, $\rho$ and the mean.
+\end{proposition}
+
+\begin{proof}
+We use a deformation of a Paley conference matrix as in
+\cite{ET,FM}, followed by ETF doubling \cite[Theorem 6]{FI}.
+Start with the symmetric matrix of order $d=42$ indexed by
+$\infty$ and the field of order $41$, with zero diagonal, border ones
+and finite entries given by the quadratic character of the difference.
+Its square is $41I$ by the quadratic character sum (for distinct shifts the
+character correlation is $-1$, by taking the ratio of the two arguments).
+Conjugate by the unitary multiplying the difference of the first two
+coordinate vectors by $e^{i\theta}$ and fixing its orthogonal complement,
+$0\le\theta\le\pi/2$. The internal two-by-two block is unchanged.
+The other columns agree or disagree in these rows, twenty of each
+by orthogonality, so all off-diagonal moduli stay one.
+
+Starting with this $Q$, iterate
+\[
+ Q'=\begin{pmatrix}Q&Q+iI\\Q-iI&-Q\end{pmatrix},\qquad
+ T'=\begin{pmatrix}T&T-I\\T-I&T\end{pmatrix},\quad T=nW .
+\]
+Indeed $(Q')^2=(2n-1)I$ and $T'$ is its entrywise square.
+Thus $I+Q/\sqrt{n-1}$ is an ETF Gram matrix at every stage.
+The eigenvalues of $T'$ are those of $2T-I$ and $n$ copies of one.
+Writing $T_0$ for the initial entrywise square, we obtain
+\[
+ \det(I-xW)\longrightarrow e^{-x}D_\theta(x),\qquad
+ D_\theta(x)=\det(I-x(T_0-I)/d).
+\]
+Here $n-d$ eigenvalues of $W$ equal $1/n$ and the others differ
+from those of $(T_0-I)/d$ by $1/n$. This also gives convergence
+of derivatives.
+
+The entries of $T_0+I$ are all one except between the first pair and
+the disagreeing columns, where they are $e^{2i\theta}$ and its conjugate.
+On the three groups of sizes $2,20,20$ this matrix has constant blocks.
+With $u=1+2x/d$, reduction to the three group indicators gives
+\[
+ D_\theta=u^d\left(1-\frac xu+
+ 1600(1-\cos(2\theta))\left(\frac{x}{du}\right)^3\right).
+\]
+Indeed the three-by-three phase matrix has zero principal minors
+of order two and determinant $-2(1-\cos(2\theta))$.
+In either model the change in the limiting capacity coefficient from
+$\theta=0$ is
+\[
+ -\frac12\log\left(1+
+ \frac{1600(1-\cos(2\theta))x^3}{d^3u^2(u-x)}\right).
+\]
+Both this expression and its $x$-derivative decrease strictly with
+$\theta$ for $0<x<1$, since $x^3/[u^2(u-x)]$ has positive derivative.
+Here $\rho=2\sqrt{x}/(1-\sqrt{x})^2$, so the same ordering holds
+for the error coefficient.
+
+At fixed size the limiting capacity coefficient is
+$B_\theta(x)=-(x^2+\log D_\theta(x))/2$.
+We have $B_0(0)=0$, $B_0'(0)=-1/2$ and $B_0(1)>0$ since
+$D_0(1)=(2/d)(1+2/d)^{d-1}<2e^2/d<e^{-1}$.
+These signs persist for small positive $\theta$. Fix such an interior
+angle. Both $B_\theta$ and $B_\theta'$ have a zero in $(0,1)$, the
+latter at a negative minimum of $B_\theta$. At each respective zero
+the endpoint angles give opposite signs. By uniform convergence the
+same holds for the corresponding finite-size biases on a small closed
+interval around that zero for all sufficiently large $a$. Continuity
+in the angle proves the assertion.
+\end{proof}
+
+\section{Consequences}\label{conseq}
+
+\subsection{One observation determines the limiting law}
+Suppose $m/n\to\gamma_0\in(0,1)$ and the frames have full row rank.
+In either sampling model the following are equivalent:
+\begin{itemize}
+\item one gap tends to zero at one limiting density in $(0,1)$ and
+one fixed $\rho>0$,
+\item $D(F)\to0$,
+\item the empirical law of $G_S$ converges in probability to the
+mean-one MANOVA law at every limiting density in $(0,1)$,
+\item the same convergence holds at one such density.
+\end{itemize}
+Indeed Theorem~\ref{main} gives both gaps at every fixed $\rho$ from
+$D(F)\to0$. The expected resolvent traces determine the limit law.
+Changing one bit changes a resolvent trace by at most one by interlacing.
+Bounded differences and concentration of the sample size give convergence
+in probability, also after conditioning on size $k=np$ at a cost
+$O(\sqrt n)$ in probability bounds. Conversely weak convergence at one
+density suffices for the bounded MMSE test. For unit columns the first
+term of $D$ tends to zero precisely when
+$n^{-1}\|FF^*-\gamma^{-1}I\|_1\to0$ in trace norm, by Cauchy--Schwarz
+and $(\sqrt x-1)^2\le|x-1|$.
+
+\subsection{Independent identically distributed powers}\label{iid}
+Fix $F$ before drawing independent copies $X_i$ of $X\ge0$, with
+$\Pr(X>0)>0$ and $\E\log(1+X)<\infty$. Write $X_d=\operatorname{diag}(X_i)$.
+We now average over all $n$ coordinates, including any inactive ones.
+For bounded powers the limiting mutual information for a complex Haar
+isometry follows from Couillet, Hoydis and Debbah
+\cite[Theorems 1 and 3]{CHD}, taking one user with channel covariance
+$X_d$, $m$ streams and power $1/\gamma$ per stream. We obtain a
+finite-dimensional bound for arbitrary frames and characterize near equality.
+
+Define
+\[
+ h=(1+b/\gamma)^{-1},\qquad Z=\frac{X-b}{1+h(X-b)},\qquad \E Z=0.
+\]
+This determines $b>0$ uniquely. Indeed, with $x=h/(1-bh)$ the equation
+is $\E(1+xX)^{-1}=1-bh$. As $b$ increases from zero to infinity,
+$x=(1+b(1/\gamma-1))^{-1}$ decreases from one to zero, so the sides
+cross strictly. In particular $b$ varies continuously with $\gamma$.
+
+\begin{theorem}\label{powers}
+Under the energy constraint $\|F\|_F^2=n$,
+\[
+ C_X(F):=\frac1n\E\log\det(I+FX_dF^*)\le
+ V_X:=\gamma\log(1+b/\gamma)+\E\log(1+h(X-b)).
+\]
+For a fixed nonconstant law, full row rank and $\gamma$ in a compact
+subinterval of $(0,1)$, the gap $\Delta_X=V_X-C_X(F)$ satisfies
+$\Delta_X\gtrsim D(F)$, with $\Delta_X\asymp D(F)$ for bounded $X$.
+For the same nonconstant law, bounded or not, $\Delta_X\to0$ if and only if $D(F)\to0$.
+\end{theorem}
+
+\begin{proof}
+Put $H=F^*(I+bFF^*)^{-1}F-hI$. Factoring out $I+bFF^*$ and then
+the diagonal factors $1+h(X_i-b)$ gives
+\[
+ \Delta_X=
+ \underbrace{\gamma\log(1+b/\gamma)-n^{-1}\log\det(I+bFF^*)}_{A}
+ -n^{-1}\E\log\det(I+H Z_d).
+\]
+Here $Z_d=\operatorname{diag}(Z_i)$. The last determinant is positive and has mean one by multiaffinity
+and independence of the centered bounded $Z_i$. Thus $\Delta_X\ge A$.
+Moreover $A\asymp d:=D(F)-E(P)$ for full row rank. Subtract the tangent
+at one from $-\log(1+bu/\gamma)$ and divide by $(\sqrt u-1)^2$.
+The ratio has positive finite limits at zero, one and infinity, and the
+linear terms cancel on summing over $u=\gamma\lambda_j(FF^*)$.
+
+We identify the reference for $X=\rho\xi$ with $\xi$ Bernoulli of
+mean $p$. More generally, scaling the powers by $s>0$ gives
+\[
+ s\frac{d}{ds}V_{sX}=\E\frac{hsX}{1+h(sX-b)}=bh
+\]
+with $b,h$ evaluated at $sX$. Indeed the terms from their derivatives
+cancel by centering. The crossing equation has strictly negative
+derivative of right minus left in $b$, and differentiation under the
+expectations is bounded locally in $s$. For Bernoulli powers,
+$y=bh$ satisfies $y=p\rho h/(1+h(\rho-b))$.
+Thus $w=-y$ solves \eqref{quadratic} at $u=\rho/\gamma$.
+Since $0<b<\rho$, integration from zero gives $V_X=pC_*$.
+
+Suppose first that $X$ is bounded and nonconstant. At $F_0$ the last
+determinant becomes $\det(I+(P-\gamma I)Y_d)$ with $Y=Z/(\gamma+b)$.
+Its negative logarithm is separately convex, since the determinant is
+affine in each variable and positive throughout the range corresponding
+to nonnegative powers. Split $X$ at a fixed threshold into two events
+of positive probability. Replacing each $Y_i$ by its conditional mean
+on this partition decreases the expected negative logarithm by Jensen.
+Alternatively, randomize each $Y_i$ between the endpoints of its support interval with conditional mean $Y_i$ to increase the expectation. Both replacements act independently.
+
+Each resulting law is centered on two points $-u,v$ with
+$0<u<1/(1-\gamma)$ and $0<v<1/\gamma$, by the formula for $Y$.
+It is exactly the transformed Bernoulli law with parameters
+\[
+ b'=\frac{u\gamma}{1-u(1-\gamma)},\qquad
+ \rho=b'+\frac{v(\gamma+b')}{1-\gamma v},\qquad p=\frac u{u+v}.
+\]
+Indeed inversion gives powers zero and $\rho$, and centering fixes $b'$.
+The parameters stay in compact interior ranges by continuity.
+Since $A(F_0)=0$, Theorem~\ref{main} applied to both Bernoulli gaps
+$p(C_*-C_\rho(F_0))$ gives $\Delta_X(F_0)\asymp E(P)$.
+
+The great circle argument above applies to $\Delta_X$ on the whole
+energy sphere. For $B=FX_d^{1/2}$ and $R=(I+BB^*)^{-1}$ the gradient
+of $\log\det(I+BB^*)$ in $B$ is $2RB$, of Frobenius norm $O(\sqrt n)$.
+Its derivative $2RJ-2R(JB^*+BJ^*)RB$ is $O(\|J\|_F)$ in that norm
+since $\|RB\|\le1/2$ and $\|B^*RB\|\le1$. Bounded powers therefore
+give second derivative $O(1/n)$ for $\Delta_X$ along unit speed arcs.
+Consequently
+\[
+ |\sqrt{\Delta_X(F)}-\sqrt{\Delta_X(F_0)}|
+ \lesssim \|F-F_0\|_F/\sqrt n=\sqrt{d/\gamma}.
+\]
+Together with $d\lesssim\Delta_X(F)$ this proves both estimates.
+
+For unbounded $X$ take the two conditional means $\widetilde Z$ of
+$Z$ before passing to the polar factor. The powers
+$\widetilde X=b+\widetilde Z/(1-h\widetilde Z)$ are nonnegative with
+the same $b$. Their values stay bounded and separated by continuity
+since both means are strictly below $1/h$. The preceding estimates
+are uniform for this continuous family with fixed masses. Separate
+convexity at $F$ gives $\Delta_X(F)\ge\Delta_{\widetilde X}(F)\gtrsim D(F)$.
+Conversely $C_X(F)\ge C_{X\wedge L}(F)$ and $V_{X\wedge L}\to V_X$
+uniformly on the compact interval. Indeed along any converging sequence
+of ratios and $L\to\infty$ the roots converge by strict crossing and
+the logarithms by dominated convergence. Apply the bounded result at
+fixed large $L$, then let $L\to\infty$.
+\end{proof}
+
+\subsection{Mean square error for random powers}
+Put $W=(I+FX_dF^*)^{-1}$ and $M_X(F)=1-\gamma+n^{-1}\E\tr W$,
+the mean square error per input in the Gaussian model.
+
+\begin{proposition}\label{powererror}
+If $FF^*=I/\gamma$, then $M_X(F)\ge1-bh$. Both this bound and
+Theorem~\ref{powers} are asymptotically attained by the unit column
+Fourier constructions above at interior limiting ratios. For two strictly positive power levels
+the error bound can fail even with unit columns.
+\end{proposition}
+
+\begin{proof}
+Define $f(t)=\E[tX/(1+tX)]$ and $\phi(f(t))=t(1-f(t))$ for $t\ge0$.
+Then $\phi$ is increasing and convex. Indeed for $t>0$,
+$\phi'(f(t))=\E(1+tX)^{-2}/\E[X(1+tX)^{-2}]$ increases since the
+ratio of the weights at a larger $t$ to those at a smaller $t$ decreases
+in $X$. Omit site $i$ in $W$ to form $W_{-i}$ and put $t_i=f_i^*W_{-i}f_i$.
+Rank-one inversion and independence give, for $y=1-M_X(F)$,
+\[
+ y=n^{-1}\sum_i\E f(t_i),\qquad
+ \phi(y)\le n^{-1}\sum_i\E\phi(f(t_i))
+ =n^{-1}\E\tr(WFF^*)=1-y/\gamma .
+\]
+Equality in the scalar inequality holds at $bh=f(x)$ since
+$x(1-bh)=h$. Thus $y\le bh$. For the Fourier frames $D(F)\to0$,
+so $C_{sX}(F)$ converges to the reference at every $s>0$ along
+convergent interior ratios. Concavity in $s$ squeezes its derivative
+at one between secant slopes, yielding $y-bh\to0$.
+
+For the counterexample take $B=[I_4,U]$ and $F_\epsilon=(I+\epsilon H)^{1/2}B$,
+where
+\[
+ U=\frac1{17}\begin{pmatrix}-2&-5&-8&-14\\8&-14&-2&5\\10&8&-11&2\\11&2&10&-8\end{pmatrix},
+ \qquad H=\begin{pmatrix}0&102&101&114\\102&0&0&70\\101&0&0&0\\114&70&0&0\end{pmatrix}.
+\]
+Direct multiplication gives $U^TU=I$ and zero diagonal for $B^THB$,
+so the columns are unit for small $\epsilon$. Every four are independent:
+the smallest absolute entry and smallest absolute $2\times2$ minor of $U$ are both $2/17$,
+and the $3\times3$ minors are complementary entries up to sign.
+
+Take powers $1,A$ with probabilities $1-p,p$, $0<p<1/2$. As $A\to\infty$,
+the crossing equation gives $b\to(1+p)/(1-2p)$ and $1-bh\to(2-p)/3$.
+Given the set $S$ of high powers, the limiting $W$ is the inverse of
+$3I+2\epsilon H$ compressed to the orthogonal complement of
+$\operatorname{span}(F_{\epsilon,S})$, extended by zero, by the Schur
+complement. Its trace is
+\[
+ (4-|S|)_+/3-(2\epsilon/9)\tr(H\Pi_S)+O(\epsilon^2),
+\]
+where $\Pi_S$ is the complementary projection at zero. Indeed the
+projection varies smoothly with constant rank, and the expansion is
+uniform over the finitely many sets. The linear term vanishes for
+$|S|\le1$. Inverting the two-column Gram matrices gives
+\[
+ L=\sum_{|S|=2}\tr(H\Pi_S)
+ =\sum_{i,j}\frac{2U_{ij}(HU)_{ij}}{1-U_{ij}^2}
+ =\frac{80524904}{537075}.
+\]
+Since $\E(|S|-4)_+=O(p^5)$, taking $\epsilon=p^{5/2}$ yields
+\[
+ \lim_{A\to\infty}\bigl(M_X(F_\epsilon)-(1-bh)\bigr)
+ =-Lp^{9/2}/36+O(p^5)<0
+\]
+for small $p$. Hence some finite $A$ suffices. Orthogonal sums of
+copies preserve the strict inequality.
+\end{proof}
+
+\subsection{Noise amplification}
+Suppose $F$ has full row rank and unit columns, $m/n\to\gamma_0$ and
+$k/n\to p_0$ with $0<p_0<\gamma_0<1$. Let $S$ be uniform of size $k$. Put
+\[
+ d=\E\log(\tr G_S^{-1}/k)-b_{k-1},\qquad
+ b_j=\log\frac{m(n-j)}{n(m-j)} .
+\]
+A singular sample gives infinite loss. We claim $D(F)\lesssim d+1/n$.
+Following the projected Welch argument of \cite{JX}, let $L_j$ be the
+mean negative log squared distance of a column to the span of $j$ others
+sampled without replacement. After projection and normalization the
+remaining $n-j$ vectors lie in dimension $m-j$. The mean squared inner
+product of distinct vectors is at least $(n-m)/[(m-j)(n-j-1)]$ by
+Cauchy--Schwarz on the frame eigenvalues. Adding a vector multiplies the
+squared distance by one minus this pair's squared inner product. Thus
+$L_{j+1}-L_j\ge b_{j+1}-b_j$ by Jensen. The inverse diagonal consists
+of reciprocal squared distances, so $0\le L_j-b_j\le d$ for $j<k$.
+
+For a uniform $j$-subset $T$, Gram--Schmidt now gives
+\[\E\log\det G_T\ge\log\left(\gamma^{-j}\binom mj\bigg/\binom nj\right)-jd.\]
+Expand $\det(I+\rho G_S)$ in principal minors. Applying Jensen to the
+convex log-sum-exp of their log determinants (order $S$ randomly) gives
+\[
+ k C_\rho(F)\ge
+ \log\sum_{j=0}^k(\rho/\gamma)^j\binom kj\binom mj
+                  \binom nj^{-1}e^{-jd}.
+\]
+Without $e^{-jd}$ the right side is an upper bound for every frame by
+Jensen for the logarithm and Maclaurin's inequality on the eigenvalues
+of $FF^*$, since the sum of all order-$j$ principal minors of $G$
+is their $j$th elementary symmetric function. The capacity gap to the
+finite optimum is thus at most $d$. Theorem~\ref{main} and its Fourier
+construction give the claim at, say, $\rho=1$. The converse fails:
+duplicating one column of an asymptotically optimal frame by appending
+a copy preserves the limiting law by interlacing but makes the loss infinite.
+
+\subsection{Convex functions}
+Assume the ratios tend to interior limits $p_0,\gamma_0$.
+For either sampling model and every continuous operator convex function
+$\phi$ on $[0,\infty)$,
+\begin{equation}\label{convex}
+ \liminf\frac{\E\tr\phi(G_S)}{np}\ge\int\phi\,d\mu_{p_0,\gamma_0}.
+\end{equation}
+Indeed, modulo affine terms the representation in
+\cite[Theorem 8.1]{HP} uses a nonnegative multiple of $x^2$ and a
+positive mixture of $x/(1+s)-x/(x+s)$, $s>0$. The quadratic follows
+by expanding the trace and using $\tr G^2\ge n/\gamma$ and
+$\sum G_{ii}^2\ge n$. The kernels are resolvents modulo affine terms.
+Subtract their tangents at one before applying Tonelli and Fatou.
+The Bernoulli comparison even holds at finite $n$ against the current law.
+
+\begin{proposition}\label{allconvex}
+If $E(P)\to0$, then \eqref{convex} holds for every continuous convex
+$\phi$, with no bound on $\|F\|$.
+\end{proposition}
+
+\begin{proof}
+Let $J_S$ denote coordinate inclusion. For every continuous $h$ on a
+common compact interval containing the spectra of $P_S/\gamma$,
+\begin{equation}\label{matrix}
+ P\E[J_S h(P_S/\gamma)J_S^*]P=c_h P+o_F(\sqrt n),
+\end{equation}
+where $c_h$ is the trace of the left side divided by $m$, and the
+error is in Frobenius norm. To see this first take independent bits.
+By \eqref{drift}, $q(\E Y)'=-\beta\E Y+\E R$ along the characteristic,
+with initial value $P$ and $\|\E R\|_F=o(\sqrt n)$ uniformly by
+Lemma~\ref{flow}. Thus $\E Y$ is within $o(\sqrt n)$ of a scalar
+multiple of $P$. For $h(x)=(1+\rho x)^{-1}$ the left side of
+\eqref{matrix} equals $(P-\E Y)/u$ with $u=\rho/\gamma$.
+For fixed size use the same random permutation stopped at $k$ and
+at an independent binomial count $N$ of mean $k$. The two resolvents
+differ by a contraction of rank at most $|N-k|$, with expected
+Frobenius norm $O(n^{1/4})$. Constants and these kernels span a dense
+subspace by partial fractions, continuity in $\rho$ and Stone--Weierstrass.
+
+Fix $L>0$ and clip $G$ at $L$ by spectral calculus to obtain $G_L$.
+For a smooth decreasing convex function $\phi$, the trace tangent
+inequality at $P_S/\gamma$ gives
+\[
+ \E\tr\big[\phi((G_L)_S)-\phi(P_S/\gamma)\big]
+ \ge c_{\phi'}(\tr G_L-n)+o(n)\ge o(n).
+\]
+Indeed the tangent inequality follows by scalar convexity in eigenbases,
+and \eqref{matrix} applies since $PG_LP=G_L$ and
+$\|G_L-P/\gamma\|_F=O_L(\sqrt n)$. The sign uses $c_{\phi'}\le0$.
+Approximate $(v-x)_+$ uniformly on the relevant interval by such functions.
+Removing the cutoff costs at most $vn/L$ by interlacing. The reference
+matrices $P_S/\gamma$ converge in empirical law by Theorem~\ref{main}
+applied to $F_0$ above. Send $n$ and then $L$ to infinity. Affine
+functions give equality, so finite maxima of affine functions follow
+by decomposing into hinges. Increasing approximation by supporting
+lines gives the result for general $\phi$.
+\end{proof}
+
+\subsection{A consequence for statistical restricted isometry}
+Jiang \cite{JR} determined the threshold for unit norm tight frames
+and extended the obstruction below it to frames with trace norm defect
+$o(n)$. Some nontight frames can beat this threshold \cite{JN}.
+Here we recover the same threshold under a condition on the row space
+alone, allowing arbitrary singular values consistent with unit columns.
+
+Suppose $F$ has full row rank and unit columns, $m/n\to\gamma_0$ and
+$k/n\to p_0$ with $0<p_0<\gamma_0<1$.
+At the limiting ratios put $l=b_-/\gamma_0$ and $h=b_+/\gamma_0$,
+replacing $h$ by $1/\gamma_0$ if $p_0+\gamma_0>1$.
+Within the class $E(P)\to0$ the optimal distortion threshold for
+uniform samples is $\max(1-l,h-1)$. Below it the success probability
+$\Pr\{\|G_S-I\|\le\delta\}$ is exponentially small for every such
+sequence. Above it some real sequence has exponentially small failure
+probability.
+
+Indeed below threshold one of the hinges at $1\pm\delta$ detecting a
+violation has positive limiting reference integral. Its trace has
+expectation of order $n$ by Proposition~\ref{allconvex}. Adding one
+column changes a decreasing hinge trace by a bounded amount by
+interlacing, and the same follows for an increasing hinge since
+$\tr G_S=|S|$. Bounded differences and conditioning give the claim.
+
+For attainment take a real Haar projection. For $p_0+\gamma_0<1$,
+the Gaussian width of unit vectors with squared mass at least $t>b_+$
+on a fixed sample is at most
+\[
+ \sqrt n\big(\sqrt{p_0t}+\sqrt{(1-p_0)(1-t)}+o(1)\big).
+\]
+Indeed maximize the sum of the two Gaussian block norms weighted by
+the two lengths, using concentration and $t>p_0$. The coefficient is
+less than $\sqrt{1-\gamma_0}$. Gordon's escape theorem \cite{G}
+therefore bounds the largest compressed eigenvalue by $t$ except
+with exponentially small probability. Otherwise use the bound one.
+Applying the upper bound to $I-P$ gives the lower edge since $p_0<\gamma_0$.
+By Markov's inequality typical projections retain exponentially small
+conditional failure probability over samples, allowing a fixed margin.
+Also $\max_{ij}|(P-\gamma I)_{ij}|=o(1)$ with high probability by
+chi-square concentration on coordinate vectors and their pairwise sums
+and differences. Choose both properties simultaneously. Normalizing the
+columns of a frame with Gram $P/\gamma$ changes the Gram and its range
+projection by $o(1)$ in operator norm, the latter by the formula for
+the row projection. Hence $E(P)$ for the new projection tends to zero
+by summing squares first, and the original margins suffice.
+
+\section{Binary frames}
+
+Haikin et al.\ \cite[Section 11.2, question 19]{H} ask how closely
+binary frames can approximate ETF performance. For both regularized
+criteria one can attain the asymptotic optimum at all interior limiting ratios.
+Use the largest prime $N\le n$, so $n-N=O(n^{0.525})$ by \cite{BHP}.
+Let $a$ be the Legendre symbol modulo $N$ with $a(0)=1$. Take
+\[
+ F_{ij}=m^{-1/2}a(i-j),\qquad 0\le i<m,\quad 0\le j<N,
+\]
+and append the first $n-N$ columns multiplied entrywise by $a(i)$.
+Legendre shifts and their products have been used for bipolar
+measurement matrices \cite{Leg}. Here the two gaps in Theorem~\ref{main}
+are $O(n^{-0.475})$ in absolute value.
+
+Indeed let $B$ be the first block with the symbol at zero restored
+to zero. Quadratic character orthogonality gives
+$BB^*=(NI-\mathbf1\mathbf1^*)/m$. Its least eigenvalue is bounded
+away from zero. Restoring the ones adds $[I_m,0]/\sqrt m$, so the
+first block has full row rank for large $n$. Both the matrix and
+the appended block have bounded operator norm. Consequently
+\[
+ \|FF^*-\gamma^{-1}I\|_F^2=O(1+n-N),
+\]
+since the appended contribution has rank at most $n-N$ and changing
+the scalar from $N/m$ to $n/m$ costs $(n-N)^2/m$ in squared norm.
+All off-diagonal entries of $G$ are $O(N^{-1/2}\log N)$ by the
+Legendre correlation bounds of Mauduit and S\'ark\"ozy \cite{MS}.
+Indeed after cancelling pairs of identical factors every sum involves
+one to three distinct shifts. Split the interval at modular wrap points
+and omit the at most three zeros before applying the incomplete sum bounds.
+Thus $\sum_{i\ne j}|G_{ij}|^4=O(\log^2 n)$ since $\tr G^2=O(n)$.
+Now $\|P-\gamma G\|_F^2=\|\gamma FF^*-I\|_F^2$ and the entries are
+bounded. This gives $D(F)=O((1+n-N+\log^2 n)/n)$ as required.
+
+Both matrix products use circular convolutions and take $O(n\log n)$
+arithmetic operations by FFT. At fixed $\rho$ the condition number
+of $I+\rho G_S$ is uniformly bounded, so the conjugate gradient method started at zero
+requires $O(\log(2/\eta))$ iterations for relative energy norm error
+$\eta$ in exact arithmetic. The support is assumed known.
+
+\begin{thebibliography}{99}
+\bibitem{BHP} R. C. Baker, G. Harman and J. Pintz,
+\href{https://doi.org/10.1112/plms/83.3.532}{The difference between consecutive primes, II},
+Proc. London Math. Soc. \textbf{83} (2001), 532--562.
+
+\bibitem{Edges} L. Blanchi,
+\href{https://hexagonmath.org/2612.06537}{Logarithmic incoherence bounds for MANOVA edges and random paving}, Hexagon 2612.06537 (2026).
+
+\bibitem{CHD} R. Couillet, J. Hoydis and M. Debbah,
+\href{https://arxiv.org/abs/1011.3717}{Random beamforming over quasi-static and fading channels: A deterministic equivalent approach}, arXiv:1011.3717.
+
+\bibitem{ET} B. Et-Taoui,
+\href{https://arxiv.org/abs/1409.5720}{Complex conference matrices, complex Hadamard matrices and equiangular tight frames}, arXiv:1409.5720.
+
+\bibitem{FI} K. Fallon and J. W. Iverson,
+\href{https://arxiv.org/abs/2312.09975}{On the optimal arrangement of $2d$ lines in $\mathbb C^d$}, arXiv:2312.09975.
+
+\bibitem{G} Y. Gordon, On Milman's inequality and random subspaces which escape through a mesh in $\mathbb R^n$, in \emph{Geometric Aspects of Functional Analysis}, Lecture Notes in Math. 1317 (1988), 84--106.
+
+\bibitem{H} M. Haikin, M. Gavish, D. G. Mixon and R. Zamir,
+\href{https://arxiv.org/abs/2108.12618}{Asymptotic frame theory for analog coding}, arXiv:2108.12618.
+
+\bibitem{HZ} M. Haikin, R. Zamir and M. Gavish,
+\href{https://arxiv.org/abs/1801.04548}{Frame moments and Welch bound with erasures}, arXiv:1801.04548.
+
+\bibitem{HZG} M. Haikin, R. Zamir and M. Gavish,
+\href{https://arxiv.org/abs/1701.01211}{Random subsets of structured deterministic frames have MANOVA spectra}, arXiv:1701.01211.
+
+\bibitem{HP} F. Hiai, M. Mosonyi, D. Petz and C. B\'eny,
+\href{https://arxiv.org/abs/1008.2529}{Quantum $f$-divergences and error correction}, arXiv:1008.2529.
+
+\bibitem{Hoe} W. Hoeffding, Probability inequalities for sums of bounded random variables,
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{JR} K. Jiang,
+\href{https://github.com/LabmemJiang/statistical-rip/blob/895849e7438d9be33fd1605c24ebf8d0beb907f0/main.tex}{The statistical restricted isometry threshold for unit norm tight frames}, preprint, 2026.
+
+\bibitem{JN} K. Jiang,
+\href{https://github.com/LabmemJiang/nontight-statistical-rip/blob/2d022da4732cae3c72febec3e6c02ac5c762611d/main.tex}{Nontight frames can outperform all tight frames for statistical restricted isometry}, preprint, 2026.
+
+\bibitem{JX} K. Jiang and C. Xu, \href{https://github.com/LabmemJiang/sampled-frame-edges/blob/f3f64cd78e1f41d63525010066ccd766641910ac/main.tex}{Spectral edges of sampled projections and optimal frame performance}, preprint, 2026.
+
+\bibitem{FM} K. Jiang and C. Xu,
+\href{https://github.com/LabmemJiang/finite-etf-moments/blob/e5ee0251bd314a5498ccaaeb9580013ae94439fd/main.tex}{The first construction-dependent moments of random subframes of equiangular tight frames}, preprint, 2026.
+
+\bibitem{K} D. Kunisky, \href{https://arxiv.org/abs/2301.09543}{Generic MANOVA limit theorems for products of projections}, arXiv:2301.09543.
+
+\bibitem{MS} C. Mauduit and A. S\'ark\"ozy,
+\href{https://doi.org/10.4064/aa-82-4-365-377}{On finite pseudorandom binary sequences I: Measure of pseudorandomness, the Legendre symbol}, Acta Arith. \textbf{82} (1997), 365--377.
+
+\bibitem{S} Y. Shmalo, \href{https://doi.org/10.5281/zenodo.25690616}{Which tight frames have random subframes with the MANOVA spectrum}, preprint, 26 December 2026, \href{https://github.com/yspennstate/random-subframes-and-the-manova-law/blob/10f37fb9b4caf2d7e7df0d2514793dda139a739e/random-subframes-and-the-manova-law.pdf}{archived text}.
+
+\bibitem{SW} Y. Shmalo, \href{https://doi.org/10.5281/zenodo.25690762}{Sharp erasure Welch bounds of orders five and six}, preprint, 2026.
+
+\bibitem{Leg} G. Zhang, R. Mathar and Q. Zhou, \href{https://doi.org/10.1049/el.2016.0765}{Deterministic bipolar measurement matrices with flexible sizes from Legendre sequence}, Electron. Lett. \textbf{52} (2016), 928--930.
+\end{thebibliography}
+\end{document}

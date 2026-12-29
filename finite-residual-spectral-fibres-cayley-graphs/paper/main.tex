@@ -1,0 +1,511 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Finite Residual and the Borel Complexity of Group Classification}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[The finite residual and Borel complexity]{The Finite Residual and the Borel Complexity of Group Classification}
+\author{Luca Blanchi}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 20F65, 03E15; Secondary 20E18, 60B15}
+\keywords{Finite residual, profinite genus, marked groups, Borel equivalence relations, commensurability, spectral radius, Cayley graphs}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Isomorphism of finitely generated residually finite groups is not weakly universal among countable Borel equivalence relations. Allowing a central finite residual of order two makes both isomorphism and commensurability universal, even among two-generator central extensions of the free metabelian group of rank two. An infinite cyclic kernel gives bi-orderable examples.
+
+We also construct continuum many pairwise noncommensurable two-generator residually finite groups of derived length three with isomorphic profinite completions, answering a question of Nikolov and Segal. In a five-generator family in one profinite genus, isomorphism and commensurability coincide and are not treeable. In both classification arguments we recover the parameters from commutators in finite-index subgroups.
+
+For every sufficiently large degree and every simple random walk spectral radius strictly above the tree bound and at most one, we realize both the universal and the non-treeable relations with fixed convolution norms for all nonnegative linear combinations of marked words within each family.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+How much of the classification of a group can be hidden in one central involution? Write
+\[
+R_{\mathrm f}(G)=\bigcap_{N\triangleleft G,\ [G:N]<\infty} N
+\]
+for the finite residual. We shall keep the marked quotient $G/R_{\mathrm f}(G)$ fixed. If the finite residual is trivial, this already determines the marked group. To measure the effect of allowing a central involution, we compare abstract isomorphism even with the much larger classification problem in which all finitely generated residually finite groups are allowed.
+
+We code a group with an ordered generating tuple of length $k$ by a normal subgroup of the free group $F_k$, with the topology of agreement on finite lists of relations. We allow the disjoint union over $k$. The relations $G \cong H$ and $G \sim _c H$ forget the marking. The latter means that some finite-index subgroups are isomorphic. We write $H \leqslant _f G$ for finite index. Both are countable Borel equivalence relations. For the Borel tests one enumerates word maps and their inverses, and for commensurability first enumerates transitive finite permutation actions and Schreier generators. For countability, each finite extension is given by a finite-index normal core, a finite quotient, finitely many automorphisms of the core and a finite factor set.
+
+A Borel reduction is a Borel map preserving and reflecting equivalence. A weak reduction is a countable-to-one Borel map preserving equivalence. Universality and weak universality ask for the corresponding reductions from every countable Borel equivalence relation. It suffices to start with the shift on the whole space $2^{F_2}$ of subsets of the rank-two free group, by the universal shift theorem \cite{r7,r9}. We use the whole shift, including points with stabilizers.
+
+\textbf{Theorem A.} Isomorphism of finitely generated residually finite groups is not weakly universal. For each of $D = \mathbb Z/2\mathbb Z$ and $D = \mathbb Z$, there is a continuous injection $X \mapsto J_X$ of $2^{F_2}$ into the two-generator marked groups with
+\[
+Z(J_X)=J_X''=R_{\mathrm f}(J_X)\cong D,\qquad J_X/D\cong F_2/F_2''
+\]
+where the quotient isomorphism respects the markings. Moreover
+\begin{equation}\label{orbit}
+J_X\cong J_Y\iff J_X\sim_c J_Y\iff Y=gX\quad\text{for some }g\in F_2.
+\end{equation}
+Even $J_X \times \mathbb Z^s \sim _c J_Y \times \mathbb Z^{s'}$ implies the last condition for arbitrary finite $s, s' \ge 0$. The groups for $D = \mathbb Z$ are bi-orderable. All groups in the two families are marked quotients of one two-generator residually finite solvable group by abelian kernels.
+
+The threshold in the size of the finite residual concerns isomorphism. The negative argument for isomorphism uses the antimodularity phenomenon of Hjorth \cite[Theorem 1.1]{r8}. Its extension to commensurability needs more care. The following sufficient condition only requires one open subgroup for each index bound.
+
+\textbf{Theorem B.} Let $P$ be a topologically finitely generated profinite group. Suppose that for each $k$ there is an open subgroup $C_k$ contained in every open subgroup of index at most $k$, and every continuous isomorphism between two such open subgroups carries $C_k$ onto itself. On finitely generated residually finite groups with completion $P$, abstract commensurability is not weakly universal.
+
+For example, the condition holds for topologically finitely generated products of pairwise nonisomorphic nonabelian finite simple groups. We give another criterion using gaps between subgroup indices. We do not know whether the conclusion holds for arbitrary $P$.
+
+The \emph{profinite genus} of a finitely generated residually finite group consists of the isomorphism types of such groups with the same profinite completion. Nikolov and Segal \cite[pp. 765--766]{ns} constructed an uncountable genus of soluble groups of derived length four and asked whether three suffices. We give an affirmative answer with two generators (Corollary~\ref{twogen}). Both bounds are sharp, since there are only countably many finitely generated metabelian groups up to isomorphism \cite{r17}.
+
+With five generators we can also determine the classification relation within the family. Put
+\[
+\Lambda=\mathrm{GL}_4(\mathbb Z)/\{\pm I\},\qquad K=\overline{\Lambda}\le\mathrm{PGL}_4(\mathbb Z_5).
+\]
+Here and below closures of matrix groups are taken in the indicated topology.
+
+\textbf{Theorem C.} There is a continuous injection $z \mapsto H_z$ of $K$ into the five-generator torsion-free residually finite groups with isomorphic profinite completions, such that
+\[
+H_z\cong H_w\iff H_z\sim_c H_w\iff w\in\Lambda z.
+\]
+The same necessary condition holds after adjoining free abelian factors of arbitrary finite ranks. The groups are bi-orderable and centre-by-metabelian of derived length three. The common relation on this family is not treeable.
+
+This gives continuum many commensurability classes in one profinite genus. Non-treeability means that no acyclic Borel graph on the family has the equivalence classes as its connected components. Indeed the action on $K$ is free and preserves Haar probability, and $\Lambda$ is infinite with property (T) \cite{r4,r2}. The distinction between cardinality and classification matters here. An uncountable family of distinct markings suffices for uncountability of the genus. To identify the orbit relation we must recover the parameter up to an integral change of basis even from a finite-index subgroup.
+
+In Theorem A the commutator of two translates of a fixed element records a bit at the difference of their indices. We choose the bits so that comparisons of finitely many translates detect any mixing of coordinates. In Theorem C the zero commutators instead record a projective frame at every level modulo powers of five. A profinite change of basis can move the frame freely within the parameter space, whereas a commensuration must preserve the integral lattice.
+\subsection{Spectral fibres}
+
+For a symmetric list $S$ of $d$ distinct generators avoiding the identity, write $\rho (G, S)$ for the simple random walk spectral radius. For a finite sum $p = \sum_w a_w w$ of words with $a_w \ge 0$, put
+\[
+\Phi_{G,S}(p)=\left\|\sum_w a_w\lambda_G(w(S))\right\|_{2\to2},
+\]
+where $\lambda _G$ is the left regular representation. In particular $\rho$ is the value at the uniform average of the letters. Equality of these functions concerns positive coefficients and does not assert equality of spectral measures.
+
+\textbf{Theorem D.} Using the two interval constructions of \cite{r5}, for every sufficiently large $d$ and every $2\sqrt{d-1}/d<r\le1$ the following compact families exist at degree $d$ and radius $r$. Within each family the inverse permutation and the whole function $\Phi$ are fixed.
+\begin{enumerate}
+\item Isomorphism and commensurability satisfy \eqref{orbit} on a continuously embedded copy of $2^{F_2}$. The groups have finite residual of order two and are central double covers of one marked residually finite group. They are also marked quotients of a common residually finite group with the same $\Phi$, by abelian kernels. Their marked finite quotients agree. Their Cayley graphs admit pairwise bijections with additive distance error bounded by a constant depending only on the construction for $d, r$.
+\item A residually finite family in a single profinite genus realizes both relations of Theorem C on a continuously embedded copy of $K$.
+\end{enumerate}
+
+The lower endpoint is excluded for a reason. The free product of cyclic factors of orders two and infinity specified by the inverse permutation maps onto the group. Equality at the tree bound makes the kernel amenable by Kesten’s criterion \cite{r11,r1}. For $d \ge 3$ that free product acts faithfully and non-elementarily on its Cayley tree with trivial vertex stabilizers, so has trivial amenable radical. Thus there are only finitely many abstract possibilities, all commensurable.
+\subsection{Context}
+
+Thomas and Veličković proved universality of isomorphism for finitely generated groups \cite{r16}, and Thomas proved the corresponding commensurability theorem \cite{r15}. Williams obtained weak universality for solvable groups of derived length three \cite{r17}. Calderoni and Clay \cite[Questions 4.1 and 4.3]{r6} asked about full universality for bi-orderable groups and about universality, even weak, for left-orderable amenable groups. The integral case of Theorem A answers both questions and gives the same conclusion for commensurability. By Wykowski's rigidity theorem \cite[Theorem A]{wy}, the free metabelian group itself is the only finitely generated residually finite group up to isomorphism with the completion occurring in Theorem A.
+
+Kharlampovich, Miasnikov and Osin proved non-smoothness for centre-by-metabelian groups and constructed continuum many elementarily equivalent central extensions of a wreath product \cite[Corollaries 1.6 and 1.8]{r12}. Their auxiliary group \cite[(24), Lemma 6.5]{r12} already has independent central commutators indexed by differences. Vankov \cite[Definition 6.10 and Proposition 6.15]{va} uses sets of integers related by translations modulo every integer to construct large profinite genera of Bestvina--Brady groups. We explain in Section 6 how to combine these two ideas for the cardinality question.
+
+In Section 8 we use a theorem of Marks to keep a single first-order theory throughout a compact universal subfamily. We include all finite-index cosets as predicates, with one coherent relabelling. The spectral application uses the range problem of Kassabov and Pak \cite[Problem 7.1]{r10} as its point of departure. We state explicitly which estimates from the companion manuscript are used. Theorems A–C are independent of them.
+\section{Finite observations and commensurability}
+
+Here is a quantitative version of the obstruction. The possibility of ignoring a small set of edges will let us work with bounded indices. Let $S$ be the four standard generators and inverse generators of $F_2$, acting on the fair Bernoulli shift $(\Omega , \mu ) = (2^{F_2}, \mu )$.
+
+\begin{lemma}
+Let $f$ be a countable-to-one Borel map from $\Omega$ to finitely generated residually finite marked groups. Then
+\[
+\frac14\sum_{s\in S}\mu\{x:f(x)\not\cong f(sx)\}\ge\frac{1-\sqrt3/2}{4}.
+\]
+
+\end{lemma}
+
+\begin{proof}
+Let $c_n(x)$ consist of marking rank and, for each finite group $Q$ of order at most $n$ up to isomorphism, the set of generator tuples obtained from all homomorphisms $f(x) \to Q$. These countable-valued codes are Borel by testing each tuple on all relations. They refine one another and jointly determine $f(x)$ by residual finiteness.
+
+On the good edges for $s$, choose the first pair of mutually inverse word witnesses to isomorphism, including both ranks, in a fixed enumeration. Put a failure symbol on the other edges. These functions $w_s$ are Borel. If $w_s(x) = w_s(y)$ is a successful witness, substitution in both directions gives, simultaneously at every level,
+\[
+c_n(x)=c_n(y)\iff c_n(sx)=c_n(sy).
+\]
+
+Independently resample each bit of $x$ with probability $t$ to obtain $y$. Denote their joint law by $\nu _t$. For any countable-valued Borel function $u$ the probability of $u(x) = u(y)$ is continuous in $t$ and tends to one at zero. Indeed approximate $u$ in probability by finite cylinder functions. The error for a pair is bounded by twice the single-coordinate error uniformly in $t$.
+
+Let $E_n$ be the event of agreement at level $n$ and $p_n(t) = \nu _t(E_n)$. For every fixed $t > 0$, $p_n(t) \downarrow 0$. The conditional law of $y$ given $x$ is nonatomic, since any $k$ prescribed bits have probability at most $(1-t/2)^k$, and the fibres of $f$ are countable. Thus there exist $t_j \to 0$ and $n_j$ with $p_{n_j}(t_j) = 1/2$, by continuity between zero and arbitrarily small positive parameters.
+
+Under each joining the diagonal action is a Bernoulli shift on a pair alphabet. On mean-zero functions the average of $S$ has norm at most $\sqrt 3/2$. Indeed a tensor basis with finitely many nonconstant coordinates breaks into free translation orbits since a nonempty finite subset of $F_2$ has trivial translation stabilizer. Each orbit gives the regular representation, with the four-regular tree norm. Hence
+\[
+2(1-\sqrt3/2)p_n(t)(1-p_n(t))\le\tfrac14\sum_s\nu_t(E_n\triangle s^{-1}E_n).
+\]
+Each summand on the right is bounded by $\nu _t[w_s(x) \ne w_s(y)]$ plus twice the failure probability for $s$. Use the chosen sequence and let $j$ tend to infinity.
+\end{proof}
+
+This proves the negative assertion in Theorem A. For the qualitative statement there is also a short reduction to Hjorth’s theorem. For marking rank $k$ pad by $k$ trivial generators. Any two generating $k$-tuples of isomorphic groups, after identification, are Nielsen equivalent after padding. Build the second tuple in the empty slots by words in the first, erase the first using the second, and swap blocks. The action of $\operatorname{Aut}(F_{2k})$ on the finite tuple tables is levelwise by word substitution. Its orbit relation on the padded codes therefore captures isomorphism exactly. This is a modular action, so \cite[Theorem 1.1]{r8} applies. One can first choose minimal generating rank by Borel word search and use ergodicity to fix it almost everywhere.
+
+\begin{proof}[Proof of Theorem B]
+Suppose $x \mapsto G_x$ is a weak reduction of the shift to commensurability in the stated genus. For each $s \in S$ let $E_{s,k}$ consist of those $x$ for which $G_x$ and $G_{sx}$ have no isomorphic subgroups of indices at most $k$ on both sides. Since the groups are commensurable, $\mu (E_{s,k}) \to 0$. These events are Borel by the finite-index tests above. Fix $k$ so the mean exceptional measure is less than the bound in Lemma 2.1.
+
+Identify $\widehat G_x$ with $P$ and take $U_x = G_x \cap C_k$. The choice of identification is immaterial since $C_k$ is characteristic in $P$. The marking of $U_x$ can be chosen Borelly. Indeed let $P_n$ be the intersection of open normal subgroups of index at most $n$. These form a neighbourhood basis by topological finite generation. The images of the generator tuple in $P/P_n$ which generate and satisfy every relation of $G_x$ form a finitely branching tree of possibilities under restriction. Choose a branch by taking the first successor admitting arbitrarily long continuations. A branch exists and gives an epimorphism $\widehat G_x \to P$, hence an isomorphism since a finitely generated profinite group is Hopfian. To see the latter, a surjective endomorphism permutes open normal subgroups of each fixed index by inverse image. The preimage of $C_k$ is read at one finite level. Use Schreier generators there.
+
+An isomorphism between the indicated subgroups extends to their completions, which are their closures since finite-index subgroups inherit the full profinite topology. By hypothesis it identifies $U_x$ with $U_{sx}$. The map $x \mapsto U_x$ is countable-to-one, since every marked value determines at most countably many marked finite extensions and the original map is countable-to-one. Lemma 2.1 gives the contradiction.
+\end{proof}
+
+\begin{corollary}
+The conclusion holds if for each $k$ there is $n \ge k$ with no open subgroup index in $(n, kn]$. It also holds if $P$ is a topologically finitely generated product of pairwise nonisomorphic nonabelian finite simple groups.
+\end{corollary}
+
+\begin{proof}
+Write $I_n(P)$ for the intersection of all open subgroups of index at most $n$. For $[P:H]\le k$ one has
+\[
+I_{kn}(P)\le I_n(H)\le I_n(P),
+\] using intersections with $H$ for the second inclusion. Under the gap hypothesis the extremes coincide and give the required common subgroup.
+
+For the product, let $C_k$ be the product of factors of order greater than $k!$. The coset action of any open subgroup of index at most $k$ kills every such factor, and therefore their closed product. Each of the open subgroups splits as this product times a subgroup of the remaining finite product. A simple factor of order greater than $k!$ has trivial projection to every small factor under any isomorphism, and trivial projection to every nonisomorphic large factor by normality and surjectivity of the ambient projection. Apply the same argument to the inverse and use continuity.
+\end{proof}
+
+There is also a necessary condition without a hypothesis on the profinite genus. It addresses a different boundedness question, concerning all pairs in an orbit rather than only generator edges.
+
+\begin{proposition}
+For any weak reduction of the Bernoulli shift to commensurability of finitely generated residually finite groups, almost every orbit has unbounded minimal common index bounds among pairs of its images.
+\end{proposition}
+
+\begin{proof}
+Otherwise by invariance and ergodicity there is a fixed bound $k$ on a conull invariant set. At each point list the finitely many isomorphism types of subgroups of index at most $k$ of its image. Along an orbit these nonempty finite lists are pairwise intersecting. There is a finite transversal meeting every list, since any one list works. The union of all transversals of minimum cardinality is finite. Indeed branch on the elements of the first list not yet met, stopping at minimum cardinality. The tree is finitely branching of bounded depth and captures every minimal-size choice.
+
+This union is canonical along the orbit, and its marked representatives can be listed Borelly by enumerating the orbit and testing the countably many finite candidates. The map to finite lists is countable-to-one since each type in the union comes from a subgroup of some orbit image, and a type determines only countably many finite extensions. The proof of Lemma 2.1 applies to ordered lists, using the ordered finite codes and a permutation together with the word witnesses. The conull restriction causes no change to the joining argument. This is impossible.
+\end{proof}
+
+\section{Independent tests on lattice differences}
+
+Let $L = \mathbb Z^2$ with standard columns $u_1, u_2$. The content $c(d)$ of a nonzero vector is the positive gcd of its coordinates. For $d = mv$ with $v$ primitive use the rational line $[v]$. Put
+\[
+U=\begin{pmatrix}1&3\\0&1\end{pmatrix},\quad V=\begin{pmatrix}1&0\\3&1\end{pmatrix},\quad F=\langle U,V\rangle,\quad v_0=(1,1)^t.
+\]
+Every nonzero power of $U$ takes $|x| \le |y|$ on the projective line into $|x| > |y|$, and conversely for $V$ with the roles exchanged. Applying a reduced sequence of nonzero powers to $[v_0]$ proves freeness and triviality of its stabilizer in $F$.
+
+Define an even bit function $a_X$ on $L$, zero at zero. At contents $1, 2, 3, 4$ respectively set its value equal to $1$ precisely on the directions in
+\[
+F[u_1],\quad F[u_2],\quad F[v_0],\quad X[v_0].
+\]
+For content greater than $4$ its value is a common function $u(c(d))$, independent of $X$ and direction.
+
+\begin{lemma}[Markers]
+For $A \in \mathrm{GL}_2(\mathbb Z)$ the equality $a_X(d) = a_Y(Ad)$ for all $d$ implies $A = \pm g$ with $g \in F$ and $Y = gX$. Conversely $gX = Y$ gives equality with $A = g$.
+\end{lemma}
+
+\begin{proof}
+Content is preserved. Left multiply by an element of $F$ to make $A$ fix $[u_1]$ and normalize the overall sign so the second diagonal entry is $1$. The matrix now has top row $(\pm 1, b)$. The second marker implies $3\mid b$, since $F$ is trivial modulo $3$. Left multiplication by a power of $U$ erases $b$. The third marker excludes $\operatorname{diag}(-1, 1)$ by reduction modulo $3$. Applying the fourth marker to the original matrix recovers $Y = gX$ by the free orbit.
+\end{proof}
+
+The next lemma prepares the part of the colouring used only at finite index. It lets us distinguish two translated supports even when the translation groups are compared by a rational matrix.
+
+\begin{lemma}[Separation]
+One can choose $u$ so that for every $A \in \mathrm{GL}_2(\mathbb Q)$, finite-index lattice $B \le L$ with $AB \subset L$, and finite lists of integral offsets $v, b$, the values
+\[
+a_X(t+v),\qquad a_Y(At+b)
+\]
+can be prescribed arbitrarily by some $t \in B$, subject only to agreement for equal rational offsets $v$ or $A^{-1}b$. All arguments can be required to have content greater than $4$. Also there are multiples of each positive integer, greater than $4$, where $u$ takes the value $1$.
+\end{lemma}
+
+\begin{proof}
+Enumerate the countably many specifications, interleaving requests to assign $1$ at an unused multiple of each integer. For a specification, group its terms by their rational offset $z$, so each expression is $D_0(t + z)$ with $D_0 = I$ or $A$. For each distinct $z$ choose a different prime $p_z$ larger than $4$ and all previously assigned contents. Avoid denominators, primes dividing the lattice index or spoiling invertibility of $A$, and primes at which distinct offsets coincide. Impose $t \equiv -z\pmod{p_z}$ for each $z$. The Chinese remainder theorem on $B$ permits this simultaneously. Avoid the finitely many zero arguments. The content of each term in the $z$-block is divisible by $p_z$ and no content in another block is divisible by $p_z$. Thus the new contents are fresh and disjoint between blocks. Assign the specified common bit to all contents in each block. Set unused entries to zero.
+\end{proof}
+
+For the integral version let $\epsilon (v)$ be $+1$ or $-1$ according as the first nonzero coordinate modulo $3$ of a primitive vector $v$ is $1$ or $2$. This changes sign under negation and is invariant under $F$. Put $f_X(d) = \epsilon (v)a_X(d)$ for $d = c(d)v \ne 0$ and $f_X(0) = 0$. For $D = \mathbb Z/2$ reduce modulo $2$. In both cases $f_X$ is odd and the reduction is $a_X$.
+\section{A two-generator group}
+
+Let $P$ be free on two letters, $P/P' = L$. There is an identification
+\[
+M=P'/P''\cong\mathbb Z[L]
+\]
+with translation action. In the square grid covering the two-petal rose the cycle group has the oriented boundaries of the unit squares as a free basis \cite{r3}, since filling the squares gives the contractible plane. Choose orientation and indexing so the basis $e_i$ consists of translates of the basic commutator. Since $P'$ is free, the commutator map gives
+\[
+P''/\gamma_3(P')\cong\bigwedge_{\mathbb Z}^2 M.
+\]
+Here $\gamma _3(Q) = [Q, [Q, Q]]$. The identification follows by class-two collection on finite subsets of a free basis and passage to their union. Define the epimorphism
+\[
+\beta_X:\bigwedge^2 M\longrightarrow D,\qquad\beta_X(e_i\wedge e_j)=f_X(j-i).
+\]
+Translation invariance makes the preimage in $P''$ of its kernel normal in $P$. Let $J_X$ be the quotient of $P$ by this preimage. Its second derived group is the central copy of $D$. Its quotient by $D$ is $P/P''$. This last group has trivial centre. A nonzero translation acts nontrivially on $M$, and a finitely supported invariant element of $M$ vanishes.
+\subsection{Finite quotients and orderability}
+
+For completeness $P/P''$ is residually finite. Record displacement and the signed edge chain of a lattice path. Concatenation is addition of chains after translation, giving a homomorphism into the semidirect product of the free abelian edge module by $L$. Its kernel is $P''$ by the grid homology description. Finite periodic grids and finite coefficient reductions detect every nonzero chain or displacement. Conversely every finite quotient of $J_X$ kills $D$. If the image of the first generator has order $q$, choose a multiple $m > 4$ of $q$ with $u(m) = 1$. A lift of $e_0$ and its conjugate by that generator to power $m$ have identical images but their commutator generates $D$. Thus $D = R_{\mathrm f}(J_X)$, contained in every finite-index subgroup.
+
+Each relation is decided by finitely many bits. A word outside $P''$ survives, and for a word in $P''$ its exterior coordinate is a finite sum. Distinct parameters are separated by a commutator at content $4$. This proves continuity and injectivity. The two generators are minimal by abelianization.
+
+In the integral case order successively the translation quotient, the horizontal quotient $M$ and the central $\mathbb Z$. Use a translation-invariant lexicographic order on $L$, and on $M$ the sign of the coefficient at the largest support point. The positive cone is conjugation invariant because the three actions are respectively trivial, by translations and trivial. This proves bi-orderability.
+
+If $Y = gX$, lift $g$ to an automorphism of $P$ by Nielsen transformations. On $M$ this acts by $e_i \mapsto \pm e_{gi+b}$ with one common sign. It is a semilinear bijection of a rank-one Laurent module, whose units are signed monomials by comparing the two extremes of the supports in a translation-invariant order. The exterior map preserves the required kernels because $f_Y(gd) = f_X(d)$. Hence the marked groups are abstractly isomorphic.
+\subsection{One residually finite group above the family}
+
+The group $E = P/\gamma _3(P')$ maps onto every $J_X$ in both versions. All these maps have abelian kernels in $P''/\gamma _3(P')$. We give a direct check of residual finiteness of $E$. The only elements still to detect after projection to $P/P''$ are nonzero elements of $\bigwedge^2 M$.
+
+Let $P_n$ be the kernel of $P \to L/nL$. The map
+\[
+E\longrightarrow P/\gamma_3(P_n)
+\]
+on this exterior group is induced by the map of cycles from the square grid to the periodic grid of side $n$, since $P_n$ is the fundamental group of the latter graph. For a fixed exterior element choose the finite list of unit square boundaries occurring in its expression. For $n$ sufficiently large all edges in their union remain distinct after projection. Thus the images of those cycles remain linearly independent over $\mathbb Q$, so the exterior element survives. The target is virtually finitely generated nilpotent, hence residually finite. This proves the assertion.
+\subsection{Isomorphism alone}
+
+There is already a converse without the separation lemma. An isomorphism preserves the two derived subgroups and induces a semilinear bijection on $M$ over an integral unimodular matrix $A$. Its effect on $D$ is a sign or the identity. Reduction of the bracket modulo two gives $a_X(d) = a_Y(Ad)$, and the marker lemma applies. For this shorter proof it suffices to set $u(m) = 1$ for every $m > 4$. The extra tests are used for commensurability.
+\section{Rigidity at finite index}
+
+We explain why passing to finite index does not lose the orbit. An isomorphism might mix lamps in different residue classes and need only intertwine translations on a sublattice. The tests of Lemma 3.2 will detect any extra term in the product of two lamp images.
+\subsection{Intrinsic layers}
+
+Take a finite-index subgroup $W$ of $J_X \times \mathbb Z^s$. Let $N$ be the inverse image of zero in $L$, so $N = J'_X \times \mathbb Z^s$. Write $N_W = W \cap N$, $B$ for the image of $W$ in $L$, and $M_W$ for the image of $N_W$ in $M$. Both images have finite index in their respective groups.
+
+The subgroup $N_W$ is the largest nilpotent normal subgroup of $W$. If a normal nilpotent subgroup contained a lift of a nonzero translation $t$, commute it with a lift in $N_W$ of a nonzero multiple of $e_0$, then repeatedly with the original element. After the first commutator these terms belong to the normal subgroup, and their horizontal images are nonzero multiples, up to sign, of $(T_t-I)^ke_0$ for arbitrarily large $k$, contradicting nilpotence. Here $T_t$ denotes translation. Moreover
+\[
+Z(W)=W\cap(D\times\mathbb Z^s),\qquad N_W/Z(W)=M_W.
+\]
+A nonzero translation cannot centralize $M_W$, and a horizontal vector fixed by $B$ vanishes by finite support. It is important to use $Z(W)$ here, since in the order-two case $Z(N_W)$ can contain nonzero horizontal vectors.
+
+The lattice $B$ acts on the finite group $M/M_W$ since $M_W$ is $B$-invariant. Take a finite-index kernel $B_0 \le B$ of this action. Then $e_i-e_{i+h} \in M_W$ for every $i \in L$ and $h \in B_0$. In fact
+\[
+[N_W,N_W]=D.
+\] Indeed choose $h, k \in B_0$ with $0, -h, k, k-h$ distinct. The bracket of the differences at $(0, h)$ and $(t, t + k)$ is the signed sum of the four $f_X$ values at $t, t-h, t + k, t + k-h$. By the separation lemma we may prescribe their bits to be $1, 0, 0, 0$. The bracket is then a generator, also for the integral group. Thus an isomorphism of such subgroups carries $D$ onto $D$ and preserves the bracket reduced modulo two.
+\subsection{Integral extension}
+
+Suppose now that $W$ is isomorphic to such a subgroup $W'$ for $Y$, possibly with a different abelian rank. The intrinsic quotients give $A : B \to B'$ extending to $\mathrm{GL}_2(\mathbb Q)$, and an additive bijection $M_W \to M_{W'}$ intertwining $T_t$ with $T_{At}$ for $t \in B$. Its rational extension $\Psi$ on $\mathbb Q[L]$ is actually an integral bijection on $M$. To see this, put $P_i = \Psi (e_i)$. For nonzero $h \in B_0$, $(1-T_{Ah})P_i$ is integral. A finite-support rational vector with integral difference under a nonzero shift is integral, by reducing coefficients modulo $\mathbb Z$ and using finite support. Apply the same argument to the inverse.
+\subsection{Recovering the support}
+
+Work now modulo $2$. Denote the reductions of $P_i$ by $p_i$. They are nonzero by integral invertibility. Write $\ast$ for exponent inversion and put
+\[
+S_{ij}=\operatorname{supp}(p_i^*p_j).
+\]
+This is nonempty since the Laurent ring over $\mathbb F_2$ is a domain. We claim
+\[
+S_{ij}=\{A(j-i)\}.
+\]
+Write $v=j-i$. For $0\ne h\in B_0$ and $t\in B$ take the bracket of
+\[
+e_i-e_{i+h},\qquad e_{j+t}-e_{j+t-h}.
+\]
+Both vectors lie in $M_W$. Their images are $(1-T_{Ah})P_i$ and $T_{At}(1-T_{-Ah})P_j$. On each side the two middle terms cancel modulo two. Since the coefficient at $b$ in $p_i^\ast p_j$ counts pairs with difference $b$ modulo two, we obtain
+\begin{equation}\label{differences}
+\begin{aligned}
+&a_X(t+v)+a_X(t+v-2h)\\
+&\qquad=\sum_{b\in S_{ij}}\bigl(a_Y(At+b)+a_Y(At+b-2Ah)\bigr).
+\end{aligned}
+\end{equation}
+Group the terms by their rational offsets, so that $At+b$ has offset $A^{-1}b$. By Lemma 3.2 we can make the bit at any one offset equal to one and all the others zero. Hence each offset occurs an even number of times across the two sides. Writing $X^u$ for the basis element at $u$ in $\mathbb F_2[\mathbb Q^2]$, this says
+\[
+(1+X^{-2h})\left(X^v+\sum_{b\in S_{ij}}X^{A^{-1}b}\right)=0.
+\]
+Clearing the denominators of the exponents places both factors in a Laurent polynomial ring. The first is nonzero, so the second vanishes, proving the claim.
+\subsection{Removing the periods}
+
+Taking $i=j$ gives $p_i^\ast p_i=1$. The extremal-support argument gives $p_i=e_{b_i}$. Hence $b_j-b_i=A(j-i)$, and bijectivity modulo two gives $A\in\mathrm{GL}_2(\mathbb Z)$. Put $\delta(v)=a_X(v)+a_Y(Av)$ in $\mathbb F_2$. Taking $t=0$ in \eqref{differences} gives $\delta(v)=\delta(v-2h)$ for every $h\in B_0$. Thus $\delta$ is periodic. It vanishes on contents greater than $4$ by unimodularity. Every coset of $2B_0$ contains a nonzero vector divisible by some prime greater than $4$, by choosing the prime coprime to the index and applying the Chinese remainder theorem. Therefore $\delta=0$, and the marker lemma proves Theorem A.
+\section{A residually finite family in one genus}
+
+We now replace the single cyclic target of the bracket by independent central coordinates. The zero set of the bracket will be closed in the profinite topology. Its congruence conditions allow changes of basis over the profinite integers, while a commensuration must use an integral change of basis.
+\subsection{The central group}
+
+In this section $L = \mathbb Z^4$. For a symmetric set $S\subset L\setminus\{0\}$ take the free class-two nilpotent group on $x_i$, $i \in L$, and impose
+\[
+[x_i,x_j]=c_{j-i},\quad c_{-d}=c_d^{-1},\quad c_d=1\quad(d\in S\cup\{0\}).
+\]
+Here the $c_d$ are central symbols. Write $N_S$ for the group and $C_S$ for its derived group. By collection $C_S$ is free abelian on the surviving differences modulo sign, with one orientation chosen for each. Indeed the free central commutator group on unordered pairs has only been quotiented by identifications up to sign and the deletion of specified basis elements. The horizontal quotient is $\mathbb Z[L]$. Let
+\[
+H_S=N_S\rtimes L
+\]
+where translations shift indices and fix $C_S$. The lamp at zero and the four basis translations generate. The order argument of Section 4 works with any order on the free abelian centre. The quotient by $C_S$ is the restricted wreath product $\mathbb Z \wr L$, with trivial centre.
+
+\begin{lemma}
+If $S\cup\{0\}$ is closed in the profinite topology of $L$, then $H_S$ is residually finite. If $B \in \mathrm{GL}_4(\widehat{\mathbb Z})$ carries the closure of $S\cup\{0\}$ in $\widehat L$ onto the corresponding closure for $S'$, then $\widehat H_S \cong \widehat H_{S'}$.
+\end{lemma}
+
+\begin{proof}
+A nonzero translation is detected separately. For a nontrivial word in the lamp group reduce the lattice modulo a large divisible integer, preserving distinct support points and keeping the surviving differences of its collected central part outside the image of $S\cup\{0\}$. Preserve their distinctness up to sign and avoid self-opposite differences among them. This is possible by closedness and residual finiteness of $L$. Use the same presentation on the finite lattice, killing the central symbols of all self-opposite differences and all images of $S$. Collection still detects the word. The resulting extension of a finitely generated nilpotent group by a finite group is residually finite. One may also reduce the collected lamp and central coordinates modulo a sufficiently large integer, since the collection corrections are bilinear.
+
+For the second assertion map translations by $B$ and send $x_0$ to $x'_0$ in the target completion. Translation subgroups embed on completion by the retraction. The conjugates of $x'_0$ vary continuously with the index in $\widehat L$. The class-two laws, centrality and equality of commutators with equal differences hold on completed indices by continuity. The closure condition provides all prescribed zero commutators. This defines a homomorphism to the target completion and extends to the source completion by testing finite quotients. The map for $B^{-1}$ is inverse on the generators.
+\end{proof}
+
+\subsection{Congruence data}
+
+Let $p_1,\ldots,p_5$ be the four coordinate lines and the line of their sum (using the standard basis vectors). For $z \in K$, define $S_z$ to contain all primitive vectors and, for $n \ge 1$, $1 \le j \le 5$, all vectors
+\[
+m_{nj}v,\qquad m_{nj}=(5n+j+1)!,\quad v\text{ primitive},\quad [v]=zp_j\bmod 5^n.
+\]
+Lines modulo $5^n$ are generated by unimodular columns up to unit multiples. The contents $m_{nj}$ are distinct. For a standard basis vector $v$, the elements $x_0x_v^{-1}$ and $x_vx_{2v}^{-1}$ belong to $H_{S_z}'$ since the lamps are conjugate. Their commutator is $c_v^2c_{2v}^{-1}=c_{2v}^{-1}\ne1$, since content two survives. Thus the derived length is exactly three. Each word tests finitely many congruences, so $z \mapsto H_z:=H_{S_z}$ is continuous.
+
+The closure of each fixed layer consists of the same multiple of all columns primitive at every prime and satisfying the specified congruence, if any. Indeed a unimodular column modulo any integer completes to a determinant-one matrix by elementary operations over the local factors and the Chinese remainder theorem. Elementary matrices lift integrally. Conversely the set of locally primitive columns is compact. A point of a closed layer lying in $L$ has exactly that integral content by taking valuations at every prime. The factorials tend to zero in $\widehat{\mathbb Z}$, so zero is the only possible further limit. This proves relative closedness in $L$. For $z, w \in K$ lift $wz^{-1}$ to $\mathrm{GL}_4(\mathbb Z_5)$ and use the identity at every other prime. The resulting matrix carries closures onto one another. Lemma 6.1 proves residual finiteness and equality of profinite genera.
+\subsection{Virtual recognition}
+
+Suppose finite-index subgroups $W, W'$ of $H_z \times \mathbb Z^s, H_w \times \mathbb Z^{s'}$ are isomorphic. As in Section 5, the kernels of translation are intrinsic and their quotients by the centres of the whole subgroups are finite-index horizontal lattices. The derived groups of the kernels span the whole rational central targets, since commutators of powers of lamps give multiples of each remaining symbol. We therefore have a rational bracket equivalence with horizontal bijection $\Psi$ and
+\[
+\Psi(e_{i+t})=T_{At}P_i,\qquad P_i=\Psi(e_i),\quad t\in B,
+\]
+where $B \leqslant _f L$ is the translation image and $A \in \mathrm{GL}_4(\mathbb Q)$ sends $B$ onto the target translation image. Bracket equivalence holds on the entire rational space by bilinearity.
+
+For $v$ a standard basis vector, take $t \in B$ with $v + t$ primitive. The bracket of $e_i, e_{i+v+t}$ vanishes. Put $E = \operatorname{supp}(P^\ast _i P_{i+v})$, where $\ast$ inverts exponents. Write $\lambda_b$ for the coefficient at $b$ in this product. In additive notation the image of the bracket is
+\[
+\sum_{b\in E}\lambda_b c_{At+b}=0.
+\]
+Except for finitely many $t$ all $At + b$, $b \in E$, are nonzero and distinct up to sign. Independence of the surviving symbols implies $At + b \in S_w (b \in E)$.
+
+Suppose $b\ne Av$ for some $b\in E$. We will choose $t$ so that the content of $At+b$ is divisible by a prime but not by a smaller one. Take $mL \subset B$ and choose sufficiently large primes $p > q$ coprime to $m$ and to the denominators of the entries of $A$ and $A^{-1}$, with $b-Av \ne 0\bmod p$. Require
+\[
+t=0\bmod m,\qquad t=-A^{-1}b\bmod p,\qquad t\not\equiv -A^{-1}b,-v\bmod q.
+\]
+The residue of $v + t$ is unimodular modulo $mpq$. It has infinitely many primitive lifts, by completing to a unimodular integral matrix as above and adding multiples of $mpq$ times its second column to its first. Yet $At + b$ is divisible by $p$ and not by $q$. Its content can be neither $1$ nor a factorial. This contradiction proves $E=\{Av\}$, since a product of nonzero Laurent polynomials cannot vanish.
+
+Both factors are monomials by the extremal-support argument. Along the coordinate edges the exponents thus differ by $Av$, so $\Psi (e_i) = q_i e_{Ai+b_0}$ for nonzero rational $q_i$ and a single $b_0$. Bijectivity gives $A \in \mathrm{GL}_4(\mathbb Z)$. Vanishing brackets give $AS_z = S_w$. The contents recover all five labelled congruences at every level, so $Azp_j = wp_j$ over $\mathbb Z_5$. A matrix fixing the frame is scalar, first by the axes and then by the sum. Hence $w = [A]z$. Conversely such a matrix gives an isomorphism by changing indices and differences. The same frame test with identical markings gives $z = w$, proving injectivity and Theorem C.
+
+The same proof works for the closure of the diagonal image of $\Lambda$ in a product of $\mathrm{PGL}_4(\mathbb Z_p)$ over any nonempty set of primes. Assign distinct factorials greater than two to the triples consisting of a prime, a level and a frame point. The local changes of basis are independent, but the recovered integral matrix is common to all primes.
+
+\subsection{The question of Nikolov and Segal}
+
+For uncountability alone one can also combine two earlier constructions. In the auxiliary group of Kharlampovich, Miasnikov and Osin \cite[(24), Lemma 6.5]{r12}, a translation shifts two families of lamps $(a_i)$ and $(b_i)$ indexed by $\mathbb Z$. Within each family the lamps commute. The mixed brackets $[a_i,b_j]=c_{j-i}$ are independent central involutions for distinct differences. Kill $c_i$ for $i\in S$, keeping the other symbols independent. Take the continuum of distinct profinitely closed sets $S$ from Vankov \cite[Proposition 6.15 and proof of Theorem 6.17]{va}.
+
+Reducing the indices modulo $m$ and giving the translation order $m$ yields a virtually nilpotent group. The surviving symbols remain independent by the same collection argument as in Lemma 6.1, now with separate lamp families. Closedness separates each finite central support for some $m$, so the groups are residually finite. Every finite quotient factors through such a reduction. At each modulus the images of the sets differ by translation, so shifting just the $b_i$ and relabelling the central symbols identifies the reductions. This gives a common profinite completion. Distinct sets give distinct markings, and only countably many finitely generated marked groups are metabelian. Thus derived length three suffices.
+
+To obtain two generators we use the squares of Section 4 in place of lamps. The only new relation to account for on a periodic grid is that the sum of all the square boundaries vanishes.
+
+\begin{corollary}\label{twogen}
+There are continuum many pairwise noncommensurable two-generator residually finite groups of derived length three with isomorphic profinite completions. They are bi-orderable central extensions of the free metabelian group of rank two.
+\end{corollary}
+
+\begin{proof}
+Return to $L=\mathbb Z^2$. For $\alpha\in\mathbb Z_5$ let $S_\alpha$ consist of the primitive vectors together with
+\[
+(n+3)!\,v,\qquad n\ge1,\quad v\text{ primitive},\quad [v]=[1:\alpha]\pmod{5^n}.
+\]
+As in Section 6.2, $S_\alpha\cup\{0\}$ is profinitely closed in $L$. The lower unitriangular matrix with lower left entry $\beta-\alpha$ at $5$ and zero at all other primes carries its closure in $\widehat L$ onto the corresponding closure for $\beta$.
+
+In $E=P/\gamma_3(P')$ quotient $E''=\bigwedge^2 M$ by the kernel of
+\[
+e_i\wedge e_j\longmapsto c_{j-i},\qquad
+c_{-d}=-c_d,\qquad c_d=0\quad(d\in S_\alpha\cup\{0\}),
+\]
+with the remaining symbols free abelian up to sign. The kernel is normal by translation invariance. The resulting group $G_\alpha$ has nonzero central second derived group since $c_{(2,0)}$ survives. Its metabelian quotient is $P/P''$, so the order argument of Section 4 applies.
+
+For residual finiteness it remains to detect a nonzero central sum. Choose a modulus $r$ preserving its support up to sign as in Lemma 6.1. Put $P_r=\ker(P\to L/rL)$. In $P_r^{\mathrm{ab}}$, the cycle group of the periodic grid, the square boundaries span a subgroup $U$ with
+\[
+U=\mathbb Z[L/rL]\big/\Big\langle\sum_i e_i\Big\rangle,
+\qquad P_r^{\mathrm{ab}}/U\cong\mathbb Z^2.
+\]
+Indeed filling the squares gives the torus, whose fundamental cycle generates the relations among the boundaries. The free quotient makes $U$ a direct summand, so $\bigwedge^2 U$ embeds in $P_r'/\gamma_3(P_r)$.
+
+On $\bigwedge^2 U$ use the same difference rule modulo $r$, killing the image of $S_\alpha$ and all self-opposite residues. It respects the boundary relation since $\sum_{d\in L/rL}c_d=0$ by cancellation in pairs. Its kernel is normal in $P/\gamma_3(P_r)$ since conjugation translates the faces. Quotient by this kernel. The natural map from $E$ now factors through $G_\alpha$ and detects the chosen sum. The target is finitely generated and virtually nilpotent, hence residually finite.
+
+Let $Q$ be a finite quotient of $G_\beta$ of exponent $m$. Choose an integral lower unitriangular matrix $A$ agreeing modulo $m$ with the profinite matrix above. Lift $A$ to a Nielsen automorphism of $P$. By Section 4 it sends $e_i$ to $\pm e_{Ai+b}$ with common sign and shift, so the resulting map to $Q$ sends a bracket of difference $d$ to the image of $c_{Ad}$. This image depends only on $Ad$ modulo $m$, since one may translate the basic commutator by ordered powers of the two generators. The equality of the transformed closures modulo $m$ therefore makes the surjection factor through $G_\alpha$.
+
+By symmetry the groups have the same finite quotients. For each order bound their quotients by the intersections of all normal subgroups of index at most that bound surject onto each other, hence are isomorphic. Such isomorphisms descend to lower bounds, so finite branching gives compatible choices and an isomorphism of completions.
+
+Finally, testing $v=(1,a)$ for integers $a$ recovers $\alpha$ from the marked relations. Each commensurability class contains only countably many marked groups, proving the assertion.
+\end{proof}
+\section{Passage to a prescribed spectral fibre}
+
+The issue in preserving the degree is that adding independent generators changes the walk. Instead we reserve a few pairs of finite-order generators in a realization of the desired radius. We give the modifications to the companion construction in detail, since the range statement alone would not ensure these extra properties.
+
+\begin{lemma}
+Fix $k$. For all sufficiently large $d$ and $2\sqrt{d-1} < \lambda \le d$ the constructions of \cite[Propositions 5 and 9]{r5} give an infinite residually finite marked group $B_\ast$ of degree $d$ and adjacency norm $\lambda$ with the following properties.
+\begin{enumerate}
+\item There are $2k$ disjoint inverse pairs of orders greater than two, grouped into $k$ couples of coprime orders.
+\item A finite-index subgroup is $B_0 \times \mathbb Z^s$ where every finite-index subgroup of $B_0$ has trivial amenable radical.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $a_j = 2\sqrt{j-1}$ for $j \ge 2$, $a_0 = 0$, $a_1 = 1$. The upper interval in \cite[Proposition 9]{r5} has fixed degree and defects (degree minus adjacency norm) ranging over $[0, \epsilon ]$ for some $\epsilon > 0$. Direct products with the union of markings add degrees and norms, by the tensor sum formula and tensor products of approximate maximizing vectors. Amplify to width at least $3$ and add $k$ marked cycles of each of the lengths $3$ and $4$ by direct product. These add $4k$ to both degree and norm. Denote the new fixed degree by $D_\ast$. At defect zero use the abelian realization before adjoining the cycles.
+
+For $0 \le j \le d-D_\ast$ supplement by a separate free product of $j$ involutions and a complete cyclic graph of degree $d-D_\ast-j$, omitting zero degrees. The resulting intervals have right endpoints $d-j + a_j$. Consecutive endpoints differ by at most one. This covers $[D_\ast + a_{d-D_\ast }, d]$ for large $d$.
+
+For the other end use \cite[Proposition 5]{r5} with $C = D_\ast + 1$. Recall the features of its proof which we need. For a free product of factors $A_i$ the minimized expression is
+\[
+w^{-1}+\sum_i R_{A_i}(w),\qquad R_A(w)=1/t_A(w)-1/w,
+\]
+where $t_A$ inverts $t \mapsto tG_A(t)$, with $G_A$ the series counting closed words. With degrees of the factors bounded and at least $d/2$ separate free involutions the minimum lies in $[1/(4\sqrt d), 10/\sqrt d]$ for large $d$. The construction compares the increase due to one replacement with that from all choices in the next family, pointwise on this interval. The final choices, commutators in a marked factor of degree six, fill an interval by \cite[Lemma 4]{r5}.
+
+Reserve $2k$ further line factors from the spare involutions. The number of unused involutions still exceeds $d/2$ since the reserved count is at most $d/4+O_C(\sqrt d\log d)+O(k)$. A line has the same return series as two free involutions. Before any variable replacements turn these lines into $k$ cycles of each length $\ell, \ell + 1$. Their effect on the objective tends uniformly to zero as $\ell \to \infty$ at fixed sufficiently large $d$. The series agree below length $\ell$, their tails are bounded geometrically on $t \le 10/\sqrt d < 1/2$, and the derivative of $tG_A(t)$ is at least one. The inverse arguments stay bounded away from zero at fixed $d$. Choose $\ell \ge 3$ so the initial minimum is below the prescribed $\lambda$. The fixed terms cancel in every pointwise comparison and the upper endpoint still exceeds $a_d + C$ by monotonicity. Thus the intervals overlap with the preceding range. All size estimates depend on degrees of factors, uniformly in $\ell$.
+
+For the second assertion, a free product here with at least three nontrivial factors has trivial amenable radical at every finite index. Its tree action has trivial edge stabilizers and remains minimal and non-elementary at finite index by taking powers of translations. A nontrivial normal subgroup contains a translation, since an elliptic subgroup fixes a vertex or an end, and in the latter case each element fixes a tail. Normality gives independent conjugate translations and hence a free subgroup by ping-pong. Two free involutions give a virtually cyclic group.
+
+The cyclic construction in \cite[Section 4]{r5} uses $\Gamma = B^{*m}_E \rtimes K_0$ for $m \ge 3$ and finite cyclic $K_0$. The distinguished involution $x$ and $K_0$ generate by transitivity. Therefore $J = \langle K_0, xK_0x\rangle$ is normal of index at most two, and $J^n$ lies in the cyclic model by shifting through all $2n$ sites. That model is consequently finite index in $\Gamma ^n \rtimes C_{2n}$. Pass to rectangular finite-index subgroups in the indicated products, remove finite factors and project amenable normal subgroups onto the remaining factors. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem D]
+Use Lemma 7.1 with $k = 5$ and $\lambda = dr$. Take $B_\ast \times H$ where $H$ is either $J_X$ with kernel of order two or $H_z$. For each of its two or five generators $h_i$ lift one oriented letter of each of the two assigned inverse pairs to $(s, h_i)$, and the reverse letter by inversion. Lift other letters trivially. Taking powers gives $(1, h^a_i )$ and $(1, h^b_i)$ for coprime orders $a, b$, hence $(1, h_i)$. Thus the marking generates the product at the unchanged degree. The recovery words are fixed, so the resulting continuous parameter maps remain injective.
+
+Projection to $B_\ast$ preserves every positive convolution norm. For the upper estimate replace vectors on each fibre by their Hilbert norms and use the triangle inequality. For the lower estimate tensor approximate norm-maximizers downstairs with normalized indicators of Følner sets in the solvable group $H$, almost invariant under the finitely many second coordinates in the polynomial. This works also for nonsymmetric weights.
+
+Given a commensuration, intersect its domain with $B_0\times\mathbb Z^s\times H$ and with the inverse image of the corresponding subgroup on the other side. Both the restricted domain and its image still have finite index. Their amenable radicals are the intersections with the last two factors by projection onto $B_0$. These intersections have finite index in those factors, so the stable conclusions of Theorems A and C recover the orbit. Conversely the isomorphisms already constructed extend by the identity. Profinite completions commute with finite direct products.
+
+In the first case use $B_\ast \times E$ with the same lifts as a common marked cover. The product is residually finite, the kernels are abelian and the same norm argument applies since $E$ is solvable. In the second case the group with no imposed zero differences in Section 6 likewise gives a common residually finite cover, by Lemma 6.1.
+
+In the first case the finite residual is the central order-two subgroup since the base is residually finite. The quotient $B_\ast \times (F_2/F''_2 )$ is fixed as a marked group. Its fibres have two points. The central involution is represented by one fixed word for all $X$ using the bracket at $u_1$ in Section 3 and the generator recovery words. Let its length be $M_0$. Lifting a shortest quotient word puts distances over a pair of quotient vertices in the interval from their quotient distance to that distance plus $M_0$. Every fibrewise bijection therefore has additive error at most $M_0$ and is bi-Lipschitz since distinct vertices have distance at least one.
+\end{proof}
+
+In Theorem A and the first family of Theorem D the generator tuples of homomorphisms into every fixed general linear group over any field also coincide. Indeed every finitely generated linear image is residually finite by Mal’cev’s theorem and therefore kills the finite residual.
+\section{A common first-order theory on finite covers}
+
+A dense image in a profinite completion distinguishes every finite-index coset by a unary predicate. We now compare these expanded groups. We include neither the generators nor constants naming individual elements in the language.
+
+\begin{theorem}
+In each universal family of Theorems A and D there is a compact subfamily still realizing \eqref{orbit} by a continuous injection, after reparametrization, with the following property. Identify the completions with one profinite group by a suitable choice of isomorphisms. The groups have the same first-order theory with predicates for the inverse images of all open cosets. In particular corresponding finite-index subgroups are elementarily equivalent. The identifications can be chosen to compose. In each residually finite family of Theorems C and D there is a compact subfamily with the same logical property on which the common classification relation is still not treeable.
+\end{theorem}
+
+\begin{proof}
+For each $n$ use the finite quotient
+\[
+Q_n(G)=G/\bigcap_{N\triangleleft G,\ [G:N]\le n} N.
+\]
+Use a canonical finite multiplication table for the isomorphism type. Expand the group by all fibres over the table and record the least theory in lexicographic order over the finitely many identifications with the table. Include the table itself in the code. These data are Borel. The quotient is computed from all finite tuple tables up to order $n$ by taking the diagonal image. Satisfaction of first-order formulas is Borel by induction using words to enumerate the domain. The sequence of codes is invariant under abstract isomorphism.
+
+Equality of codes gives at each level an isomorphism matching expanded theories. Every such isomorphism at a higher level descends to one at a lower level. Indeed $Q_n$ is recovered by the same definition inside every $Q_m$ for $m \ge n$, and lower predicates are finite unions of higher ones. The finite branching tree of compatible choices has an infinite branch. Every sentence in the full language uses only finitely many open cosets and can be evaluated at one level. Comparing each group to a fixed member now gives the claimed coherent identifications. Relativizing quantifiers to a subgroup proves the last assertion about finite-index subgroups. These identifications need not preserve the markings.
+
+For the universal case we give the compactness detail, since mere almost-everywhere constancy on the Bernoulli shift would not suffice. The following consequence of Marks \cite[Definition 4.6, Lemmas 4.7 and 4.9, Remark 4.8]{r13} is useful. Every invariant Borel map from $2^{F_2}$ to a standard Borel space is constant on the image of some continuous injective reduction of the full two-shift to itself.
+
+Indeed, take $\Gamma = \Gamma _0 \ast \Gamma _1$ with both factors free of rank two and alphabet $A=(2^{\mathbb N})^2$. The shift $A^\Gamma$ embeds continuously with orbit reflection into $2^{F(a,b)}$. Identify $\Gamma$ with the subgroup $H$ freely generated by $a^i b a^{-i}$ for $0 \le i \le 3$, use a fixed interleaving of the two bit sequences, and code $x$ by
+\[
+H\cup\{ha^{n+1}:h\in H,\ n\ge0,\ x(h)_n=1\}.
+\]
+The minimum exponent sum in $a$ is zero, so a translating element must have height zero. The height-zero layer is $H$ itself, forcing the translator to belong to $H$. This proves orbit reflection.
+
+Pull the invariant map back to $A^\Gamma$ and code its values by bits. Fix a good sequence in the sense of Marks, choosing successive blocks sufficiently large by diagonalization over the countably many requirements in Definition 4.6. By Lemma 4.9 there is a countably complete ultrafilter on invariant Borel sets given by the winning-strategy condition for factor zero. Choose one value of each bit in the ultrafilter and intersect. Lemma 4.7, with the specified winning factor as in Remark 4.8, gives a continuous embedding of the shift on $(2^{\mathbb N})^{\Gamma _0}$ into that fibre reflecting the full orbit relation. Restrict its alphabet to two distinct points. This proves the stated consequence. Apply it to the sequence of codes, using the equality of the two classification relations on our parameter space. The assertion without compactness also follows from \cite[Theorem 3.1]{r14}.
+
+For the residually finite case the translation action of the dense subgroup $\Lambda$ on $K$ is ergodic for Haar probability, by continuity of translations on $L^2$. The code is therefore constant on an invariant conull Borel set. Choose a compact subset of positive measure therein. If the restriction were treeable, it would give a treeing on its conull saturation by attaching each outside point as a leaf to the first point in the compact set reached in an enumeration of $\Lambda$. This contradicts \cite{r2}.
+\end{proof}
+
+\section{Questions}
+
+Is abstract commensurability on finitely generated residually finite groups weakly universal? Is it universal? Can a single profinite genus suffice? By Theorem B, any example in one genus would require an index bound $k$ for which no common open subgroup is preserved by all the indicated isomorphisms. The hypothesis of that theorem is restrictive. For instance multiplication by a prime $p$ identifies $\widehat{\mathbb Z}$ with $p\widehat{\mathbb Z}$ and preserves no open subgroup setwise. Yet the only finitely generated residually finite group with this completion is $\mathbb Z$, since the group embeds in its abelian completion and its finite quotients determine the rank and torsion. Thus failure of the hypothesis alone cannot decide the question.
+
+For the spectral application one can ask whether Theorem D holds for every $d \ge 3$. At small degree the realization of the radius and the availability of enough relations for recovering the additional generators are separate issues.
+
+\begin{thebibliography}{99}
+
+\bibitem{r1} M. Abért, Y. Glasner and B. Virág, Kesten’s theorem for invariant random subgroups, Duke Math. J. 163 (2014), 465–488.
+
+\bibitem{r2} S. Adams and R. J. Spatzier, Kazhdan groups, cocycles and trees, Amer. J. Math. 112 (1990), 271–287.
+
+\bibitem{r3} J. A. Barmak, The winding invariant, \href{https://arxiv.org/abs/1904.10072}{arXiv:1904.10072}.
+
+\bibitem{r4} B. Bekka, P. de la Harpe and A. Valette, Kazhdan’s Property (T), Cambridge University Press, 2008.
+
+\bibitem{r5} L. Blanchi, Spectral radii of Cayley graphs of fixed degree, \href{https://hexagonmath.org/2612.10263}{Hexagon 2612.10263}.
+
+\bibitem{r6} F. Calderoni and A. Clay, The isomorphism problem for finitely generated bi-orderable groups, \href{https://arxiv.org/abs/2510.10673}{arXiv:2510.10673}.
+
+\bibitem{r7} R. Dougherty, S. Jackson and A. S. Kechris, The structure of hyperfinite Borel equivalence relations, Trans. Amer. Math. Soc. 341 (1994), 193–225.
+
+\bibitem{r8} I. Epstein and T. Tsankov, Modular actions and amenable representations, Trans. Amer. Math. Soc. 362 (2010), 603–621.
+
+\bibitem{r9} S. Jackson, A. S. Kechris and A. Louveau, Countable Borel equivalence relations, J. Math. Log. 2 (2002), 1–80.
+
+\bibitem{r10} M. Kassabov and I. Pak, Monotone parameters on Cayley graphs of finitely generated groups, Groups Geom. Dyn. 20 (2026), 1493–1521.
+
+\bibitem{r11} H. Kesten, Symmetric random walks on groups, Trans. Amer. Math. Soc. 92 (1959), 336–354.
+
+\bibitem{r12} O. Kharlampovich, A. Miasnikov and D. Osin, On the first-order genus of wreath products and their central extensions, \href{https://arxiv.org/abs/2603.15864v3}{arXiv:2603.15864v3}.
+
+\bibitem{r13} A. S. Marks, Uniformity, universality, and computability theory, \href{https://arxiv.org/abs/1606.01976v2}{arXiv:1606.01976v2}.
+
+\bibitem{r14} A. Marks, T. Slaman and J. Steel, Martin’s conjecture, arithmetic equivalence, and countable Borel equivalence relations, \href{https://arxiv.org/abs/1109.1875}{arXiv:1109.1875}.
+
+\bibitem{ns} N. Nikolov and D. Segal, Constructing uncountably many groups with the same profinite completion, \href{https://doi.org/10.53733/89}{New Zealand J. Math. 52 (2021), 765--771}.
+
+\bibitem{r15} S. Thomas, The commensurability relation for finitely generated groups, \href{https://doi.org/10.1515/JGT.2009.022}{J. Group Theory 12 (2009), 901--909}.
+
+\bibitem{r16} S. Thomas and B. Veličković, On the complexity of the isomorphism relation for finitely generated groups, J. Algebra 217 (1999), 352–373.
+
+\bibitem{va} V. Vankov, Large profinite genus and extensions in Bestvina--Brady groups, \href{https://arxiv.org/abs/2610.32775}{arXiv:2610.32775}.
+
+\bibitem{r17} J. Williams, Isomorphism of finitely generated solvable groups is weakly universal, J. Pure Appl. Algebra 219 (2015), 1639–1644.
+
+\bibitem{wy} J. Wykowski, The profinite rigidity of free metabelian groups, \href{https://arxiv.org/abs/2503.10321}{arXiv:2503.10321}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,523 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Universal Groups for Stable Commutator Length and Simplicial Volume}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\scl}{\operatorname{scl}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\RC}{\mathcal R}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\title[Stable commutator length and simplicial volume]{Universal Groups for Stable Commutator Length and Simplicial Volume}
+\author{Luca Blanchi}
+\date{December 24, 2026}
+\subjclass[2020]{Primary 20F65, 57R19; Secondary 20F05, 20J06, 03D78}
+\keywords{Stable commutator length, simplicial volume, finitely presented groups, bounded cohomology, right-computable numbers}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We determine the finite values of stable commutator length in finitely presented groups and the values of simplicial volume among closed connected oriented four-manifolds, answering questions of Calegari and of Heuer and Löh. Both spectra consist precisely of the nonnegative right-computable reals. A single finitely presented group realizes the entire first spectrum, and a single fundamental group suffices for the second.
+
+Answering a question of Heuer, we construct a finitely presented superperfect group into which every finitely generated recursively presented group embeds by a map preserving stable commutator length on homologically trivial real chains. The construction uses diagonal amalgamation to extend homogeneous quasimorphisms without increasing their defect.
+
+In the same group, every uniformly right-computable seminorm on a finite- or countable-dimensional coordinate space is realized on the integer lattice by stable commutator length on a free abelian subgroup. We deduce a classification of the $\ell^1$-seminorms on second homology of finitely presented groups with prescribed integral second homology. These are precisely the uniformly right-computable seminorms, and the possible images of the comparison map from bounded to ordinary cohomology in degree two are exactly the computable subspaces.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Higman's theorem \cite{Hi} embeds every finitely generated recursively presented group in a finitely presented group. Powers of a given element may then admit shorter expressions as products of commutators. Heuer \cite[Question 1.1]{He} asked whether a homomorphism to a finitely presented group can preserve its stable commutator length.
+
+For $g\in[G,G]$, let $\cl_G(g)$ be the least number of commutators with product $g$. Its stable commutator length is
+\[
+ \scl_G(g)=\lim_{n\to\infty}\frac{\cl_G(g^n)}n
+          =\inf_{n\ge1}\frac{\cl_G(g^n)}n.
+\]
+We use the extension to homologically trivial real chains modulo conjugacy and powers, denoted by $B_1^H(G)$. A group is superperfect if its first two integral homology groups vanish.
+
+\hypertarget{main}{}\textbf{Theorem A.}
+\emph{There is a finitely presented superperfect group $U$ such that every finitely generated recursively presented group $G$ admits an embedding $\iota:G\to U$ satisfying}
+\[
+  \scl_U(\iota_*c)=\scl_G(c)\qquad(c\in B_1^H(G)).
+\]
+
+Palmer and Wu \cite[Corollary 0.4]{PW} embed the same groups in a single finitely presented acyclic group. Their group is uniformly perfect \cite[p.~2, (6)]{PW}, so its stable commutator length is identically zero.
+
+If we assign infinite length to chains of nonzero real homology class, the embedding $g\mapsto(\iota(g),[g])$ into $U\times G_{\mathrm{ab}}$ preserves all values. Project to $U$ for finite values and to $G_{\mathrm{ab}}$ for infinite ones.
+
+\subsection{The two spectra}
+A real number is right-computable if it is the limit of a computable nonincreasing sequence of rationals. Let $\RC$ be the set of nonnegative right-computable reals. Calegari \cite[Question 5.48]{Ca} asked which values occur as stable commutator lengths in finitely presented groups. Heuer and Löh \cite[p.~764]{HL2} asked the corresponding question for simplicial volume.
+
+\hypertarget{volume}{}\textbf{Corollary A.}
+\emph{The finite stable commutator lengths of elements in finitely presented groups and the simplicial volumes of closed connected oriented four-manifolds both form the set $\RC$.}
+
+\begin{proof}
+In a finite presentation one can enumerate proofs that $g^n$ is a product of $k$ commutators. For $g$ of finite order in the abelianization the successive minima of $k/n$ converge to $\scl(g)$. Conversely, Heuer \cite[Theorem A]{He} realizes every member of $\RC$ in a finitely generated recursively presented group. By \hyperlink{main}{Theorem A} all these values occur in $U$.
+
+Heuer and Löh \cite[Theorem E]{HL2} proved that simplicial volumes belong to $\RC$. Given $v\in\RC$, take $g\in U$ with $\scl_U(g)=v/48$. Since $U$ is finitely presented and superperfect, their realization theorem \cite[Theorem F]{HL} gives a four-manifold of simplicial volume $48\scl_U(g)=v$.
+\end{proof}
+
+Alternatively, \hyperlink{norms}{Theorem B} applied to $t\mapsto r|t|$ on $\R$ realizes each $r\in\RC$ as a stable commutator length in $U$. The four-manifold construction above allows the fundamental group to vary. Earlier examples include all nonnegative rationals, certain transcendental values \cite{HL,HL2} and algebraic irrationals \cite{FFL}. Corollary A gives every nonnegative algebraic integer, as asked in \cite[Question 6.11]{FFL}.
+
+\subsection{From values to seminorms}
+On commuting elements, stable commutator length is subadditive and homogeneous. Which seminorms can one obtain by choosing a family of commuting elements in $U$?
+
+Let $I$ be finite or countably infinite, with a fixed enumeration. For finite $I$ we include its size in the input and ignore all further coordinates. Call a seminorm $N$ on the space $\R^{(I)}$ of finitely supported vectors uniformly right-computable if one algorithm gives decreasing rational upper approximations on all integer vectors.
+
+\hypertarget{norms}{}\textbf{Theorem B.}
+\emph{There is a free abelian subgroup $A_*\le U$ with a fixed basis such that for every uniformly right-computable $N$ one can choose distinct elements $a_i$ of this basis with}
+\[
+ \scl_U\left(\prod_i a_i^{v_i}\right)=N(v)\qquad(v\in\Z^{(I)}).
+\]
+\emph{From a program for the approximations and an index $i$ one can compute a word for $a_i$ in fixed generators of $U$.}
+
+Conversely, given a computable sequence of words $a_i$, the enumeration in Corollary A applies uniformly to their products since $U$ is perfect.
+
+Thus even a seminorm with a nontrivial kernel is realized on a direct summand of $A_*$. Doubling $U$ along a finite-rank summand converts the restriction of stable commutator length into the homology seminorm in degree two.
+
+\hypertarget{homology}{}\textbf{Theorem C.}
+\emph{Let $A$ be a finitely generated abelian group. A seminorm on $A\otimes\R$ occurs as the $\ell^1$-seminorm under an identification $H_2(D;\Z)\cong A$ for a finitely presented group $D$ if and only if it is uniformly right-computable in a basis modulo torsion. One may take $D$ perfect.}
+
+Prescribing integral homology alone is classical by work of Baumslag, Dyer and Miller (see \cite[Corollary B]{Br2}). The seminorm determines which ordinary cohomology classes are bounded. Call a subspace computable if it has a basis with computable real entries.
+
+\hypertarget{images}{}\textbf{Corollary C.}
+\emph{Fix $A$ as above. Among finitely presented groups $D$ equipped with $H_2(D;\Z)\cong A$, the images of}
+\[
+ H_b^2(D;\R)\longrightarrow H^2(D;\R)\cong\operatorname{Hom}(A,\R)
+\]
+\emph{are exactly the computable subspaces in coordinates dual to a basis modulo torsion. All occur for perfect groups.}
+
+\subsection{A fixed fundamental group}
+Let $\mathrm{SV}_\Gamma(4)$ denote the set of simplicial volumes of closed connected oriented four-manifolds with fundamental group isomorphic to $\Gamma$. Löh \cite[Question 1.2]{Lo} asked about gaps at zero when $H_4(\Gamma;\R)$ is finite-dimensional. Earlier constructions \cite[Theorems 1 and 2]{Bl} give dense spectra for linear groups with finite classifying spaces and exact spectra of the form $\{c\|Mv\|_\infty:v\in\Z^r\}$ for matrices over certain coefficient groups. Those matrix examples have type $F_\infty$. If we require only finite presentability, one group suffices for the entire spectrum.
+
+\hypertarget{fixed}{}\textbf{Theorem D.}
+\emph{There is a finitely presented group $\Gamma$ with $\mathrm{SV}_\Gamma(4)=\RC$. One may choose $\Gamma$ with no nontrivial amenable quotient.}
+
+\subsection{Outline of the proof}
+We preserve stable commutator length by extending homogeneous quasimorphisms without increasing their defects. In Section~4 we take the difference of two copies of a quasimorphism. It vanishes on the diagonal, so we can extend it by zero across Higman's embedding. To obtain a finite presentation we lift through a central extension, which requires the vanishing of second homology established in Section~3.
+
+Section~5 realizes a seminorm as a supremum of translation numbers by restricting a family of circle maps to successively smaller parameter sets. Section~6 passes to homology and bounded cohomology. Section~7 applies \hyperlink{homology}{Theorem C} to a seminorm taking all values in $\RC$ on $\Z^5$.
+
+\section{Quasimorphisms and amalgamated products}
+
+All groups are discrete. Write $C_1^H(G)$ for the real vector space on $G$ modulo $g^n=ng$ and $hgh^{-1}=g$. Its map to $H_1(G;\R)$ has kernel $B_1^H(G)$. A homogeneous quasimorphism is a linear functional $q$ on $C_1^H(G)$ with finite defect
+\[
+ D(q)=\sup_{g,h}|q(g)+q(h)-q(gh)|.
+\]
+It is additive on commuting elements and satisfies $|q([g,h])|\le D(q)$, where $[g,h]=ghg^{-1}h^{-1}$. Generalized Bavard duality \cite[Theorem 2.79]{Ca} gives
+\[
+ 2\scl_G(c)=\sup_{D(q)\le1}|q(c)|\qquad(c\in B_1^H(G)).
+\]
+Thus extending every $q$ without increasing defect gives the reverse of the usual monotonicity inequality for $\scl$. Conversely, any linear functional bounded on $B_1^H$ by $2d\,\scl$ has defect at most $d$, as one sees by testing on $g+h-gh$. We use this observation to glue quasimorphisms. All quasimorphisms below are homogeneous unless stated otherwise.
+
+\begin{lemma}\label{glue}
+Let $q_v$ be quasimorphisms of defect at most $d$ on the vertex groups of a graph of groups. If the two restrictions to each edge group agree, then the $q_v$ extend simultaneously to the fundamental group with defect at most $d$.
+\end{lemma}
+\begin{proof}
+Suppose the sum $c$ of vertex chains $c_v$ is homologically trivial in the fundamental group. By Chen and Heuer \cite[Theorem 4.2]{CH}, $\scl(c)$ is the infimum of $\sum_v\scl(c'_v)$ over adjustments of the $c_v$ by edge chains. An adjustment adds the two images of an edge chain with opposite signs at its ends. For each adjustment of finite cost, all vertex terms are homologically trivial, so
+\[
+ \left|\sum_v q_v(c_v)\right|
+ =\left|\sum_v q_v(c'_v)\right|\le 2d\sum_v\scl(c'_v).
+\]
+Taking the infimum bounds the left side by $2d\,\scl(c)$. It suffices to obtain the bound for rational chains on finite subgraphs. Each surface bounding a rational chain uses only finitely many vertex and edge groups, and on each finite support the homology condition is rational and the seminorm continuous on its kernel.
+
+In particular the sum of the $q_v$ vanishes on relations among the vertex chains in $C_1^H$. It therefore defines a functional on their span. Extend its restriction to the intersection with $B_1^H$ to all of $B_1^H$ by Hahn--Banach with the same bound. The two functionals agree on the intersection, so they extend linearly to $C_1^H$. The defect estimate follows.
+\end{proof}
+
+Characters vanish on $B_1^H$. This freedom to change a quasimorphism by a character lets us pass to a perfect group.
+
+\begin{lemma}\label{perfect}
+Every finitely generated group $G$ embeds in a finitely generated perfect group $P$ so that each $q$ on $G$, after subtraction of a character, extends without increase of defect. Alternatively one can extend every $q$ itself if no defect bound is required. Both constructions preserve recursive and finite presentability.
+\end{lemma}
+\begin{proof}
+We first need a fixed finitely presented perfect group $A$ with a quasimorphism $p$ taking value one on some $u$. In the free group on two generators let $u$ be their commutator. Since $\scl(u)=1/2$ \cite{Ca}, duality gives such a $p$ after scaling. Subtract a character so that $p$ vanishes on the generators. Amalgamate each generator with an infinite cyclic subgroup in its own copy of $A_5*A_5$, the free product of two alternating groups. Lemma~\ref{glue} extends $p$ by prescribing zero on these copies. They generate the resulting group $A$, which is therefore perfect.
+
+Choose a finite generating set of $G$ and a subset projecting to a basis of $H_1(G;\mathbb Q)$. Subtract from $q$ the character matching its values on this subset. The difference $q'$ satisfies $|q'(s)|\le C_GD(q)$ for every generator $s$. Indeed, a fixed positive power of $s$ times a fixed product of basis powers is a product of commutators. Apply the defect inequality to these finitely many expressions.
+
+Choose an integer $M\ge1$ with $M\ge C_GD(p)$. For every generator $s$ of infinite order identify $s$ with $u^M$ in a fresh copy of $A$. On that copy prescribe $q'(s)p/M$. For a generator of finite order embed its cyclic group in a finite perfect alternating group and prescribe zero. Two copies of the regular action with extra fixed points suffice. All restrictions agree and the defects are bounded by $D(q)$. Apply Lemma~\ref{glue}.
+
+The finitely many attachments make the group perfect. The choices use only finite data, although we need not decide the orders of generators from a presentation. For the second construction take $M=1$ and use $q$ in place of $q'$.
+\end{proof}
+
+\section{Killing second homology}
+
+We will lift embeddings through central extensions in Section~4. To remove the obstruction in degree two we kill surface classes one at a time. Homology has integral coefficients unless indicated otherwise. A presentation is effective if its generators are computably indexed and its relators computably enumerable. We allow infinitely many generators.
+
+\subsection{Extension from a surface group}
+Put $S_g=\pi_1(\Sigma_g)$ for the closed oriented surface of genus $g$ and $S=S_2$. We first allow a loss in the defect bound. Averaging over several copies of the input group will absorb this loss.
+
+\begin{lemma}\label{cap}
+There is a finitely presented perfect group $V$ containing $S$ in which $[\Sigma_2]$ dies. For a fixed finite generating set $X$ of $S$, every homogeneous quasimorphism $p$ on $S$ extends to $Q$ on $V$ with
+\[
+ D(Q)\le C\bigl(D(p)+\max_{s\in X}|p(s)|\bigr)
+\]
+for a fixed positive integer $C$.
+\end{lemma}
+\begin{proof}
+Take a compact orientable hyperbolic three-manifold with connected totally geodesic boundary of genus two \cite[Table 1]{FMP}. In its fundamental group the boundary subgroup is quasiconvex and malnormal. Indeed, it acts cocompactly on a boundary plane in the convex universal cover, and a nontrivial common element of two distinct plane stabilizers would have its axis in both disjoint planes. The boundary class vanishes by the relative fundamental class.
+
+Hull and Osin \cite[Theorem 4.2 and proof of Corollary 1.9]{HO} extend quasimorphisms from this subgroup up to bounded error. Homogenizing gives equality on $S$. Apply the last assertion of Lemma~\ref{perfect} to the manifold group to obtain $V$. Restriction from $V$ to $S$ is now a bounded surjection for the norms given by defect plus the maximum absolute value on fixed finite generators. These spaces are Banach, since a Cauchy sequence converges on every word and the uniform defect bounds on differences pass to the limit. The open mapping theorem gives $C$.
+\end{proof}
+
+\subsection{Eliminating surface classes}
+\begin{proposition}\label{kill}
+Every perfect group with an effective presentation embeds in an effectively presented superperfect group. The embedding is computable on words and every quasimorphism extends without increase of defect.
+\end{proposition}
+\begin{proof}
+Let $P$ be perfect and $x=f_*[\Sigma_2]$ for $f:S\to P$. Enumerate commutator expressions and proofs of equality to find $k\ge1$ with $\cl_P(f(s))\le k$ on $X$. Set $m=2Ck$.
+
+Use a star of groups with centre $P^m\times V$ and $m$ leaves isomorphic to $V$. Writing $j:S\hookrightarrow V$ and $\eta_i:P\to P^m$ for the inclusions, attach edge $i$ by
+\[
+ s\longmapsto(\eta_i f(s),j(s)),\qquad s\longmapsto j(s).
+\]
+Both maps are injective regardless of $\ker f$. All vertices are perfect, hence so is the amalgam. By Künneth, $H_2(P^m\times V)$ splits over the factors. Each edge kills $\eta_{i*}x$. Their sum is the diagonal image of $x$.
+
+Given $q$ on $P$, average its $m$ pullbacks to $P^m\times V$, obtaining $q$ on the diagonal and $qf/m$ on each edge. For $s\in X$, the defect inequality applied to at most $k$ commutators gives $|q(f(s))|\le kD(q)+(k-1)D(q)=(2k-1)D(q)$. Since $D(qf)\le D(q)$, Lemma~\ref{cap} extends $qf$ to $Q$ on $V$ with $D(Q)\le 2CkD(q)=mD(q)$. Use $Q/m$ on every leaf and apply Lemma~\ref{glue} with defect bound $D(q)$.
+
+\smallskip
+\noindent\emph{Higher genus.}
+Let $x=f_*[\Sigma_g]$ for $f:S_g\to P$ and $g>2$. A cyclic cover of $\Sigma_2$ of degree $n=g-1$ has genus $g$. Identify $S_g$ with the corresponding normal subgroup $H$ of $S$. We will carry $x$ to a multiple of a genus two class.
+
+Let $W=P^n\rtimes C_n$ with cyclic permutation of the factors. For coset representatives $t_i$ write $st_i=t_{si}h_{s,i}$ with $h_{s,i}\in H$. Define
+\[
+ \Phi:S\to W,\qquad \Phi(s)=((p_j)_j,\bar s),\qquad p_{si}=f(h_{s,i}).
+\]
+The identity $h_{st,i}=h_{s,ti}h_{t,i}$ gives the homomorphism law. On $H$ the coordinates are $h\mapsto f(t_i^{-1}ht_i)$. Each deck transformation preserves orientation. Thus $(\Phi|_H)_*[\Sigma_g]=(x,\ldots,x)$ in $H_2(P^n)$ by Künneth. Including in $W$ and using the degree of the cover gives the integral identity
+\[
+ \delta_*x=n\Phi_*[\Sigma_2],\qquad \delta:P\to W\ \text{diagonal}.
+\]
+
+The finite-index formula \cite[Proposition 2.80]{Ca} transfers a diagonal chain to $n$ copies of itself in $P^n$, since cyclic permutations fix it. Dividing by $n$ recovers its length in $P$, by projection to a factor and monotonicity. Hence $\delta$ preserves $\scl$ on chains. As $P$ is perfect, all its chains are boundaries, and Hahn--Banach as in Lemma~\ref{glue} extends $q$ to $W$ with the same defect. Amalgamate $C_n$ with a subgroup of a finite perfect alternating group to obtain a perfect group. The edge is finite, so the extension persists by Lemma~\ref{glue}. The genus two construction kills $\Phi_*[\Sigma_2]$, hence also $\delta_*x$.
+
+\smallskip
+\noindent\emph{The union.}
+Every integral two-class is represented by a map of a closed oriented surface. Pair opposite edges of a triangulated cycle, separate vertex links into circles and join components by tubes. Collapsed handles allow us to assume genus at least two.
+
+At each stage enumerate tuples of words with proofs of the surface relations. For genus $n+1$ use the Reidemeister--Schreier presentation of the kernel of $S\to C_n$ taking one standard generator to a generator and all others to zero. This also supplies the rewriting of $h_{s,i}$. Either orientation suffices. Dovetail the lists over all stages, carrying each tuple forward to the current group before killing its class. Use a trivial tuple at idle steps.
+
+With $V,j,C$ of Lemma~\ref{cap} fixed, the maps on words are computable. Present the union by the disjoint stage presentations, identifying each generator with its image at the next stage. The union is perfect, and every finite bar cycle occurs at a finite stage, so its second homology vanishes. The successive extensions of $q$ agree on overlaps and retain the same defect bound.
+\end{proof}
+
+\section{Isometric embeddings into finitely presented groups}
+
+\subsection{The diagonal amalgam}
+Given an arbitrary embedding $B\hookrightarrow J$, we can always extend the zero quasimorphism. The following construction separates the copy of $B$ on which we need vanishing from the subgroup on which we must preserve values.
+
+\begin{lemma}\label{diag}
+Let $E$ be superperfect and embedded in $D$ so that every quasimorphism on $E$ extends to $D$ without increase of defect. Suppose $B=D*D$ embeds in $J$, and let $L\to B$ be a central extension with kernel $Z$. Then $E$ embeds with the same extension property in
+\[
+ K=J *_B ((L\times L)/\Delta Z),
+\]
+where $B$ maps to the second vertex by taking the same lift twice.
+\end{lemma}
+\begin{proof}
+The diagonal map is independent of the lift and injective. The two inclusions $E\to B$ lift uniquely to homomorphisms $s_1,s_2:E\to L$. Indeed the pullback of a central extension to $E$ splits since $H^2(E;Z)=0$ by universal coefficients, and perfectness gives uniqueness. The map
+\[
+ e\longmapsto [(s_1(e),s_2(e))]
+\]
+embeds $E$ in the second vertex, as one sees by projecting to $B\times B$.
+
+Given $q$ on $E$, prescribe an extension on one copy of $D$ and its negative on the other. Lemma~\ref{glue} gives $p$ on $B$ with $D(p)\le D(q)$. On the second vertex of $K$ take
+\[
+ [(l_1,l_2)]\longmapsto \tfrac12\bigl(p(\bar l_1)-p(\bar l_2)\bigr).
+\]
+Its defect is at most $D(q)$. It restricts to $q$ on the displayed copy of $E$ and to zero on the diagonal. Apply Lemma~\ref{glue} with zero on $J$.
+\end{proof}
+
+\subsection{Finite normal generation}
+When $L=B$, conjugating by the diagonal gives all inner automorphisms of the first factor. Thus $J$ and the first-coordinate copies of any normal generating set of $B$ generate $K$. We now produce a finite such set.
+
+\begin{lemma}\label{normal}
+Every effectively presented perfect group $E$ embeds in an effectively presented group $D$ normally generated by three elements. Every homogeneous quasimorphism extends without increase of defect.
+\end{lemma}
+\begin{proof}
+Enumerate the single commutators $e_i$ in $E$ by pairs of words. They generate $E$ and satisfy $|q(e_i)|\le D(q)$ for every $q$. Take a star of groups with centre $E\times F(x,y,z)$ and a leaf $F(a,b)$ for each $i$. The three generators of edge $i$ map respectively to the triples
+\[
+ (x,y,ze_i),\qquad (a,h,u^{200}),\qquad
+ h=b^2ab^{-1},\quad u=b^{20}ab^{30}ab^{20}.
+\]
+Projection to $F(x,y,z)$ proves freeness at the centre. The choice of $h$ ensures that killing $a,h$ kills $b$. The long powers in $u$ allow us to read off its exponent sum in the leaf.
+
+For $r>0$, $h^r=b^2a(ba)^{r-1}b^{-1}$. In an alternating product of nonzero powers of $a,h$, no $a$-letter cancels and all $b$-runs have length at most two. Insert nonzero powers of $u$ between such words. Each outer run of length twenty changes by at most two, and adjacent copies of $u$ or of $u^{-1}$ give a run of length forty. No $a$-letter cancels at the junctions. Thus $a,h,u$ freely generate and the only runs of length thirty are internal to copies of $u^{\pm1}$. The signed count of $w=ab^{30}a$ on this subgroup equals the exponent sum of $u$.
+
+More precisely, count all occurrences of $w$ minus those of $w^{-1}$ in a reduced word, allowing overlaps, as in Brooks' construction \cite{Bro}. Each reduced junction changes the count by at most $31$, since at each starting position at most one sign occurs. Removing a common cancellation segment uses three such junctions and opposite counts on the cancelled words. Homogenization therefore gives a quasimorphism $p$ of defect at most $2\cdot3\cdot31=186$ and leaves the exponent sum unchanged on the subgroup.
+
+On the centre use the pullback of $q$ from $E$. On leaf $i$ use $q(e_i)p/200$, of defect at most $186D(q)/200$. These agree on the entire edge, since its projection to $E$ is cyclic and $p$ counts the exponent of $u$. Lemma~\ref{glue} gives the extension. In the quotient killing $x,y,z$, each leaf dies because $a=h=1$. The last edge relation then kills $e_i$ for every $i$.
+\end{proof}
+
+\subsection{Two applications of the diagonal amalgam}
+
+\begin{proposition}\label{pass}
+Every effectively presented perfect group $P$ embeds in a finitely presented superperfect group $V$ so that every quasimorphism extends without increase of defect. For fixed $P$ the embedding can be chosen computable on words.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{kill} embed $P$ in an effectively presented superperfect group $E$. Apply Lemma~\ref{normal} to $E$ to obtain $D$. Both steps preserve the extension property.
+
+\smallskip
+\noindent\emph{Finite generation.}
+Set $B=D*D$ and take $L=B$ in Lemma~\ref{diag}. To construct $J$, enumerate the generators $c_i$ of $B$ and put $a_i=b^{-i}ab^i$ in $F(a,b)$. Adjoin a stable letter $t$ to $B\times F(a,b)$ with relations
+\[
+ t^{-1}a_i t=a_i c_i.
+\]
+The $a_i$ form part of a free basis of the kernel of $F(a,b)\to\langle b\rangle$ killing $a$. Both lists thus freely generate by projection. The HNN extension $J$ contains $B$ and is generated by $a,b,t$. As $B$ is finitely normally generated, $K=J *_B (B\times B)$ is finitely generated by the observation preceding Lemma~\ref{normal}. Enumerating proofs of relations on that finite list gives a recursive presentation.
+
+\smallskip
+\noindent\emph{Finite presentation.}
+Replace $D$ by this $K$ and again set $B=D*D$. Embed $B$ in a finitely presented group $J$ by Higman's theorem \cite{Hi}. Write $B=F/N$ with $F$ free of finite rank $m$. This time use
+\[
+ L=F/[F,N],\qquad Z=N/[F,N]
+\]
+in Lemma~\ref{diag}. If $j_i$ are words in $J$ for the basis images, a presentation of the new amalgam is obtained by adjoining generators $x_i,y_i$ to a finite presentation of $J$ and imposing
+\[
+ [x_i,y_j]=1,\qquad x_iy_i=j_i\quad(1\le i,j\le m).
+\]
+Indeed every $r\in N$ satisfies $r(x)r(y)=r(j)=1$. Thus $r(x)=r(y)^{-1}$ commutes with every $x_i$, and similarly for $r(y)$. The two lists induce a map out of $L\times L$ killing $\Delta Z$. It agrees on $B$ with the map from $J$, giving the inverse to the evident map onto the amalgam.
+
+Apply Lemma~\ref{perfect} to this amalgam. The character subtracted there restricts to zero on $E$. The universal central extension $V$ of the resulting perfect group is finitely presented and superperfect \cite[Proposition 1.3]{Br}. Lift $E$ to $V$ as in Lemma~\ref{diag} and pull back the quasimorphisms.
+
+\smallskip
+\noindent\emph{Computing images of words.}
+At the first amalgam search through proofs of equality to express each word in the finite generating list. Fix words for the generator images under Higman's embedding. The final attachments likewise use only fixed finite data. In each central extension the projection is given on generators. To compute the homomorphic lift on $E$, first find a proof that the input word is a product of commutators. Lift the images of their factors by searching for words with the correct projections. Their commutators are independent of these choices because the kernel is central. Their product therefore gives the value of the unique lift. This proves computability for the fixed construction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+Enumerate all programs listing relators on finite alphabets. For each program take all finite choices of additional relations expressing each generator as a product of commutators. Every group so obtained is perfect. Every finitely generated recursively presented perfect group appears, since in that case we can choose relations that already hold.
+
+The free product of this list is perfect and effectively presented. Apply Proposition~\ref{pass} once to obtain $U$. Given $G$, first use Lemma~\ref{perfect}, then include the resulting perfect group as a free factor. This inclusion preserves $\scl$ by retraction. The first and last embeddings preserve it on homologically trivial chains by duality.
+\end{proof}
+
+\section{Realizing seminorms on an abelian subgroup}
+
+\subsection{The dual ball}
+Fix $N$ as in \hyperlink{norms}{Theorem B}, extending it to countably many coordinates by ignoring any extra entries. Our starting point is the support function formula
+\[
+ N(v)=\max_{\lambda\in K_N}|v\cdot\lambda|,\qquad
+ K_N=\{\lambda:|w\cdot\lambda|\le N(w)\text{ for all }w\in\Z^{(\mathbb N)}\}.
+\]
+Indeed the inequalities extend to real vectors by homogeneity and continuity on finite supports, and Hahn--Banach gives equality. The bounds $|\lambda_i|\le N(e_i)$ give compactness in the product topology.
+
+We will use the coordinates as rotation angles. Choose computable positive integers $M_i$ with $N(e_i)/M_i\le1/8$ using the first rational upper bounds. Put $N'(v)=N((v_i/M_i)_i)$. Its dual ball $K$ lies in $[-1/8,1/8]^{\mathbb N}$. Clearing denominators supplies upper approximations for $N'$ on integer vectors. Thus $K$ is the intersection in this box of an effectively enumerable family of rational strips $|v\cdot\theta|\le b$.
+
+We first describe groups in which the maximum of the absolute displacement of a family of rotations computes twice its stable commutator length. Restriction of the parameter set will then impose one strip after another.
+
+\subsection{Translation numbers in families}
+Identify $\R\mathbb P^1$ with $\R/\Z$ by dividing the angle by $\pi$. Let $P=\mathrm{PSL}_2(\R)$ and let $\widetilde P$ be the group of lifts of its action to $\R$. Write $z$ for translation by one. The translation number
+$\rho(u)=\lim_{n\to\infty}u^n(0)/n$
+is a homogeneous quasimorphism of defect at most one \cite[Proposition 2.92]{Ca}. Let $\sigma(A)$ be the lift with $\sigma(A)(0)\in[0,1)$, and define $e(A,B)$ by
+\[
+ \sigma(A)\sigma(B)=z^{e(A,B)}\sigma(AB).
+\]
+Here $e$ is zero or one and records whether the displacement at zero crosses one.
+
+Use projective coordinates on the circle. All semialgebraic sets and maps below are defined over the real algebraic numbers. The carry $e$ is semialgebraic. If $B0=0$ it vanishes. Otherwise it is one precisely when $AB0$ precedes or equals $A0$ in the order cut at zero.
+
+For a nonempty semialgebraic set $X$ in a finite-dimensional real space let $E_X$ consist of the maps
+\[
+ u:X\to\widetilde P,\qquad u(t)=z^{k(t)}\sigma(A(t))
+\]
+with $A:X\to P$ semialgebraic and $k$ a finite-range semialgebraic integer function. The carry rule gives a group under pointwise multiplication. No continuity is required. Choose determinant-one representatives whose first nonzero entry is positive. Quantifier elimination over real closed fields gives uniform enumeration, equality tests and multiplication for these maps, and effective pullback along semialgebraic maps.
+
+\begin{lemma}\label{local}
+The group $E_X$ is perfect and
+\[
+ \scl_{E_X}(u)=\tfrac12\sup_{t\in X}|\rho(u(t))|.
+\]
+\end{lemma}
+\begin{proof}
+Evaluation at any point and Bavard duality give the lower bound. For the upper bound we separate the contribution of the section $\sigma$ from that of the central translations.
+
+Let $U(v),V(v)$ denote the upper and lower elementary unipotents with off-diagonal entry $v$, lifted to fix the lifts of their respective fixed lines. For a semialgebraic function $v$ they belong to $E_X$, with integer coordinates zero and $-\mathbf 1_{\{v<0\}}$, respectively. Conjugation by the lift $d$ of $\mathrm{diag}(2,1/2)$ fixing zero scales the parameters by $4$ and $1/4$. Hence
+\[
+ U(v)=[d,U(v/3)],\qquad V(v)=[d,V(-4v/3)].
+\]
+The word $U(-1)V(1)U(-1)$ lifts rotation through $\pi/2$ and sends zero to $1/2$. Its square is $z$. Replacing the three parameters by zero outside a semialgebraic set gives $z$ supported on that set.
+
+Gaussian elimination expresses $A(t)$ pointwise as a product of a bounded number of elementary matrices, using semialgebraic pivot cases padded with identities. Their lifts have translation number zero. By the defect bound their product has uniformly bounded translation number. Since $0\le\rho(\sigma(A(t)))\le1$, the correction to the section is a uniformly bounded central power. The supported translations above thus give
+$\cl_{E_X}(\sigma(A))=O(1)$ independently of $X,A$. They also realize all finite-range central powers, so $E_X$ is perfect.
+
+For $g\ge2$ the constant translation $z^{2g-2}$ is a product of $g$ commutators of constant lifts. Indeed the action of a cocompact Fuchsian surface group on the boundary circle has Euler number $\pm(2g-2)$, since the associated circle bundle is the unit tangent bundle. The product of lifted commutators records this Euler number, and we may reverse orientation. We can choose algebraic matrices. Changing lifts does not change commutators, and the equation for the chosen section is semialgebraic by the carry rule. Existence over the real algebraic numbers follows by quantifier elimination.
+
+For an integer $k$ this gives $\cl(z^k)\le |k|/2+O(1)$ by inversion and a bounded correction for odd powers. For a finite-range exponent function use the expressions on its level sets simultaneously, padding with identities to the largest length. In $u^n=z^{k_n}\sigma(A_n)$ we have $|k_n(t)-n\rho(u(t))|\le1$. Applying both bounds and dividing by $n$ gives the result.
+\end{proof}
+
+\subsection{Nested polytopes}
+At stage $j$ keep the first $j$ coordinates of the box and all strips printed within $j$ steps supported there. Replace each bound $b$ by $b+1/j$. The resulting polytope $K_j$ contains a neighbourhood of zero, even when $K$ is a singleton. Its cylinder in the full box decreases with $j$ to $K$. Thus for every fixed integer vector of finite support,
+\[
+ \lim_{j\to\infty}\max_{\theta\in K_j}|v\cdot\theta|=N'(v)
+\]
+by compactness.
+
+Pass to coordinates $t_i=\tan(\pi\theta_i)$. To see that the image $X_j$ of $K_j$ is effectively semialgebraic, use the rotation lifts $r_i$ with matrices
+\[
+ (1+t_i^2)^{-1/2}\begin{pmatrix}1&-t_i\\t_i&1\end{pmatrix}
+\]
+and integer coordinates zero for $t_i\ge0$, $-1$ otherwise. The displacement at zero of $\prod_i r_i^{v_i}$ is exactly $v\cdot\theta$. To compare this with a rational endpoint, compute the integer carry and compare the fractional part in the order on the circle cut at zero. Lines at rational multiples of $\pi$ are algebraic, as are the endpoints of the coordinate box in the $t_i$. This tests all the inequalities without evaluating an inverse trigonometric function.
+
+Projection $X_{j+1}\to X_j$ induces a pullback $E_{X_j}\to E_{X_{j+1}}$ carrying each available rotation to its successor. By Lemma~\ref{local}, a product of these rotations with exponents $v_i$ has stable commutator length $\tfrac12\max_{K_j}|v\cdot\theta|$.
+
+\subsection{One basis for all seminorms}
+\begin{proof}[Proof of Theorem B]
+Enumerate all programs printing rational strips as above with nonnegative bounds. Allow each program also to announce positive integers $M_i$, keeping only its first announcement for each index. Ignore malformed outputs. The construction of $X_j$ works for every program, even a partial one, since the relaxed constraints always leave a neighbourhood of zero.
+
+At stage $j$ take the product for the first $j$ programs, mapping each old factor by pullback and setting the new component equal to the identity element. The direct limit $G_*$ is perfect and effectively presented by the stage multiplication tables and the identifications under pullback.
+
+For each program $p$ and each $i$ for which it announces $M_i$, take $r_{p,i}^{2M_i}$ in its factor. These elements commute and freely generate an abelian group. Indeed, for any nonzero exponent vector, project to a factor with a nonzero exponent. At every sufficiently late stage the product has positive stable commutator length there by the interior condition. It therefore cannot become trivial in the limit.
+
+Given the upper approximations for $N$, compile a program $p$ printing the strips for $K$ and announcing the chosen $M_i$ by interleaving the computations. Set $a_i=r_{p,i}^{2M_i}$. Its stage word is computable as soon as the announcement has appeared and the factor and coordinate are present. Stable commutator length in a direct limit is the infimum of the stage values, since any expression of a power as a product of commutators is witnessed at a finite stage. By projection to the chosen factor and the rotation formula,
+\[
+ \scl_{G_*}\left(\prod_i a_i^{v_i}\right)
+ =\lim_j\max_{\theta\in K_j}\left|\sum_i M_i v_i\theta_i\right|=N(v).
+\]
+
+Finally apply Proposition~\ref{pass} to this one group $G_*$, obtaining $G_*\hookrightarrow V$, and apply \hyperlink{main}{Theorem A} to $V$ to obtain $V\hookrightarrow U$. Both maps preserve $\scl$ on all chains of their domains, since $G_*$ and $V$ are perfect. The first map is computable on words. For the second, fix the images of a finite generating set of $V$ once and for all. Substitution then gives the required words in $U$ for every input program. The image of the freely generated abelian group above is $A_*$.
+\end{proof}
+
+For a uniform enumeration $(\lambda_i)$ of $\RC$ by decreasing approximations, pair each program with each positive integer bound and take running minima with its nonnegative rational outputs. The seminorm $\max_i\lambda_i|v_i|$ realizes the spectrum on basis elements.
+
+\section{Homology seminorms and bounded cohomology}
+
+\subsection{Doubling along an abelian subgroup}
+For a free abelian subgroup $A\le U$ of finite rank, put $D=U *_A U$. The group $D$ is finitely presented and perfect. Superperfectness of $U$ reduces the Mayer--Vietoris boundary map to an isomorphism
+\[
+ \partial:H_2(D;\Z)\longrightarrow H_1(A;\Z)=A.
+\]
+We need the following extension of the cyclic formula of Heuer and Löh \cite[Corollary 6.16]{HL}. In the cutting argument of \cite[Lemma 4]{Bl} we can choose quasimorphisms separately for each $v$.
+
+\begin{lemma}\label{double}
+For every $v\in A$ one has $\|\partial^{-1}v\|_1=8\scl_U(v)$.
+\end{lemma}
+\begin{proof}
+Assume $v\ne0$ and write $\alpha=\partial^{-1}v$. For $n>0$ take a once-bordered surface of genus $\cl_U(v^n)$ bounding $v^n$ in the first vertex. Double it using the opposite orientation in the second vertex. Its image represents $n\alpha$ up to sign by the boundary map. Its simplicial volume is $8\cl_U(v^n)-4$. Dividing by $n$ and taking the limit proves the upper bound.
+
+For the converse, $\|\alpha\|_1$ is the infimum of $-2\chi(F)/n$ over closed oriented surfaces without sphere components representing $n\alpha$, possibly disconnected \cite[Proposition 2.7 and Remark 2.8]{HL}. Map such a surface into the double mapping cylinder of classifying spaces and cut transversely along the middle edge space. An innermost null-homotopic cutting circle in $F$ maps trivially in $A$ by injectivity. Fill it in the edge space and remove the cut by homotopy, using asphericity. After these removals all pieces have nonpositive Euler characteristic.
+
+On either side the oriented boundary classes sum to $\pm nv$ in $A$. Let $q$ on $U$ have defect at most one. For each piece $R$ the absolute value of the sum of $q$ over its boundary curves is at most $-\chi(R)$. Cut into pairs of pants and apply the defect inequality, cancelling opposite values on internal curves. Annuli and closed components contribute zero. Since $q$ is additive on $A$, each side has total negative Euler characteristic at least $n|q(v)|$. Hence
+\[
+ -2\chi(F)/n\ge4|q(v)|.
+\]
+Take the infimum over surfaces and the supremum over $q$ and apply Bavard duality.
+\end{proof}
+
+\subsection{Prescribing integral second homology}
+\begin{proof}[Proof of Theorem C]
+Write $A=\Z^r\oplus T$ with $T$ finite. Given a uniformly right-computable seminorm $N$ on $A\otimes\R$, use \hyperlink{norms}{Theorem B} to realize $N/8$ on $\Z^r\le U$. Lemma~\ref{double} gives $N$ on the integral lattice of $D=U*_{\Z^r}U$, and hence on all of $H_2(D;\R)$ by homogeneity and continuity.
+
+Embed $T$ in a second copy of $U$ by \hyperlink{main}{Theorem A}. Using the two embeddings coordinatewise, form
+\[
+ D_T=(U\times U)*_A(U\times U).
+\]
+The vertices are superperfect by Künneth. Thus $D_T$ is finitely presented and perfect, with $H_2(D_T;\Z)\cong A$. Inclusion and projection on the first factor induce $D\to D_T\to D$ with composite the identity. By naturality of the boundary map the first map on second homology is $\Z^r\hookrightarrow A$. Over $\R$ it is an isomorphism and isometric by retraction.
+
+Conversely, a finitely presented group has a classifying space with finite two-skeleton, so its second homology is finitely generated. We may compute the seminorm in the bar complex. The comparison maps in both directions have norm at most one, sending bar simplices to their characteristic singular simplices and labelling singular edges by group elements using fixed paths from the basepoint to the vertices. Fix integral bar cycles for a basis modulo torsion. For any integer combination, enumerate rational three-chains and add their boundaries to the corresponding cycle. Successive minima of the resulting $\ell^1$-norms converge to its real seminorm by rational approximation. Enumerate also finite proofs of identifications of bar simplices and combine coefficients accordingly. Every true finite set of cancellations eventually appears, even if the word problem is undecidable.
+\end{proof}
+
+\subsection{The comparison image}
+Frigerio and Sisto \cite[Question 1.16(1)]{FS} asked whether bounded classes are spanned by bounded integral classes. An irrational line occurs as the comparison image for a complex linear group of type $F$ \cite[Theorem 3]{Bl}. For arbitrary finitely presented groups the classification now reduces to finite-dimensional linear algebra.
+
+\begin{proof}[Proof of Corollary C]
+The comparison image is the annihilator of the kernel of the homology seminorm \cite[Corollary 2.4]{Lo}. Annihilators preserve computability of subspaces. By \hyperlink{homology}{Theorem C} it therefore suffices to show that the kernels of uniformly right-computable seminorms on $\R^r$ are exactly the computable subspaces.
+
+Let $W=\ker N$. After permuting coordinates write $W$ as the graph of $L:\R^k\to\R^{r-k}$. The restriction of $N$ to the complementary coordinate space is a norm, so fix a positive integer $B$ with $\|y\|_2\le B N(0,y)$. For each basis vector $e_i$ in $\R^k$ and each $n$, search in parallel for a rational vector $y$ with
+\[
+ N(e_i,y)<2^{-n}/B.
+\]
+Upper approximations detect strict inequality, and density guarantees success. Since $N(e_i,y)=N(0,y-Le_i)$, this computes $Le_i$ to within $2^{-n}$. Conversely, distance to a computable subspace is computable by orthogonal projection and is a seminorm with precisely that kernel.
+\end{proof}
+
+The kernel assertion also follows from Le Roux and Ziegler \cite[Theorem 5.2]{LZ} applied to the dual ball intersected with small closed rational boxes around a basis of its span. These convex sets have effectively open complements and the boxes can be chosen to preserve independence.
+
+The choice of coordinates and $B$ is nonuniform. Even knowing that the kernel is a line does not suffice to compute it from upper approximations alone. For a given machine use $|x|+2^{-s}|y|$ at stage $s$ until it halts. If it halts at step $h$, use $2^{-h}|y|$ from then on. These approximations decrease, but the limiting kernel is the $x$-axis if the machine halts and the $y$-axis otherwise. A uniform procedure would decide halting.
+
+\section{The spectrum with fixed fundamental group}
+
+A norm takes only finitely many values below any given bound on a lattice in finite dimensions. We therefore project the lattice onto a dense subgroup. To prescribe the values of a norm there, we cut the Euclidean unit ball in separate directions, one cut for each of a countable family of short intervals.
+
+\begin{lemma}\label{lattice}
+There is a uniformly right-computable seminorm $N$ on $\R^5$ with one-dimensional kernel and $N(\Z^5)=\RC$.
+\end{lemma}
+\begin{proof}
+Put $\xi=2^{1/5}$ and $P(v,t)=v+t(\xi,\xi^2,\xi^3,\xi^4)$ for $v\in\R^4$ and $t\in\R$. By Kronecker's theorem $P\Z^5$ is dense in $\R^4$, since $1,\xi,\ldots,\xi^4$ are rationally independent. Its points have algebraic coordinates, so we can search it effectively.
+
+Enumerate pairs of a program and an integer $k$ by $e\ge1$. Starting at $2R_e$, where $R_e=2^k$, take running minima of the program's rational outputs clipped to $[R_e,2R_e]$. The limits $r_e$ range over all positive members of $\RC$, even if some programs never print anything.
+
+Partition $[R_e,2R_e]$ into $J$ equal subintervals, with $J$ chosen below. For each $[a,b]$ prescribe the value $s=\max\{a,\min\{b,r_e\}\}$ of a support function at one point of $P\Z^5$. This gives $r_e$ on at least one point without having to decide which interval contains it.
+
+Use the first three coordinates as a chart on the upper hemisphere of $S^3$. Reserve the disjoint open cubes $(2\ell,3\ell)\times(0,\ell)^2$ with $\ell=2^{-e-3}$. Subdivide each side into $m$ equal parts and take $J=m^3$, choosing $m$ effectively so large that
+\[
+ 2/\sqrt J < \ell/(4m).
+\]
+This is where we use the three dimensions of the chart. Pair the $J$ small cubes with the $J$ intervals in lexicographic order. For each pair search for $w=L u\in P\Z^5$ with $b<L<b+R_e/J$ and $u$ a unit vector in the upper hemisphere projecting into the concentric open cube of half the side length. This open set is nonempty, and $0<1-s/L<2/J$.
+
+Index all pairs over all $e$ by $i$. Intersect the closed unit ball of $\R^4$ with the strips $|\langle w_i,x\rangle|\le s_i$ to obtain $K$. If $i\ne j$, the first three coordinates of both $u_j$ and $-u_j$ lie outside the small cube for $i$ (use the first coordinate for $-u_j$). Hence, using the parameters for $i$,
+\[
+ \|u_i\pm u_j\|_2\ge\ell/(4m)>2/\sqrt J,\qquad
+ |\langle u_i,u_j\rangle|<1-2/J<s_i/L_i.
+\]
+Thus $(s_j/L_j)u_j$ belongs to $K$ and attains equality in strip $j$. The support function $h_K$ satisfies $h_K(w_j)=s_j$.
+
+As $K$ is symmetric and contains the ball of radius $1/2$, $N=h_K\circ P$ is a seminorm with kernel $\ker P$. At stage $n$ use just the first $n$ strips with their stage-$n$ upper bounds. The resulting compact sets decrease to $K$, so their support functions decrease pointwise to $h_K$. At any $Pv$ with $v\in\Z^5$, quantifier elimination gives rational upper bounds for these maxima within $2^{-n}$. Taking running minima proves uniform right-computability. All positive values in $\RC$ occur by construction, and $N(0)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem D]
+Apply \hyperlink{homology}{Theorem C} to $N/6$ from Lemma~\ref{lattice}. Write $\alpha_v\in H_2(D;\Z)$ for the class corresponding to $v\in\Z^5$. For a closed oriented surface $\Sigma$ of genus two put $G=D\times\pi_1(\Sigma)$. By Heuer and Löh \cite[Corollary 7.2]{HL},
+\[
+ \|\alpha_v\times[\Sigma]\|_1=6\|\alpha_v\|_1=N(v).
+\]
+For any finitely presented group $H$, every integral class in $H_4(H;\R)$ is the image of the real fundamental class of a closed connected oriented four-manifold under a map to $BH$ inducing an isomorphism on $\pi_1$ \cite[Theorem 2.5]{Lo}, \cite[proof of Theorem 8.1]{HL} with $K_4=1$. By the mapping theorem its simplicial volume equals the seminorm of the class. Thus $\mathrm{SV}_G(4)=\RC$ by \hyperlink{volume}{Corollary A}.
+
+To impose the quotient condition, take a finitely presented group $Q$ with an element of infinite order and no nontrivial amenable quotient \cite[Proposition 1 and the following example]{Mo}. For generators $g_i$ of $G$, the elements $(g_i,1)$ and $(1,1)$ generate $G\times\Z$ and have infinite order. Amalgamate each of their cyclic subgroups with the chosen cyclic subgroup of a separate copy of $Q$. The resulting group $\Gamma$ is finitely presented, and every map to an amenable group kills all copies of $Q$, hence all generators. Inclusion from $G$ preserves the degree-four seminorm, first by retraction onto $G$ and then by duality, since bounded cohomology classes of the central vertex extend isometrically across the cyclic edges \cite[Theorem 1]{BB}. Applying the same realization to the images of the four-classes proves the assertion.
+\end{proof}
+
+\begin{thebibliography}{FFL}
+
+\bibitem[Bl]{Bl} L. Blanchi, \href{https://hexagonmath.org/abs/2612.03371v1}{Dense spectra of simplicial volume with fixed fundamental group}, Hexagon 2612.03371v1 (2026).
+
+\bibitem[Br]{Br} M. R. Bridson, \href{https://arxiv.org/abs/0810.0390}{Decision problems and profinite completions of groups}, J. Algebra 326 (2011), 59--73.
+
+\bibitem[Br2]{Br2} M. R. Bridson, \href{https://arxiv.org/abs/1907.08072}{The homology of groups, profinite completions, and echoes of Gilbert Baumslag}, in \emph{Elementary Theory of Groups and Group Rings, and Related Topics}, De Gruyter, 2020, 11--28.
+
+\bibitem[Bro]{Bro} R. Brooks, Some remarks on bounded cohomology, in \emph{Riemann Surfaces and Related Topics}, Ann. of Math. Stud. 97, Princeton University Press, 1981, 53--63.
+
+\bibitem[BB]{BB} M. Bucher, M. Burger, R. Frigerio, A. Iozzi, C. Pagliantini and M. B. Pozzetti, \href{https://arxiv.org/abs/1305.2612}{Isometric embeddings in bounded cohomology}, J. Topol. Anal. 6 (2014), 1--25.
+
+\bibitem[Ca]{Ca} D. Calegari, \emph{scl}, MSJ Memoirs 20, Mathematical Society of Japan, Tokyo, 2009.
+
+\bibitem[CH]{CH} L. Chen and N. Heuer, \href{https://arxiv.org/abs/1910.14146}{Spectral gap of scl in graphs of groups and $3$-manifolds}, arXiv:1910.14146.
+
+\bibitem[FFL]{FFL} F. Fournier-Facio and Y. Lodha, \href{https://arxiv.org/abs/2111.07931}{Second bounded cohomology of groups acting on $1$-manifolds and applications to spectrum problems}, Adv. Math. 428 (2023), 109162.
+
+\bibitem[FMP]{FMP} R. Frigerio, B. Martelli and C. Petronio, \href{https://arxiv.org/abs/math/0211425}{Small hyperbolic $3$-manifolds with geodesic boundary}, Exp. Math. 13 (2004), 171--184.
+
+\bibitem[FS]{FS} R. Frigerio and A. Sisto, \href{https://doi.org/10.5802/ahl.164}{Central extensions and bounded cohomology}, Ann. H. Lebesgue 6 (2023), 225--258.
+
+\bibitem[He]{He} N. Heuer, \href{https://arxiv.org/abs/1909.01309}{The full spectrum of scl on recursively presented groups}, arXiv:1909.01309 (2019).
+
+\bibitem[HL]{HL} N. Heuer and C. Löh, \href{https://doi.org/10.1007/s00222-020-00989-0}{The spectrum of simplicial volume}, Invent. Math. 223 (2021), 103--148.
+
+\bibitem[HL2]{HL2} N. Heuer and C. Löh, \href{https://doi.org/10.5802/aif.3597}{Transcendental simplicial volumes}, Ann. Inst. Fourier 74 (2024), 763--781.
+
+\bibitem[Hi]{Hi} G. Higman, Subgroups of finitely presented groups, Proc. Roy. Soc. London Ser. A 262 (1961), 455--475.
+
+\bibitem[HO]{HO} M. Hull and D. Osin, \href{https://arxiv.org/abs/1203.5436}{Induced quasicocycles on groups with hyperbolically embedded subgroups}, Algebr. Geom. Topol. 13 (2013), 2635--2665.
+
+\bibitem[LZ]{LZ} S. Le Roux and M. Ziegler, \href{https://arxiv.org/abs/cs/0610080}{Computable closed Euclidean subsets with and without computable points}, arXiv:cs/0610080.
+
+\bibitem[Lo]{Lo} C. Löh, \href{https://doi.org/10.1007/s10711-022-00749-9}{The spectrum of simplicial volume with fixed fundamental group}, Geom. Dedicata 217 (2023), Paper No. 16.
+
+\bibitem[Mo]{Mo} N. Monod, \href{https://arxiv.org/abs/1604.05454}{Variations on a theme by Higman}, Expo. Math. 35 (2017), 226--235.
+\bibitem[PW]{PW} M. Palmer and X. Wu, \href{https://arxiv.org/abs/2510.16879}{Embedding groups into acyclic groups}, arXiv:2510.16879 (2025).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,209 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Sharp Degree Bounds for Eliminating the Radical Rule in Polynomial Calculus}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{400pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\title[The radical rule in polynomial calculus]{Sharp Degree Bounds for Eliminating the Radical Rule in Polynomial Calculus}
+\author{Luca Blanchi}
+\date{December 16, 2026}
+\subjclass[2020]{Primary 03F20; Secondary 68Q17}
+\keywords{Proof complexity, polynomial calculus, radical rule}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+The radical rule infers $P=0$ from $P^2=0$. Over every field of characteristic zero, we construct quadratic systems on $N$ Boolean variables with degree-two refutations using this rule but requiring degree $\Omega(\sqrt N)$ in ordinary polynomial calculus. This answers a question of Part, Thapen and Tzameret. Even polynomial calculus resolution requires $\exp(\Omega(\sqrt N))$ monomials. In characteristic $p>0$, with Boolean axioms, the optimal degree bound for eliminating the rule from degree-$d$ refutations is $\max\{d,p\lfloor d/2\rfloor\}$ for $d\geq2$. We prove both degree lower bounds by substituting sums of disjoint Boolean monomials and determine the minimum number of summands needed in characteristic zero to preserve all consequences up to a given degree.
+\end{abstract}
+\maketitle
+
+\section{Refutations with the radical rule}
+
+How much can the radical rule lower the degree of a refutation? In characteristic zero, Part, Thapen and Tzameret \cite[§2.3, Proposition 13]{ref1} showed that deriving a linear equation from its square can require degree linear in the number of variables, even with Boolean axioms. A refutation, however, may bypass that equation altogether. They asked whether every bounded-degree refutation using the rule admits a bounded-degree refutation without it.
+
+For a polynomial system \(F\) over a field \(K\), write \(d(F)\) and \(d_{r}(F)\) for its least refutation degrees in polynomial calculus (PC) and in PC with the radical rule. Let \(D_{K}(d)\) be the supremum of \(d(F)\) over unsatisfiable systems containing the Boolean axioms and satisfying \(d_{r}(F) \leq d\).
+
+\begin{theorem}\label{thm:degree}
+For every integer \(d\geq 2\),
+\[
+  D_{K}(d) = \begin{cases}
+\infty & \text{ in characteristic zero} \\
+\max(d,p\left\lfloor {d/2} \right\rfloor) & \text{ in characteristic  }p > 0
+\end{cases}.
+\]\end{theorem}
+
+In positive characteristic, Part, Thapen and Tzameret \cite[Proposition 12]{ref1} established the bounded-degree simulation. We give the exact bound and detail the Frobenius argument over arbitrary fields in §5.
+
+In characteristic zero we use several equations whose square roots together contradict a single linear equation. On \(m\) disjoint blocks of \(L\) Boolean variables put \(S_i=\sum_{j=1}^L x_{ij}\). Let \(F_{m,L}\) consist of the Boolean axioms and
+\[
+  S_{i}^{2} = 0\quad(1 \leq i \leq m),\quad\sum_{i = 1}^{m}S_{i} - 1 = 0.
+\]
+
+\begin{theorem}\label{thm:family}
+In characteristic zero, for \(m\geq3\) and \(L\geq 2\lceil m/2\rceil-1\),
+\[
+  d\left( F_{m,L} \right) = \left\lceil {m/2} \right\rceil + 1,\quad d_{r}\left( F_{m,L} \right) = 2.
+\]
+For even \(m \geq 4\) and \(L = 2m\), every PC refutation has at least \(2^{m/2}\) monomials in total, and every polynomial calculus resolution (PCR) refutation has at least \((4/3)^{m/2}\). With the radical rule, \(O\left( m^{3} \right)\) monomials suffice.\end{theorem}
+
+The radical rule also appears as the square root rule in the formula-based systems of Grigoriev and Hirsch \cite{ref2}. Alekseev \cite{ref3} proved bit-size lower bounds over the rationals with extension variables. Alekseev and Hirsch \cite{ref4} showed that extended PC with the extended Binary Value Principle can simulate the rule. We work with expanded polynomials in the original variables.
+
+\noindent\textbf{Conventions.} A PC line is an input polynomial, zero, a linear combination of earlier lines, or an earlier line times a variable. A refutation ends in \(1\). Degree is the maximum total degree of a line \emph{before} Boolean reduction. Size counts nonzero monomials summed over lines. Write \(F\underset{D}{\vdash}H\) for derivability in PC up to degree \(D\), and \(\operatorname{Bool}(x) = \{ x_{j}^{2} - x_{j}\}_{j}\). From a derived line \(P\) one can derive \(RP\) in degree \(\deg R + \deg P\) by treating the monomials of \(R\) separately. Passing between \(P\) and its multilinear representative \(\operatorname{ml}(P)\) costs degree at most \(\max(2,\deg P)\) in the presence of the Boolean axioms: their difference is a sum of monomial multiples of these axioms of degree at most \(\deg P\). With axioms \(y_{i}^{2} = 0\) one may instead delete all monomials divisible by a square, with the same degree bound.
+
+\section{Substitution by sums of Boolean monomials}
+
+Write \(A^{(n)}=K[z_1,\ldots,z_n]/(z_1^2,\ldots,z_n^2)\), with subscripts denoting homogeneous components. The following special case of Wilson's diagonal form for inclusion matrices \cite[Theorem 2]{wilson} has a short direct proof.
+
+\begin{lemma}\label{lem:incidence}
+In \(A^{(n)}\), multiplication by \(s=\sum_i z_i\) is injective from degree \(k\) to degree \(k+1\) if \(n\geq 2k+1\) and the characteristic is zero or greater than \(k+1\).
+\end{lemma}
+
+\begin{proof} Write \(c_{I}\) for the coefficient of the squarefree monomial indexed by a \(k\)-set \(I\) in a kernel vector. For every \((k + 1)\)-set \(J\) one has \(\sum_{i \in J}c_{J \smallsetminus \{ i\}} = 0\). The case \(k = 0\) follows at once. Fix distinct \(a,b\) and subtract the equations for \(T \cup \{ a\}\) and \(T \cup \{ b\}\) for each \(k\)-set \(T\) disjoint from them. The differences \(c_{I \cup \{ a\}} - c_{I \cup \{ b\}}\), indexed by \((k - 1)\)-sets in the remaining \(n - 2\) indices, form a kernel vector there. Induction applies since \(n - 2 \geq 2(k - 1) + 1\). Exchanging one index therefore leaves a coefficient unchanged. All coefficients equal some \(c\), and \((k + 1)c = 0\) forces \(c = 0\). \end{proof}
+
+For \(t,L \geq 1\) and \(a_{i} \in K\) substitute
+\[
+  y_{i} \mapsto S_{i} = a_{i} + \sum_{j = 1}^{L}\prod_{b = 1}^{t}x_{ijb},
+\]
+using distinct variables throughout. Sums of Boolean variables occur in the subset-sum lower bound of Impagliazzo, Pudlák and Sgall \cite[Lemma~\ref{lem:lower}.2]{ref5}. Dahiya, Mahajan and Mouli \cite{dmm} lift PC degree bounds to size bounds for the \(\{-1,1\}\) encoding, and Hakoniemi, Limaye and Tzameret \cite{ref6} lift functional lower bounds for restricted Ideal Proof Systems. Here we recover every low-degree PC consequence of the original system from a derivation after substitution.
+
+\begin{theorem}\label{thm:sub}
+Let \(D\geq 2\) and \(t\geq 1\) be integers, put \(b_0=\lfloor D/t\rfloor\), and define
+\[
+  L_*(D,t)=
+  \begin{cases}
+    2D-1 & t=1,\\
+    \max\{1,D-t+1\} & t\geq 2.
+  \end{cases}
+\]
+Suppose \(L\geq L_*(D,t)\) and \(K\) has characteristic zero or characteristic greater than \(b_0\). For every finite \(F\subset K[y_1,\ldots,y_m]\) and every \(H\) of degree at most \(b_0\),
+\[
+  F\underset{b_0}{\vdash}H\quad \Longleftrightarrow \quad F(S) \cup \operatorname{Bool}(x)\underset{D}{\vdash}H(S).
+\]
+No Boolean axioms are implicit on the left. In characteristic zero the bound on \(L\) is best possible, even for one variable and \(H=1\).
+\end{theorem}
+
+\begin{proof} Substitution takes a proof on the left to one on the right: multiplication by \(y_{i}\) becomes multiplication by \(S_{i}\), implemented monomial by monomial. This direction holds for all \(L\) and all characteristics.
+
+For the converse we track all coefficients in an expansion in powers of the \(S_i\), since a single multiplication can mix them.
+
+Begin with one block, in the Boolean quotient \(B\) filtered by multilinear degree. Its associated graded algebra \(A\) has the squarefree monomial basis and relations \(x_{jb}^{2} = 0\): an overlap in a product lowers its multilinear degree. The leading term of \(S\) in this algebra is \(u = \sum_{j}\prod_{b}x_{jb}\). We first show that \(u:A_{k} \rightarrow A_{k + t}\) is injective for \(k + t \leq D\).
+
+Fix the nonempty proper subsets used in the \(q\) partially occupied groups of a squarefree monomial. The degree \(k\) now determines the number \(f\) of full groups. Multiplication by \(u\) fills one empty group and preserves the partial groups. Thus on each such component we have the map of Lemma~\ref{lem:incidence} in degree \(f\) on \(L-q\) variables. Indeed \(L-q\geq 2f+1\). For \(t=1\) we have \(q=0\) and \(f=k\leq D-1\), while for \(t\geq2\) we have \(q+2f\leq q+tf\leq k\leq D-t\). In either case \(f+1\leq b_0\), so the lemma applies.
+
+Choose a basis \(\mathcal{H}_{e}\) of a homogeneous complement to \(uA_{e - t}\) in \(A_{e}\), taking the image to be zero for \(e < t\) and \(\mathcal{H}_{0} = \{ 1\}\). By injectivity and induction on degree, the elements \(u^{j}h\) with \(h \in \mathcal{H}_{e}\) and \(e + tj \leq D\) form a graded basis through degree \(D\). Lift \(h\) to its multilinear representative in \(B\). Each \(S^{j}h\) has leading term \(u^{j}h\), so these lifts are a filtered basis through degree \(D\), for every shift \(a\). Taking tensor products over the disjoint blocks and truncating by total degree gives the unique expansion
+\[
+  P = \sum_{h}hq_{h}(S),\quad\deg h + t\deg q_{h} \leq \deg P
+\]
+for every nonzero Boolean class of multilinear degree at most \(D\). Here \(h\) runs over products of the chosen lifts; the bound is for nonzero coefficients. For the zero class every coefficient is zero.
+
+In a degree-\(D\) proof on the right we claim that every coefficient \(q_{h}(y)\) of every line is derivable on the left. Boolean axioms give zero. A nonzero axiom \(G(S)\) has ordinary polynomial degree exactly \(t\deg G\): if \(G_r\) is the highest homogeneous part of \(G\), the degree-\(tr\) part of \(G(S)\) is \(G_r(u_1,\ldots,u_m)\) in the ordinary polynomial ring. This is nonzero, as one sees by specialization to one free variable per block, setting the other factors of its first group to one and the other groups to zero. Thus \(\deg G \leq b_0\), and its expansion is \(G\) at \(h = 1\). Linear combinations follow by uniqueness.
+
+Suppose a nonzero polynomial line \(P\) is multiplied by \(x = x_{ijb}\). Its ordinary degree is at most \(D - 1\), even if its Boolean reduction has smaller degree. For each \(h\) occurring in its expansion write
+\[
+  xh = \sum_{h'}h'a_{h,h'}(S),\quad\deg h' + t\deg a_{h,h'} \leq \deg h + 1.
+\]
+The coefficient of \(h'\) in \(xP\) is \(\sum_{h}q_{h}a_{h,h'}\): each product already satisfies
+\[
+  \deg h' + t\deg(q_{h}a_{h,h'}) \leq \deg h + t\deg q_{h} + 1 \leq D.
+\]
+Hence every term is already in range. By induction we can derive \(q_h\) in degree \(b_0\), then multiply by \(a_{h,h'}\) monomial by monomial since \(\deg q_h+\deg a_{h,h'}\leq b_0\) for nonzero terms. Summation gives the desired coefficient even if leading terms cancel. Finally \(H(S)\) has coefficient \(H\) at \(h = 1\).
+
+\emph{Sharpness.} In characteristic zero take \(F=\{y+1\}\), with zero shift. The original equation has the solution \(y=-1\). We refute \(S+1=0\) with Boolean axioms in degree \(D\) whenever \(1\leq L<L_*(D,t)\).
+
+For \(t\geq2\) we have \(L+t\leq D\). Write \(U_i=\prod_{b=1}^t x_{ib}\). Choose \(j\) groups and let \(r\) be a product of one factor \(1-x\) from each chosen group. We derive all such \(r\) by descending induction on \(j\). Each chosen group gives \(U_i r=0\) modulo the Boolean axioms, so at \(j=L\) the product \((S+1)r\) reduces to \(r\). For an unchosen group with variables \(z_1,\ldots,z_t\), the preceding stage gives every \((1-z_b)r\). Thus
+\[
+ (1-z_1\cdots z_t)r
+ =\sum_{b=1}^t z_1\cdots z_{b-1}(1-z_b)r
+\]
+is derivable in degree \(j+t\). Adding these lines to \((S+1)r\) gives \((L-j+1)r\). At \(j=0\) this yields \(1\).
+
+For \(t=1\) it suffices to treat \(L=2D-2\), since setting excess variables to zero preserves the degree bound. Let \(r\) be a product of \(j\) differences \(x_a-x_b\) on disjoint pairs. Each pair contributes \(r\) to \(Sr\), since
+\((x_a+x_b)(x_a-x_b)=x_a-x_b\) modulo the Boolean axioms. At \(j=D-1\) we obtain \(Dr\) from \((S+1)r\). Descend again on \(j\). For \(j<D-1\) we have \((x_a-x_b)r\) for any two unused indices, so \((S+1)r\) gives
+\[
+  (x_a-c)r,\qquad c=-\frac{j+1}{L-2j},
+\]
+for each unused \(a\). Multiplying by \(x_a\) and reducing gives \((1-c)x_a r\). Since \(c\notin\{0,1\}\), we obtain \(r\) in degree \(j+2\leq D\), down to \(r=1\).
+\end{proof}
+
+The strict characteristic hypothesis matters. In characteristic \(p\), with zero shift, \(S^{p} - S\) reduces to zero by the Boolean axioms in degree \(pt\). The corresponding \(y^{p} - y\) cannot be derived from an empty system in the ordinary polynomial ring.
+
+\section{The square-zero system}
+
+Let \(G_{m} = \{ y_{1}^{2},\cdots,y_{m}^{2},s - 1\}\) with \(s = \sum_{i}y_{i}\). Work modulo the squares, in \(A^{(m)}\) as in Lemma~\ref{lem:incidence}.
+
+\begin{lemma}\label{lem:lower} If \(m \geq 2d - 1\), \(d \geq 1\) and the characteristic is zero or greater than \(d\), then \(G_{m}\) has no degree-\(d\) refutation.\end{lemma}
+
+\begin{proof} For nonzero \(q\) of degree at most \(d - 1\), Lemma~\ref{lem:incidence} on its highest homogeneous part gives \(\deg((s - 1)q) = \deg q + 1\). Every degree-\(d\) proof line has image \((s - 1)q\) with \(\deg q \leq d - 1\) (allowing \(q = 0\)). This holds for axioms and linear combinations. A line to be multiplied has degree at most \(d - 1\), so for a nonzero image its multiplier \(q\) has degree at most \(d - 2\). Multiplication therefore preserves the bound. The constant \(1\) has no such representation. \end{proof}
+
+\begin{proposition}\label{prop:exact} In characteristic zero, \(d\left( G_{m} \right) = \left\lceil {m/2} \right\rceil + 1\) for \(m \geq 2\).\end{proposition}
+
+\begin{proof} Lemma~\ref{lem:lower} gives the lower bound. Let \(k = \left\lfloor {m/2} \right\rfloor\) and let \(q\) be a product of \(k\) differences \(y_{a} - y_{b}\) on disjoint pairs. In the quotient \(\left( y_{a} + y_{b} \right)\left( y_{a} - y_{b} \right) = 0\). For \(m = 2k\) this yields \(sq = 0\), so multiplying the input \(s - 1\) by \(q\) derives \(q\) in degree \(k + 1\). For \(m = 2k + 1\), let \(c\) be the unused index. The same step gives \(\left( y_{c} - 1 \right)q\); multiplication by \(y_{c}\) gives \(- y_{c}q\), and hence we obtain \(q\) in degree \(k + 2\).
+
+Descend on the number of pairs. For a product \(r\) on \(j < k\) pairs and any distinct unused \(a,b\), the preceding stage gives \(\left( y_{a} - y_{b} \right)r\). Multiplying by \(y_{a}\) gives \(- y_{a}y_{b}r\). Now derive \((s - 1)y_{a}r\): the paired contributions cancel, and all unused contributions to \(sy_{a}r\) vanish by the squares and the lines just derived. This gives \(y_{a}r\) for each unused \(a\). Deriving \((s - 1)r\) then gives \(r\) up to sign. All these steps cost at most \(j + 2\) in degree. At \(j = 0\) they give \(1\). \end{proof}
+
+\section{Degree and size in characteristic zero}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}] Put \(D = \left\lceil {m/2} \right\rceil\). With \(t = 1\) and zero shifts, Theorem~\ref{thm:sub} and Lemma~\ref{lem:lower} exclude a degree-\(D\) refutation of \(F_{m,L}\). For the matching upper bound, substitute in Proposition~\ref{prop:exact}. The forward implication of Theorem~\ref{thm:sub} holds for every block length. With the radical rule, infer each \(S_{i}\) from \(S_{i}^{2}\), sum and subtract the last input. This costs \(O\left( mL^{2} + m^{2}L \right)\) monomials. In degree one the only usable nonzero input is the consistent linear equation. This proves the degree claims and yields \(D_{K}(2) = \infty\) in characteristic zero.
+
+For size, write \(m = 2k \geq 4\) and take \(L = 2m\). In each block choose \(m\) variables uniformly to remain free, independently across blocks. Set the others to zero. A monomial on \(s\) distinct variables survives with probability at most \(2^{- s}\): within each block the probability of retaining any prescribed \(r\) variables is at most \(2^{- r}\). If a PC proof had fewer than \(2^{k}\) monomials in total, some restriction would kill every monomial with support at least \(k\). After multilinearization every surviving line would have degree at most \(k - 1\). Each multiplication could be performed before multilinearization in degree at most \(k\); restricted axioms have degree at most two. This would refute \(F_{m,m}\) in degree \(k\), contrary to the degree bound.
+
+PCR also uses complement variables \(\overline{x}\) and the equations \(x + \overline{x} - 1 = 0\). Keep the same random free set \(W\) and assign each remaining variable an independent fair bit, assigning its complement consistently. The restricted sums now have scalar shifts. For a monomial on a set \(J\) of \(s\) underlying variables (either literal), conditional on \(W\) the survival probability is at most \(2^{- \left| {J \smallsetminus W} \right|}\). Averaging gives
+\[
+  \Pr(\text{survival}) \leq 2^{- s}\sum_{I \subseteq J}\Pr(I \subseteq W) \leq 2^{- s}\sum_{I \subseteq J}2^{- |I|} = (3/4)^{s}.
+\]
+With fewer than \((4/3)^{k}\) monomials we can kill all monomials on at least \(k\) variables. Substitute \(\overline{x} = 1 - x\) and multilinearize. The lines now have degree at most \(k - 1\); a multiplication by \(1 - x\) uses the line and its product by \(x\) in degree at most \(k\). Complement axioms reduce to zero, including any Boolean axioms for their variables. This would give a degree-\(k\) PC refutation of the shifted system, excluded by Theorem~\ref{thm:sub} and Lemma~\ref{lem:lower} for every choice of shifts. \end{proof}
+
+\section{The optimal bound in positive characteristic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree} in positive characteristic] Set \(t = \left\lfloor {d/2} \right\rfloor\). Given a radical premise \(P^{2}\), we have \(\deg P \leq t\). Multiply by \(P^{p - 2}\) to derive \(P^{p}\), then multilinearize. If \(Q = \operatorname{ml}(P)\), the result is \(Q\) with its coefficients raised to the \(p\)th power: the monomials are idempotent on Boolean inputs. The congruence \(P^p\equiv P\) modulo the Boolean axioms used in \cite[Proposition 12]{ref1} holds for coefficients in the prime field. In general we must account for the action of Frobenius on the coefficients.
+
+Each iteration starts from degree at most \(t\) and costs degree at most \(pt\). Let \(v_i\) be the coefficient vector of \(Q\) raised entrywise to the power \(p^i\). We have derived the polynomials with vectors \(v_i\) for \(i\geq1\). If \(v_0\ne0\), choose the least \(r\) for which \(v_0,\ldots,v_r\) are dependent. Then \(v_1,\ldots,v_r\) are independent, since their minors are the \(p\)th powers of those of \(v_0,\ldots,v_{r-1}\). They span the same \(r\)-dimensional space, so we recover \(Q\) by linear combination. Boolean reduction gives \(P\). This replaces every radical step in degree at most \(\max(d,pt)\).
+
+For sharpness when \(pt\geq3\), take \(m = 2p - 2\). Lemma~\ref{lem:lower} excludes degree \(p - 1\) for \(G_{m}\). Use the substitution of Theorem~\ref{thm:sub} with monomials of degree \(t\), zero shifts and \(L\geq L_*(pt-1,t)\). The substituted system has a radical refutation of degree \(2t\). Theorem~\ref{thm:sub} with \(D = pt - 1\) excludes a PC refutation of that degree since \(\left\lfloor {D/t} \right\rfloor = p - 1\). Finally \(D_{K}(d) \geq d\) in any characteristic: take the Boolean axioms and \(M,M - 1\), where \(M\) is the product of \(d\) distinct variables. Subtracting gives \(1\), and every proof must use one of the two degree-\(d\) inputs. This also covers \(pt = 2\). \end{proof}
+
+\section{The cost of individual radical steps}
+
+Discard radical steps with zero conclusion. If a degree-\(d\) refutation uses \(r\) radical steps with conclusions \(P_{1},\cdots,P_{r}\), there is an ordinary refutation of degree at most \(d + \sum_{i}\deg P_{i}\). Indeed, multiply the suffix after the last radical step by \(P_{r}\). Its initial line \(P_{r}\) becomes the available premise \(P_{r}^{2}\), and each earlier line used by the suffix can be multiplied by \(P_{r}\) by ordinary inferences. The multiplied suffix ends in \(P_{r}\). Replay the original suffix and iterate backwards. For \(F_{m,L}\) in characteristic zero under the hypotheses of Theorem~\ref{thm:family}, this forces \(d + r\left\lfloor {d/2} \right\rfloor \geq \left\lceil {m/2} \right\rceil + 1\).
+
+There is also a size cost. For a proof of size \(S\) with input degrees at most \(\Delta\), every original line has degree at most \(\Delta + S\). Multiplying a line by a radical conclusion with \(M\) monomials and degree \(e\) costs at most \(O\left( M(e + M + 1) \right)\) times the size of the line, by forming the monomial multiples and adding them successively. Move input lines to the beginning and form each required product of a prefix line with the radical conclusion only once. In the multiplied suffix each internal inference can then be replayed directly, with at most \(M\) times its original line size. Earlier radical conclusions remain unchanged. Thus \(r\) eliminations give PC size at most \(S\cdot\bigl[C(S+\Delta+2)^2\bigr]^r\) for an absolute \(C\).
+
+In characteristic zero Theorem~\ref{thm:family} gives the PC size lower bound \(2^{\lfloor m/2\rfloor}\) on \(F_{m,2m}\) for \(m\geq4\). For odd \(m\), set one block and two variables in each remaining block to zero. This gives \(F_{m-1,2(m-1)}\) without increasing proof size. Taking logarithms of the simulation bound shows that every polynomial-size radical refutation of \(F_{m,2m}\) uses \(\Omega(m/\log m)\) radical steps, even with unrestricted degree.
+
+In a static Nullstellensatz identity \(1=\sum_i R_i f_i\) with inputs \(f_i\), the degree is \(\max_i\deg(R_i f_i)\). The minimum on \(F_{m,L}\) is \(m + 1\) in characteristic zero when \(m\geq2\) and \(L\geq 2m-1\). Modulo the squares, a static identity for \(G_{m}\) must multiply \(s - 1\) by its unique inverse \(- \left( 1 + s + \cdots + s^{m} \right)\), whose degree is \(m\) since \(s^{m} = m!y_{1}\cdots y_{m}\). The geometric sum also gives an identity of degree \(m + 1\), since each term of \(s^{m + 1}\) is divisible by a square. Substitution preserves this upper bound. A static identity of degree at most \(m\) after substitution would, upon Boolean reduction and extraction of the \(h = 1\) coefficient from §2, give one of the same degree for \(G_{m}\): in each summand the multiplier degree plus the input degree is at most \(m\), so coefficient extraction commutes with multiplication by that input.
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+F. Part, N. Thapen and I. Tzameret. \href{https://doi.org/10.1016/j.apal.2024.103496}{First-order reasoning and efficient semi-algebraic proofs}. \emph{Annals of Pure and Applied Logic} 176 (2025), 103496.
+
+\bibitem{ref2}
+D. Grigoriev and E. A. Hirsch. \href{https://doi.org/10.1016/S0304-3975(02)00446-2}{Algebraic proof systems over formulas}. \emph{Theoretical Computer Science} 303 (2003), 83--102.
+
+\bibitem{ref3}
+Y. Alekseev. \href{https://doi.org/10.4086/toc.2026.v022a004}{A lower bound for polynomial calculus with extension rule}. \emph{Theory of Computing} 22 (2026), no.~4, 1--29.
+
+\bibitem{ref4}
+Y. Alekseev and E. A. Hirsch. \href{https://doi.org/10.1016/j.apal.2025.103614}{The power of the Binary Value Principle}. \emph{Annals of Pure and Applied Logic} 176 (2025), 103614.
+
+\bibitem{ref5}
+R. Impagliazzo, P. Pudlák and J. Sgall. \href{https://doi.org/10.1007/s000370050024}{Lower bounds for the polynomial calculus and the Gröbner basis algorithm}. \emph{Computational Complexity} 8 (1999), 127--144.
+
+\bibitem{ref6}
+T. Hakoniemi, N. Limaye and I. Tzameret. \href{https://doi.org/10.1145/3618260.3649616}{Functional lower bounds in algebraic proofs: symmetry, lifting, and barriers}. STOC (2024), 1396--1404.
+
+\bibitem{wilson}
+R. M. Wilson. \href{https://doi.org/10.1016/S0195-6698(13)80046-7}{A diagonal form for the incidence matrices of \(t\)-subsets vs.\ \(k\)-subsets}. \emph{European Journal of Combinatorics} 11 (1990), 609--615.
+
+\bibitem{dmm}
+Y. Dahiya, M. Mahajan and S. Mouli. \href{https://doi.org/10.4230/LIPIcs.SAT.2024.10}{New lower bounds for polynomial calculus over non-Boolean bases}. SAT (2024), LIPIcs 305, Article 10.
+\end{thebibliography}
+\end{document}

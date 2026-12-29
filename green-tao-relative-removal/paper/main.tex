@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={A Short Proof of the Green--Tao Theorem}}
+\raggedbottom
+\addtolength{\textheight}{24pt}
+\addtolength{\topmargin}{-12pt}
+\setlength{\textwidth}{400pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\title[The Green--Tao theorem]{A Short Proof of the Green--Tao Theorem}
+\author{Luca Blanchi}
+\date{December 24, 2026}
+\subjclass[2020]{Primary 11N05; Secondary 11B25, 05C65}
+\keywords{Green--Tao theorem, arithmetic progressions, relative hypergraph removal, Selberg sieve}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We give a short proof that every subset of the primes of positive upper relative density contains arbitrarily long arithmetic progressions. The combinatorial argument also proves Szemerédi's theorem when all weights are one. We represent progressions by simplices and compare the law of a random constant progression with the weighted counting measure. Under the two-copy linear forms condition, bounds on the face marginals alone yield a positive lower bound for the weighted count without constructing a dense model. For the primes we verify the linear forms condition by expanding a Selberg sieve weight in centered divisibility functions. The only estimate on the distribution of primes we use is Chebyshev's lower bound, which we include.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+We prove the following theorem of Green and Tao \cite{GT}.
+
+\begin{theorem}\label{gt}
+Let $B$ be a set of primes with
+\[
+ \limsup_{Y\to\infty}\frac{|B\cap[1,Y]|}{\pi(Y)}>0,
+\]
+where $\pi(Y)$ counts the primes up to $Y$. Then $B$ contains arithmetic progressions of every finite length with positive common difference.
+\end{theorem}
+
+A set of density $\delta$ in a finite cyclic group contains a constant progression for each of its elements. These progressions account for a vanishing fraction of all progressions as the group grows. Now choose one of these constant progressions uniformly and then choose a simplex representing it uniformly among all such simplices. On each face the resulting law has density at most $1/\delta$ relative to uniform measure. We show how to turn such bounds on the individual faces into a lower bound for the count of all progressions, even in the presence of sparse weights.
+
+Conlon, Fox and Zhao \cite[Theorems 2.12 and 3.1]{CFZ} proved relative hypergraph removal and a relative Szemerédi theorem under a two-copy linear forms condition. Our proof for simplices passes to the limit with two probability measures, recording tests that attain the cut seminorms. These tests give the conditional independence needed for an infinitary removal argument. This proves the dense and sparse cases together. For other approaches to transference see \cite{Expo,Zhao}, and for a weighted correspondence principle in the primes see \cite{TZ}.
+
+For the arithmetic step we use the Selberg majorant of Green and Tao \cite[Section 7]{Sieve}. Following Ramaré and Ruzsa \cite[Section 4.1]{RR}, we expand the square of the sieve sum in a basis adapted to divisibility by individual primes. Pairwise independence modulo large primes then gives the linear forms estimate without asymptotics for truncated divisor sums.
+
+\section{Relative simplex removal}
+
+Fix $k\ge3$, let $J=\{1,\ldots,k\}$ and write $e_i=J\setminus\{i\}$. For each $n$ let $X_1,\ldots,X_k$ be finite nonempty sets. Write $X_S=\prod_{j\in S}X_j$ and let $U_S$ be uniform probability on $X_S$. We suppress $n$ and use uniform expectations unless a measure is specified. A simplex in sets $A_i\subseteq X_{e_i}$ is a tuple $x\in X_J$ with $x_{e_i}\in A_i$ for every $i$.
+
+Let $\nu_i:X_{e_i}\to[0,\infty)$. For two independent copies $x^0,x^1$ of a uniform tuple write $x_{e_i}^\omega=(x_j^{\omega_j})_{j\in e_i}$. We assume that for every subcollection $\mathcal I$ of the pairs $(i,\omega)$ with $\omega\in\{0,1\}^{e_i}$,
+\begin{equation}\label{lf}
+ \E_{x^0,x^1}\prod_{(i,\omega)\in\mathcal I}\nu_i(x_{e_i}^\omega)=1+o(1)
+ \qquad(n\to\infty).
+\end{equation}
+This remains true if any of the weights are replaced by one.
+
+\begin{lemma}\label{two}
+Suppose there is a probability measure $Q_n$ on $X_J$ supported on simplices in the $A_i$, with $e_i$-marginal at most $C\nu_i U_{e_i}$ for every $i$ and some fixed $C$. Under \eqref{lf},
+\[
+ \liminf_{n\to\infty}\E_x\prod_{i=1}^k(\nu_i\ind_{A_i})(x_{e_i})>0.
+\]
+\end{lemma}
+
+\subsection{Counting estimates}
+In products we omit the arguments $x_{e_i}$. Put
+\[
+ Z=\E\prod_i\nu_i,\qquad dP_n=Z^{-1}\prod_i\nu_i\,dU_J,
+ \qquad D_i=\E_{x_i}\prod_{j\ne i}\nu_j .
+\]
+By \eqref{lf}, $Z=1+o(1)$, so we may assume $Z>0$. Expanding the squares with two copies of $x_i$ gives
+\[
+ \E(D_i-1)^2=o(1),\qquad \E\nu_i(D_i-1)^2=o(1).
+\]
+Thus $\E\nu_i|D_i-1|=o(1)$ by Cauchy--Schwarz. The $e_i$-marginal of $P_n$, with density $\nu_iD_i/Z$, differs from $\nu_i U_{e_i}$ by $o(1)$ in total variation.
+
+For real functions $|u_j|\le\nu_j$ on $X_{e_j}$, $j\ne i$, set $G=\E_{x_i}\prod_{j\ne i}u_j$. We shall use
+\begin{equation}\label{error}
+ \E(\nu_i-1)G=o(1),\qquad \E(\nu_i-1)G^2=o(1).
+\end{equation}
+We use the strong linear forms argument of \cite[Lemma 6.3]{CFZ}. Start with one copy of $x_i$ for $G$ and two for $G^2$. Double the other coordinates in turn. After doubling the coordinates in $T\subseteq e_i$, the copies of $\nu_i-1$ are indexed by $\{0,1\}^T$. On each other face $e_\ell$ the copies are indexed by the initial choice of $x_i$ and the binary choices on $T\setminus\{\ell\}$. They are copies of $\nu_\ell$ for $\ell\in T$ and of $u_\ell$ otherwise.
+
+Indeed, at the next coordinate $j\in e_i\setminus T$, collect the copies of $u_j$ into a product $U$ independent of $x_j$, bounded in absolute value by the corresponding product $M$ of copies of $\nu_j$. For the remaining product $V$, Cauchy--Schwarz gives
+\[
+ |\E U\E_{x_j}V|^2\le(\E M)\E M|\E_{x_j}V|^2.
+\]
+Here $\E M=1+o(1)$. Only $M$ stays outside the square. Every factor in $V$ has $j$ in its index set and acquires two distinct indices in \eqref{lf}. At the end we have a subproduct of the other weights times
+$\prod_{\omega\in\{0,1\}^{e_i}}(\nu_i(x_{e_i}^\omega)-1)$.
+On expanding, every term has mean $1+o(1)$ before its sign is applied, and the signs sum to zero. This proves \eqref{error} uniformly in the $u_j$.
+
+In particular, for a product $v$ of a fixed number of uniformly bounded functions, each depending on at most $k-2$ coordinates,
+\begin{equation}\label{low}
+ \E_{P_n}v-\E_{U_J}v=o(1).
+\end{equation}
+Indeed, telescope $\prod_i\nu_i-1$. In the term containing $\nu_i-1$, each factor of $v$ misses some coordinate $j\ne i$. Absorb it into the factor on $e_j$, rescaling by its bound, and apply \eqref{error} with the absent weights replaced by one.
+
+For $\varnothing\ne S\subsetneq J$ put
+\[
+ \|h\|_{\square,S}=
+ \max_{B_j\subseteq X_{S\setminus\{j\}}}
+ \left|\E_{x_S} h(x_S)\prod_{j\in S}\ind_{B_j}(x_{S\setminus\{j\}})\right|.
+\]
+For singletons this is only a seminorm. Allowing real tests bounded by one in absolute value costs a factor of at most $2^{|S|}$ by integration of level sets.
+
+We now remove the weights one at a time, following Tao and Ziegler \cite[Section 6]{Narrow}. Fix $i$ and suppose $|u_j|\le\nu_j$ for all $j$. If $a=\limsup_n\|u_i\|_{\square,e_i}$ and $2^{k-1}a\le1$, then
+\[
+ \limsup_n\left|\E\prod_j u_j\right|\le (2^{k-1}a)^{1/2^{k-1}}.
+\]
+Indeed, when all weights except $\nu_i$ have been replaced by one, fixing $x_i$ gives the bound $2^{k-1}a$. Otherwise choose $j\ne i$ whose weight remains and put $G=\E_{x_j}\prod_{\ell\ne j}u_\ell$. Since $|G|\le D_j$,
+\[
+ \E G^2\le\E|G|+\E[D_j(D_j-1)_+]=\E|G|+o(1).
+\]
+Cauchy--Schwarz and \eqref{error} give
+\[
+ |\E u_j G|^2\le(\E\nu_j)\E\nu_j G^2
+ \le \E[G\operatorname{sgn}G]+o(1).
+\]
+The last expectation replaces $u_j$ by $\operatorname{sgn}G$ on $e_j$ and leaves $u_i$ unchanged. Recomputing $D_j$ with the remaining weights at each step, we reach the first case after at most $k-1$ replacements.
+
+\subsection{The two limiting measures}
+Suppose along a subsequence that the average in Lemma~\ref{two} tends to zero. We record a countable family of events, each given at every $n$ on a specified proper subset of the coordinates. Start with $A_i$ on $e_i$. For nonempty $S\subsetneq J$ put $\rho_S=\nu_i$ if $S=e_i$ and $\rho_S=1$ otherwise.
+
+At each stage take every such $S$ and every rational-valued function $h$ of finitely many indicators already recorded on subsets of $S$. At each $n$ choose a maximizing test for $\|\rho_S h\|_{\square,S}$. Record its component events on $S\setminus\{j\}$ for $j\in S$. Repeat countably many times. Thus every rational-valued cylinder function using labels on subsets of a nonempty proper $S$ has its test recorded at a finite stage.
+
+Pass to a further subsequence on which all cylinder probabilities converge under both $P_n$ and $Q_n$. The limits define laws $P,Q$ on the countable product of two-point spaces. Write $\F_S$ for the $\sigma$-field generated by the indicators on subsets of $S$, and $\F_{<S}=\bigvee_{T\subsetneq S}\F_T$. We use these $\sigma$-fields without completion and choose conditional expectations measurable in the indicated fields. The marginal estimate and the assumption on $Q_n$ give
+\begin{equation}\label{dom}
+ Q|_{\F_{e_i}}\le C P|_{\F_{e_i}}
+\end{equation}
+first on cylinders and then on the generated $\sigma$-fields. If $E_i$ denotes the event that the indicator of $A_i$ is one, then $Q(\bigcap_i E_i)=1$ while $P(\bigcap_i E_i)=0$. Thus \eqref{dom} cannot be applied on the full product.
+
+For a rational-valued cylinder function $h$ in $\F_S$, let $V$ be the recorded product of its maximizing indicators. We use the same letters for cylinder functions evaluated at stage $n$. By the marginal estimate for $S=e_i$ and by \eqref{low} for smaller $S$,
+\begin{equation}\label{cut}
+ \lim_n\|\rho_S h\|_{\square,S}=|\E_P hV|
+ \le\|\E_P(h\mid\F_{<S})\|_{L^1(P)}.
+\end{equation}
+
+\subsection{Conditional independence}
+For each $S\subsetneq J$, under $P$ the fields $\F_S$ and
+\[
+ \mathcal R_S=\bigvee_{\substack{|T|\le |S|\\ S\not\subseteq T}}\F_T
+\]
+are conditionally independent given $\F_{<S}$. For $S=\varnothing$ the second field is trivial. Otherwise take $u$ measurable in $\F_S$ with $|u|\le1$ and $\E_P(u\mid\F_{<S})=0$. Approximate $u$ within $\varepsilon$ in $L^1(P)$ by a rational-valued cylinder function $h$ in the same field with $|h|\le1$. The right side of \eqref{cut} is at most $\varepsilon$.
+
+Test against a product $v$ of cylinder functions bounded by one on the sets $T$ in the join. If $S=e_i$, assign each factor to an edge $e_j$ with $j\in S\setminus T$. Then $\E_{P_n}hv=Z^{-1}\E\prod_j u_j$ with $u_i=\nu_i h$ and $|u_j|\le\nu_j$. The counting estimate and \eqref{cut} bound the limit superior in absolute value by $(2^{k-1}\varepsilon)^{1/2^{k-1}}$ for small $\varepsilon$. If $|S|\le k-2$, use \eqref{low} to replace $P_n$ by $U_J$. Fix the coordinates outside $S$. Each factor of $v$ misses a coordinate of $S$, so the bound is $2^{|S|}\varepsilon+o(1)$. Letting $\varepsilon$ tend to zero gives $\E_P uv=0$. A monotone class argument extends this to all bounded $\mathcal R_S$-measurable $v$.
+
+\subsection{Positive intersection}
+We give a direct proof of the consequence of Tao's infinitary removal theorem \cite[Theorem 4.2]{Tao} needed here. See also Towsner \cite[Theorem 5.3]{Towsner} for a positive intersection criterion in sparse hypergraphs. Fix $P$ and the fields above. For every probability $Q$ satisfying \eqref{dom} with some finite $C$, we claim that events $E_i\in\F_{e_i}$ of full $Q$-measure have intersection of positive $P$-measure.
+
+Induct on the size of a family $\mathcal D$ of proper subsets of $J$ closed under taking subsets. Assume that each $E_i$ is measurable in $\bigvee_{T\in\mathcal D,\,T\subseteq e_i}\F_T$. The assertion for the empty family is immediate. Choose $S\in\mathcal D$ of largest size and set
+\[
+ \mathcal D'=\mathcal D\setminus\{S\},\qquad
+ \mathcal R=\bigvee_{T\in\mathcal D'}\F_T,\qquad
+ \mathcal R_i=\bigvee_{T\in\mathcal D',\,T\subseteq e_i}\F_T.
+\]
+Only indices $i$ with $S\subseteq e_i$ are affected. For these indices $\F_{<S}\subseteq\mathcal R_i$, and $E_i$ belongs to $\mathcal R_i\vee\F_S$. Also $\mathcal R\subseteq\mathcal R_S$ by maximality of $|S|$.
+
+Let $\mathcal A_m$ be increasing finite algebras generating $\F_S$. For each affected $i$,
+\[
+ H_{i,m}=\E_P(\ind_{E_i}\mid\mathcal R_i\vee\mathcal A_m)
+ \longrightarrow\ind_{E_i}\quad\text{in }L^1(P).
+\]
+This follows by approximation in the increasing algebras. Both sides are $\F_{e_i}$-measurable, so \eqref{dom} gives convergence in $L^1(Q)$ to one. Put $\eta=1/(2k)$. For some $m$ the event that all these $H_{i,m}$ exceed $1-\eta$ has positive $Q$-measure. Intersect it with an atom $D$ of $\mathcal A_m$ so that the resulting event $L$ still has positive $Q$-measure.
+
+Write
+\[
+ p=\E_P(\ind_D\mid\F_{<S}),\qquad
+ q_i=\frac{\E_P(\ind_{E_i\cap D}\mid\mathcal R_i)}{p}
+ \quad(S\subseteq e_i),
+\]
+with ratio zero where $p=0$. Conditional independence gives
+\[
+ \E_P(\ind_D\mid\mathcal R_i)=\E_P(\ind_D\mid\mathcal R)=p,\qquad
+ \E_P(\ind_{E_i\cap D}\mid\mathcal R)=p q_i.
+\]
+For the last identity first replace $\ind_{E_i}$ by a product of an $\mathcal R_i$-measurable function and an $\F_S$-measurable function, then use linearity and bounded approximation.
+
+On $D$, the conditional expectation $H_{i,m}$ equals $q_i$ almost surely under $P$, by conditioning on the atom. The exceptional set and $D\cap\{p=0\}$ are $P$-null sets in $\F_{e_i}$, hence also $Q$-null. Consequently under $Q(\,\cdot\mid L)$ the events
+\[
+ E'_i=\{p>0,\ q_i>1-\eta\}\quad(S\subseteq e_i),\qquad
+ E'_i=E_i\quad(S\not\subseteq e_i)
+\]
+all have full measure. Each belongs to $\mathcal R_i$. Conditioning on $L$ preserves \eqref{dom} with constant $C/Q(L)$, since $Q(A\mid L)\le Q(A)/Q(L)$ for every event $A$.
+
+Induction with $\mathcal D'$ gives $P(C_0)>0$ for $C_0=\bigcap_i E'_i$. On $C_0$ all unaffected events already hold. The union bound conditional on $\mathcal R$ gives
+\[
+ P\left(C_0\cap D\cap\bigcap_i E_i\right)
+ \ge \int_{C_0}p\left(1-\sum_{i:S\subseteq e_i}(1-q_i)\right)dP>0.
+\]
+Indeed $p>0$ there and the parenthesis is at least $1-k\eta$. Taking all proper subsets of $J$ as the initial family contradicts $P(\bigcap_i E_i)=0$ and proves Lemma~\ref{two}.\qed
+
+\begin{corollary}[Relative simplex removal]\label{remove}
+Under \eqref{lf}, if $\E\prod_i(\nu_i\ind_{A_i})=o(1)$, there are $B_i\subseteq A_i$ with $\E\nu_i\ind_{B_i}=o(1)$ such that no simplex remains in the $A_i\setminus B_i$.
+\end{corollary}
+\begin{proof}
+Give each face $y\in A_i$ capacity $\nu_i(y)/|X_{e_i}|$. Choose a simplex with positive remaining capacity on every face. Assign it mass equal to the smallest of these capacities and subtract that mass from each face. Repeat until no such simplex remains. Each step exhausts a face, so the procedure terminates. The exhausted faces, including those of initial capacity zero, meet every simplex and have total initial capacity at most $k$ times the assigned mass. If that mass stays bounded below on a subsequence, normalizing it gives measures satisfying Lemma~\ref{two}, a contradiction. Delete the exhausted faces.
+\end{proof}
+
+\section{Arithmetic progressions in a majorant}
+
+Take each $X_j=X=\mathbb Z/N\mathbb Z$ with $N\to\infty$. Put
+\[
+ a=\sum_j jx_j,\qquad s=\sum_j x_j,\qquad
+ \psi_i(x_{e_i})=a-is=\sum_{j\ne i}(j-i)x_j.
+\]
+The pair $(a,s)$ is uniform on $X^2$ since the coefficient matrix on $x_1,x_2$ has determinant $-1$.
+
+\begin{lemma}\label{ap}
+Suppose $\nu:X\to[0,\infty)$ is such that $\nu_i=\nu\circ\psi_i$ satisfy \eqref{lf}. If $0\le f\le\nu$ and $\E f\ge\delta>0$, then
+\[
+ \liminf_{N\to\infty}\E_{a,d}\prod_{i=1}^k f(a+id)>0.
+\]
+\end{lemma}
+\begin{proof}
+First let $f=\nu\ind_A$. Sample uniformly on $s=0$ and reweight by $f(a)/\E f$. This defines a probability $Q_n$ since $a$ is uniform there. Each $x_{e_i}$ determines the missing coordinate uniquely and $a=\psi_i$ on this hyperplane. Hence the $e_i$-marginal has density $f(\psi_i)/\E f\le\delta^{-1}\nu_i$, and every $\psi_i$ belongs to $A$ almost surely. Apply Lemma~\ref{two} and use uniformity of $(a,-s)$ under $U_J$.
+
+In general put $A=\{f\ge(\delta/4)\nu,\ \nu>0\}$. Each $\psi_i$ is uniform, so $\E\nu=1+o(1)$ by \eqref{lf}. Thus $\E\nu\ind_A\ge\delta/2$ for large $N$. The first case applies and $f\ge(\delta/4)\nu\ind_A$.
+\end{proof}
+
+Taking $\nu=1$ gives Szemerédi's theorem. Embed a dense subset of $[1,L]$ in $\mathbb Z/(2L+1)\mathbb Z$ and take $f$ to be its indicator. Constant progressions contribute at most $1/(2L+1)$. The successive differences of the representatives of any remaining progression lie in $[-L+1,L-1]$ and are congruent, hence equal.
+
+\section{A Selberg sieve majorant}
+
+For an integer $w\ge2$ let $W=\prod_{p\le w}p$ and choose $1\le b\le W$ coprime to $W$. Write $\varphi$ for Euler's totient. For primes $p>w$ and squarefree $d$ coprime to $W$ put
+\[
+ X_p(m)=\frac{1-p\ind_{p\mid m}}{p-1},\qquad X_d(m)=\prod_{p\mid d}X_p(m),
+ \qquad X_1=1.
+\]
+Let $\mathcal D_R$ consist of these $d$ with $1\le d\le R$. Define
+\begin{equation}\label{sieve}
+ F(m)=\sum_{d\in\mathcal D_R}X_d(m),\quad
+ H=\sum_{d\in\mathcal D_R}\frac1{\varphi(d)},\quad
+ \nu(n)=\frac{F(Wn+b)^2}{H}.
+\end{equation}
+On $\mathbb Z/N\mathbb Z$ use representatives $0\le n<N$. If $Wn+b$ is prime and exceeds $R$, then $F(Wn+b)=H$, so $\nu(n)=H$. Uniformly in $w$ we have
+\begin{equation}\label{height}
+ H\ge\sum_{\substack{v\le R\\(v,W)=1}}\frac1v
+ \ge\frac{\varphi(W)}{W}\log R.
+\end{equation}
+For the first inequality group the integers $v$ by their radical $d$. The sum of reciprocals of all positive integers with radical $d$ is $\prod_{p\mid d}(p-1)^{-1}$. For the second, write each $n\le R$ uniquely as $uv$, where all prime factors of $u$ divide $W$ and $(v,W)=1$. Dropping the bound on $u$ gives
+\[
+ \log R\le\sum_{n\le R}\frac1n
+ \le\prod_{p\mid W}(1-1/p)^{-1}
+ \sum_{\substack{v\le R\\(v,W)=1}}\frac1v.
+\]
+
+\begin{lemma}\label{forms}
+Let $L_1,\ldots,L_t$ be integer linear forms on $\mathbb Z^m$ with nonzero, pairwise linearly independent coefficient vectors over $\mathbb Q$. Regard them as forms on $(\mathbb Z/N\mathbb Z)^m$. For $R=N^\gamma$, $0<\gamma<1/(4t)$, and $w$ sufficiently large in terms of the forms,
+\[
+ \E_x\prod_{j=1}^t\nu(L_j(x))
+ =1+O_t(1/w)+O_{L_1,\ldots,L_t}(R^{4t}/N)
+\]
+uniformly in $w$ and the reduced residue $b$.
+\end{lemma}
+\begin{proof}
+First give each prime $w<p\le R$ an independent uniform vector in $(\mathbb Z/p\mathbb Z)^m$. Evaluate the divisibility tests at that prime using its vector, allowing arbitrary constant terms in $WL_j+b_j$. For $w$ large enough the coefficient vectors remain nonzero and pairwise independent modulo every such $p$, since $W$ is invertible and a nonzero minor for each pair stays nonzero.
+
+For one form the variables $X_p$ are centered and satisfy
+\begin{equation}\label{square}
+ X_p^2=\frac1{p-1}+\frac{2-p}{p-1}X_p.
+\end{equation}
+In particular the $X_d$ are orthogonal with squared norms $1/\varphi(d)$. Expand $F^2/H=\sum_D c_D X_D$ using \eqref{square}. Orthogonality gives $c_1=1$, and
+\begin{equation}\label{coef}
+ |c_D|\le 3^{\omega(D)},
+\end{equation}
+where $\omega(D)$ counts distinct prime factors. This is the single-form case of \cite[Proposition 7.1, (7.12)]{Sieve}. Indeed, $X_D$ is the Ramanujan sum of modulus $D$ multiplied by $\mu(D)/\varphi(D)$ for squarefree $D$, where $\mu$ is the Möbius function.
+
+To prove \eqref{coef} directly, consider a term $X_a X_{a'}$. Each prime dividing $D$ occurs in $a$ alone, in $a'$ alone or in both. Each choice contributes a coefficient of absolute value at most one. Outside $D$, a prime must occur in neither or both, contributing $1/(p-1)$ in the latter case. The common factor outside $D$ is at most $R$, so the sum of its reciprocal totient over all choices is at most $H$. This proves \eqref{coef}.
+
+At a fixed prime write $X_{p,j}=X_p(WL_j+b_j)$. For a nonempty subset $I\subseteq\{1,\ldots,t\}$ the expectation of $\prod_{j\in I}X_{p,j}$ vanishes for $|I|=1,2$ by centering and pairwise independence. For $r=|I|\ge3$ it is $O_t(p^{-2})$. Indeed, expand the product of the numerators. Terms with zero or one divisibility test contribute $O_t(1)$ in expectation. A term with $s\ge2$ tests contributes at most $p^{s-2}$ in absolute value since simultaneous vanishing has probability at most $p^{-2}$. Divide by $(p-1)^r$.
+
+In multiplying the $t$ expansions, group terms by the subset of forms selecting each prime. The all-empty choice contributes one. The coefficients $c_D$ need not be multiplicative. Applying \eqref{coef} first and then allowing all choices of subsets independently at each prime bounds the sum of the absolute contributions of the other terms by
+\[
+ \prod_{w<p\le R}(1+C_t/p^2)-1=O_t(1/w).
+\]
+This estimate is uniform in the constant terms.
+
+Finally partition $[0,N)^m$ into a bounded number of polyhedral cells on each of which every representative of $L_j$ equals $L_j-r_jN$ for a fixed integer $r_j$. Use the local estimate with $b_j=b-Wr_jN$. To bound the discrepancy on each cell, expand the original squares in \eqref{sieve} before collecting coefficients. There are at most $R^{2t}$ terms, each bounded by one and periodic modulo the least common multiple $q\le R^{2t}$ of its divisors.
+
+Tile by cubes of side $q$ with integral vertices. Each complete half-open cube gives exactly the modular average, equal by the Chinese remainder theorem to the local expectation of the term. Only $O_{L_1,\ldots,L_t}((N/q)^{m-1})$ cubes meet the boundary, which lies in a bounded number of hyperplanes. Thus the sum on a cell divided by $N^m$ differs from the modular average times the relative volume of the cell by $O_{L_1,\ldots,L_t}(q/N)$. Summing over terms and cells and using $H\ge1$ gives the asserted boundary error.
+\end{proof}
+
+\section{Progressions in the primes}
+
+\begin{proof}[Proof of Theorem~\ref{gt}]
+Fix $k\ge3$ and put $M=k2^{k-1}$, $R=N^{1/(8M)}$. The $M$ forms $\psi_i(x_{e_i}^\omega)$ on the two copies have distinct supports, so their coefficient vectors are nonzero and pairwise independent. Lemma~\ref{forms} applied to each nonempty subcollection gives \eqref{lf} as $w,N\to\infty$, uniformly in $b$.
+
+We need only $\pi(Y)\gg Y/\log Y$. Indeed, $\binom{2n}{n}\ge 4^n/(2n+1)$, and the factorial formula bounds the exponent of each prime $p$ in this binomial coefficient by $\lfloor\log(2n)/\log p\rfloor$. Hence $\binom{2n}{n}\le(2n)^{\pi(2n)}$, which suffices.
+
+Choose arbitrarily large $Y$ with $|B\cap[1,Y]|\ge\delta\pi(Y)$ for some fixed $\delta>0$. Take $w=\lfloor\sqrt{\log Y}\rfloor$ and $N=\lfloor 2Y/W\rfloor+1$. Then $\log W\le w\log w=o(\log Y)$, so $WN\sim 2Y$ and $\log R\sim(\log Y)/(8M)$. Discarding primes at most $R$ or dividing $W$ removes $o(Y/\log Y)$ elements. Some reduced residue class $b$ therefore contains at least $c_\delta Y/(\varphi(W)\log Y)$ remaining elements, all of the form $Wn+b$ with $0\le n<N/2$.
+
+Put
+\[
+ f(n)=\frac{\varphi(W)}{W}\log R\,
+ \ind_{\{0\le n<N/2,\ Wn+b\in B,\ Wn+b>R\}}.
+\]
+By \eqref{height}, $0\le f\le\nu$, and $\E f\ge c_\delta Y\log R/(WN\log Y)$ is bounded away from zero. Lemma~\ref{ap} gives a positive lower bound for $\E_{a,d}\prod_{i=1}^k f(a+id)$. The contribution from $d=0$ is $O((\log R)^k/N)=o(1)$. For any remaining progression in the support of $f$, the successive differences of the representatives lie in $(-N/2,N/2)$ and are congruent modulo $N$, hence equal and nonzero. Multiplying by $W$ and adding $b$ gives a progression in $B$, which we reverse if necessary.
+\end{proof}
+
+\begin{thebibliography}{10}
+\bibitem{CFZ} D. Conlon, J. Fox and Y. Zhao, \emph{A relative Szemerédi theorem}, Geom. Funct. Anal. \textbf{25} (2015), 733--762.
+
+\bibitem{Expo} D. Conlon, J. Fox and Y. Zhao, \emph{The Green--Tao theorem: an exposition}, EMS Surv. Math. Sci. \textbf{1} (2014), 249--282.
+
+\bibitem{GT} B. Green and T. Tao, \emph{The primes contain arbitrarily long arithmetic progressions}, Ann. of Math. (2) \textbf{167} (2008), 481--547.
+
+\bibitem{Sieve} B. Green and T. Tao, \emph{Restriction theory of the Selberg sieve, with applications}, J. Théor. Nombres Bordeaux \textbf{18} (2006), 147--182.
+
+\bibitem{RR} O. Ramaré and I. Z. Ruzsa, \emph{Additive properties of dense subsets of sifted sequences}, J. Théor. Nombres Bordeaux \textbf{13} (2001), 559--581.
+
+\bibitem{Tao} T. Tao, \emph{A correspondence principle between (hyper)graph theory and probability theory, and the (hyper)graph removal lemma}, J. Anal. Math. \textbf{103} (2007), 1--45.
+
+\bibitem{TZ} T. Tao and T. Ziegler, \emph{A multi-dimensional Szemerédi theorem for the primes via a correspondence principle}, Israel J. Math. \textbf{207} (2015), 203--228.
+
+\bibitem{Narrow} T. Tao and T. Ziegler, \emph{Narrow progressions in the primes}, in Analytic Number Theory, Springer, Cham, 2015, 357--379.
+
+\bibitem{Towsner} H. Towsner, \emph{An analytic approach to sparse hypergraphs: hypergraph removal}, Discrete Anal. (2018), Paper No. 3, 47 pp.
+
+\bibitem{Zhao} Y. Zhao, \emph{An arithmetic transference proof of a relative Szemerédi theorem}, Math. Proc. Cambridge Philos. Soc. \textbf{156} (2014), 255--261.
+\end{thebibliography}
+\end{document}

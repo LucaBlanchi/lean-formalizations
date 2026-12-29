@@ -1,0 +1,265 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Ehrhart Periods and McMullen Indices of Rational Polytopes}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\rec}{rec}
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title{Ehrhart Periods and McMullen Indices of Rational Polytopes}
+\author{Luca Blanchi}
+\date{December 18, 2026}
+\subjclass[2020]{Primary 52B20; Secondary 52C07}
+\keywords{Ehrhart quasi-polynomial, period sequence, period collapse, rational polytope}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We answer the convex case of a question of McAllister and Rochais. Every sequence of positive integers ending in $1$ occurs as the sequence of least periods of the Ehrhart coefficients of a convex rational polytope. We also characterize the McMullen indices compatible with a prescribed period sequence. The known divisibility conditions and equality of period and index in codimension one suffice even for polytopes symmetric about the origin. In particular, the least possible denominator is the least common multiple of the prescribed periods. The construction uses caps whose periodic contributions cancel while their faces retain the prescribed indices.
+\end{abstract}
+\maketitle
+
+\section{Period and index sequences}
+
+For a full-dimensional convex rational polytope $P\subset\R^d$ write
+\[
+ L_P(n)=\#(nP\cap\Z^d)=\sum_{j=0}^d c_j(n)n^j.
+\]
+By Ehrhart's theorem the functions $c_j$ are periodic. Let $p_j(P)$ be the least positive period of $c_j$, and let $m_j(P)$ be the least positive integer $s$ such that $\aff(sF)$ meets $\Z^d$ for every $j$-face $F$ of $P$. Thus $m_0(P)$ is the denominator of $P$.
+
+McAllister and Rochais \cite[Section 1]{MR} asked which period sequences occur. We require convexity and ask in addition which index sequences can occur with a given period sequence. Write $\{x\}=x-\lfloor x\rfloor$.
+
+\begin{theorem}\label{main}
+Let $d\ge1$. Positive integers $p_0,\ldots,p_d$ and $m_0,\ldots,m_d$ occur as the periods and indices of a full-dimensional convex rational polytope in $\R^d$ if and only if
+\begin{equation}\label{conditions}
+ p_d=m_d=1,\qquad m_{j+1}\mid m_j,\quad p_j\mid m_j\quad(0\le j<d),
+ \qquad p_{d-1}=m_{d-1}.
+\end{equation}
+One can moreover arrange that, for some $Q\in\Q[n]$,
+\begin{equation}\label{form}
+ L_P(n)=Q(n)-\sum_{j=0}^{d-1}n^j\left\{\frac n{p_j}\right\}.
+\end{equation}
+The same pairs of sequences occur with $P=-P$, in which case we can arrange \eqref{form} with the sum multiplied by two.
+\end{theorem}
+
+McAllister and Moriarity \cite[Theorem 1.4]{MM} settled the period-sequence question for polygons. In higher dimensions Beck, Sam and Woods \cite[Theorem 2]{BSW} constructed simplices with prescribed distinct periods forming a divisibility chain. McAllister and Rochais \cite{MR} studied sequences with a single nonconstant coefficient. McAllister \cite[Theorems 1.1 and 1.2]{M} realized $(p_0,p_1,1,\ldots,1)$ by convex polytopes and arbitrary sequences ending in $1$ by polytopal balls without requiring convexity.
+
+For necessity, write $\aff F=x+V$ and let $\iota(F)$ be the positive generator of $\{s\in\Z:sx\in\Z^d+V\}$. Then $m_j(P)$ is the least common multiple of the $\iota(F)$ over $j$-faces. If $F\subseteq F'$ then $\iota(F')\mid\iota(F)$, giving the chain in \eqref{conditions}. Full dimension and the constant leading coefficient give $m_d=p_d=1$. The remaining assertions follow from McMullen \cite[Theorem 6]{McM} and Beck, Sam and Woods \cite[Theorem 3]{BSW}.
+
+Following \cite[Sections 3--5]{M}, we write $f\equiv g$ if $f-g$ agrees with a rational polynomial on the positive integers. The corresponding coefficients of equivalent quasi-polynomials differ by constants, by comparison on each residue class modulo a common period. McAllister \cite[Sections 4--5]{M} isolated the periodic part of a single coefficient by cancellation and joined the resulting pieces along integral faces. To keep the union convex we use unimodular shears to place caps around an integral core. A cap of degree $j$ contributes no periodic terms above degree $j$. We prescribe its contribution in degree $j$ and cancel the unwanted terms in descending order using caps of lower degree. We can also cancel every periodic term while retaining faces of a given index.
+
+\section{Assembling caps}
+
+Fix $q\ge2$ and $0\le j<d$. Set $r=d-j$, $a=q-1$ and $N=a^2$. In coordinates $(x,y,z)\in\R^j\times\R^{r-1}\times\R$ put $h=1-qz$. Let $C$ be the cone in $(y,h)$ over a full-dimensional rational polytope in $h=1$, with integral section at $h=N$. For $r=1$ take the ray $h\ge0$. Define
+\[
+ U=\{(x,y,z):(y,h)\in C,\ -h\le x_\nu\le1+h\ (1\le\nu\le j)\},
+ \qquad K=U\cap\{h\le N\}.
+\]
+We call $K$ a cap of degree $j$ and parameter $q$. Its base $B$ at $h=N$ is integral since $N\equiv1\bmod q$. Its top $T$ at $h=0$ is $[0,1]^j\times\{0\}\times\{1/q\}$. Each nonempty face of $T$ has index $q$ by its height and the integrality of $qT$. Linear interpolation of the boxes and homothety of the $y$-sections give $K=\conv(B\cup T)$.
+
+The recession cone of $U$ has nonempty interior. Take $\dot h=-q\dot z>0$, $(\dot y,\dot h)$ interior to $C$ and $|\dot x_\nu|<\dot h$. Every interior direction strictly increases $h$.
+
+\begin{lemma}\label{assembly}
+For $d\ge2$ and any finite nonempty list of caps $K_s$ of degrees $j_s$ and parameters $q_s$, there is a full-dimensional convex rational polytope $P$ with
+\[
+ L_P\equiv\sum_s L_{K_s},\qquad
+ m_k(P)=\lcm_{s:\,j_s\ge k} q_s\quad(0\le k\le d),
+\]
+where the empty least common multiple is $1$. Alternatively one can take $P=-P$ with the same indices and $L_P\equiv 2\sum_s L_{K_s}$.
+\end{lemma}
+\begin{proof}
+Number the caps from $1$ to $b$. Put $v_t=(t,t^2,0,\ldots,0)$ for $0\le t\le b$, reserving $v_0$ for an auxiliary point. The primitive row $\ell_s=(-2s,1,0,\ldots,0)$ satisfies $\ell_s(v_t-v_s)=(t-s)^2$.
+
+For each $s\ge1$ choose an integral $w_s$ interior to $\rec(U_s)$ and a primitive integral row $\beta_s$ annihilating $w_s$. The latter exists since $d\ge2$. Completing primitive rows to unimodular bases gives $A_s\in\operatorname{GL}_d(\Z)$ with $\beta_s A_s=\ell_s$. For an integer $M_s$ put
+\[
+ V_s=(I+M_sw_s\beta_s)A_s.
+\]
+This is unimodular since $(w_s\beta_s)^2=0$. For $M_s$ large enough all the vectors
+\[
+ V_s(v_t-v_s)=A_s(v_t-v_s)+M_s(t-s)^2w_s,\qquad t\ne s,
+\]
+are interior to $\rec(U_s)$.
+
+Place the caps at $Lv_s+V_s^{-1}K_s$ and take their convex hull together with $Lv_0$. In the local coordinates $V_s(x-Lv_s)$ each other cap is a fixed bounded set translated by $LV_s(v_t-v_s)$. For a sufficiently large integer $L$ it lies strictly inside $U_s$ with $h_s>N_s$, since each defining inequality improves linearly. This holds simultaneously for all pairs and for the auxiliary point.
+
+Write $P$ for the hull, using the local names also for the placed pieces. Since $P\subseteq U_s$ and $K_s\subseteq P$,
+\[
+ P\cap\{h_s\le N_s\}=K_s,\qquad P\cap\{h_s=N_s\}=B_s .
+\]
+The caps are pairwise disjoint. The core $P_0=P\cap\bigcap_s\{h_s\ge N_s\}$ contains every $B_s$. A vertex of $P_0$ on a cutting plane is therefore a vertex of the corresponding integral base. Any other vertex is a vertex of $P$ outside all caps and can only be $Lv_0$. Thus $P_0$ is integral. For $n>0$,
+\[
+ L_P(n)=L_{P_0}(n)+\sum_s\big(L_{K_s}(n)-L_{B_s}(n)\big).
+\]
+Integral affine unimodular maps preserve counts and indices, giving the first assertion.
+
+Each $T_s$ minimizes $h_s$ on $P$ and hence supplies faces of index $q_s$ in dimensions $0$ through $j_s$. Let $F$ be a face contained in no top. If it has an integral vertex its index is one. Otherwise its vertices must belong to at least two different tops $T_s,T_t$. The segment joining two such vertices crosses $B_s$. Although $B_s$ may be an internal section, a functional exposing $F$ restricts to a functional on $B_s$ with maximizing face $F\cap B_s$. This nonempty face contains an integral vertex of $B_s$, so $\iota(F)=1$ in this case too.
+
+For the symmetric version replace $v_t$ by $(t,t^2-H,0,\ldots,0)$ with $H=b^2+1$ and include the negatives of all placed pieces and of the auxiliary point. The original differences are unchanged, and
+\[
+ \ell_s(-v_t-v_s)=2H+2s^2-(t-s)^2>0\qquad(0\le t\le b),
+\]
+even for $t=s$. Thus we can choose $M_s$ to send these additional directions into the same open recession cone, then choose $L$ as before. At the opposite cap use the local map $x\mapsto V_s(-x-Lv_s)$. By reflection the separation holds there too. The core and face arguments apply to the doubled list, so each count occurs twice and the least common multiples are unchanged.
+\end{proof}
+
+\section{The periodic contribution of a cap}
+
+We compute the periodic part of the lattice point count from the generating function of the transverse cone. The key to cancellation is that different cones can give opposite contributions in the same degree.
+
+\subsection{Transverse cones}
+Write $A_C(h)=\#\{y\in\Z^{r-1}:(y,h)\in C\}$ for integers $h\ge0$ and $G_C(t)=\sum_{h\ge0} A_C(h)t^h$. Let $H_b=(1-t^b)^{-1}$ and $H=H_1$. We will write $G_C=g_C(H,H_a)$ and use the substitution $\rho(g)=g(X,1-X)$.
+
+For $r=1$ the ray gives $g_C(U,V)=U$. For $r=2$ take the cones with the following sections at height $h\ge0$.
+\[
+\begin{array}{c|c|c|c}
+ & y & g_C(U,V)&\rho(g_C)\\ \hline
+ A &[0,h]&U^2&X^2\\
+ B &[0,h/a]&UV&X-X^2\\
+ C &[-h/a,h+h/a]&U^2+2U(V-1)&-X^2\\
+ D &[-h/a,2h+h/a]&2U^2-U+2U(V-1)&-X
+\end{array}
+\]
+The formulas follow by counting integers in the intervals and using $\sum_{h\ge0}\lfloor h/a\rfloor t^h=H(H_a-1)$. The sections at $N$ are integral since $a\mid N$.
+
+To raise the dimension by one, add a coordinate $u\ge0$ and require $(y,h-bu)\in C$, where $b=1$ or $a$. The section at $N$ is the convex hull of the old section at $u=0$ and the point $(0,N/b)$ in $(y,u)$, hence integral. Convolution multiplies $G_C$ by $H_b$. Thus $g_C\in U\Z[U,V]$ has total degree at most $r$.
+
+\subsection{A roots-of-unity filter}
+Put
+\[
+ \mathcal D=(U^2-U)\partial_U+a(V^2-V)\partial_V,\qquad
+ \Phi_q(R)(n)=\frac1q\sum_{\substack{\zeta^q=1\\\zeta\ne1}}
+      \zeta^{-n}R\big((1-\zeta)^{-1}\big).
+\]
+Evaluation at $(H,H_a)$ intertwines $\mathcal D$ with $D=t\,d/dt$. The filter $\Phi_q$ takes rational polynomials in $X$ to rational-valued periodic functions by Galois invariance. Extend it by $\Q[n]$-linearity.
+
+\begin{lemma}\label{filter}
+For a cap built from these cones, write
+\[
+ \rho\big((n+1+2\mathcal D)^j g_C\big)=\sum_{k=0}^j n^k R_k(X).
+\]
+Then
+\[
+ L_K\equiv\sum_{k=0}^j n^k\Phi_q(R_k),\qquad
+ R_j=\rho(g_C),\quad R_k\in X\Z[X],\quad \deg R_k\le d-k.
+\]
+\end{lemma}
+\begin{proof}
+In $nK$ the depth is $h=n-qz$. Each $x$-coordinate admits $n+2h+1$ choices, so
+\[
+ L_K(n)=\sum_{\substack{0\le h\le Nn\\ h\equiv n\bmod q}}
+            A_C(h)(n+2h+1)^j .
+\]
+Insert $q^{-1}\sum_{\zeta^q=1}\zeta^{h-n}$ in place of the congruence. The rational function $G_C$ is proper with poles only at $a$th roots of unity. By partial fractions $A_C(h)$ is a linear combination of $h^e\omega^h$ with $\omega^a=1$, valid from $h=0$. For $\zeta=1$ the sum is polynomial in $n$ by splitting into residue classes modulo $a$, since $a\mid N$.
+
+For $\zeta\ne1$ we have $\zeta\omega\ne1$. After expanding the powers use
+\[
+ \sum_{h=0}^{Nn}h^k t^h
+ =D^k\left(\frac1{1-t}-\frac{t^{Nn+1}}{1-t}\right)
+ \quad\text{at }t=\zeta\omega .
+\]
+The differentiated tail is $t^{Nn+1}$ times a polynomial in $n$ at this fixed $t$. Multiplication by $\zeta^{-n}$ removes the oscillation because $(\zeta\omega)^N=\zeta$. The first terms recombine to give $(n+1+2D)^jG_C$ evaluated at $\zeta$. Now $H_a(\zeta)=1-H(\zeta)$, explaining the substitution $\rho$ \emph{after} differentiation. The discarded polynomial is rational since it takes rational values at all positive integers.
+
+Each application of $\mathcal D$ preserves the ideal $(U)$ and raises total degree by at most one. The coefficient of $n^k$ uses at most $j-k$ derivatives, giving the bound $r+j-k=d-k$. The leading term uses none.
+\end{proof}
+
+\section{Isolating a coefficient}
+
+\begin{lemma}\label{signs}
+For $r\ge2$ every polynomial in $X\Z[X]$ of degree at most $r$ is a finite sum of the available $\rho(g_C)$ in transverse dimension $r$, allowing repetitions.
+\end{lemma}
+\begin{proof}
+For $r=2$ the table gives $\pm X^2$ and $-X$, while $A$ and $B$ together give $X$. If a list yields $\pm X^k$, extending each cone with weight one gives $\pm X^{k+1}$. Taking both extensions of each cone instead preserves $\pm X^k$ since $X+(1-X)=1$. This proves the assertion by induction.
+
+For $q=2$ the two extensions coincide geometrically. We retain both formal labels and use separate copies. Evaluation then has $U=V$ and $\mathcal D(U-V)=(U-V)(U+V-1)$, so the labels agree after any number of derivatives at the only relevant root, where $X=1/2$.
+\end{proof}
+
+\begin{proposition}\label{isolate}
+For $q\ge2$ and $0\le i<d$ there is a nonempty list of caps of parameter $q$ and maximum degree $i$ with
+\[
+ \sum_K L_K\equiv -n^i\{n/q\}.
+\]
+For $i\le d-2$ there is also such a list with $\sum_K L_K\equiv0$.
+\end{proposition}
+\begin{proof}
+Start in degree $i$ with leading polynomial $X$, using the ray if $d-i=1$ and Lemma~\ref{signs} otherwise. For the zero contribution start with both $X$ and $-X$, retaining both lists.
+
+Proceed downwards from $k=i-1$ to $0$. The current formal coefficient $R_k$ from Lemma~\ref{filter}, summed over the list, belongs to $X\Z[X]$ and has degree at most $d-k$. Since $d-k\ge2$, add caps of degree $k$ with leading polynomials summing to $-R_k$ by Lemma~\ref{signs}. This leaves higher degrees unchanged. The result is zero or $n^i\Phi_q(X)$ modulo polynomials. Finally
+\[
+ \Phi_q(X)(n)-\Phi_q(X)(n-1)=\mathbf 1_{q\mid n}-1/q .
+\]
+The mean over a period is zero, so $\Phi_q(X)(n)=(q-1)/(2q)-\{n/q\}$.
+\end{proof}
+
+For example, in dimension three the degree-one caps $A,C$ give $g=2U(U+V-1)$, so $\rho(g)=0$ and $\rho(2\mathcal D g)=4q(X^3-X^2)$. Adding $4q$ degree-zero copies of $B$ extended with weight one cancels this last term.
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{main}]
+For $d=1$ take $[0,1/p_0]$ since $m_0=p_0$. Suppose $d\ge2$. For every $i$ with $p_i>1$ use the first list in Proposition~\ref{isolate} with parameter $p_i$ and maximum degree $i$. For each $i\le d-2$ with $m_i>1$ add the second list with parameter $m_i$ and maximum degree $i$. Apply Lemma~\ref{assembly} once to all the caps, using $[-1,1]^d$ if the list is empty.
+
+This gives \eqref{form}, including $n=0$ by quasi-polynomiality. Each $\{n/p_i\}$ has least period $p_i$ since its zeros are precisely the multiples of $p_i$. A list of maximum degree $i$ contributes its parameter to the least common multiple for $m_k(P)$ exactly when $k\le i$. Hence for $k<d$,
+\[
+ m_k(P)=\lcm\big(\{p_i:k\le i<d\}\cup\{m_i:k\le i\le d-2\}\big).
+\]
+Every entry divides $m_k$ by \eqref{conditions}, and $m_k$ itself occurs, as $p_{d-1}$ when $k=d-1$.
+
+For symmetry use $[-1/p_0,1/p_0]$ in dimension one and the symmetric assembly in higher dimensions. Doubling a periodic function preserves its least period.
+\end{proof}
+
+\begin{corollary}\label{least}
+Every period sequence ending in $p_d=1$ is realizable with the simultaneous minimum indices $m_k=\lcm_{k\le i\le d}p_i$. In particular the least denominator is $\lcm_i p_i$. For $d\ge2$ all its multiples occur.
+\end{corollary}
+\begin{proof}
+These lower bounds follow from \eqref{conditions} and satisfy it. For $d\ge2$ we may replace $m_0$ alone by any multiple.
+\end{proof}
+
+McAllister and Woods \cite[Theorem 2.2]{MW} realized every denominator divisible by a prescribed minimum period of the whole quasi-polynomial in dimension at least two. Corollary~\ref{least} allows us to fix the least period of each coefficient separately.
+
+In particular a divisibility chain $1=m_d\mid m_{d-1}\mid\cdots\mid m_0$ occurs with polynomial lattice point count exactly when $m_{d-1}=1$, by taking all $p_i=1$.
+
+\section{A polygon of nonminimal denominator}
+
+Take $(p_0,p_1,p_2)=(3,2,1)$ and $(m_0,m_1,m_2)=(12,2,1)$. The minimum denominator is six. Use the degree-one ray cap with $q=2$. Its degree-zero residual $2X^2-X$ vanishes at $X=1/2$. Add degree-zero caps $A,B$ with $q=3$ for the constant term and $A,C$ with $q=4$ to raise the denominator without changing the periodic part.
+
+Number these five caps in that order. Write $u$ for the horizontal coordinate and $k=(h-1)/q=-z$. Take the convex hull of the origin and the images of the caps under
+\[
+ (u,k)\longmapsto
+ (15s+u-k,\ 180s^2+24s(u-k)+k),\qquad 1\le s\le5.
+\]
+The polygon has 17 vertices and
+\[
+ L_P(n)=78088n^2+\frac{65}{6}n+1-n\{n/2\}-\{n/3\}.
+\]
+The symmetric hull $S=\conv((P-w)\cup(w-P))$ for $w=(0,6000)$ has the same indices and satisfies $L_S(n)=2L_P(n)+1020000n^2-1$.
+
+The \suppfile{verify_ehrhart.py}{Python verifier} constructs both hulls, computes their indices and counts lattice points by columns for $1\le n\le36$. Three values per residue class modulo $12$ determine the quadratic constituents. The script also checks Lemma~\ref{filter} on 584 caps in dimensions two through five.
+
+\begin{thebibliography}{BSW}
+\raggedright
+\bibitem[BSW]{BSW} M. Beck, S. V. Sam and K. M. Woods, \href{https://arxiv.org/abs/math/0702242}{Maximal periods of (Ehrhart) quasi-polynomials}, J. Combin. Theory Ser. A \textbf{115} (2008), 517--525.
+
+\bibitem[M]{M} T. B. McAllister, \href{https://arxiv.org/abs/2002.03257}{Rational polytopes with Ehrhart coefficients of arbitrary period}, J. Comput. Appl. Math. \textbf{390} (2021), 113155.
+
+\bibitem[MM]{MM} T. B. McAllister and M. Moriarity, \href{https://arxiv.org/abs/1509.03680}{Ehrhart quasi-period collapse in rational polygons}, J. Combin. Theory Ser. A \textbf{150} (2017), 377--385.
+
+\bibitem[MR]{MR} T. B. McAllister and H. O. Rochais, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i1p64}{Periods of Ehrhart coefficients of rational polytopes}, Electron. J. Combin. \textbf{25} (2018), P1.64.
+
+\bibitem[MW]{MW} T. B. McAllister and K. M. Woods, \href{https://doi.org/10.1016/j.jcta.2004.08.006}{The minimum period of the Ehrhart quasi-polynomial of a rational polytope}, J. Combin. Theory Ser. A \textbf{109} (2005), 345--352.
+
+\bibitem[McM]{McM} P. McMullen, \href{https://doi.org/10.1007/BF01226481}{Lattice invariant valuations on rational polytopes}, Arch. Math. (Basel) \textbf{31} (1978), 509--516.
+\end{thebibliography}
+\end{document}

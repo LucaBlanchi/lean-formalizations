@@ -1,0 +1,585 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Cap Products and Lower Bounds for Integral Simplicial Volume}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\CP}{\mathbb {CP}}
+\newcommand{\HP}{\mathbb {HP}}
+\newcommand{\RP}{\mathbb {RP}}
+\newcommand{\vol}[2]{\lVert #1\rVert_{#2}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Gr}{Gr}
+\numberwithin{equation}{section}
+
+\newcommand{\tpose}{^{\mathsf T}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\begin{document}
+\title[Cap products and simplicial volume]{Cap Products and Lower Bounds for Integral Simplicial Volume}
+\author{Luca Blanchi}
+\date{December 21, 2026}
+\subjclass[2020]{Primary 57N65; Secondary 55N45, 55N10}
+\keywords{Integral simplicial volume, cap products, Betti numbers, projective bundles}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+Let $M$ be a compact connected manifold oriented over a field $K$. We prove that the support of every relative fundamental cycle over $K$ has size at least the sum of the even Betti numbers of $M$ and at least the sum of the odd Betti numbers. In particular, the integral simplicial volume of $M$, when orientable, is at least $|\chi(M)|$. The proof estimates cap products in degrees of the same parity simultaneously. For compact connected oriented manifolds of finite CW pair type, the analogous bound for $L^2$-Betti numbers yields the same sharp Euler characteristic bound for integral foliated simplicial volume. We also show that the weightless mod~$2$ simplicial volume of complex projective $n$-space is $2^n$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A fundamental cycle with $N$ simplices in its support gives, by cap product, a presentation of each relative homology group as a subquotient of a vector space of dimension $N$. Taking the largest Betti number discards the relations between these presentations. For instance, for a product of $k$ two-spheres this gives the middle binomial coefficient, whereas we obtain $2^k$.
+
+For a homology class over a field $K$, let $\vol\alpha{(K)}$ denote the least support size of a representative. For a manifold we apply the same notation to its relative fundamental class. We use ordinary singular chains throughout.
+For a space $X$, a subspace $A$, a field $K$ and
+$\alpha\in H_m(X,A;K)$, put
+\[
+ r_d(\alpha)=\rk_K\bigl(H^d(X;K)
+          \xrightarrow{\;\frown\alpha\;} H_{m-d}(X,A;K)\bigr).
+\]
+We use the convention with the cochain evaluated on the front face.
+The core observation is that evaluations in degrees of the same parity
+can be used simultaneously. The constant cochain in every positive even
+degree is exact. Inserting such a cochain in the gap between a front
+face and a back face produces a zero cohomological pairing.
+
+\begin{theorem}\label{intro-rank}
+For every field $K$ and $\alpha\in H_m(X,A;K)$,
+\[
+ \vol\alpha{(K)}\ge
+ \max_{\epsilon\in\{0,1\}}
+       \sum_{\substack{0\le d\le m\\d\equiv\epsilon\ (2)}} r_d(\alpha).
+\]
+In particular, for a compact connected manifold $M$ oriented over $K$,
+\[
+ \vol{M,\partial M}{(K)}\ge
+ B_K(M):=\max\left\{\sum_{d\text{ even}}b_d(M;K),
+                     \sum_{d\text{ odd}}b_d(M;K)\right\}.
+\]
+\end{theorem}
+
+For oriented manifolds the integral simplicial volume is at least $|\chi(M)|$ by reduction modulo two. This also holds after normalisation in any finite cover. The constant is attained by even-dimensional spheres, which are represented by two oppositely signed simplices. Individual Betti bounds give a dimension-dependent estimate \cite[Section~6]{LMR}. For integral foliated simplicial volume we obtain the same constant by filtering modules over a crossed product (Theorem~\ref{foliated}).
+
+Adding the same constant coboundary to a cocycle can shorten a cap chain, as in the computation for real projective spaces in \cite{Blanchi}. We first prove the filtration estimate, then combine the two arguments for cup products. The final section treats measured coefficients.
+
+\section{Graded cap evaluations}\label{sec-rank}
+
+Let $(R,|\cdot|)$ be a commutative seminormed ring with $|1|=1$.
+We use the unnormalised singular chain complex, including degenerate
+simplices. If $c=\sum_\sigma a_\sigma\sigma$ is a reduced chain, put
+$|c|_1=\sum_\sigma |a_\sigma|$. In a relative chain group omit the
+simplices lying in the subspace. The infimum of $|c|_1$ over cycles
+representing $\alpha$ is written $\vol\alpha R$. For the trivial
+norm, which equals one on every nonzero element, use parentheses in
+the subscript. A continuous map of pairs does not increase these
+seminorms. See \cite{KL,LohFp} for the coefficient conventions.
+
+Write $\sigma[i,\ldots,j]$ for the face on consecutive vertices.
+For cochains $a_l$ of degrees $d_l$ and $D_l=d_1+\cdots+d_l$ with
+$D_0=0$, the Alexander--Whitney formula evaluates their cup product on
+a front face as
+\[
+ (a_1\smile\cdots\smile a_s)(\sigma[0,\ldots,D_s])
+    =\prod_{l=1}^s a_l(\sigma[D_{l-1},\ldots,D_l]).
+\]
+We take absolute cohomology classes when capping with a relative
+homology class.
+
+For a pair $(X,A)$, a coefficient ring $R$ and
+$\alpha\in H_m(X,A;R)$, let
+\[
+ I_d(\alpha)=\operatorname{im}\bigl(H^d(X;R)
+                  \xrightarrow{\;\frown\alpha\;}H_{m-d}(X,A;R)\bigr).
+\]
+We first prove a statement about modules, so that the estimates
+over fields, finite coefficient rings and von Neumann algebras
+can be treated by the same argument.
+
+\begin{lemma}\label{eval}
+Let $c=\sum_{j=1}^N c_j\sigma_j$ be a relative cycle representing
+$\alpha$. Fix a parity $\epsilon$. There are nested submodules
+$W_e\subseteq\bigoplus_{j=1}^N c_j R$, indexed by degrees $e\equiv\epsilon\pmod 2$ between
+zero and $m$, with surjections
+\[
+       W_e/W_{e-2}\longrightarrow I_e(\alpha).
+\]
+Here a missing initial module is zero. Consequently, if $\lambda$
+is an additive nonnegative module length, with values in
+$[0,\infty]$, then
+\begin{equation}\label{length}
+  \sum_{e\equiv\epsilon\ (2)}\lambda(I_e(\alpha))
+                \le\sum_{j=1}^N\lambda(c_j R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a cocycle $a$ of degree $d$ define its weighted evaluation
+word
+\[
+     E_d(a)_j=c_j a(\sigma_j[0,\ldots,d]).
+\]
+Let $W_e$ be the sum of the images of $E_d$ for
+$d\le e$ of the chosen parity. For $w\in W_e$ form the relative
+chain $\sum_j w_j\sigma_j[e,\ldots,m]$. If $w=E_d(a)$ with
+$d<e$, this chain is the cap of $c$ with
+$a\smile 1_{e-d}$. This cochain is exact because $e-d$ is
+positive and even. The corresponding cap chain therefore
+represents zero. If $d=e$, the chain is $a\frown c$.
+Thus every $w\in W_e$ gives a cycle whose class depends only
+on the coset in $W_e/W_{e-2}$. Its image is precisely
+$I_e(\alpha)$. Additivity of $\lambda$ and the inclusion of the
+largest $W_e$ in the indicated direct sum give \eqref{length}.
+\end{proof}
+The filtration is necessary here: representatives from different
+degrees need not admit a common choice of linear sections over
+a ring.
+
+\begin{proof}[Proof of Theorem~\ref{intro-rank}]
+Take $R=K$ and $\lambda=\dim_K$. Every nonzero coefficient
+contributes one to the right of \eqref{length}. The left side is
+$\sum_{e\equiv\epsilon(2)}r_e(\alpha)$. The manifold assertion
+follows by Poincar\'e--Lefschetz duality.
+\end{proof}
+Over a field, $r_e(\alpha)$ also equals the rank of the bilinear
+pairing
+\[
+ H^e(X;K)\times H^{m-e}(X,A;K)\to K,\qquad
+ (u,v)\mapsto\langle u\smile v,\alpha\rangle
+\]
+by the universal coefficient theorem. For a closed connected $K$-oriented $4k$-manifold with $k\ge1$,
+degrees $0,2k,4k$ alone give $\vol M{(K)}\ge b_{2k}(M;K)+2$.
+Over $\F_2$ a positive
+even-dimensional absolute cycle has even support, by summing
+its boundary coefficients. Thus the bound in that case can
+also be rounded to an even integer.
+
+\subsection{Coefficients of integral cycles}
+L\"oh \cite[Question~1.4 and Proposition~2.11]{LohFp} compared support and integral norm when a single Betti number attains the support bound. The same reduction argument applies to a whole parity.
+
+\begin{corollary}
+Let $\sum_{j=1}^s a_j\sigma_j$ be an integral fundamental cycle of a compact connected oriented manifold $M$, written with distinct simplices and nonzero coefficients modulo the boundary subcomplex. For every prime $p$,
+\[
+ \#\{j:p\mid a_j\}\le s-B_{\F_p}(M).
+\]
+If $s=B_\Q(M)$, all $a_j$ are signs and
+$\vol{M,\partial M}\Z=\vol{M,\partial M}{(\Z)}=s$.
+\end{corollary}
+\begin{proof}
+Reduction modulo $p$ deletes exactly the indicated terms. Apply Theorem~\ref{intro-rank} to the remaining cycle. Since $B_{\F_p}(M)\ge B_\Q(M)$ by universal coefficients, equality $s=B_\Q(M)$ leaves no prime divisor of any coefficient.
+\end{proof}
+
+\subsection{Local coefficients}
+Let $L$ be a local system of modules over a field $K$ or a finite
+commutative ring $R$, with free fibres of rank $t$. Use the
+same evaluation construction on each simplex, identifying the
+fibres over its vertices by transport along the simplex.
+In the back face at degree $e$ transport the evaluation word
+to vertex $e$. The contribution of a lower degree $d$ still
+equals capping with $a\smile 1_{e-d}$, now using the cup
+product with local coefficients. Consequently the proof of
+Lemma~\ref{eval} gives:
+\begin{proposition}\label{local}
+With the indicated coefficients and $t>0$,
+\[
+ \max_\epsilon\sum_{d\equiv\epsilon\ (2)}
+   \lambda\bigl(\operatorname{im}(H^d(X;L)
+                     \xrightarrow{\frown\alpha}H_{m-d}(X,A;L))\bigr)
+     \le t\sum_j\lambda(c_jR).
+\]
+In particular, over a field this gives $t\vol\alpha{(K)}$
+as an upper bound for the larger parity sum of the cap ranks.
+For a compact manifold oriented over $K$, the ranks are
+$\dim_K H^d(M;L)$ by duality.
+\end{proposition}
+Here the coefficient ring for the fundamental class is the
+constant system. No triviality of the monodromy of $L$ is
+required.
+
+\section{Shortening cap chains}
+
+\begin{proposition}\label{averaging}
+Suppose each $u_l\in H^{d_l}(X;R)$ has a probability distribution of
+cocycle representatives $a_l$ such that all evaluations are
+measurable and $\mathbb E|a_l(\tau)|\le\lambda_l$ for every singular
+$d_l$-simplex $\tau$. If $\sum d_l\le m$ and $\alpha\in H_m(X,A;R)$,
+then
+\[
+  \vol{(u_1\smile\cdots\smile u_s)\frown\alpha}R
+     \le\left(\prod_{l=1}^s\lambda_l\right)\vol\alpha R.
+\]
+\end{proposition}
+\begin{proof}
+Fix a cycle $c$ representing $\alpha$ and choose the representatives
+independently. The cap chain always represents the same class. Its
+norm is bounded by the sum over the terms of $c$ of their coefficient
+norms multiplied by the product of the evaluations in absolute
+value. Taking expectations gives the proposed bound with $|c|_1$ in
+place of $\vol\alpha R$. Take the infimum.
+\end{proof}
+
+Denote by $1_d$ the cochain taking value one on every singular
+$d$-simplex. If $d>0$ is even, $1_d=\delta 1_{d-1}$, by the alternating
+sum in the coboundary formula. Hence every translate $a+t1_d$ of a
+cocycle represents the same class. On a compact coefficient ring
+take $t$ with normalised additive Haar distribution.
+For a finite ring of cardinality $q$ and the trivial norm, the mean
+of $|a(\tau)+t|$ is $(q-1)/q$. In $\Z_p$, with $|p|_p=p^{-1}$, it is
+\[
+ \sum_{j=0}^\infty(1-p^{-1})p^{-2j}=\frac p{p+1}.
+\]
+
+\begin{corollary}\label{cap}
+Let $U$ be a product of $s$ classes of positive even degree.
+For any homology class of sufficient degree,
+\[
+ \begin{array}{ll}
+ \vol\alpha{(R)}\ge (q/(q-1))^s\vol{U\frown\alpha}{(R)}
+ & (R\text{ finite},\ |R|=q>1),\\[1mm]
+ \vol\alpha R\ge ((p+1)/p)^s\vol{U\frown\alpha}R
+ & (R=\Z_p\text{ or }\Q_p).
+ \end{array}
+\]
+In the $\Q_p$ case each factor of $U$ must come from $\Z_p$.
+\end{corollary}
+\begin{proof}
+The finite and $\Z_p$ cases follow from Proposition~\ref{averaging}.
+For $\Q_p$ take the same $\Z_p$-valued representatives after extension
+of coefficients and apply the proposition to the $\Q_p$ chain.
+\end{proof}
+Over $\F_2$ with $s$ factors there is a stronger description at chain
+level. Choose independently either $a_l$ or $a_l+1_{d_l}$. Each
+simplex has a nonzero product of evaluations for precisely one of the
+$2^s$ choices. This partitions the terms into cap chains representing
+the same class before any cancellations.
+
+\begin{proposition}\label{torsion}
+Let $u_1,\ldots,u_s$ be torsion classes in $H^2(X;\Z)$ and let $U$ be
+the product of their images in $H^*(X;R)$. Then
+\[
+   \vol\alpha R\ge2^s\vol{U\frown\alpha}R .
+\]
+\end{proposition}
+\begin{proof}
+Each $u_l$ is the image of a class in $H^1(X;\Q/\Z)$ under the
+connecting homomorphism. Lift a representative to a rational
+one-cochain $A_l$ with values in $[0,1)$. The cocycle
+$b_l=\delta A_l$ is integral and takes values in $(-1,2)$ on
+triangles, so its values are zero and one. The two cocycles
+$b_l$ and $b_l-1_2$ represent the same integral class and, over
+every $R$, have mean absolute evaluation $1/2$. Apply
+Proposition~\ref{averaging}.
+\end{proof}
+One can mix these factors with those of Corollary~\ref{cap}, multiplying
+the respective factors. For example, on a lens space $L_N^{2k+1}$
+with $p\mid N$, the $k$th power of the mod-$p$ reduction of the
+integral class from the circle bundle is nonzero. Its norm gives
+$\vol{L_N^{2k+1}}{(\F_p)}\ge2^k$, as in \cite{Blanchi}. The same
+method applies to products of distinct torsion classes.
+
+\subsection{Combining the two estimates}
+
+\begin{corollary}\label{mult}
+For $U=u_1\smile\cdots\smile u_s$ as in
+Corollary~\ref{cap} over $K=\F_q$, put
+$\beta=U\frown\alpha$. Then
+\[
+ \vol\alpha{(\F_q)}\ge
+  \left(\frac q{q-1}\right)^s\max_\epsilon
+       \sum_{d\equiv\epsilon\ (2)}r_d(\beta).
+\]
+For torsion degree-two factors as in Proposition~\ref{torsion},
+one may use two in place of $q/(q-1)$ for those factors.
+For the relative fundamental class of a compact $K$-oriented
+manifold, the numbers $r_d(\beta)$ are the ranks of
+multiplication by $U$ on $H^d(M;K)$.
+\end{corollary}
+\begin{proof}
+Use the cap estimates, Theorem~\ref{intro-rank} and the
+associativity of cap and cup with Poincar\'e--Lefschetz duality.
+\end{proof}
+
+For example, on a closed connected manifold, if $U\ne0$ and the
+remaining dimension is positive and even, its two endpoint
+ranks are one. If the pairing between two remaining
+positive even degrees has rank $\rho>0$, then
+$\vol M{(\F_q)}\ge(q/(q-1))^s(\rho+2)$.
+For $q=2$ the $2^s$ cap chains use disjoint sets of input terms.
+Even if their back faces coincide, each chain is an even-dimensional
+cycle of even support size. Thus one may round $\rho+2$ up to an
+even integer before multiplying by $2^s$.
+
+\subsection{Products of the rank estimates}
+For closed manifolds $M,N$ oriented over $K=\F_q$, take
+products $U,V$ of classes of positive even degree on the two factors, with
+$s,t$ factors respectively. Put
+\[
+   A_\epsilon=\sum_{d\equiv\epsilon\ (2)}\rk(U\smile-),
+   \qquad C_\epsilon=\sum_{d\equiv\epsilon\ (2)}\rk(V\smile-).
+\]
+Here each multiplication rank is taken in degree $d$ on its
+own manifold. By the K\"unneth formula the parity sums for
+multiplication by $U\times V$ on $M\times N$ are
+$A_0 C_0+A_1 C_1$ and $A_0 C_1+A_1 C_0$. Thus the bound
+of Corollary~\ref{mult} for this product is at least the
+product of the two bounds for $U$ and $V$ individually.
+The same is true with the improved translation factor for
+torsion classes.
+
+This also gives a multiplicative inequality for the suprema
+of the cohomological bounds as the cup factors vary, including
+the empty product. The statement concerns the lower bounds;
+it makes no upper-bound claim on the volume of a product.
+
+\section{Projective spaces and bundles}
+
+\subsection{Complex projective spaces}
+\begin{proposition}
+For $n\ge1$, $\vol{\CP^n}{(\F_2)}=2^n$.
+\end{proposition}
+\begin{proof}
+The generator $h\in H^2(\CP^n;\F_2)$ has $h^n\ne0$, so
+Corollary~\ref{cap} gives the lower bound, also a consequence of \cite[Lemma~3]{Blanchi}. For the upper bound
+consider
+\[
+  \RP^{2n}\longrightarrow\RP^{2n+1}
+                   \longrightarrow\CP^n.
+\]
+The second map takes a real line in $\mathbb C^{n+1}$ to its
+complex span. The pullback of the tautological complex line is
+the complexification of the tautological real line. The first
+Chern class reduces modulo two to $x^2$, where $x$ is the
+degree-one generator on $\RP^{2n}$. Thus the composite pulls
+$h^n$ back to $x^{2n}\ne0$ and has mod-two degree one.
+
+The value $\vol{\RP^{2n}}{(\F_2)}=2^n$ follows from the
+calculation in \cite{Blanchi}. Here is the cycle giving the upper
+bound. Realise $S^{2n}$ as the join of $S^0$ and $n$ circles, each
+divided into two semicircles oriented around the circle. Joining
+one vertex of $S^0$ with one arc in each circle yields $2^{n+1}$
+singular simplices. Order them by join factors and the
+orientations of the arcs. Their sum over $\F_2$ is a fundamental
+cycle: top open cells are covered once, and every facet is
+paired with an identically parametrised facet. The antipodal
+action exchanges the top simplices in pairs and respects the
+parametrisations. Project one representative per pair to
+$\RP^{2n}$. The transfer sends this chain to the sphere cycle.
+As transfer is injective on singular chains, the projected chain
+is a cycle. It represents the mod-two fundamental class since
+its transfer is fundamental. Pushing forward along the displayed
+map proves $\vol{\CP^n}{(\F_2)}\le2^n$.
+\end{proof}
+The source of the last map is nonorientable for $n>0$, so this
+construction does not compute the integral volume of $\CP^n$.
+More generally, on any closed orientable $2n$-manifold whose mod-two
+cohomology ring is generated in degree two, some product of $n$
+degree-two classes is nonzero. Its integral volume is therefore
+at least $2^n$.
+
+One can also compare the two series of projective spaces in all
+coefficient rings. Sending a complex line in $\mathbb H^{n+1}$
+to its quaternionic span defines a map $\CP^{2n+1}\to\HP^n$.
+Its restriction to a hyperplane $\CP^{2n}$ has degree $\pm1$,
+since the degree-four generator pulls back, up to sign, to $h^2$.
+This follows from the splitting of the underlying complex bundle
+of the pulled-back quaternionic line as the tautological line and
+its conjugate. Consequently
+\[
+ 2^n\le\vol{\HP^n}{(\F_2)}\le\vol{\CP^{2n}}{(\F_2)}=4^n ,
+\]
+where the lower bound is Corollary~\ref{cap}. The comparison
+$\vol{\HP^n}R\le\vol{\CP^{2n}}R$ is valid for any seminormed
+coefficient ring.
+
+\subsection{Projective bundles}
+
+Let $B$ be a closed connected manifold and $\pi:P(E)\to B$ the projectivisation of a complex or
+quaternionic vector bundle of rank $k\ge1$. Write $u$ for the
+integral class given by the top Chern class of the tautological
+line (of complex rank two in the quaternionic case), with sign
+chosen so its restriction to the fibre is the standard generator.
+Its degree is two or four. Since $u^{k-1}$ integrates to one on
+the fibre,
+\begin{equation}\label{fiber}
+ \pi_*(u^{k-1}\frown[P(E)]_R)=[B]_R.
+\end{equation}
+This holds over $\F_2$ without orientability assumptions and
+over the other rings when $B$ is oriented, using the canonical
+fibre orientation. It follows from the projection formula for
+integration along the fibre, or from the Thom isomorphism.
+The projective bundle theorem gives the graded module
+decomposition
+\begin{equation}\label{LH}
+ H^*(P(E);R)=\bigoplus_{j=0}^{k-1}u^j\pi^*H^{*-j\deg u}(B;R).
+\end{equation}
+
+\begin{proposition}
+For $0\le i<k$,
+\[
+ \vol{P(E)}{(\F_2)}\ge
+ \max\{2^{k-1}\vol B{(\F_2)},\;2^i(k-i)B_{\F_2}(B)\}.
+\]
+If $B$ is oriented, the estimate holds with $\F_q$ in place of $\F_2$ throughout and with $q/(q-1)$ in place of $2$ in the two exponential factors.
+\end{proposition}
+\begin{proof}
+Cap with $u^{k-1}$, apply Corollary~\ref{cap} and push to $B$ using \eqref{fiber}. For the second estimate, multiplication by $u^i$ is injective on the first $k-i$ summands of \eqref{LH}. All shifts are even, so Corollary~\ref{mult} counts $k-i$ copies of the larger parity sum.
+\end{proof}
+For instance, on a product with $\CP^{k-1}$ this gives a factor $2^{k-1}$ over the mod-two support of the base. The argument does not require the bundle to be trivial.
+
+\section{Measured coefficients}\label{measured}
+
+Let $(X,A)$ be a connected finite CW pair with fundamental group
+$\Gamma$, and let $\widetilde X$ denote its universal cover.
+For a probability-measure-preserving action of $\Gamma$ on a
+standard probability space $(\Omega,\mu)$, consider the complex
+\[
+  L^\infty(\Omega;\Z)\otimes_{\Z\Gamma}
+              C_*(\widetilde X,\widetilde A;\Z).
+\]
+We use the right action on functions induced by the left action
+on $\Omega$. Express a chain as $c=\sum_j f_j\otimes\sigma_j$,
+using distinct orbits of singular simplices not in the lifted
+subspace. Its integral mass and its support mass are respectively
+$\sum_j\int_\Omega|f_j|\,d\mu$ and
+$\sum_j\mu(\{f_j\ne0\})$. The support mass is no larger than
+the integral mass. For an integral homology class, take the
+infimum over representatives of its image under the inclusion of
+the constant functions. Write $\vol\alpha\Omega$ for the
+integral mass seminorm. For the relative fundamental class, the
+infimum of $\vol{M,\partial M}\Omega$ over standard actions is
+the integral foliated simplicial volume, written
+$\vol{M,\partial M}{\mathrm{IF}}$ (see \cite{LMR,Cost}).
+The argument below works for manifolds whose pair has finite CW
+homotopy type.
+
+\begin{theorem}\label{foliated}
+For a compact connected oriented manifold $M$ of finite CW pair
+type, every standard probability-measure-preserving action of
+$\pi_1(M)$ satisfies
+\[
+ \vol{M,\partial M}\Omega\ge
+ \max_{\epsilon\in\{0,1\}}
+               \sum_{d\equiv\epsilon\ (2)}b_d^{(2)}(M).
+\]
+The same bound holds for the infimum of the support masses and
+hence for integral foliated simplicial volume. In particular,
+\[
+      \vol{M,\partial M}{\mathrm{IF}}\ge |\chi(M)|.
+\]
+\end{theorem}
+\begin{proof}
+Write $\mathcal N\Gamma$ for the group von Neumann algebra and
+$\mathcal D=L^\infty(\Omega;\mathbb C)\bar\rtimes\Gamma$
+for the crossed product, with its probability trace.
+Use the inclusions of the group algebra and the function algebra
+in $\mathcal D$ so that $f\cdot g=g^{-1}fg$. Regard $\mathcal D$
+as a right $\mathbb Z\Gamma$-module by multiplication and as a
+left $\mathcal D$-module by multiplication. In cohomology use
+the left $\Gamma$-action $g:a\mapsto ag^{-1}$ on that module.
+Thus a cochain $a$ on the universal cover satisfies
+$a(g\tau)=a(\tau)g^{-1}$.
+
+The cap construction below uses the crossed-product coefficient
+pairing as in the von Neumann rank argument of \cite[Theorem~3.10]{BS}.
+For a parametrised cycle $c$ representing the integral
+fundamental class, define
+\[
+       E_d(a)_j=a(\sigma_j[0,\ldots,d]) f_j
+\]
+on cocycles. Its values are in the left ideals $\mathcal Df_j$.
+For a fixed parity take the sum $W_e$ of the images of these
+maps in degrees $d\le e$. Map a word $w$ to the class of
+$\sum_j w_j\otimes\sigma_j[e,\ldots,m]$. The usual cap formula
+with local coefficients is well-defined here: the two expressions $f\otimes g\sigma$ and $(g^{-1}fg)\otimes\sigma$ give the same answer because
+$a(g\tau)f\,g=a(\tau)g^{-1}fg$.
+The coefficient pairing $(a,f)\mapsto af$ is equivariant
+with the indicated actions. Capping with $c$ therefore agrees
+in homology with capping with the integral fundamental class
+by naturality for the inclusion of constants. In particular,
+it gives Poincar\'e--Lefschetz duality with the local system
+$\mathcal D$.
+
+For $d<e$ of the same parity the back-face chain for $E_d(a)$
+is the cap chain of $a\smile 1_{e-d}$, exactly as in
+Lemma~\ref{eval}; it is a boundary. Thus
+$W_e/W_{e-2}$ maps onto $H_{m-e}(M,\partial M;\mathcal D)$,
+whose von Neumann dimension equals that of
+$H^e(M;\mathcal D)$ by duality. Additivity and monotonicity of
+extended von Neumann dimension now give
+\[
+ \sum_{e\equiv\epsilon\ (2)}\dim_{\mathcal D} H^e(M;\mathcal D)
+      \le \sum_j\dim_{\mathcal D}(\mathcal D f_j)
+      =\sum_j\mu(\{f_j\ne0\}).
+\]
+Indeed $f_j$ is integer-valued and bounded, so its support
+projection generates the same left ideal, whose dimension
+is its trace. Extension of scalars along the trace-preserving inclusion
+$\mathcal N\Gamma\subset\mathcal D$ is flat and preserves extended
+dimension \cite[Theorems~2.6 and~4.3]{Sauer}. Applied to the finite
+cellular cochain complex it therefore commutes with cohomology and
+identifies the dimensions on the left with the $L^2$-Betti numbers of $M$. The Euler characteristic assertion follows
+from the $L^2$-Euler characteristic formula.
+\end{proof}
+
+The proof in fact gives the same estimate with the dimension of
+the cap image for any integral relative homology class on a finite
+CW pair, in place of the Betti number. The two parity estimates also bound the total von Neumann rank
+of an integral homology class by twice its parametrised support
+seminorm, independently of its degree. For positive degrees compare
+the degree-dependent estimate of Braun and Sauer \cite[Theorem~3.10]{BS}
+for continuous integer-valued coefficients on a Cantor space.
+The result for fundamental classes requires no residual finiteness
+of the fundamental group.
+The earlier individual-degree $L^2$-Betti estimates for integral
+foliated simplicial volume imply a bound with a dimension-dependent
+factor for the Euler characteristic \cite[Proposition~6.13]{LMR}.
+The above argument removes that factor. Even-dimensional spheres
+show that the constant cannot be improved.
+
+\begin{thebibliography}{99}
+
+\bibitem{Blanchi} L. Blanchi,
+  Integral and $p$-adic simplicial volumes of real projective spaces and lens spaces,
+  preprint, 2026, \href{https://hexagonmath.org/2612.03086v1}{Hexagon 2612.03086v1}.
+
+\bibitem{BS} S. Braun and R. Sauer,
+  Volume and macroscopic scalar curvature,
+  \emph{Geom. Funct. Anal.} \textbf{31} (2021), 1321--1376.
+
+\bibitem{KL} S. Kionke and C. L\"oh,
+  A note on $p$-adic simplicial volumes,
+  \emph{Glasg. Math. J.} \textbf{63} (2021), 563--583.
+  \href{https://doi.org/10.1017/S0017089520000385}{doi:10.1017/S0017089520000385}.
+
+\bibitem{Cost} C. L\"oh,
+  Cost vs. integral foliated simplicial volume,
+  \emph{Groups Geom. Dyn.} \textbf{14} (2020), 899--916.
+  \href{https://arxiv.org/abs/1809.09660}{arXiv:1809.09660}.
+
+\bibitem{LohFp} C. L\"oh,
+  Simplicial volume with $\mathbb F_p$-coefficients,
+  \emph{Period. Math. Hungar.} \textbf{80} (2020), 38--58.
+
+\bibitem{LMR} C. L\"oh, M. Moraschini and G. Raptis,
+  On the simplicial volume and the Euler characteristic of (aspherical) manifolds,
+  \emph{Res. Math. Sci.} \textbf{9} (2022), article 44.
+  \href{https://doi.org/10.1007/s40687-022-00341-3}{doi:10.1007/s40687-022-00341-3}.
+
+\bibitem{Sauer} R. Sauer,
+  \href{https://arxiv.org/abs/math/0312411}{$L^2$-Betti numbers of discrete measured groupoids}, arXiv:math/0312411.
+\end{thebibliography}
+\end{document}

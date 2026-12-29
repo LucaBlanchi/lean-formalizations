@@ -1,0 +1,309 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={The Joint Range of Cheeger Constants and Random Walk Speeds on Cayley Graphs}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\title[Cheeger constants and random walk speeds]{The Joint Range of Cheeger Constants and Random Walk Speeds on Cayley Graphs}
+\author{Luca Blanchi}
+\date{December 18, 2026}
+\subjclass[2020]{Primary 60B15; Secondary 20F65, 05C81}
+\keywords{Cayley graph, Cheeger constant, rate of escape, solvable group, wreath product}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+We determine which pairs of values occur as the normalized edge Cheeger constant and the speed of simple random walk on the same Cayley graph. Every pair in $[0,1)^2$ occurs except those with positive Cheeger constant and zero speed. Every compact subset of the open square occurs in every sufficiently large degree. At Cheeger constant zero, solvable groups of derived length at most five realize every speed below one. The key step is to obtain an interval of speeds by comparing the effect of killing one orbit of central commutators with that of killing a whole family. We also give counterexamples to two conjectures of Kassabov and Pak on strict monotonicity under quotients.
+\end{abstract}
+\maketitle
+
+\section{The joint range}
+
+A positive Cheeger constant forces positive speed. How small can the speed be if the Cheeger constant is close to one? Conversely, how fast can the walk escape on an amenable group?
+
+Let $S$ be a finite symmetric generating set of a group $G$, with $1\notin S$ and $d=|S|\ge2$. On the right Cayley graph let $\partial_E F$ be the set of unoriented edges with exactly one endpoint in $F$. Write
+\[
+ \phi=\inf_{0<|F|<\infty}\frac{|\partial_E F|}{d|F|},
+ \qquad v=\lim_{N\to\infty}\frac{\E|X_N|_S}{N},
+\]
+where $X_N$ is the product of $N$ independent uniform elements of $S$. The limit exists by subadditivity.
+
+\begin{theorem}\label{spectra}
+The range of $(\phi,v)$ over all such $(G,S)$ is
+\[
+ \{(0,0)\}\cup\bigl([0,1)\times(0,1)\bigr).
+\]
+Every compact subset of $(0,1)^2$ lies in the range for every sufficiently large degree. With $\phi=0$, every speed in $[0,1)$ occurs on a solvable group of derived length at most five. Within this class every compact subinterval of $(0,1)$ occurs in every sufficiently large degree.
+\end{theorem}
+
+Kassabov and Pak \cite[Theorem 1.1]{KP} obtained continuum many values of the spectral radius, critical percolation probabilities and asymptotic entropy on four-regular Cayley graphs. For $\phi$ and $v$ they asked whether the separate ranges have cardinality continuum and deduced this conclusion from two conjectures on quotients \cite[Propositions 6.3 and 6.6]{KP}. We obtain intervals already in degree four for $\phi$ and degree 237 for $v$. A related inverse problem concerns the growth of $\E|X_N|_S$ up to multiplicative constants, studied by Brieussel and Zheng \cite{BZ}. Here the quantity to be prescribed is the exact coefficient of linear escape.
+
+To vary $\phi$ we encode cliques of commuting generators by rotations of the circle. The main difficulty is to vary $v$ while keeping $\phi=0$. We construct a solvable lamp group in which we can impose commutations independently. A single commutation has little effect on speed because a word detecting it must trace a prescribed sequence of labels. At large distances the combined effect of all commutations at the next distance is larger. This gives an interval of speeds, which we use to compensate for the unknown speeds in the clique construction. Two different generating sets on direct products then give the full range.
+
+Consider quotient maps carrying $S$ bijectively onto a generating set omitting the identity. Both invariants can only decrease. For speed project the walk. For $\phi$ push $\mathbf 1_F$ forward by summing over fibers. The sum of absolute differences across edges cannot increase by the triangle inequality. For the resulting integer-valued function this sum equals the sum of the boundaries of its positive integer superlevel sets, whose sizes add up to $|F|$.
+
+\begin{theorem}\label{quotients}
+For each invariant there is a quotient between finitely presented groups preserving its value with a nonabelian free kernel of finite rank. For $\phi$ one can take degree four and rank four, and for $v$ degree twenty and rank six.
+\end{theorem}
+
+These equalities contradict \cite[Conjectures 6.2 and 6.5]{KP} even with the direction of the printed inequalities reversed.
+
+\section{Cheeger constants in degree four}
+
+For $D\subseteq\Z_{>0}$ put
+\[
+ A_D=\langle a_i\ (i\in\Z)\mid [a_i,a_j]=1\text{ if }|i-j|\in D\rangle,
+ \qquad G_D=A_D\rtimes\langle t\rangle,
+\]
+where $ta_it^{-1}=a_{i+1}$. Use $\{a_0^{\pm1},t^{\pm1}\}$. Let $\omega_D(n)$ be the largest size of a subset of $\{0,\ldots,n-1\}$ all of whose positive differences belong to $D$.
+
+\begin{lemma}\label{cliques}
+For these generators,
+\[
+ \phi(G_D)=\frac12\left(1-\sup_{n\ge1}\frac{\omega_D(n)-1}{n}\right).
+\]
+\end{lemma}
+\begin{proof}
+Write a vertex as $gt^i$, with $g\in A_D$. Right multiplication by $t^{\pm1}$ changes $i$ by one, and multiplying by $a_0^{\pm1}$ replaces $g$ by $ga_i^{\pm1}$. Orient the latter edges towards the shorter word in the standard generators of $A_D$.
+
+For fixed $g$ the indices giving outgoing edges form a clique, with at most one sign per index. Indeed a shortening letter is the inverse of a possible last letter of a geodesic for $g$. By the graph product normal form \cite[Theorem 3.9]{Green}, the possible last syllables of a reduced expression can be moved to the end by commuting adjacent syllables. They commute pairwise and their exponents determine the signs. Here and below the finite graph version suffices since killing all other vertex groups gives a retraction.
+
+For each $g$ decompose $\{i:gt^i\in F\}$ into maximal intervals. An interval of size $n$ accounts for $n-1$ internal edges in the $t$ direction and at most $\omega_D(n)$ outgoing internal edges in the other direction. Writing $\beta$ for the supremum, $F$ spans at most $(1+\beta)|F|$ edges. Subtract twice this number from $4|F|$ for the lower bound on the boundary.
+
+Conversely, fix an interval $I$ of size $n$ and a maximum clique $C$ in it. The $a_i$ for $i\in C$ generate a free abelian group of rank $|C|$. Take $F=\{gt^i:g\in Q,\ i\in I\}$ with $Q$ a cube in this group. As the side length grows the number of internal edges divided by $|F|$ tends to $(n-1+|C|)/n$.
+\end{proof}
+
+Fix $0<\theta\le1/2$ and take $D=\{j\ge1:\operatorname{dist}(j\theta,\Z)<\theta\}$. We claim $\omega_D(n)=k$ for $k=\lceil n\theta\rceil$. Every half-open arc of length $\theta$ on $\mathbb R/\Z$ contains at most $k$ of the points $j\theta$, $0\le j<n$, counted with multiplicity. Indeed the count for $[b,b+\theta)$ is the telescoping sum
+\[
+ \sum_{j=0}^{n-1}\big(\lfloor j\theta-b\rfloor-\lfloor(j-1)\theta-b\rfloor\big).
+\]
+Its mean over $b$ is $n\theta$, so some arc contains $k$ points. They give a clique.
+
+Order the points cyclically, breaking ties arbitrarily. Two clique members have cyclic rank distance at most $k-1$ since a common half-open arc contains them. If $2k\le n$, give one member rank zero. The other candidates occur in pairs $(j,j-k)$ modulo $n$, $1\le j<k$, with at most one member of each pair in the clique. If $2k>n$, then $k=(n+1)/2$ and consecutive original indices are incompatible. This proves the claim. Lemma~\ref{cliques} gives $\phi=(1-\theta)/2$, and $D=\varnothing$ gives $1/2$.
+
+For completeness, the only other values in this family are $0$ and $1/(2m)$ for integers $m\ge3$. If $1\notin D$ then $\omega_D(n)\le\lceil n/2\rceil$. Otherwise let $m\ge2$ be the first missing distance, if any. The first $m$ indices form a clique. Pairing indices at distance $m$ in blocks of size $2m$ gives, for $n=2mq+r$, $0\le r<2m$,
+\[
+ \omega_D(n)-1\le mq+\min(r,m)-1\le(1-1/m)n.
+\]
+Equality holds at $n=m$. If no distance is missing then $\phi=0$.
+
+\section{An interval of speeds on solvable groups}
+
+\subsection{The lamp group}
+Let $C_j$ denote the cyclic group of order $j$. All wreath products are restricted. In $P=C_{16}\wr\Z$ let $t$ translate by one and let $a$ generate the lamp at zero. Use the 32 generators $a^it$ and their inverses, $0\le i<16$. Each step crosses an edge of the line and adds a label in $C_{16}$ at its lower endpoint. For either direction each label occurs exactly once.
+
+Let $U_n$ consist of the $16^n$ positive words of length $n$ in the letters $a^it$. They represent distinct elements of height $n$, with arbitrary labels on $[0,n-1]$. For $A\subseteq\bigcup_{n\ge1}U_n$ form the group $W_A$ on involutions $b_x$, $x\in P$, subject to nilpotency of class at most two and the relations
+\[
+ [b_x,b_{xw}]=1\qquad(x\in P,\ w\in A).
+\]
+The remaining basic commutators, one per unordered pair, are independent central elements of order two. Indeed centrality and $b_x^2=1$ give order dividing two. For each surviving pair we can send the two involutions to generating reflections of the dihedral group of order eight and all others to the identity. This detects its commutator alone.
+
+Let $B_A=W_A\rtimes P$, with $P$ translating indices on the left. Add $b_1$ to the generators of $P$, giving $s=33$ generators. A word traces a walk in $P$ with a hold whenever $b_1$ is used. At a hold at $x$ record $b_x$. The product of the recorded letters is the $W_A$ coordinate.
+
+\begin{lemma}\label{single}
+Fix $w\in U_n\setminus A$. Let $p_k$ be the probability that a uniform word of length $k$ in the $s$ generators represents an element whose length decreases strictly in $B_{A\cup\{w\}}$. For $z\ge1$,
+\[
+ p_k\le (2k+1)z^{-6n}\left[z^2\left(1+\frac{2(z-1)}s\right)\right]^k.
+\]
+\end{lemma}
+
+\begin{proof}
+Follow the given word by the inverse of a shortest representative in the quotient. The walk in $P$ closes in at most $2k$ steps, including holds. Its recorded product is nontrivial in $W_A$ by the strict decrease in length. It belongs to the subgroup generated by the newly killed central commutators. Thus some pair $x,y=xw$ detects it in the dihedral group.
+
+Each of the two letters occurs an even number of times, since the product is in the commutator subgroup. A single cyclic run of each would give the identity. Hence the walk visits $x,y,x,y$ in cyclic order. Cut it at these visits into four paths between $x$ and $y$.
+
+Write $h$ for the height of $x$. The configurations at $y$ and $x$ differ by the labels of $w$ translated by $h$. Each path crosses every edge between heights $h$ and $h+n$ an odd number of times. On a path of length $l$, at most $(l-n)/2$ of these edges are crossed more than once. On every singly crossed edge the step must add the prescribed label going up or its negative going down. In all there are at least
+\[
+ 4n-\tfrac12(2k-4n)=6n-k
+\]
+such steps. At least $6n-2k$ belong to the original word.
+
+Since the closed walk starts at height zero, $|h|\le k$. For each fixed integer in this range let $J_h$ count steps of the original word matching the indicated edges, directions and labels. Given the past, at most two of the $s$ choices count. Thus
+\[
+ \E z^{J_h}\le (1+2(z-1)/s)^k.
+\]
+Markov's inequality and a union bound over the $2k+1$ heights give the result.
+\end{proof}
+
+\subsection{The outer walk}
+We use $B_A$ as the lamp at each site of a transient Cayley graph of a group $H$ of degree $D$. For random walks with two-state lamps see \cite[Section 2.2]{Gilch}. On $L_A=B_A\wr H$ use the $D$ generators of $H$ and the $s$ generators of the lamp at the identity. Set $d=D+s$ and write $v_A$ for the speed. For a configuration $f$ and endpoint $y$, Parry's formula \cite[Theorem 1.2]{Parry} gives
+\begin{equation}\label{route}
+ |(f,y)|=\sum_u |f(u)|_{B_A}+\ell(\supp f,y),
+\end{equation}
+where $\ell(F,y)$ is the least length of a walk from $1$ to $y$ visiting $F$. Both costs are necessary and one can set each lamp on its first visit. Both terms can only decrease on adding commutations.
+
+Let $\eta$ be the probability that simple random walk on $H$ never returns to its starting point. Just after an update at a given lamp the probability of another update there is
+\[
+ q=\frac{s}{s+D\eta},
+\]
+since $q=s/d+(D/d)(1-\eta)q$.
+
+\begin{lemma}\label{rates}
+Suppose $qz^2(1+2(z-1)/s)<1$ for some $z>1$. Uniformly in $A$ and $n\ge1$,
+\begin{align*}
+ v_A-v_{A\cup\{w\}}&\le C z^{-6n} &&(w\in U_n),\\
+ v_A-v_{A\cup U_n}&\ge c(16/d^2)^n &&(A\cap U_n=\varnothing)
+\end{align*}
+for some $C,c>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Adding a whole level.}
+At a site visited for the first time, prescribe $2n+3$ consecutive updates
+\[
+ b_1 w b_1 w^{-1} b_1,\qquad w\in U_n,
+\]
+followed by immediate departure and no return. In $B_A$ the inner position returns to $1$, leaving $b_1b_wb_1$. Its projection to the dihedral group on the pair has length three in the two reflections. Any representative therefore requires at least three holds and a visit to $w$ and back, costing at least $2n$ further steps. After imposing commutation the recorded word reduces to $b_w$, saving two steps.
+
+For each proposed start, both the past and future avoidance tests have probability at least $D\eta/d$, by reading the past backwards and extending the future indefinitely. The tests and the block depend on disjoint increments. The $16^n$ blocks are mutually exclusive at a given start, and successful starts concern distinct lamps. Summing the savings in \eqref{route} over starts in a walk of length $N$, dividing by $N$ and passing to the limit gives the lower bound with $c=2(D\eta/d)^2d^{-3}$.
+
+\emph{Adding one commutation.}
+Stop at the time $\tau_N$ of the $N$th move on $H$. This is a sum of $N$ independent geometric waiting times of mean $d/D$. In either metric the expected length at $\tau_N$ differs from that at $\lfloor Nd/D\rfloor$ by $O(\sqrt N)$, by the variance bound and the unit change bound per step.
+
+Let $K_u$ count updates at $u$ and $E_u$ be the event that the final lamp there becomes strictly shorter. We have
+\begin{equation}\label{sum}
+ \E\sum_u(1+K_u)\mathbf1_{E_u}
+ \le \frac{Nd}{D}\sum_{k\ge1}(1+k)q^{k-1}p_k
+ \le C_1 N z^{-6n}.
+\end{equation}
+Indeed, given the projected walk including all holds, the update letters are independent uniform generators of $B_A$, giving the factor $p_k$ when $K_u=k$. Count each site at its first update. Given the history through that update, the probability of at least $k-1$ further updates is at most $q^{k-1}$ by the strong Markov property. The expected number of first updates is at most $\E\tau_N$. The last bound follows from Lemma~\ref{single} and the hypothesis. This controls the saving in lamp lengths.
+
+\emph{The cost of the route.}
+Now condition only on the successive positions $Y_0,\ldots,Y_N$ of the moving walk on $H$, omitting holds. Before each move the number of updates is independently geometric on $\{0,1,\ldots\}$, positive with probability $s/d$. Thus the lamp histories at distinct sites are conditionally independent. At any departure site the probability of a nonidentity lamp after the quotient is at least $\delta=(s/d)(1-1/s)$. Given a positive number of updates, at most one possible last letter gives the identity.
+
+Let $F'$ be the support after the quotient. A deleted site $u$ can be restored by a detour of length at most $2h_u$, where
+\[
+ h_u=\operatorname{dist}_H(u,(F'\setminus\{u\})\cup\{Y_N\}).
+\]
+Excluding $u$ makes $h_u$ conditionally independent of $E_u$. For any visited $u$ and integer $r\ge1$,
+\[
+ \Pr(h_u\ge r\mid Y_0,\ldots,Y_N)\le(1-\delta)^{r-1}.
+\]
+Indeed if the endpoint is at distance at least $r$, the remaining path from $u$ contains distinct departure sites at distances $1,\ldots,r-1$, all of whose lamps must be trivial. Otherwise the event is empty. The conditional mean of $h_u$ is at most $1/\delta$. Since each deletion implies $E_u$, the expected route saving is at most $(2/\delta)\E\sum_u\mathbf1_{E_u}$. Apply \eqref{sum}, divide by $Nd/D$ and let $N$ tend to infinity.
+\end{proof}
+
+\subsection{Filling the interval}
+For the outer walk choose $H=\Z^3\times C_m$ with generating set $\{\pm e_1,\pm e_2,\pm e_3\}\times C_m$, of size $D=6m$. Differences give the finite factor. At each positive time the finite coordinate is uniform and independent of the first coordinate. Counting visits to the origin by the geometric law gives
+\[
+ \eta^{-1}=1+(G_3-1)/m,
+\]
+where $G_3<\infty$ is the expected number of visits to zero, including time zero, for simple random walk on $\Z^3$. Take a large even integer $z$ and $m=z^3/2$. Then $d=3z^3+33$ and
+\[
+ qz^2(1+2(z-1)/s)\longrightarrow 2/3,
+ \qquad d^2/(16z^6)\longrightarrow 9/16.
+\]
+Fix $z$ so that both expressions are below one. Since $W_A,P,H$ have derived lengths at most $2,2,1$, respectively, $L_A$ has derived length at most five and is amenable.
+
+Choose $n_0$ so large that $Cz^{-6n}<c(16/d^2)^{n+1}$ for $n\ge n_0$. List the words in $\bigcup_{n\ge n_0}U_n$ by nondecreasing length and impose no shorter commutations. At each stage let $A$ consist of the words selected so far and $R$ of those still undecided. All possible speeds lie in $[v_{A\cup R},v_A]$. If $w\in U_n$ comes next, the entire next level remains available, so Lemma~\ref{rates} gives
+\[
+ v_{A\cup(R\setminus\{w\})}\le v_{A\cup U_{n+1}}<v_{A\cup\{w\}}.
+\]
+Thus the intervals for the two choices overlap and cover the preceding interval.
+
+Their lengths tend uniformly to zero. For $A_j$ increasing to $A_\infty$, each finite word eventually has its limiting length, since an equality with a shorter representative uses finitely many relations. Interchanging the infima over $j$ and time in the subadditive formula for speed gives $v_{A_\infty}=\inf_j v_{A_j}$. Hence we may sum the single-word bound over all remaining words, obtaining a tail of the convergent series $\sum_{n\ge n_0}16^n C z^{-6n}$. Successively choosing intervals containing a prescribed point realizes it in the limit. The initial interval has positive length by the whole-level bound.
+
+\subsection{A smaller degree without solvability}
+The same argument gives an interval of speeds in degree 237. Let $T_j$ be the free product of $j$ copies of $C_2$ with its standard generators. Take $P=T_{12}$, $H=T_{224}$ and $U_n$ the sphere of radius $n$ in $P$ up to inversion. Keep the same definition of $W_A$. Now $s=13$, $D=224$, and $|U_n|$ lies between $6\cdot11^{n-1}$ and $12\cdot11^{n-1}$. The prescribed blocks give a lower bound $c(11/d^2)^n$.
+
+In Lemma~\ref{single} the closed walk traverses edges of the segment $[x,xw]$ at least $4n$ times by alternation on the tree. At least $4n-k$ traversals occur in the original word. If $k<4n$, some position at time $i$ there equals $xp$ for a prefix $p$ of $w$. For fixed $i,p$, translate the position at time $i$ to $1$ and count traversals of $[p^{-1},p^{-1}w]$. Without conditioning on that position, the paths read backwards and forwards are independent walks by symmetry and independence of the increments. At most two choices per step count. The union bound now gives
+\[
+ p_k\le(k+1)(n+1)z^{-4n}\left[z(1+2(z-1)/s)\right]^k,
+\]
+also trivial for $k\ge4n$. For $z=93/11$ and $\eta=1-1/223$ by the radial walk,
+\[
+ z(11+2z)<13+224\eta,\qquad d^2/11<z^4.
+\]
+Thus \eqref{sum} and the detour estimate give a single-word bound $C(n+1)z^{-4n}$, again summable over words and smaller than the next whole-level bound for all large $n$. This proves the assertion.
+
+\section{Prescribing both invariants}
+
+\subsection{Products and degrees}
+For a direct product with generators in separate coordinates, either invariant $f$ satisfies
+\[
+ f(G_1\times G_2)=\frac{d_1f(G_1)+d_2f(G_2)}{d_1+d_2}.
+\]
+For $\phi$ apply the boundary inequality on each fiber and take products of nearly minimizing sets for the reverse bound. For $v$ the lengths add. Condition on the binomial step counts and use convergence of the proportions and bounded convergence.
+
+\begin{lemma}\label{rounding}
+Let $V_d\subset[0,1]^j$ contain zero for every $d\ge1$ and be closed under the degree-weighted product rule above. Suppose some $V_{d_0}$ contains an open ball $B(c,r)$ and the closure of $\bigcup_d V_d$ contains all vertices of the cube. Then every compact $K\subset(0,1)^j$ lies in $V_d$ for all sufficiently large $d$.
+\end{lemma}
+
+\begin{proof}
+Choose attainable $p_i\in V_{d_i}$ close enough to the vertices that $K$ lies in the interior of their convex hull. For some fixed $\epsilon>0$ and all $x\in K$ we can write
+\[
+ x=\epsilon c+\sum_i\lambda_i p_i,\qquad
+ \lambda_i\ge0,\qquad \sum_i\lambda_i=1-\epsilon,
+\]
+since $(x-\epsilon c)/(1-\epsilon)$ stays in the hull by compactness. Take $m_0=\lfloor d\epsilon/d_0\rfloor$ copies of the ball factor and $m_i=\lfloor d\lambda_i/d_i\rfloor$ copies of each vertex approximation. Fill any positive remaining degree with a zero factor. Use the same point
+\[
+ c'=\frac{dx-\sum_i m_i d_i p_i}{m_0d_0}
+\]
+in every ball factor. The numerator differs from $m_0d_0c$ by a bounded amount uniformly in $x$, so $c'\in B(c,r)$ for large $d$. The product gives $x$ exactly.
+\end{proof}
+
+\subsection{The vertical axis}
+A cyclic group of order $d+1$ with all nonidentity elements gives zero in degree $d$, including the auxiliary degree one. To approach speed one on solvable groups take $\Z^r\wr H$ with $H=\Z^3\times C_m$ as above. Use $s'=2r$ standard lamp generators and the $D=6m$ outer generators. Every update increases the total lamp length by one unless it cancels an earlier update, in which case the loss is two. Charge each loss to a pair of inverse updates at the same site. Given an update, the expected number of later updates there is at most $s'/(D\eta)$ by the geometric law, and each later letter has probability $1/s'$ of being its inverse. Thus
+\[
+ v\ge\frac{s'}{s'+D}\left(1-\frac2{D\eta}\right).
+\]
+With $r=m^2$ this tends to one. Apply Lemma~\ref{rounding} in one dimension to speeds of solvable groups of derived length at most five, using the interval constructed in Section~3. These groups have $\phi=0$ by amenability.
+
+\subsection{Large boundary and small speed}
+Write $\rho$ for the operator norm of the walk on $\ell^2(G)$. We use the Cheeger inequalities $\phi^2/2\le1-\rho\le\phi$ \cite[Section 6.1]{KP}. On $F_2\times C_m$, $m\ge3$, take the standard generators of the free group and all nonidentity elements of the cyclic factor in separate coordinates. The product rule gives $\phi=v=2/(m+3)$, using the value $1/2$ on the four-regular tree. In particular $\rho<1$.
+
+Now take the $k$-fold direct product with generating set $S^k$, so every coordinate moves at each step. The operator norm is $\rho^k$ by tensorization. Tuple length is between the maximum coordinate length and that maximum plus two. Indeed every coordinate word can be padded to the latter length by loops of lengths two and three in the cyclic factor. This also proves generation. Almost sure convergence in the finitely many coordinates, by the radial walk with holding in the free factor, gives the same speed $2/(m+3)$. Taking $m$ large and then $k$ large gives pairs arbitrarily close to $(1,0)$.
+
+\begin{proof}[Proof of Theorem~\ref{spectra}]
+Regular trees of degree $d\ge2$ are Cayley graphs of $T_d$ and have both values $1-2/d$ by edge counting and the radial walk. This gives the last corner $(1,1)$ as a limit.
+
+To obtain an open rectangle at one degree, let $[a,b]$ be the nondegenerate interval of speeds at $\phi=0$ constructed in Section~3. Combine one degree-four example of Section~2 with enough copies of the same solvable example that the degree weight $\lambda$ of the first factor satisfies $\lambda<(1-\lambda)(b-a)$. For
+\[
+ \lambda/4<x<\lambda/2,\qquad
+ \lambda+(1-\lambda)a<y<(1-\lambda)b,
+\]
+choose the first factor with $\phi=x/\lambda$. Whatever its speed $u$, the speed $(y-\lambda u)/(1-\lambda)$ lies in $[a,b]$ and yields the desired pair. Lemma~\ref{rounding} now applies in two dimensions.
+
+Finally both values are at most $1-2/d$ on infinite groups, by using arbitrarily large connected sets and projecting the walk from the covering tree. Finite groups give $(0,0)$. If $\phi>0$, then $\rho<1$. Each point probability at time $N$ is at most $\rho^N$, so the ball of radius $\epsilon N$ has exponentially small probability whenever $d^\epsilon\rho<1$. Thus $v>0$.
+\end{proof}
+
+\section{Quotients preserving the value}
+
+\begin{proof}[Proof of Theorem~\ref{quotients}]
+For the Cheeger constant take $D_0=\{2\}$ and $D_1=\{2,3\}$. In either case the graph on the integers has no triangles and the shortest interval containing an edge has size three. Thus $\phi(G_{D_0})=\phi(G_{D_1})=1/3$ by Lemma~\ref{cliques}. Every intermediate marked quotient has the same value.
+
+Let $P=C_3*C_3$ with standard generators $x,y$ and let $\tau$ be the involution interchanging them. Put $H=\langle(a_0,x),(t,\tau)\rangle$ in $G_{D_1}\times(P\rtimes\langle\tau\rangle)$.
+The second coordinates of the images of $a_i$ alternate between $x$ and $y$. This gives marked epimorphisms $G_{D_0}\to H\to G_{D_1}$. Substituting $a_i=t^ia_0t^{-i}$ leaves one relator per distance in $D$. Thus the single extra relator defining $G_{D_1}$ over $G_{D_0}$ is $[a_0,t^3a_0t^{-3}]$. Its image in $H$ is $(1,[x,y])$ and normally generates the kernel of $H\to G_{D_1}$. Since $H$ projects onto the whole second factor, this normal closure is $\{1\}\times[P,P]$.
+
+The subgroup $[P,P]$ has index nine in $P$ and intersects each conjugate of either free factor trivially. It acts freely on the Bass--Serre tree with quotient graph having nine edges and three vertices of each type, hence is free of rank four. Moreover $H$ has finite index in the ambient direct product since it surjects onto the first factor and contains a finite-index subgroup of the second. Both $H$ and $G_{D_1}$ are finitely presented.
+
+For speed take $F(a,b)\times F(x,y)$ with generating set $\{a^{\pm1},b^{\pm1}\}\times\{1,x^{\pm1},y^{\pm1}\}$.
+The word length lies between the maximum of the two standard lengths and that maximum plus one. Choose the bound with the parity of the first length, insert cancelling pairs in the first coordinate and use holding steps in the second. The coordinate speeds are $1/2$ and $2/5$ almost surely by the radial walk on the four-regular tree, with holding probability $1/5$ in the second coordinate. Bounded convergence gives speed $1/2$.
+
+Map the second factor onto $\Z/5\Z$ by $x\mapsto1$, $y\mapsto2$. All twenty generators remain distinct. The same length comparison holds in the quotient and the second coordinate is bounded, so the speed is unchanged. The kernel has index five in the second free factor and hence is free of rank six.
+\end{proof}
+
+\begin{thebibliography}{KM}
+\raggedright
+\bibitem[BZ]{BZ} J. Brieussel and T. Zheng, \href{https://doi.org/10.4007/annals.2021.193.1.1}{Speed of random walks, isoperimetry and compression of finitely generated groups}, Ann. of Math. (2) \textbf{193} (2021), 1--105.
+
+\bibitem[G]{Gilch} L. A. Gilch, \href{https://arxiv.org/abs/0708.3767}{Acceleration of lamplighter random walks}, Markov Process. Related Fields \textbf{14} (2008), 465--486.
+
+\bibitem[Gr]{Green} E. R. Green, \href{https://etheses.whiterose.ac.uk/id/eprint/236/}{Graph products of groups}, Ph.D. thesis, University of Leeds, 1990.
+
+\bibitem[KP]{KP} M. Kassabov and I. Pak, \href{https://ems.press/journals/ggd/articles/14300174}{Monotone parameters on Cayley graphs of finitely generated groups}, Groups Geom. Dyn. \textbf{20} (2026), 1493--1521.
+
+\bibitem[P]{Parry} W. Parry, \href{https://doi.org/10.1090/S0002-9947-1992-1062874-3}{Growth series of some wreath products}, Trans. Amer. Math. Soc. \textbf{331} (1992), 751--759.
+\end{thebibliography}
+\end{document}

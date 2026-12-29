@@ -1,0 +1,261 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{28,62,107}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Luca Blanchi},pdftitle={Word Probabilities and Joint Distributions on Finite Groups}}
+\raggedbottom
+\addtolength{\textheight}{14pt}
+\addtolength{\topmargin}{-7pt}
+\setlength{\textwidth}{386pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\suppfile}[2]{#2}
+\begin{document}
+\title[Word probabilities and joint distributions]{Word Probabilities and Joint Distributions on Finite Groups}
+\author{Luca Blanchi}
+\date{December 14, 2026}
+\subjclass[2020]{Primary 20D60; Secondary 20C15}
+\keywords{Word maps, joint distributions, finite groups}
+\thanks{Under my direction, AI systems developed the proofs and wrote and reviewed this paper. No human has reviewed the mathematics.}
+\begin{abstract}
+How many words on common random inputs are needed to determine a finite group? If we record only the probability that all the words equal the identity, no fixed number suffices. For every $r\geq 1$, some groups can be distinguished by $r+1$ equations but not by $r$. Using character expansions, we show that the probabilities for $r$ equations encode exactly the multiplicities of those quotients that admit a faithful complex representation with at most $r$ irreducible constituents. To compare these probabilities for two groups of order $N$, it suffices to use at most $\tau(N)-1$ variables, where $\tau(N)$ counts the positive divisors of $N$. Three words suffice if we retain the full joint distribution. To show that two do not suffice, we construct arbitrarily large families of pairwise non-isomorphic groups of class two and exponent $p$. Between any two groups in a family there is a single bijection preserving the joint law of every pair of words.
+\end{abstract}
+\maketitle
+
+\section{Equations and distributions}
+
+Let \(F_{s}\) be the free group on \(s\) generators. For \(\mathbf{w} = \left( w_{1},\ldots,w_{r} \right) \in F_{s}^{r}\) and a uniform \(\mathbf{g} \in G^{s}\), write
+\[
+  P_{G}\left( \mathbf{w} \right) = \Pr\left\lbrack w_{1}\left( \mathbf{g} \right) = \ldots = w_{r}\left( \mathbf{g} \right) = 1 \right\rbrack.
+\]
+How much of a finite group \(G\) can one recover from these probabilities? We fix the number \(r \geq 1\) of equations and allow any number of variables. Each probability comes with its ordered tuple of words.
+
+Write \(q_{G}(Q)\) for the number of normal subgroups of \(G\) with quotient isomorphic to \(Q\). Let \(\mathcal{Q}_{r}\) consist of the finite groups admitting a faithful complex representation that is a sum of at most \(r\) irreducibles.
+
+\noindent\textbf{Theorem A.} For finite groups \(G,H\), the following are equivalent.
+
+\begin{enumerate}
+\item
+  \(P_{G}\left( \mathbf{w} \right) = P_{H}\left( \mathbf{w} \right)\) for every \(s\) and every \(\mathbf{w} \in F_{s}^{r}\).
+\item
+  \(q_{G}(Q) = q_{H}(Q)\) for every \(Q \in \mathcal{Q}_{r}\).
+\end{enumerate}
+
+For groups of the same order \(N\), it suffices to test \(s \leq \tau(N) - 1\), where \(\tau(N)\) counts the positive divisors of \(N\).
+
+The value \(P_{G}\left( x_{1},1,\ldots,1 \right)\) gives \(1/|G|\). Thus if \(G \in \mathcal{Q}_{r}\), the probabilities determine \(G\) up to isomorphism by taking \(Q = G\). We show in §2 that for every \(r\) there are groups distinguished by \(r + 1\) equations but by no system of \(r\) equations.
+
+Now retain the full joint law of \(\mathbf{w}(\mathbf{g})\). Say that \(G,H\) have the same \(r\)-word distributions if a single bijection \(\Phi:G \rightarrow H\), applied in every coordinate, carries each such law on \(G^{r}\) to the corresponding law on \(H^{r}\). Three words suffice to recover any group, since the support of \((x,y,xy)\) is the graph of multiplication. Two do not suffice.
+
+\noindent\textbf{Theorem B.} Fix an odd integer \(n \geq 7\). As the prime \(p\) tends to infinity, there are at least
+\[
+  \left( 1 - o(1) \right)p^{\left( n^{2} - 3n - 16 \right)/2}
+\]
+pairwise non-isomorphic groups of order \(p^{n + 3}\) with the same two-word distributions. Each has class two and exponent \(p\), and its centre equals its derived subgroup and has order \(p^{3}\).
+
+The dimension three in Theorem B is sharp. For groups of class two and exponent \(p\) with derived subgroup of dimension at most two, the order and the probabilities for pairs of products of commutators determine the group (§3). In Theorem B every pair of independent scalar forms of the commutator map spans a pencil of the same type. To handle words with nonzero linear parts we also match all the radical lines by one permutation.
+
+Cocke and Ho \cite[§4]{ref1} asked what the set of distributions of individual words in a fixed number of variables determines. Taking marginals in Theorem B gives identical sets for every number of variables. For individual words, examples already follow by applying Levy \cite[Corollaries 3.1 and 3.2]{ref2} to groups with identical character tables \cite{ref3}, \cite[§6.1]{ref8}. Indeed, in class two and exponent \(p\), a nonzero linear part gives the uniform law. Otherwise a change of variables reduces the word to a product of commutators on disjoint pairs, with the number of pairs equal to half the rank of its alternating matrix. The character table determines the resulting law, and corresponding classes have equal sizes.
+
+Theorem B matches the words themselves and retains their dependence through the common inputs. Singh \cite{ref4} studies joint measures with the tuple fixed and the finite target varying.
+
+\section{Which quotients do the probabilities determine?}
+
+For a finite group \(Q\) let \(D_{r}(Q)\) consist of the ordered tuples \(\boldsymbol{\chi} \in {\operatorname{Irr}(Q)}^{r}\) with \(\bigcap_{i}\ker\chi_{i} = 1\). Put
+\[
+  c_{r}(Q) = \sum_{\boldsymbol{\chi} \in D_{r}(Q)}\prod_{i}\chi_{i}(1)^{2}.
+\]
+This is positive precisely on \(\mathcal{Q}_{r}\), since we may pad a tuple with trivial characters.
+
+\emph{Proof of Theorem A.} Let \(N = |G|\). The regular character identity gives
+\[
+  \mathbf{1}_{x = 1} = \frac{1}{N}\sum_{\chi \in \operatorname{Irr}(G)}\chi(1)\chi(x).
+\]
+Multiply \(r\) copies and group the tuples by their common kernel \(L\). They are the inflations of the tuples in \(D_{r}(G/L)\). A uniform input projects to a uniform input in \(G/L\), so
+\[
+  N^{r}P_{G}\left( \mathbf{w} \right) = \sum_{Q}q_{G}(Q)\sum_{\boldsymbol{\chi} \in D_{r}(Q)}\mathbb{E}_{\mathbf{x} \in Q^{s}}\prod_{i}\chi_{i}(1)\chi_{i}\left( w_{i}\left( \mathbf{x} \right) \right),
+\]
+where \(Q\) runs over isomorphism types. Taking all words trivial gives \(N^{r} = \sum_{Q}q_{G}(Q)c_{r}(Q)\). This proves sufficiency, including recovery of the order.
+
+For the converse we separate the contributions of generating tuples from those of tuples in proper subgroups. Fix groups of common order \(N\). For each \(s\) let \(U_{s}\) be the quotient of \(F_{s}\) by the intersection of the kernels of all homomorphisms to \(G\) or \(H\). This is a finite group. Regard \(P_{G}\) as a function on \(U_{s}^{r}\). For each input tuple, evaluation gives an epimorphism \(\pi:U_{s} \rightarrow K\) onto the subgroup \(K \leq G\) it generates. Its contribution to \(N^{s}P_{G}\) is
+\[
+  \prod_{i}\mathbf{1}_{\pi(w_{i}) = 1} = \frac{1}{|K|^{r}}\sum_{\boldsymbol{\chi} \in {\operatorname{Irr}(K)}^{r}}\prod_{i}\chi_{i}(1)\left( \chi_{i} \circ \pi \right)\left( w_{i} \right).
+\]
+
+Each outer tensor product of the inflated characters is an irreducible character of the direct product \(U_{s}^{r}\). Its factors \(\theta_{i} = \chi_{i} \circ \pi\) are uniquely determined. In the character expansion of \(N^{s}P_{G}\), retain the terms for which
+\[
+  U_{s}/\left( \bigcap_{i}\ker\theta_{i} \right) \cong Q
+\]
+and evaluate their sum at the identity. The intersection is taken in \(U_{s}\), using the common domain of the factors. By uniqueness of the expansion the resulting number \(M_{s}(Q)\) is the same for \(G\) and \(H\) whenever their probabilities agree in \(s\) variables.
+
+Let \(\operatorname{gen}_{s}(K)\) count ordered generating \(s\)-tuples of \(K\). For each epimorphism above, the selected tuples have common kernel in \(K\) with quotient \(Q\). Each such kernel contributes \(c_{r}(Q)/|K|^{r}\). Hence
+\[
+  M_{s}(Q) = c_{r}(Q)\sum_{K \leq G}\operatorname{gen}_{s}(K)\frac{q_{K}(Q)}{|K|^{r}}.
+\]
+Since \(|K|^{s} = \sum_{J \leq K}\operatorname{gen}_{s}(J)\), subtraction over proper subgroups expresses \(\operatorname{gen}_{s}(K)\) as \(|K|^{s}\) plus a linear combination of \(d^{s}\) for proper divisors \(d\) of \(|K|\), with coefficients independent of \(s\). Thus
+\[
+  M_{s}(Q) = \sum_{d \mid N}a_{d}d^{s},\quad a_{N} = c_{r}(Q)q_{G}(Q)/N^{r}.
+\]
+The value at \(s = 0\) is one for the trivial quotient and zero otherwise, by the empty tuple. The Vandermonde matrix on the divisors of \(N\) is invertible, so \(s = 0,\ldots,\tau(N) - 1\) determine \(a_{N}\). This proves necessity whenever \(c_{r}(Q) > 0\). \qed
+
+\subsection{The number of equations}
+
+By the theorem of Žmud' \cite[Corollary 2.25]{ref6}, \(Q \in \mathcal{Q}_{r}\) precisely when its socle is generated as a normal subgroup by at most \(r\) elements. For a finite \(p\)-group the socle consists of the central elements of order dividing \(p\), since every nontrivial normal subgroup meets the centre. Thus the criterion is that the centre have rank at most \(r\).
+
+\noindent\textbf{Corollary 1.} For every \(r \geq 1\) there are two finite groups with equal probabilities for all systems of \(r\) equations and unequal probabilities for some system of \(r + 1\) equations.
+
+\emph{Proof.} Put \(m = r + 1\). For a sufficiently large prime \(p\), take two non-isomorphic groups from \cite[Theorem 2 and §4, (4)]{ref7}. Their centres are elementary abelian of rank \(m\) and their proper quotients agree with multiplicities. Such a pair exists since the lower bound there is asymptotic to \(p^{m - 1}/m\) for fixed \(m\) as \(p\) grows. Neither group belongs to \(\mathcal{Q}_{r}\), so their counts agree on that class. Both belong to \(\mathcal{Q}_{r + 1}\), and neither is a quotient of the other. Apply Theorem A. \qed
+
+\section{Products of commutators}
+
+Let \(p\) be odd. For a finite group \(G\) of class at most two and exponent \(p\), put \(V = G/Z(G)\) and \(W = G'\). The commutator induces an alternating map \(\beta:V \times V \rightarrow W\) over \(\mathbb{F}_{p}\) whose values span \(W\) and whose radical is zero.
+
+\noindent\textbf{Proposition 2.} Among such groups with \(\dim W \leq r\) and \(\dim V \leq s\), the order and the probabilities of systems of \(r\) products of commutators in \(s\) variables determine the group up to isomorphism.
+
+\emph{Proof.} For an array \(B = \left( b_{ij} \right)_{i < j}\) over \(\mathbb{F}_{p}\), take the word
+\[
+  w_{B} = \prod_{i < j}\left\lbrack x_{i},x_{j} \right\rbrack^{b_{ij}}.
+\]
+Choose a uniform linear map \(T:{\mathbb{F}_{p}}^{s} \rightarrow V\) and independent uniform \(\lambda_{1},\ldots,\lambda_{r} \in W^{\ast}\), independently of \(T\). Write \(A_{\lambda} = \lambda \circ \beta\). For a nontrivial additive character \(\psi\) of \(\mathbb{F}_{p}\), orthogonality gives
+\[
+  P_{G}\left( w_{B_{1}},\ldots,w_{B_{r}} \right) = \mathbb{E}\psi\left( \sum_{a = 1}^{r}\sum_{i < j}\left( B_{a} \right)_{ij}\left( T^{\ast}A_{\lambda_{a}} \right)\left( e_{i},e_{j} \right) \right),
+\]
+since the images of the standard basis vectors are independent and uniform. Varying the arrays gives every Fourier coefficient of the law of the tuple of pulled-back forms.
+
+In its support the largest dimension of the span of the forms is \(\dim W\), and the largest codimension of their common radical is \(\dim V\). Indeed the span is an image of a subspace of \(W^{\ast}\) and the common radical contains \(\ker T\). Both bounds are attained together when \(T\) is onto and the \(\lambda_{a}\) span \(W^{\ast}\). Conversely, simultaneous equality forces these two conditions. The common radical is then \(\ker T\). Pass to the quotient by it and choose a basis of the span of the resulting forms. These are the coordinate forms of \(\beta\) up to changes of basis.
+
+The order gives \(\dim Z(G)\). On \(V \oplus Z(G)\) the group law can be written
+\[
+  (v,z)(u,y) = \left( v + u,z + y + \frac{1}{2}\beta(v,u) \right).
+\]
+Indeed, lift a basis of \(V\) to \(G\) and adjoin a basis of its centre containing a basis of \(W\). Their orders and commutators give a presentation, since collecting the generators in a fixed order gives at most \(|G|\) elements. The displayed group satisfies the same relations and has that order. \qed
+
+\noindent\textbf{Corollary 3.} For odd primes \(p\) and primes \(e > 3\) with \(p^{e - 3} > e\), there are non-isomorphic groups of order \(p^{2e + 2}\) distinguished by two equations in products of commutators in \(2e\) variables, but by no system of equations in fewer variables.
+
+\emph{Proof.} Wilson \cite[Theorem 1.5]{ref8} gives such a pair with identical multisets of proper subgroups, obtained by factoring the Heisenberg group over \(\mathbb{F}_{p^{e}}\) by central subgroups of index \(p^{2}\) in its centre. Each noncentral element of the Heisenberg group has commutators filling the centre, by the determinant formula on \(\mathbb{F}_{p^{e}}^{2}\). Thus in either quotient \(Z(G) = G'\) has dimension two and \(\dim V = 2e\). Apply Proposition 2. Fewer than \(2e\) elements generate a proper subgroup. Counting solutions that generate each such subgroup gives the same total for the two groups. \qed
+
+\section{Pencils of alternating forms}
+
+Let \(p\) be odd, \(V = {\mathbb{F}_{p}}^{n}\) with \(n = 2r + 1 \geq 7\), and \(W = {\mathbb{F}_{p}}^{3}\). For an alternating map \(\beta:V \times V \rightarrow W\) put \(A_{\lambda} = \lambda \circ \beta\) for \(\lambda \in W^{\ast}\). Let \(K\) be an algebraic closure of \(\mathbb{F}_{p}\). We first consider maps satisfying
+\[
+  \operatorname{rank}A_{\lambda} = n - 1\quad\text{ for every nonzero }\lambda \in W^{\ast} \otimes K,\tag{1}
+\]
+where the forms are extended to \(K\).
+
+\noindent\textbf{Lemma 4.} A proportion \(1 - O_{n}\left( p^{- 1} \right)\) of all alternating maps satisfies (1).
+
+\emph{Proof.} Put \(N = \binom{n}{2}\). The locus of alternating forms of corank at least three has dimension \(N - 3\). Indeed, choosing a three-dimensional subspace of the radical and a form on the quotient gives
+\[
+  3(n - 3) + \binom{n - 3}{2} = N - 3
+\]
+parameters, and the subspace is unique for forms of corank three.
+
+For fixed \(\lbrack\lambda\rbrack \in \mathbb{P}(W^{\ast})\) the evaluation \(\beta \mapsto A_{\lambda}\) is surjective. Thus the incidence variety of pairs \(\left( \beta,\lbrack\lambda\rbrack \right)\) with \(\operatorname{rank}A_{\lambda} \leq n - 3\) has dimension \(3N - 3 + 2 = 3N - 1\). Its projection to the space of maps is closed by projectivity. To see the point bound uniformly in \(p\), form this projection over \({\mathbb{Z}}\lbrack 1/2\rbrack\) using the submaximal Pfaffians. Its closed image is proper on the generic fibre by the dimension count, so some nonzero integral polynomial vanishes on the image. For all sufficiently large \(p\) its reduction is nonzero and has \(O_{n}\left( p^{3N - 1} \right)\) zeros. \qed
+
+\noindent\textbf{Lemma 5.} Let \(A,B\) be alternating forms on \(V\). If every combination \(sA + tB\) with \((s,t) \neq (0,0)\) over the algebraic closure has corank one, the ordered pair is unique up to simultaneous congruence over \(\mathbb{F}_{p}\). Its two radicals are distinct.
+
+\emph{Proof.} The pair is indecomposable under simultaneous congruence. Indeed, any nontrivial orthogonal decomposition has an odd-dimensional summand, contributing at least one to the corank everywhere. Every other summand would have to be nonsingular everywhere, which is impossible since its determinant is homogeneous of positive degree in two variables.
+
+By Bovdi, Gerasimova, Salim and Sergeichuk \cite[Lemma 1]{ref5}, over the ground field we may arrange that each row of each matrix has at most one nonzero entry, equal to \(\pm 1\). Draw an edge for each such pair of opposite entries, coloured by the matrix. Each colour is a matching of size \(r\). The graph is connected by indecomposability, so its \(2r\) edges on \(2r + 1\) vertices form a path with alternating colours. Start at the end incident to the first colour and change signs of successive basis vectors to make all forward entries one. This gives a common normal form. The radicals are the lines at opposite ends. \qed
+
+\section{Joint distributions}
+
+Give \(V \oplus W\) the group law
+\[
+  (v,z)(v',z') = \left( v + v',z + z' + \frac{1}{2}\beta(v,v') \right).
+\]
+Write \(G_{\beta}\) for this group. Its commutator is \(\left( 0,\beta(v,v') \right)\). In this section we need (1) only on the scalar extensions of two-dimensional subspaces of \(W^{\ast}\) defined over \(\mathbb{F}_{p}\). Call this the pencil condition.
+
+Under this condition the values of \(\beta\) span \(W\), since no nonzero functional annihilates them. By Lemma 5 the radical lines \(R_{\lambda} = \ker A_{\lambda}\) indexed by \(\lbrack\lambda\rbrack \in \mathbb{P}(W^{\ast})\) are pairwise distinct. Hence \(Z\left( G_{\beta} \right) = \left\lbrack G_{\beta},G_{\beta} \right\rbrack = W\), and the group has class two and exponent \(p\).
+
+Given two such maps \(\beta,\beta'\), extend the matching \(R_{\lambda} \mapsto R'_{\lambda}\) to a permutation of all lines in \(V\). Choose a linear isomorphism on each matched pair and fix zero. The resulting bijection \(f:V \rightarrow V\) satisfies
+\[
+  f(av) = af(v),\quad f\left( R_{\lambda} \right) = R'_{\lambda}.\tag{2}
+\]
+
+\noindent\textbf{Proposition 6.} The bijection \(\Phi(v,z) = \left( f(v),z \right)\) from \(G_{\beta}\) to \(G_{\beta'}\) preserves the joint distribution of every pair of words.
+
+\emph{Proof.} By the group law, every word on inputs \(\left( v_{i},z_{i} \right)\) has the form
+\[
+  \left( a \cdot \mathbf{v},a \cdot \mathbf{z} + Q_{B}\left( \mathbf{v} \right) \right),\quad Q_{B}\left( \mathbf{v} \right) = \sum_{i < j}b_{ij}\beta(v_{i},v_{j}),
+\]
+where \(a = \left( a_{i} \right)\) and \(B = \left( b_{ij} \right)_{i < j}\) depend only on the word and \(p\). Write \(c,D\) for the coefficients of the second word.
+
+\emph{Independent linear parts.} If \(a,c\) are independent, the two \(V\)-coordinates are uniform on \(V^{2}\). Conditional on \(\mathbf{v}\) the central coordinates are uniform on \(W^{2}\) by surjectivity of \(\mathbf{z} \mapsto \left( a \cdot \mathbf{z},c \cdot \mathbf{z} \right)\). The pair is uniform on the square of the group.
+
+\emph{Both linear parts zero.} Fix a nontrivial additive character \(\psi\) of \(\mathbb{F}_{p}\). The Fourier coefficient at \((\lambda,\mu) \in \left( W^{\ast} \right)^{2}\) is
+\[
+  \mathbb{E}_{\mathbf{v}}\psi\left( \sum_{i < j}\left( b_{ij}A_{\lambda}\left( v_{i},v_{j} \right) + d_{ij}A_{\mu}\left( v_{i},v_{j} \right) \right) \right).
+\]
+For independent \(\lambda,\mu\), Lemma 5 gives a simultaneous congruence between \(\left( A_{\lambda},A_{\mu} \right)\) and \(\left( A'_{\lambda},A'_{\mu} \right)\). For dependent functionals the same follows from the rank classification of a single alternating form, including the zero pair. Changing all \(v_{i}\) by this congruence identifies the two expectations. Fourier inversion gives equality on \(W^{2}\), since \(\Phi\) fixes \(W\) pointwise.
+
+\emph{Linear parts of rank one.} Interchange the words if necessary so that \(a \neq 0\) and \(c = ta\). An invertible linear change in the input indices, applied to both \(\mathbf{v}\) and \(\mathbf{z}\), makes \(a = (1,0,\ldots,0)\). Bilinearity and alternation preserve the form of the quadratic terms. Renaming their coefficients, the outputs are
+\[
+  \left( v_{1},Z \right),\quad\left( tv_{1},tZ + Y \right),\quad Z = z_{1} + Q_{B}\left( \mathbf{v} \right),\quad Y = Q_{D}\left( \mathbf{v} \right) - tQ_{B}\left( \mathbf{v} \right).
+\]
+Conditional on \(v_{1} = v\), the variable \(Z\) is uniform and independent of \(Y\), since \(z_{1}\) is uniform and independent of \(\mathbf{v}\).
+
+For each nonzero \(\lambda\), there is an isometry from \(A_{\lambda}\) to \(A'_{\lambda}\) taking \(v\) to \(f(v)\). Indeed, (2) matches the three orbits of the isometry group, namely zero, the nonzero radical vectors and the complement of the radical. To see transitivity on the last set, choose a symplectic complement to the radical. Its symplectic group is transitive on nonzero vectors, and adding any linear map from the complement to the radical preserves the form.
+
+Apply this isometry to \(v_{2},\ldots,v_{s}\) in the conditional expectation of \(\psi(\lambda(Y))\). This gives the corresponding coefficient for \(\beta'\) conditional on \(v_{1} = f(v)\). The isometry may depend on \(\lambda\), but the conditioning vector \(f(v)\) is fixed. Fourier inversion identifies the conditional laws of \(Y\). Since \(f(tv) = tf(v)\), the asserted equality follows. \qed
+
+\section{Counting groups}
+
+\emph{Proof of Theorem B.} An isomorphism induces linear maps on the centre and on the quotient by the centre. Preservation of commutators puts the two alternating maps in the same orbit under \(\operatorname{GL}(V) \times \operatorname{GL}(W)\) acting by
+\[
+  \left( (P,T) \cdot \beta \right)(u,v) = T\beta(P^{- 1}u,P^{- 1}v).
+\]
+The pairs \(\left( aI_{V},a^{2}I_{W} \right)\) with \(a \in {\mathbb{F}_{p}}^{\times}\) act trivially. Each orbit therefore has size at most
+\[
+  \frac{\left| {\operatorname{GL}(V)} \right|\left| {\operatorname{GL}(W)} \right|}{p - 1} = \left( 1 + O_{n}\left( p^{- 1} \right) \right)p^{n^{2} + 8}.
+\]
+By Lemma 4 there are \(\left( 1 - O_{n}\left( p^{- 1} \right) \right)p^{3\binom{n}{2}}\) maps satisfying (1). Dividing by the orbit bound gives the claimed exponent \(3\binom{n}{2} - n^{2} - 8 = \left( n^{2} - 3n - 16 \right)/2\). Proposition 6 identifies all the distributions with those of any one member of the family. \qed
+
+\section{Two groups of order 59,049}
+
+Take \(V = \mathbb{F}_{3}^{7}\). Let \(E_{ij}\) have entries \(1, - 1\) at \((i,j),(j,i)\) and zeros elsewhere. Put
+\[
+  A = E_{15} + E_{26} + E_{37},\quad B = E_{14} + E_{25} + E_{36}.
+\]
+The strictly upper triangular entries of the alternating matrices \(C_{1},C_{2}\), in lexicographic order of \((i,j)\), are
+
+\noindent \(C_{1}\) \texttt{200022110222020200001}\\
+\(C_{2}\) \texttt{210202020212012222200}
+
+For each triple \(\left( A,B,C_{i} \right)\) take the map with these coordinate matrices. At all thirteen points \(\lbrack x:y:z\rbrack \in \mathbb{P}^{2}\left( \mathbb{F}_{3} \right)\) the matrix \(xA + yB + zC_{i}\) has rank six. On each of the thirteen projective lines the four corresponding radical lines span a space of dimension four.
+
+These checks imply the pencil condition. On a given line the seven signed submaximal Pfaffians are binary cubics. Their vector spans the radical at each rational point, by Pfaffian expansion. A rank drop over the algebraic closure would give a common linear factor. After division the vector of quadratics has only three coefficient vectors, so the four radicals would span a space of dimension at most three, a contradiction.
+
+An isomorphism would carry the thirteen radical lines of one group to those of the other by a linear change of coordinates. Among the 1,093 hyperplanes in \(V\), two contain ten of the first group's lines. No hyperplane contains more than nine of the second group's lines. Thus the groups are non-isomorphic, while Proposition 6 applies to both.
+
+\suppfile{verify_word_pairs.py}{Python verifier} (\texttt{anc/verify\_word\_pairs.py}). The script enumerates the projective points, checks the ranks and spans, and counts the hyperplane intersections using only the Python standard library.
+
+\begin{thebibliography}{99}
+\bibitem{ref1}
+W. Cocke and M.-C. Ho. \href{https://doi.org/10.1016/j.jalgebra.2018.10.022}{The probability distribution of word maps on finite groups}. \emph{J. Algebra} \textbf{518} (2019), 440--452.
+
+\bibitem{ref2}
+M. Levy. \href{https://arxiv.org/abs/1602.04093}{Enumerating fibres of commutator words over \(p\)-groups}. arXiv:1602.04093 (2016).
+
+\bibitem{ref3}
+M. L. Lewis and J. B. Wilson. \href{https://doi.org/10.1515/gcc-2012-0008}{Isomorphism in expanding families of indistinguishable groups}. \emph{Groups Complex. Cryptol.} \textbf{4} (2012), 73--110.
+
+\bibitem{ref4}
+S. Singh. \href{https://arxiv.org/pdf/2602.12815}{Subgroup measures and profinite rigidity in free groups}. arXiv:2602.12815 (2026).
+
+\bibitem{ref5}
+V. A. Bovdi, T. G. Gerasimova, M. A. Salim and V. V. Sergeichuk. \href{https://doi.org/10.1016/j.laa.2017.12.013}{Reduction of a pair of skew-symmetric matrices to its canonical form under congruence}. \emph{Linear Algebra Appl.} \textbf{543} (2018), 17--30.
+
+\bibitem{ref6}
+B. Steinberg. \href{https://arxiv.org/abs/2201.09129}{Extensions of theorems of Gaschütz, Žmud' and Rhodes on faithful representations}. arXiv:2201.09129 (2022).
+
+\bibitem{ref7}
+L. Blanchi. \href{https://hexagonmath.org/abs/2612.03179v1}{Finite homomorphism tests for group extensions and subgroup profiles of \(p\)-groups}. Hexagon 2612.03179v1 (2026).
+
+\bibitem{ref8}
+J. B. Wilson. \href{https://theoryofcomputing.org/articles/v015a019/}{The threshold for subgroup profiles to agree is logarithmic}. \emph{Theory Comput.} \textbf{15} (2019), no. 19, 1--25.
+\end{thebibliography}
+\end{document}
