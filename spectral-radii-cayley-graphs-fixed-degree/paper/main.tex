@@ -328,6 +328,10 @@ The degree is always $D=m(R+1)$. Defect zero is realized by an infinite abelian 
 
 The argument leaves open whether the same interval occurs for each $d\ge3$, in particular whether every number in $[2\sqrt2/3,1]$ occurs in degree three.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorem~\ref{main} for the full closed interval at every sufficiently large degree. It defines the spectral radius using return probabilities at even times. The identification with the operator norm on $\ell^2(G)$ is external to the formal proof.
+
 \begin{thebibliography}{9}
 
 \bibitem{Blanchi} L. Blanchi, \href{https://hexagonmath.org/2612.03720v1}{The joint range of Cheeger constants and random walk speeds on Cayley graphs}, preprint, Hexagon 2612.03720v1 (2026).
@@ -341,5 +345,7 @@ The argument leaves open whether the same interval occurs for each $d\ge3$, in p
 \bibitem{Needham} A. Needham, \href{https://arxiv.org/abs/2509.11170}{Residual finiteness of graph wreath products}, arXiv:2509.11170 (2025).
 
 \bibitem{Woess} W. Woess, \emph{Random Walks on Infinite Graphs and Groups}, Cambridge Tracts in Mathematics 138, Cambridge University Press, Cambridge, 2000.
+
+\bibitem{Lean} L. Blanchi, \emph{Spectral Radii of Cayley Graphs of Fixed Degree}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/167577ddfc0c8af8c49ed12a17f53d70266c50ed/spectral-radii-cayley-graphs-fixed-degree}{GitHub, revision \texttt{167577dd}}.
 \end{thebibliography}
 \end{document}

@@ -287,6 +287,10 @@ The nondecreasing integers $d_i$ therefore stabilize. Fix $i$ beyond stabilizati
 Finally the identity component of a locally Euclidean group is open. The connected case therefore gives NSS for $G$, and Theorem~\ref{nss} completes the proof.
 \end{proof}
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorem~\ref{main} with equality of dimensions, the Gleason--Yamabe theorem and the existence of a Lie group structure in Theorem~\ref{nss}. It also proves that real orthogonal representations separate points of compact groups. The assertion about automatic smoothness in Theorem~\ref{nss} is outside its scope.
+
 \begin{thebibliography}{9}
 
 \bibitem{C} H. Cartan, \href{https://www.numdam.org/item/SB_1951-1954__2__227_0/}{M\'emoire de Gleason sur le 5e probl\`eme de Hilbert}, \emph{S\'eminaire Bourbaki}, vol.~2 (1954), exp.~73, 227--235.
@@ -304,5 +308,7 @@ Finally the identity component of a locally Euclidean group is open. The connect
 \bibitem{Y} H. Yamabe, On the conjecture of Iwasawa and Gleason, \emph{Ann. of Math.} (2) \textbf{58} (1953), 48--54.
 
 \bibitem{YG} H. Yamabe, \href{https://doi.org/10.2307/1969792}{A generalization of a theorem of Gleason}, \emph{Ann. of Math.} (2) \textbf{58} (1953), 351--365.
+
+\bibitem{Lean} L. Blanchi, \emph{A Short Solution of Hilbert's Fifth Problem}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/edd06062943b38227573702a20277715e4bd9305/hilbert-fifth-problem}{GitHub, revision \texttt{edd06062}}.
 \end{thebibliography}
 \end{document}

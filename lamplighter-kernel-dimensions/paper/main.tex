@@ -108,6 +108,10 @@ maps $q_m\mathcal H$ onto the kernel in the $m$th block. Each $t^{-r}a_0^r q_m$ 
 \]
 This proves Theorem~\ref{main}.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorem~\ref{main}, the realization of every nonnegative real number by an integral group-ring matrix and the necessity of three generators for the groups in the theorem. It uses the algebraic definition of an $L^2$-Betti number as the trace of the projection onto the kernel.
+
 \begin{thebibliography}{9}
 \bibitem{Austin} T. Austin, Rational group ring elements with kernels having irrational dimension, Proc. Lond. Math. Soc. (3) \textbf{107} (2013), 1424--1448.
 
@@ -122,5 +126,7 @@ This proves Theorem~\ref{main}.
 \bibitem{GS} {\L}. Grabowski and T. Schick, \href{https://arxiv.org/abs/1410.1693}{On computing homology gradients over finite fields}, Math. Proc. Cambridge Philos. Soc. \textbf{162} (2017), 507--532.
 
 \bibitem{PSZ} M. Pichot, T. Schick and A. \.{Z}uk, \href{https://arxiv.org/abs/1005.1147}{Closed manifolds with transcendental $L^2$-Betti numbers}, J. Lond. Math. Soc. (2) \textbf{92} (2015), 371--392.
+
+\bibitem{Lean} L. Blanchi, \emph{An Elementary Proof That Every Nonnegative Real Number Is an $L^2$-Betti Number}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/edd06062943b38227573702a20277715e4bd9305/lamplighter-kernel-dimensions}{GitHub, revision \texttt{edd06062}}.
 \end{thebibliography}
 \end{document}

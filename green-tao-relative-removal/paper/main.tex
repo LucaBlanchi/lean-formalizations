@@ -300,6 +300,10 @@ Put
 By \eqref{height}, $0\le f\le\nu$, and $\E f\ge c_\delta Y\log R/(WN\log Y)$ is bounded away from zero. Lemma~\ref{ap} gives a positive lower bound for $\E_{a,d}\prod_{i=1}^k f(a+id)$. The contribution from $d=0$ is $O((\log R)^k/N)=o(1)$. For any remaining progression in the support of $f$, the successive differences of the representatives lie in $(-N/2,N/2)$ and are congruent modulo $N$, hence equal and nonzero. Multiplying by $W$ and adding $b$ gives a progression in $B$, which we reverse if necessary.
 \end{proof}
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorem~\ref{gt}, the finite form of Szemer\'edi's theorem and the relative progression theorem. It proves relative simplex removal for a common alphabet and establishes the sieve estimates for the linear forms used to count progressions.
+
 \begin{thebibliography}{10}
 \bibitem{CFZ} D. Conlon, J. Fox and Y. Zhao, \emph{A relative Szemerédi theorem}, Geom. Funct. Anal. \textbf{25} (2015), 733--762.
 
@@ -320,5 +324,7 @@ By \eqref{height}, $0\le f\le\nu$, and $\E f\ge c_\delta Y\log R/(WN\log Y)$ is 
 \bibitem{Towsner} H. Towsner, \emph{An analytic approach to sparse hypergraphs: hypergraph removal}, Discrete Anal. (2018), Paper No. 3, 47 pp.
 
 \bibitem{Zhao} Y. Zhao, \emph{An arithmetic transference proof of a relative Szemerédi theorem}, Math. Proc. Cambridge Philos. Soc. \textbf{156} (2014), 255--261.
+
+\bibitem{Lean} L. Blanchi, \emph{A Short Proof of the Green--Tao Theorem}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/02a920312c0a26ad81994ad5186e2fbe1632766e/green-tao-relative-removal}{GitHub, revision \texttt{02a92031}}.
 \end{thebibliography}
 \end{document}

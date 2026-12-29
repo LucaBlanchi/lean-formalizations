@@ -134,6 +134,10 @@ With the one-based indexing of \cite[Notation 1.4]{ref2}, the identity \(F^{(j)}
 \]
 Indeed, in a closed well-ordered set the limit points occur at the nonzero limit ordinals, and iteration gives the nonzero multiples of \(\omega^j\). This proves the closure form of Conjecture A.4 in \cite{ref2}. In arXiv v6 the right side reads \(D(\alpha)+j\). The closure is needed even for \(j=0\), since \(F(\omega)=1\) whereas \(D(\omega)>1\).
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} covers all four numbered results, the iterated derived sets and the order type of the full defect set. It omits the compact-set reformulation and the formula for the ordinal enumeration starting at one.
+
 \begin{thebibliography}{99}
 \bibitem{ref1}
 H. Altman. \href{https://doi.org/10.1016/j.tcs.2017.12.002}{Internal structure of addition chains: Well-ordering}. \emph{Theoret. Comput. Sci.} \textbf{721} (2018), 54--69.
@@ -149,5 +153,7 @@ N. M. Clift. \href{https://www.additionchains.com/SmallStepEnumeration.html}{Sma
 
 \bibitem{ref4}
 P. Masierak. \href{https://arxiv.org/abs/2611.37265}{Effective stabilization of shortest addition chains under repeated doubling}. arXiv:2611.37265 (2026).
+
+\bibitem{Lean} L. Blanchi, \emph{Self-Similarity and Order Types of Addition Chain Defects}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/167577ddfc0c8af8c49ed12a17f53d70266c50ed/derived-sets-addition-chain-defects}{GitHub, revision \texttt{167577dd}}.
 \end{thebibliography}
 \end{document}
