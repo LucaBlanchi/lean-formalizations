@@ -13,7 +13,7 @@ sources:
   - title: Finite Homomorphism Tests for Group Extensions and Subgroup Profiles of p-Groups
     authors: [Luca Blanchi]
     type: preprint
-    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/finite-homomorphism-tests-subgroup-profiles/paper/main.tex
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/5c1fa1925d1619820100b0417cd16269eebe171c/finite-homomorphism-tests-subgroup-profiles/paper/main.tex
     location: https://hexagonmath.org/abs/2612.03179v2
     relationship: formalizes
     note: See COVERAGE.md for correspondence and limitations.

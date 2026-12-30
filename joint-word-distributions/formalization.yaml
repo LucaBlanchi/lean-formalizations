@@ -15,7 +15,7 @@ sources:
   - title: Word Probabilities and Joint Distributions on Finite Groups
     authors: [Luca Blanchi]
     type: preprint
-    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/joint-word-distributions/paper/main.tex
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/5c1fa1925d1619820100b0417cd16269eebe171c/joint-word-distributions/paper/main.tex
     location: https://hexagonmath.org/abs/2612.03211v2
     relationship: independently-proves
     note: Theorems A and B, recognition, Proposition 2 and Corollaries 1 and 3.

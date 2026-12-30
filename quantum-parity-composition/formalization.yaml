@@ -16,7 +16,7 @@ sources:
   type: preprint
   authors: [Luca Blanchi]
   relationship: formalizes
-  id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/quantum-parity-composition/paper/main.tex
+  id: https://github.com/LucaBlanchi/lean-formalizations/blob/5c1fa1925d1619820100b0417cd16269eebe171c/quantum-parity-composition/paper/main.tex
   location: https://hexagonmath.org/abs/2612.03026v1
   license: CC BY 4.0
   author_endorsement: participated

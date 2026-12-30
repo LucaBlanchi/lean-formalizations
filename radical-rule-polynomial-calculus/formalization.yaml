@@ -13,7 +13,7 @@ sources:
   - title: Sharp Degree Bounds for Eliminating the Radical Rule in Polynomial Calculus
     authors: [Luca Blanchi]
     type: preprint
-    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/radical-rule-polynomial-calculus/paper/main.tex
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/5c1fa1925d1619820100b0417cd16269eebe171c/radical-rule-polynomial-calculus/paper/main.tex
     location: https://hexagonmath.org/abs/2612.03018v1
     relationship: formalizes
     note: See COVERAGE.md for correspondence and limitations.

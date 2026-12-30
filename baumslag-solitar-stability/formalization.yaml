@@ -13,7 +13,7 @@ sources:
   - title: Logarithmic Lower Bounds for Permutation Stability of Solvable Baumslag–Solitar Groups
     authors: [Luca Blanchi]
     type: preprint
-    id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/baumslag-solitar-stability/paper/main.tex
+    id: https://github.com/LucaBlanchi/lean-formalizations/blob/5c1fa1925d1619820100b0417cd16269eebe171c/baumslag-solitar-stability/paper/main.tex
     location: https://hexagonmath.org/abs/2612.03020v1
     relationship: formalizes
     note: See COVERAGE.md for correspondence and limitations.
