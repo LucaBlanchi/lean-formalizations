@@ -1,6 +1,6 @@
 # Ehrhart Periods and McMullen Indices of Rational Polytopes
 
-Lean 4 and Mathlib proofs of the constructive direction of Theorem 1, the cap cancellation of Proposition 5, and sharp denominator realization in Corollary 6. The proof covers all dimensions and the centrally symmetric variant. The classical necessity direction beyond the denominator bound is outside scope.
+Lean 4 and Mathlib proofs of both directions of Theorem 1, the cap cancellation of Proposition 5, and sharp denominator realization in Corollary 6. The proof covers all dimensions and the centrally symmetric variant. The necessity argument proves McMullen divisibility and equality in codimension one by counting in half-open simplices. The numerical example is outside scope.
 
 - [Statement map and proof differences](COVERAGE.md)
 - [Manuscript](paper/main.tex) and [snapshot provenance](paper/snapshot.json)

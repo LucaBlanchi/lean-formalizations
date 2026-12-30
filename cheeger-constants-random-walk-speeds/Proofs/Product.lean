@@ -55,10 +55,12 @@ theorem mark_lift (S : Finset G) (hs : GoodMark S) (L : Subgroup K)
   rw [hs.2.2] at hle
   exact hle (Subgroup.mem_top g)
 
-theorem Realized.prod {d e : ℕ} {h k : ℝ} (a : Realized d h) (b : Realized e k) :
-    Realized (d+e) (h+k) := by
-  obtain ⟨G,ig,S,hs,rfl,sa⟩ := a
-  obtain ⟨H,ih,T,ht,rfl,sb⟩ := b
+def mix (S : Finset G) (T : Finset H) : Finset (G × H) :=
+  S.image (MonoidHom.inl G H) ∪ T.image (MonoidHom.inr G H)
+
+theorem mix_sharp {S : Finset G} {T : Finset H} {h k : ℝ} (hs : GoodMark S)
+    (ht : GoodMark T) (sa : Sharp S h) (sb : Sharp T k) :
+    GoodMark (mix S T) ∧ (mix S T).card = S.card+T.card ∧ Sharp (mix S T) (h+k) := by
   let i : G →* G × H := MonoidHom.inl G H
   let j : H →* G × H := MonoidHom.inr G H
   have ii : Function.Injective i := fun _ _ e => congrArg Prod.fst e
@@ -75,7 +77,8 @@ theorem Realized.prod {d e : ℕ} {h k : ℝ} (a : Realized d h) (b : Realized e
   have split (F : Finset (G × H)) : cost U F = (∑ s ∈ S, outside (i s) F) +
       (∑ t ∈ T, outside (j t) F) := by
     rw [cost,sum_union dis,sum_image ii.injOn,sum_image jj.injOn]
-  refine ⟨G × H,inferInstance,U,⟨?_,?_,?_⟩,?_,?_,?_⟩
+  change GoodMark U ∧ U.card = S.card+T.card ∧ Sharp U (h+k)
+  refine ⟨⟨?_,?_,?_⟩,?_,?_,?_⟩
   · intro hm
     rcases mem_union.mp hm with hm|hm
     · obtain ⟨s,hm,e⟩ := mem_image.mp hm
@@ -129,5 +132,11 @@ theorem Realized.prod {d e : ℕ} {h k : ℝ} (a : Realized d h) (b : Realized e
   unfold cost at la lb
   linarith [mul_le_mul_of_nonneg_right la (Nat.cast_nonneg (α := ℝ) B.card),
     mul_le_mul_of_nonneg_right lb (Nat.cast_nonneg (α := ℝ) A.card)]
+
+theorem Realized.prod {d e : ℕ} {h k : ℝ} (a : Realized d h) (b : Realized e k) :
+    Realized (d+e) (h+k) := by
+  obtain ⟨G,ig,S,hs,rfl,sa⟩ := a
+  obtain ⟨H,ih,T,ht,rfl,sb⟩ := b
+  exact ⟨G × H,inferInstance,mix S T,mix_sharp hs ht sa sb⟩
 
 end Cheeger

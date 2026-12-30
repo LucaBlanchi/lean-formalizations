@@ -9,7 +9,19 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let targets := #[`Cheeger.degree_four, `Cheeger.quantitative, `Cheeger.compact_intervals, `Cheeger.spectrum_iff, `Cheeger.quotient_cheeger, `Cheeger.Speed.quotient_speed]
+  let targets := #[
+    `Cheeger.degree_four,
+    `Cheeger.quantitative,
+    `Cheeger.compact_intervals,
+    `Cheeger.spectrum_iff,
+    `Cheeger.quotient_cheeger,
+    `Cheeger.Speed.limit_exists,
+    `Cheeger.Speed.joint_iff,
+    `Cheeger.Speed.joint_compact,
+    `Cheeger.Speed.vertical_iff,
+    `Cheeger.Speed.vertical_compact,
+    `Cheeger.Speed.degree_237,
+    `Cheeger.Speed.quotient_speed]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

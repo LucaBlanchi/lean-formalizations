@@ -7,6 +7,12 @@
     "Cheeger.compact_intervals",
     "Cheeger.spectrum_iff",
     "Cheeger.quotient_cheeger",
+    "Cheeger.Speed.limit_exists",
+    "Cheeger.Speed.joint_iff",
+    "Cheeger.Speed.joint_compact",
+    "Cheeger.Speed.vertical_iff",
+    "Cheeger.Speed.vertical_compact",
+    "Cheeger.Speed.degree_237",
     "Cheeger.Speed.quotient_speed"
   ],
   "permitted_axioms": [

@@ -11,7 +11,14 @@
     "RadicalPC.square_obstruction",
     "RadicalPC.square_degree",
     "RadicalPC.radical_cost",
-    "RadicalPC.radical_count"
+    "RadicalPC.radical_count",
+    "RadicalPC.pc_size",
+    "RadicalPC.pcr_size",
+    "RadicalPC.short_proof",
+    "RadicalPC.size_simulation",
+    "RadicalPC.size_tradeoff",
+    "RadicalPC.static_degree",
+    "RadicalPC.logarithmic_tradeoff"
   ],
   "permitted_axioms": [
     "propext",

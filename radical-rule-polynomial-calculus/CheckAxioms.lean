@@ -10,7 +10,14 @@ run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let targets := #[`RadicalPC.no_bound, `RadicalPC.sharp, `RadicalPC.separation, `RadicalPC.elimination,
-    `RadicalPC.substitution, `RadicalPC.threshold, `RadicalPC.square_obstruction, `RadicalPC.square_degree, `RadicalPC.radical_cost, `RadicalPC.radical_count]
+    `RadicalPC.substitution, `RadicalPC.threshold, `RadicalPC.square_obstruction, `RadicalPC.square_degree, `RadicalPC.radical_cost, `RadicalPC.radical_count,
+    `RadicalPC.pc_size,
+    `RadicalPC.pcr_size,
+    `RadicalPC.short_proof,
+    `RadicalPC.size_simulation,
+    `RadicalPC.size_tradeoff,
+    `RadicalPC.logarithmic_tradeoff,
+    `RadicalPC.static_degree]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

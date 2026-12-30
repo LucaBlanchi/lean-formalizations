@@ -9,7 +9,7 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let targets := #[`WordTests.classification, `WordTests.finite_classification, `WordTests.recognition, `WordTests.hierarchy]
+  let targets := #[`WordTests.classification, `WordTests.finite_classification, `WordTests.recognition, `WordTests.hierarchy, `WordTests.two_word_families, `WordTests.commutator_recognition, `WordTests.sharp_variables]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

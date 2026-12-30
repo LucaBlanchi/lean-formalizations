@@ -1,6 +1,6 @@
 # Sharp Separations in Weakly Unbounded-Error Query Complexity
 
-Lean 4 and Mathlib proofs of Theorems 1 to 3, including a common family of total functions attaining both sharp constants and the negative answer to Montanaro, Nishimura and Raymond. The quantum models use real phase-query circuits with projective measurements. The parallel-to-adaptive comparison includes the sharp limit for pure query-register algorithms. Theorem 3 gives explicit cost bounds for every number of free right tables. The fixed-partition example is outside the verified scope.
+Lean 4 and Mathlib proofs of Theorems 1 to 3, including a common family of total functions attaining both sharp constants and the negative answer to Montanaro, Nishimura and Raymond. The proofs cover complex amplitudes, the bit oracle in its answer eigenbasis, and pure and mixed algorithms with explicit address, answer and work registers. They include the finite-dimensional simulation with its exact loss, the fixed-partition obstruction, the uniform finite tradeoffs and the limiting curve for a linear number of free tables.
 
 - [Statement map and proof differences](COVERAGE.md)
 - [Manuscript](paper/main.tex) and [snapshot provenance](paper/snapshot.json)

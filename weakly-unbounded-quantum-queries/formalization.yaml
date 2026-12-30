@@ -24,8 +24,9 @@ related_formalizations: []
 status:
   scope: >-
     Theorems 1 to 3, including pure query-register algorithms and
-    uniform finite bounds for every intermediate split. Real phase-query
-    models and projective measurements. Excludes the fixed-partition example.
+    uniform finite bounds for every intermediate split. Complex circuits,
+    explicit register layouts, exact finite-dimensional simulation,
+    the fixed-partition example and the limiting tradeoff curve.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -36,7 +37,7 @@ automation:
     framework: OpenAI Codex
     tool_setup: Local Lean 4, Lake, Mathlib and Python checks
     cost:
-      wall_time: about 57 minutes
+      wall_time: about 57 minutes initially plus about 20 minutes for the extensions
       spend_usd: not tracked
       hardware: local Apple silicon and remote model inference
     prompting_notes: Formalize the query separations, verify the statements and audit axioms.
@@ -48,7 +49,9 @@ fidelity:
     and a different triangular witness for Theorems 1 and 2.
     Theorem 3 uses the original witness, with a weighted count and
     a direct dyadic Schur bound. The pure verifier compares
-    derivatives around a cycle. See COVERAGE.md for model conventions.
+    derivatives around a cycle. The complex simulation folds an odd
+    chain using a bilinear contraction before realifying the batches.
+    See COVERAGE.md for model conventions.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -121,3 +124,63 @@ alignment:
     module: Solution
     status: proved
     note: Uniform classical, adaptive and parallel costs at all intermediate splits.
+  - source: Section 1
+    lean: WeakQueries.complex_models
+    module: Solution
+    status: proved
+    note: Identical adaptive and parallel signals over real and complex amplitudes with unrestricted space. Dimension inclusions in both directions.
+  - source: Section 5
+    lean: WeakQueries.complex_simulation
+    module: Solution
+    status: proved
+    note: Exact complex simulation factor (√D)ᵠ for q+1 queries.
+  - source: Sections 5–6
+    lean: WeakQueries.register_compilation
+    module: Solution
+    status: proved
+    note: Routed real protocols compile on a single fixed complex register without ancillary space.
+  - source: Theorem 2
+    lean: WeakQueries.complex_sharp_space
+    module: Solution
+    status: proved
+    note: Limit 1/2 for the bare complex register and every intermediate model up to complex dimension D.
+  - source: Section 5
+    lean: WeakQueries.fixed_partition
+    module: Solution
+    status: proved
+    note: A Walsh-chain witness, its Fourier expansion, the lower bound for separated batches, and the even-length parallel construction.
+  - source: Section 1
+    lean: WeakQueries.answer_basis
+    module: Solution
+    status: proved
+    note: One involutory unitary diagonalizes every bit oracle.
+  - source: Section 1
+    lean: WeakQueries.projective_law
+    module: Solution
+    status: proved
+    note: The two eigencomponents sum to the state and have squared norms (1 ± p)/2.
+  - source: Section 1
+    lean: WeakQueries.physical_models
+    module: Solution
+    status: proved
+    note: Both unrestricted models equal the complex models with explicit register layouts for nonempty address sets.
+  - source: Theorem 2
+    lean: WeakQueries.physical_sharp_space
+    module: Solution
+    status: proved
+    note: Limit 1/2 for both pure and mixed complex protocols with explicit work registers and total dimension at most D.
+  - source: Section 4
+    lean: WeakQueries.tradeoff_curve
+    module: Solution
+    status: proved
+    note: With r = ⌊λd⌋ and λ ≥ 0, P/Q tends to 2 + λ/2 and C/(Q log₂ n) tends to 1.
+  - source: Section 2
+    lean: WeakQueries.same_depth
+    module: Solution
+    status: proved
+    note: Simulation with the same number of queries and pointwise rescaling of the expected sign.
+  - source: Theorem 2
+    lean: WeakQueries.variable_depth
+    module: Solution
+    status: proved
+    note: The sharp ratio for mixtures whose components can make different numbers of queries up to the budget.

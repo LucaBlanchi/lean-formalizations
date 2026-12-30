@@ -1,4 +1,6 @@
 module
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.GroupTheory.Solvable
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Algebra.BigOperators.Group.List.Basic
 public import Mathlib.Algebra.BigOperators.Ring.Finset
@@ -96,6 +98,48 @@ def mean (S : Finset G) : ℕ → (G → ℝ) → ℝ
 
 def HasSpeed (S : Finset G) (v : ℝ) :=
   Tendsto (fun n : ℕ => mean S n (fun g => length S g) / n) atTop (nhds v)
+
+def PairAt (d : ℕ) (c v : ℝ) :=
+  ∃ (H : Type) (_ : Group H) (S : Finset H), GoodMark S ∧ S.card = d ∧
+    IsGLB {x | ∃ E : Finset H, E.Nonempty ∧ cost S E / (d * (E.card : ℝ)) = x} c ∧
+    HasSpeed S v
+
+def SolvableAt (d : ℕ) (v : ℝ) :=
+  ∃ (H : Type) (_ : Group H) (S : Finset H), GoodMark S ∧ S.card = d ∧
+    derivedSeries H 5 = ⊥ ∧
+    IsGLB {x | ∃ E : Finset H, E.Nonempty ∧ cost S E / (d * (E.card : ℝ)) = x} 0 ∧
+    HasSpeed S v
+
+/-- The expected distance divided by time converges, also for periodic walks. -/
+theorem limit_exists (A : Finset G) (h : A.Nonempty) :
+    ∃ v ∈ Set.Icc (0:ℝ) 1, HasSpeed A v := by
+  sorry
+
+/-- Both coordinates refer to one marking of degree d. -/
+theorem joint_iff (c v : ℝ) :
+    (∃ d : ℕ, 2 ≤ d ∧ PairAt d c v) ↔
+      (c = 0 ∧ v = 0) ∨ (0 ≤ c ∧ c < 1 ∧ 0 < v ∧ v < 1) := by
+  sorry
+
+/-- The degree threshold is uniform on the whole compact set. -/
+theorem joint_compact {K : Set (ℝ × ℝ)} (k : IsCompact K)
+    (sub : K ⊆ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1) :
+    ∃ D : ℕ, ∀ d ≥ D, ∀ z ∈ K, PairAt d z.1 z.2 := by
+  sorry
+
+/-- Zero expansion and derived length at most five. -/
+theorem vertical_iff (v : ℝ) :
+    (∃ d : ℕ, 2 ≤ d ∧ SolvableAt d v) ↔ 0 ≤ v ∧ v < 1 := by
+  sorry
+
+theorem vertical_compact {a b : ℝ} (p : 0 < a) (q : b < 1) :
+    ∃ D : ℕ, ∀ d ≥ D, ∀ v ∈ Set.Icc a b, SolvableAt d v := by
+  sorry
+
+/-- A nondegenerate interval at one fixed degree, without a solvability condition. -/
+theorem degree_237 : ∃ a b : ℝ, a < b ∧ ∀ v ∈ Set.Icc a b,
+    ∃ (H : Type) (_ : Group H) (S : Finset H), GoodMark S ∧ S.card = 237 ∧ HasSpeed S v := by
+  sorry
 
 theorem quotient_speed :
     ∃ (G H : Type) (_ : Group G) (_ : Group H) (A : Finset G) (q : G →* H),

@@ -63,4 +63,36 @@ theorem all_multiples (hd : 2 ≤ d) (hp : ∀ i < d, 0 < p i) (s : Bool)
   obtain ⟨z,hz,hg⟩ := hF.hits_grid h.convex Set.Subset.rfl h (hF.2.2.subset hx) hx dvd_rfl
   exact grid_meets hz hg
 
+theorem classification {m : ℕ → ℕ} (hd : 0 < d)
+    (hp : ∀ i ≤ d, 0 < p i) (hm : ∀ i ≤ d, 0 < m i) (s : Bool) :
+    (∃ (P : Set (Fin d → ℝ)) (D : ℕ), 0 < D ∧ Polytope P D ∧ (interior P).Nonempty ∧
+      (s = true → ∀ x ∈ P, -x ∈ P) ∧ FirstPeriods p P ∧ FirstIndices m P) ↔
+    p d = 1 ∧ m d = 1 ∧ (∀ i < d, m (i+1) ∣ m i) ∧ (∀ i < d, p i ∣ m i) ∧
+      p (d-1) = m (d-1) := by
+  have hp' : ∀ i < d, 0 < p i := fun i hi => hp i hi.le
+  constructor
+  · rintro ⟨Q,N,hN,hQ,hi,_,fp,fi⟩
+    have ind := Nec.exact_indices fi
+    have ne := hi.mono interior_subset
+    obtain ⟨top,prof⟩ := Nec.normalize hQ hN ne fp ind
+    exact ⟨top,Nec.last_index ind,fun _ => Nec.chain hQ hN ind,
+      fun _ => Nec.mcmullen hQ hN ne hp' prof ind,
+      Nec.last_period hQ hN hi hp' prof ind (by omega)⟩
+  rintro ⟨one,ht,hc,hpm,he⟩
+  obtain ⟨Q,hi,hs,_,prof,hQ,ind⟩ := period_and_index_sequences hd hp'
+    (fun i h => hm i h.le) ht hc hpm he s
+  exact ⟨Q,m 0,hm 0 (Nat.zero_le _),hQ,hi,hs,Nec.standard_periods hp' one prof,
+    Nec.standard_indices ind hm⟩
+
+theorem simultaneous_lower {m : ℕ → ℕ} (hP : Polytope P D) (hD : 0 < D)
+    (hi : (interior P).Nonempty) (fp : FirstPeriods p P) (fi : FirstIndices m P)
+    (k : ℕ) (hk : k ≤ d) : ((range (d+1)).filter (k ≤ ·)).lcm p ∣ m k := by
+  have ind := Nec.exact_indices fi
+  have ne := hi.mono interior_subset
+  obtain ⟨ht,prof⟩ := Nec.normalize hP hD ne fp ind
+  obtain ⟨_,_,hp⟩ := fp
+  have le := Nec.lower hP hD ne (fun i h => (hp i h.le).1.1) prof ind k
+  rw [range_add_one,filter_insert,ite_eq_left hk,lcm_insert,ht]
+  simpa using le
+
 end EhrhartCaps

@@ -20,7 +20,7 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Theorem 1, degree statements of Theorem 2, Theorem 4 including sharpness, the square-zero bounds and the additive degree cost per radical step. Excludes size and static bounds.
+    Theorem 1, all of Theorem 2, Theorem 4 including sharpness, the square-zero bounds the degree and size costs of eliminating radical steps and the exact static degree. The size tradeoff is given as a finite inequality.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -31,7 +31,7 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: two sessions, overnight and morning, elapsed time not separately tracked
+        wall_time: multiple local sessions including the size and static results, elapsed time not separately tracked
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
       prompting_notes: Formalize the sharp degree results for the radical rule in polynomial calculus.
@@ -39,7 +39,7 @@ automation:
   notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
 fidelity:
   divergences: >-
-    The lower bound uses dual functionals rather than filtered bases. The upper bound uses support induction for coefficient Frobenius. The baseline uses a power of one variable. For Theorem 4 a tower of functionals replaces the filtered basis.
+    The lower bound uses dual functionals rather than filtered bases. The upper bound uses support induction for coefficient Frobenius. The baseline uses a power of one variable. For Theorem 4 a tower of functionals replaces the filtered basis. For size, independent restrictions on pairs preserve a shifted system. The simulation treats the first radical conclusion as an added input. The static proof uses a factorial recurrence.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -97,4 +97,39 @@ alignment:
       module: Solution
       status: proved
       note: Lower bound on radical steps for the block family.
+    - source: Theorem 2, PC size
+      lean: RadicalPC.pc_size
+      module: Solution
+      status: proved
+      note: Every ordinary list refutation has at least 2^k monomials.
+    - source: Theorem 2, PCR size
+      lean: RadicalPC.pcr_size
+      module: Solution
+      status: proved
+      note: The bound with complements, clearing the denominator.
+    - source: Theorem 2, radical size
+      lean: RadicalPC.short_proof
+      module: Solution
+      status: proved
+      note: A cubic bound for the explicit radical refutation.
+    - source: Section 6, size simulation
+      lean: RadicalPC.size_simulation
+      module: Solution
+      status: proved
+      note: Explicit multiplicative cost for eliminating n roots.
+    - source: Section 6, size versus number of radical steps
+      lean: RadicalPC.size_tradeoff
+      module: Solution
+      status: proved
+      note: Finite inequality for odd and even block counts.
+    - source: Section 6, Nullstellensatz
+      lean: RadicalPC.static_degree
+      module: Solution
+      status: proved
+      note: Exact static degree on the family of Theorem 2.
+    - source: Section 6
+      lean: RadicalPC.logarithmic_tradeoff
+      module: Solution
+      status: proved
+      note: Explicit logarithmic lower bound on root inferences for any fixed polynomial size exponent.
 acknowledgements: Lean, Mathlib and the Palomar project template.

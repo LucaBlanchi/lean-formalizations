@@ -4,6 +4,7 @@ project:
   description: >-
     Joint identity probabilities for r words characterize quotient multiplicities
     for groups admitting a faithful sum of at most r irreducibles.
+    Large families of nonisomorphic finite groups have identical joint laws for pairs of words.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -17,12 +18,13 @@ sources:
     id: https://github.com/LucaBlanchi/lean-formalizations/blob/8951ba2e8edbf29082b06cb78987123087576499/joint-word-distributions/paper/main.tex
     location: https://hexagonmath.org/abs/2612.03211v2
     relationship: independently-proves
-    note: Theorem A, recognition and Corollary 1.
+    note: Theorems A and B, recognition, Proposition 2 and Corollaries 1 and 3.
     license: CC BY 4.0
 status:
   scope: >-
     Theorem A including the finite bound and recognition. Strict separation
-    in Corollary 1 with binary witnesses. Does not cover Theorem B.
+    in Corollary 1 with binary witnesses. Theorem B with an explicit error term.
+    Proposition 2 and Corollary 3. The numerical example is excluded.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -33,10 +35,10 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 20 minutes
+        wall_time: approximately 20 minutes initially and 40 minutes for the joint laws, then 22 minutes for the variable threshold
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
-      prompting_notes: Prove both directions of the quotient characterization and the finite variable cutoff.
+      prompting_notes: Prove both directions of the quotient characterization and the finite variable cutoff. Extend the proof to both main results, including the asymptotic lower bound. Verify the variable threshold independently.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
 fidelity:
@@ -45,6 +47,11 @@ fidelity:
     character expansions. Faithfulness is stated via the common kernel.
     Corollary 1 uses binary groups, duality and a rank drop for a matrix
     pencil instead of appealing to an external sibling construction.
+    Theorem B counts pencils directly over finite fields by bounding the
+    stabilizer and estimating the overlap of rank defects. It avoids the
+    algebraic closure and the classification of Kronecker pencils.
+    Proposition 2 uses finite moment inversion. Corollary 3 uses hyperplane
+    isometries of determinant forms in place of the external subgroup theorem.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -72,4 +79,19 @@ alignment:
       module: Solution
       status: proved
       note: Two groups of order 2^(4r+5) with a distinguishing system of r+1 equations on r+2 variables.
+    - source: Theorem B
+      lean: WordTests.two_word_families
+      module: Solution
+      status: proved
+      note: One common relabelling for all pairs of words. The relative loss is at most (n+12)/p.
+    - source: Proposition 2
+      lean: WordTests.commutator_recognition
+      module: Solution
+      status: proved
+      note: Includes exponent dividing two.
+    - source: Corollary 3
+      lean: WordTests.sharp_variables
+      module: Solution
+      status: proved
+      note: Constructs a pair for every odd prime p and every prime e at least five.
 acknowledgements: Lean, Mathlib and the Palomar project template. The binary construction adapts code from finite-homomorphism-tests-subgroup-profiles in this repository.

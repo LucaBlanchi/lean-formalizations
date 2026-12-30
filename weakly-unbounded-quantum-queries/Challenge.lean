@@ -2,10 +2,11 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Basic.Complex.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 
 /-! Query models on finite Boolean cubes. Adaptive and one-batch quantum
-circuits use real amplitudes and the answer eigenbasis. -/
+circuits use real and complex amplitudes and the answer eigenbasis. -/
 @[expose] public section
 noncomputable section
 namespace WeakQueries
@@ -165,6 +166,93 @@ end Window
 
 open Real Filter Topology
 
+section ComplexModels
+variable {A W : Type} [Fintype W]
+
+/-- Real part of the Hermitian product. Its diagonal is the squared norm. -/
+def overlap (u v : W → ℂ) : ℝ :=
+  ∑ i, ((u i).re * (v i).re + (u i).im * (v i).im)
+
+structure UnitaryGate (W : Type) [Fintype W] where
+  act : (W → ℂ) →ₗ[ℂ] (W → ℂ)
+  preserve : ∀ u v, overlap (act u) (act v) = overlap u v
+
+inductive ComplexRun (A W : Type) [Fintype W] (allowed : (W → Option A) → Prop) :
+    ℕ → (Cube A → W → ℂ) → Prop
+  | start (v : W → ℂ) (hv : overlap v v = 1) : ComplexRun A W allowed 0 (fun _ => v)
+  | free {q v} (h : ComplexRun A W allowed q v) (U : UnitaryGate W) :
+      ComplexRun A W allowed q (fun x => U.act (v x))
+  | query {q v} (h : ComplexRun A W allowed q v) (p : W → Option A) (hp : allowed p) :
+      ComplexRun A W allowed (q+1) (fun x w => (address x (p w) : ℂ) * v x w)
+
+def complexBatch (A W : Type) [Fintype W] (q : ℕ) (v : Cube A → W → ℂ) : Prop :=
+  ∃ (u : W → ℂ) (p : W → Path A q) (U : UnitaryGate W), overlap u u = 1 ∧
+    ∀ x, v x = U.act (fun i => (phase (p i) x : ℂ) * u i)
+
+def observed (B : ℕ → (Cube A → W → ℂ) → Prop) : Model A :=
+  fun q p => ∃ (u : Cube A → W → ℂ) (M : UnitaryGate W),
+    B q u ∧ (∀ y, M.act (M.act y) = y) ∧ p = fun x => overlap (u x) (M.act (u x))
+
+def complexStandard (A : Type) : Model A :=
+  Mix fun q p => ∃ (W : Type) (_ : Fintype W),
+    observed (ComplexRun A W (fun _ => True)) q p
+
+def complexParallel (A : Type) : Model A :=
+  Mix fun q p => ∃ (W : Type) (_ : Fintype W), observed (complexBatch A W) q p
+
+def complexDimension (D : ℕ) (A : Type) : Model A :=
+  Mix fun q p => ∃ (W : Type) (_ : Fintype W), Fintype.card W ≤ D ∧
+    observed (ComplexRun A W (fun _ => True)) q p
+
+def fixedAddress (i : Bool × A) : Option A := if i.1 then some i.2 else none
+
+/-- No mixture, extra workspace, or freedom to change the oracle layout. -/
+def complexRegister (A : Type) [Fintype A] : Model A :=
+  observed (ComplexRun A (Bool × A) (· = fixedAddress))
+
+end ComplexModels
+
+/-- Each branch receives only its own half, with an arbitrary contraction between them. -/
+def fixedPartition (A : Type) : Model (A ⊕ A) :=
+  Mix fun q p => ∃ (W : Type) (_ : Fintype W) (u v : Cube A → W → ℂ)
+      (M : (W → ℂ) →ₗ[ℂ] (W → ℂ)),
+    complexBatch A W q u ∧ complexBatch A W q v ∧ (∀ z, overlap (M z) (M z) ≤ overlap z z) ∧
+    p = fun x => overlap (u (x ∘ Sum.inl)) (M (v (x ∘ Sum.inr)))
+
+def twoCopies {A : Type} (g : Signal A) : Signal (A ⊕ A) :=
+  fun x => g (x ∘ Sum.inl) * g (x ∘ Sum.inr)
+
+section Physical
+variable {A T : Type}
+
+/-- One fixed oracle, tensored with the identity on the work register. -/
+def layoutAddress (i : T × Bool × A) := fixedAddress i.2
+
+def layoutPure (D : ℕ) (A : Type) [Fintype A] : Model A :=
+  fun q p => ∃ (T : Type) (_ : Fintype T), Fintype.card (T × Bool × A) ≤ D ∧
+    observed (ComplexRun A (T × Bool × A) (· = layoutAddress)) q p
+
+def layoutAdaptive (A : Type) [Fintype A] : Model A :=
+  Mix fun q p => ∃ D, layoutPure D A q p
+
+/-- All q answer-address pairs are present simultaneously. -/
+abbrev BatchSpace (T A : Type) (q : ℕ) := T × (Fin q → Bool × A)
+
+def layoutParallel (A : Type) [Fintype A] : Model A :=
+  Mix fun q p => ∃ (T : Type) (_ : Fintype T),
+    observed (W:=BatchSpace T A q) (fun _ v =>
+      ∃ (u : BatchSpace T A q → ℂ) (U : UnitaryGate (BatchSpace T A q)),
+      overlap u u = 1 ∧ ∀ x, v x = U.act (fun i =>
+        (phase (fun j => fixedAddress (i.2 j)) x : ℂ) * u i)) q p
+
+end Physical
+
+def bitOracle (x : Cube A) (u : Bool × A → ℂ) (i : Bool × A) : ℂ :=
+  if x i.2 = 0 then u i else u (!i.1,i.2)
+
+def outcome {W : Type} [Fintype W] (M : UnitaryGate W) (u : W → ℂ) (b : Bit) :=
+  fun i => (u i + (sign b : ℂ) * M.act u i) / (1 + 1)
+
 theorem measurement_equivalence (A : Type) :
     standard A = adaptive A ∧ oneBatch A = parallel A := by sorry
 
@@ -225,5 +313,90 @@ theorem tradeoffs {d r s : ℕ} (hd : 10 ≤ d) (hk : r+s=d^2) :
     k*d ≤ cost (classical _) f ∧ cost (classical _) f ≤ k*d+2*k+8*d ∧
     k-1 ≤ cost (standard _) f ∧ cost (standard _) f ≤ k+9*d ∧
     2*s+r*(d:ℝ)/2-1 ≤ cost (oneBatch _) f ∧ cost (oneBatch _) f ≤ 2*k+r*(d:ℝ)/2+8*d := by sorry
+
+/-- Equality as models preserves every achievable expected sign, hence all budgets. -/
+theorem complex_models (A : Type) (D : ℕ) :
+    complexStandard A = standard A ∧ complexParallel A = oneBatch A ∧
+    dimension D A ≤ complexDimension D A ∧ complexDimension D A ≤ dimension (2*D) A := by sorry
+
+/-- The finite dimension estimate uses the original complex dimension. -/
+theorem complex_simulation {A : Type} {q D : ℕ} {p : Signal A}
+    (h : complexDimension D A (q+1) p) :
+    complexParallel A (q+1) (fun x => p x / Real.sqrt D^q) := by sorry
+
+/-- One fixed oracle layout on the bare address and answer register. -/
+theorem register_compilation (A : Type) [Fintype A] {D : ℕ} (hD : 2*Fintype.card A ≤ D) :
+    pureRegister A ≤ complexRegister A ∧ complexRegister A ≤ complexDimension D A := by sorry
+
+/-- Includes both endpoints and every intermediate model. -/
+theorem complex_sharp_space {D : ℕ → ℕ} (hD : ∀ᶠ n in atTop, 2*n ≤ D n)
+    (hl : Tendsto (fun n => logb 2 (D n)/logb 2 n) atTop (𝓝 1)) :
+    let limit := fun M : ∀ n : ℕ, Model (Fin n) =>
+      Tendsto (fun n : ℕ => comparison (M n)/logb 2 n) atTop (𝓝 (1/2))
+    limit (fun n => complexRegister (Fin n)) ∧
+    limit (fun n => complexDimension (D n) (Fin n)) ∧
+    ∀ M : ∀ n : ℕ, Model (Fin n), (∀ᶠ n in atTop, complexRegister (Fin n) ≤ M n) →
+      (∀ᶠ n in atTop, M n ≤ complexDimension (D n) (Fin n)) → limit M := by sorry
+
+/-- For Walsh tables, even arbitrary-depth separated batches lose at least N^(q−1).
+When q = 2(k+1), unrestricted parallel branches need only lose N^k. -/
+theorem fixed_partition {q d : ℕ} (hq : 2 ≤ q) (hd : 2*q < 2^d) :
+    let V := Cube (Fin d)
+    let A := Fin q × V
+    let N := (2:ℝ)^d
+    ∃ (g : Signal A) (s : (Fin q → V) → Bit),
+      (∀ x, g x = (∑ z : Fin q → V, sign (s z) * ∏ i, sign (x (i,z i))) /
+        Real.sqrt N^(q+1)) ∧
+      complexStandard (A ⊕ A) q (twoCopies g) ∧
+      (∀ r b, 0 < b → fixedPartition A r (fun x => twoCopies g x / b) → N^(q-1) ≤ b) ∧
+      Real.sqrt (2*q*N)^(q-1) < N^(q-1) ∧
+      (∀ k : ℕ, q = k+1+(k+1) →
+        complexParallel (A ⊕ A) q (fun x => twoCopies g x / N^k)) := by sorry
+
+/-- A fixed unitary acting on the answer diagonalizes every bit oracle. -/
+theorem answer_basis (A : Type) [Fintype A] :
+    ∃ U : UnitaryGate (Bool × A), (∀ u, U.act (U.act u) = u) ∧
+      ∀ x u, U.act (bitOracle x u) =
+        fun i => (address x (fixedAddress i) : ℂ) * U.act u i := by sorry
+
+/-- Decomposition into the two eigenspaces and the exact binary outcome law. -/
+theorem projective_law {W : Type} [Fintype W] (M : UnitaryGate W)
+    (hm : ∀ u, M.act (M.act u) = u) (u : W → ℂ) (hu : overlap u u = 1) :
+    outcome M u 0 + outcome M u 1 = u ∧
+    ∀ b, M.act (outcome M u b) = (sign b : ℂ) • outcome M u b ∧
+      overlap (outcome M u b) (outcome M u b) =
+        (1 + sign b * overlap u (M.act u)) / 2 := by sorry
+
+/-- The unrestricted equivalences use actual address and answer coordinates. -/
+theorem physical_models (A : Type) [Fintype A] [Nonempty A] :
+    layoutAdaptive A = standard A ∧ layoutParallel A = oneBatch A := by sorry
+
+/-- The full layout dimension counts all work, answer and address coordinates. -/
+theorem physical_sharp_space {D : ℕ → ℕ} (hD : ∀ᶠ n in atTop, 2*n ≤ D n)
+    (hl : Tendsto (fun n => logb 2 (D n)/logb 2 n) atTop (𝓝 1)) :
+    Tendsto (fun n : ℕ => comparison (layoutPure (D n) (Fin n))/logb 2 n) atTop (𝓝 (1/2)) ∧
+    Tendsto (fun n : ℕ => comparison (Mix (layoutPure (D n) (Fin n)))/logb 2 n)
+      atTop (𝓝 (1/2)) := by sorry
+
+/-- For a linear number of free tables, the continuous ratio curve after Theorem 3. -/
+theorem tradeoff_curve {t : ℝ} (ht : 0 ≤ t) :
+    let r := fun d : ℕ => ⌊t*d⌋₊
+    let f := fun d : ℕ => Window.indexed d (r d) (d^2-r d)
+    (∀ᶠ d : ℕ in atTop, r d ≤ d^2 ∧
+      Fintype.card (Window.Addr (r d) (d^2-r d) (Cube (Fin d))) = 2*d^2*2^d) ∧
+    Tendsto (fun d : ℕ => cost (complexParallel _) (f d) /
+      cost (complexStandard _) (f d)) atTop (𝓝 (2+t/2)) ∧
+    Tendsto (fun d : ℕ => cost (classical _) (f d) /
+      cost (complexStandard _) (f d) / logb 2 (2*(d:ℝ)^2*2^d)) atTop (𝓝 1) := by sorry
+
+/-- The simulation retains the query count and rescales the entire mean signal. -/
+theorem same_depth {A : Type} [Fintype A] {q : ℕ} {p : Signal A} (h : standard A q p) :
+    oneBatch A q (fun x => p x / ((Fintype.card A:ℝ)+1)^q) := by sorry
+
+/-- Each component of a mixture can independently stop below the budget. -/
+theorem variable_depth {D : ℕ → ℕ} (hD : ∀ᶠ n in atTop, 2*n ≤ D n)
+    (hl : Tendsto (fun n => logb 2 (D n)/logb 2 n) atTop (𝓝 1)) :
+    Tendsto (fun n : ℕ => comparison (Mix (fun q p => ∃ k ≤ q, layoutPure (D n) (Fin n) k p))
+      / logb 2 n) atTop (𝓝 (1/2)) := by sorry
 
 end WeakQueries

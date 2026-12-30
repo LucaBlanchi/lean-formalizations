@@ -5,7 +5,10 @@
     "WordTests.classification",
     "WordTests.finite_classification",
     "WordTests.recognition",
-    "WordTests.hierarchy"
+    "WordTests.hierarchy",
+    "WordTests.two_word_families",
+    "WordTests.commutator_recognition",
+    "WordTests.sharp_variables"
   ],
   "permitted_axioms": [
     "propext",

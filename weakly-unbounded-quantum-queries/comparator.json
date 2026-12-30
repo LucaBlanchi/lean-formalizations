@@ -14,7 +14,19 @@
     "WeakQueries.bounded_simulation",
     "WeakQueries.register_attainable",
     "WeakQueries.sharp_space",
-    "WeakQueries.tradeoffs"
+    "WeakQueries.tradeoffs",
+    "WeakQueries.complex_models",
+    "WeakQueries.complex_simulation",
+    "WeakQueries.register_compilation",
+    "WeakQueries.complex_sharp_space",
+    "WeakQueries.fixed_partition",
+    "WeakQueries.answer_basis",
+    "WeakQueries.projective_law",
+    "WeakQueries.physical_models",
+    "WeakQueries.physical_sharp_space",
+    "WeakQueries.tradeoff_curve",
+    "WeakQueries.same_depth",
+    "WeakQueries.variable_depth"
   ],
   "permitted_axioms": [
     "propext",

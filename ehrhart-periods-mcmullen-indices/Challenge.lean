@@ -151,4 +151,25 @@ theorem all_multiples (hd : 2 ≤ d) (hp : ∀ i < d, 0 < p i) (s : Bool)
       Indices (fun i => if i = 0 then D else ((range d).filter (i ≤ ·)).lcm p) P ∧
       ∀ N : ℕ, 0 < N → Polytope P N → D ∣ N := by sorry
 
+/-- Least positive period of each coefficient, including the leading one. -/
+def FirstPeriods {d : ℕ} (p : ℕ → ℕ) (P : Set (Fin d → ℝ)) : Prop :=
+  ∃ c : ℕ → ℕ → ℚ,
+    (∀ n, L P n = ∑ i ∈ Finset.range (d+1), c i n * (n:ℚ)^i) ∧
+    ∀ i ≤ d, IsLeast {k : ℕ | 0 < k ∧ ∀ n, c i (n+k) = c i n} (p i)
+
+/-- Least common positive scale for the affine spans of the faces of each dimension. -/
+def FirstIndices {d : ℕ} (m : ℕ → ℕ) (P : Set (Fin d → ℝ)) : Prop :=
+  ∀ j ≤ d, IsLeast {k : ℕ | 0 < k ∧ ∀ F, Face P F → dim F = j → Meets F k} (m j)
+
+theorem classification {m : ℕ → ℕ} (hd : 0 < d)
+    (hp : ∀ i ≤ d, 0 < p i) (hm : ∀ i ≤ d, 0 < m i) (s : Bool) :
+    (∃ (P : Set (Fin d → ℝ)) (D : ℕ), 0 < D ∧ Polytope P D ∧ (interior P).Nonempty ∧
+      (s = true → ∀ x ∈ P, -x ∈ P) ∧ FirstPeriods p P ∧ FirstIndices m P) ↔
+    p d = 1 ∧ m d = 1 ∧ (∀ i < d, m (i+1) ∣ m i) ∧ (∀ i < d, p i ∣ m i) ∧
+      p (d-1) = m (d-1) := by sorry
+
+theorem simultaneous_lower {m : ℕ → ℕ} (hP : Polytope P D) (hD : 0 < D)
+    (hi : (interior P).Nonempty) (fp : FirstPeriods p P) (fi : FirstIndices m P)
+    (k : ℕ) (hk : k ≤ d) : ((range (d+1)).filter (k ≤ ·)).lcm p ∣ m k := by sorry
+
 end EhrhartCaps

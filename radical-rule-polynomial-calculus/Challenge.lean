@@ -1,4 +1,5 @@
 module
+public import Mathlib.Data.Nat.Log
 public import Mathlib.Algebra.CharP.Frobenius
 public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
@@ -43,6 +44,58 @@ def family (K M J T : Type) [Field K] [Fintype M] [Fintype J] [Fintype T] :
     P = (∑ i : M, blockSum K J T i) - 1}
 
 end
+
+/-- Linear combinations of bounded products of one input with an arbitrary multiplier.
+The additive degree constraint is exact for nonzero products over a field. -/
+def staticSpace {σ K : Type} [Field K] (F : Set (MvPolynomial σ K)) (D : ℕ) :=
+  Submodule.span K {P | ∃ f ∈ F, ∃ Q : MvPolynomial σ K,
+    Q.totalDegree + f.totalDegree ≤ D ∧ P = Q * f}
+
+namespace Size
+section
+local notation "R" => MvPolynomial σ K
+
+/-- Lists are in reverse chronological order. Earlier lines can be reused freely. -/
+inductive Step (F : Set R) (r : Bool) (L : List R) : R → Prop where
+  | input {P} : P ∈ F → Step F r L P
+  | zero : Step F r L 0
+  | linear {P} : P ∈ Submodule.span K {Q | Q ∈ L} → Step F r L P
+  | var {P} (i : σ) : P ∈ L → Step F r L (P * X i)
+  | root {P : R} : r = true → P^2 ∈ L → Step F r L P
+
+inductive Valid (F : Set R) (r : Bool) : List R → Prop where
+  | nil : Valid F r []
+  | cons {P L} : Step F r L P → Valid F r L → Valid F r (P :: L)
+
+def cost (L : List R) := (L.map fun P => P.support.card).sum
+
+/-- Record the actual number of applications of the radical inference. -/
+inductive Trace (F : Set (MvPolynomial σ K)) : List (MvPolynomial σ K) → ℕ → Prop where
+  | nil : Trace F [] 0
+  | pc {Q L r} : Step F false L Q → Trace F L r → Trace F (Q :: L) r
+  | root {Q : MvPolynomial σ K} {L r} : Q^2 ∈ L → Trace F L r → Trace F (Q :: L) (r+1)
+
+end
+
+section
+/-- PC uses only positive literals. PCR also has a separate negative literal. -/
+abbrev Sign (pcr : Bool) := { b : Bool // b = false ∨ pcr = true }
+abbrev Slot (m : ℕ) := Fin m × Fin m × Unit
+abbrev Var (m : ℕ) (pcr : Bool) := Slot m × Bool × Sign pcr
+
+variable {m : ℕ} {pcr : Bool}
+def posLit (pcr : Bool) (z : Slot m) (b : Bool) : Var m pcr := (z,b,⟨false,.inl rfl⟩)
+
+def pairSum (K : Type) [Field K] (pcr : Bool) (i : Fin m) : MvPolynomial (Var m pcr) K :=
+  ∑ j : Fin m, ∑ b : Bool, X (posLit pcr (i,j,()) b)
+
+def inputs (K : Type) [Field K] (m : ℕ) (pcr : Bool) : Set (MvPolynomial (Var m pcr) K) :=
+  {P | (∃ i, P = X i ^ 2 - X i) ∨
+    (∃ i : Var m pcr, i.2.2.val = true ∧ P = X (posLit pcr i.1 i.2.1) + X i - 1) ∨
+    (∃ i, P = pairSum K pcr i ^ 2) ∨ P = (∑ i : Fin m, pairSum K pcr i) - 1}
+
+end
+end Size
 
 variable {F : Set (MvPolynomial σ K)} {D d n : ℕ} {P : MvPolynomial σ K}
 
@@ -139,5 +192,51 @@ theorem radical_count [CharZero K] (m l : ℕ) (hm : 3 ≤ m) (hl : 2*((m+1)/2)-
     (h : Steps D (family K (Fin m) (Fin l) Unit) ps) :
     (m+1)/2+1 ≤ D + ps.length * (D/2) := by
   sorry
+
+/-- Theorem 2, PC size. Every ordinary list refutation has at least 2^k monomials. -/
+theorem pc_size [CharZero K] {m k : ℕ} (hk : 2 ≤ k) (hm : 2*k ≤ m+1)
+    {A : List (MvPolynomial (Size.Var m false) K)}
+    (hl : Size.Valid (Size.inputs K m false) false A) (one : 1 ∈ A) :
+    2^k ≤ Size.cost A := by
+  sorry
+
+/-- Theorem 2, PCR size. The bound with complements, clearing the denominator. -/
+theorem pcr_size [CharZero K] {m k : ℕ} (hk : 2 ≤ k) (hm : 2*k ≤ m+1)
+    {A : List (MvPolynomial (Size.Var m true) K)}
+    (hl : Size.Valid (Size.inputs K m true) false A) (one : 1 ∈ A) :
+    4^k ≤ Size.cost A * 3^k := by
+  sorry
+
+/-- Theorem 2, radical size. A cubic bound for the explicit radical refutation. -/
+theorem short_proof (K : Type) [Field K] {m : ℕ} (hm : 1 ≤ m) (pcr : Bool) :
+    ∃ L, Size.Valid (Size.inputs K m pcr) true L ∧ (1 : MvPolynomial (Size.Var m pcr) K) ∈ L ∧
+      Size.cost L ≤ 6*m^3 + 4*m^2 + 2 := by
+  sorry
+
+/-- Section 6, size simulation. Explicit multiplicative cost for eliminating n roots. -/
+theorem size_simulation {L : List (MvPolynomial σ K)}
+    (hf : ∀ P ∈ F, P.totalDegree ≤ D) (h : Size.Trace F L n) (one : 1 ∈ L) :
+    ∃ T, Size.Valid F false T ∧ 1 ∈ T ∧
+      Size.cost T ≤ Size.cost L * (4 + Size.cost L * (D + Size.cost L + Size.cost L))^n := by
+  sorry
+
+/-- Section 6, size versus number of radical steps. Finite inequality for odd and even block counts. -/
+theorem size_tradeoff [CharZero K] {m : ℕ} (hm : 3 ≤ m)
+    {A : List (MvPolynomial (Size.Var m false) K)}
+    (h : Size.Trace (Size.inputs K m false) A n) (one : 1 ∈ A) :
+    2^((m+1)/2) ≤ Size.cost A * (4 + Size.cost A * (2 + Size.cost A + Size.cost A))^n := by
+  sorry
+
+/-- Section 6, Nullstellensatz. Exact static degree on the family of Theorem 2. -/
+theorem static_degree [CharZero K] (m l : ℕ) (hm : 2 ≤ m) (hl : 2*m-1 ≤ l) :
+    1 ∈ staticSpace (family K (Fin m) (Fin l) Unit) D ↔ m+1 ≤ D := by
+  sorry
+
+/-- Polynomial size forces at least a constant times m / log m radical inferences. -/
+theorem logarithmic_tradeoff [CharZero K] {m a : ℕ} (hm : 2^(8*a+4) ≤ m)
+    {A : List (MvPolynomial (Size.Var m false) K)}
+    (h : Size.Trace (Size.inputs K m false) A n) (one : 1 ∈ A)
+    (hs : Size.cost A ≤ m^a) :
+    m ≤ 4 * (2*a+3) * (Nat.log 2 m + 1) * n := by sorry
 
 end RadicalPC

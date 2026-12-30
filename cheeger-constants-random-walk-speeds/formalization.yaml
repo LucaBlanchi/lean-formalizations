@@ -1,8 +1,8 @@
 version: v0.4
 project:
-  name: Cheeger constants and invariant-preserving quotients
+  name: The Joint Range of Cheeger Constants and Random Walk Speeds on Cayley Graphs
   description: >-
-    The full individual Cheeger range on Cayley graphs and quotients preserving edge expansion and simple random walk speed with free kernels of ranks four and six respectively.
+    The joint range of expansion and speed, compact sets in all sufficiently large degrees, the solvable zero-expansion axis, fixed-degree intervals and both invariant-preserving quotients.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -20,7 +20,7 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Section 2 and the first-coordinate projection of Theorem 1, plus Theorem 2 in full. The joint range is outside the formalization.
+    Both main theorems, including the joint prescription and its uniform degree claims, plus the degree-four Cheeger interval and degree-237 speed interval.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -31,15 +31,15 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 40 minutes
+        wall_time: approximately 110 minutes across two stages
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
-      prompting_notes: Formalize the individual Cheeger spectrum and both counterexamples using finite boundary counts and the actual simple walk.
+      prompting_notes: Formalize the individual and joint spectra and both counterexamples using finite boundary counts and the actual simple walk.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
 fidelity:
   divergences: >-
-    Left multiplication, conjugate to the right Cayley graph by inversion. Explicit permutation model, products with trees and direct moment bounds in place of almost sure convergence.
+    Left multiplication, conjugate to the right Cayley graph by inversion. Explicit permutation models, marked wreath products, a six-dimensional transient base, free trees for degree 237, finite moment estimates and direct rounding in one and two dimensions.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -72,6 +72,36 @@ alignment:
       module: Solution
       status: proved
       note: Finitely presented groups, degree four, common edge expansion one third and free kernel of rank four.
+    - source: Introduction, definition of speed
+      lean: Cheeger.Speed.limit_exists
+      module: Solution
+      status: proved
+      note: Subadditivity for the expected word length.
+    - source: Theorem 1, joint range
+      lean: Cheeger.Speed.joint_iff
+      module: Solution
+      status: proved
+      note: Both normalized expansion and speed on one marked group, in both directions.
+    - source: Theorem 1, compact subsets of the open square
+      lean: Cheeger.Speed.joint_compact
+      module: Solution
+      status: proved
+      note: A single threshold for all pairs in an arbitrary compact subset.
+    - source: Theorem 1, solvable groups
+      lean: Cheeger.Speed.vertical_iff
+      module: Solution
+      status: proved
+      note: Exact speed spectrum at zero expansion with derived length at most five.
+    - source: Theorem 1, solvable groups in prescribed degrees
+      lean: Cheeger.Speed.vertical_compact
+      module: Solution
+      status: proved
+      note: Uniform degree threshold for closed intervals in the open unit interval.
+    - source: A smaller degree without solvability
+      lean: Cheeger.Speed.degree_237
+      module: Solution
+      status: proved
+      note: A nondegenerate closed interval of speeds at degree 237.
     - source: Theorem 2, speed assertion
       lean: Cheeger.Speed.quotient_speed
       module: Solution

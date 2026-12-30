@@ -32,6 +32,37 @@ theorem quotient_cheeger :
 
 namespace Speed
 
+/-- The expected distance divided by time converges, also for periodic walks. -/
+theorem limit_exists (A : Finset G) (h : A.Nonempty) :
+    ∃ v ∈ Set.Icc (0:ℝ) 1, HasSpeed A v := by
+  exact speed_exists h
+
+/-- Both coordinates refer to one marking of degree d. -/
+theorem joint_iff (c v : ℝ) :
+    (∃ d : ℕ, 2 ≤ d ∧ PairAt d c v) ↔
+      (c = 0 ∧ v = 0) ∨ (0 ≤ c ∧ c < 1 ∧ 0 < v ∧ v < 1) := by
+  exact pair_range c v
+
+/-- The degree threshold is uniform on the whole compact set. -/
+theorem joint_compact {K : Set (ℝ × ℝ)} (k : IsCompact K)
+    (sub : K ⊆ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1) :
+    ∃ D : ℕ, ∀ d ≥ D, ∀ z ∈ K, PairAt d z.1 z.2 := by
+  exact pair_compact k sub
+
+/-- Zero expansion and derived length at most five. -/
+theorem vertical_iff (v : ℝ) :
+    (∃ d : ℕ, 2 ≤ d ∧ SolvableAt d v) ↔ 0 ≤ v ∧ v < 1 := by
+  exact solvable_range v
+
+theorem vertical_compact {a b : ℝ} (p : 0 < a) (q : b < 1) :
+    ∃ D : ℕ, ∀ d ≥ D, ∀ v ∈ Set.Icc a b, SolvableAt d v := by
+  exact solvable_compact p q
+
+/-- A nondegenerate interval at one fixed degree, without a solvability condition. -/
+theorem degree_237 : ∃ a b : ℝ, a < b ∧ ∀ v ∈ Set.Icc a b,
+    ∃ (H : Type) (_ : Group H) (S : Finset H), GoodMark S ∧ S.card = 237 ∧ HasSpeed S v := by
+  exact Mini.speeds
+
 theorem quotient_speed :
     ∃ (G H : Type) (_ : Group G) (_ : Group H) (A : Finset G) (q : G →* H),
       Group.IsFinitelyPresented G ∧ Group.IsFinitelyPresented H ∧

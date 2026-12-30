@@ -8,7 +8,9 @@
     "EhrhartCaps.period_and_index_sequences",
     "EhrhartCaps.optimal_denominator",
     "EhrhartCaps.denominator_bound",
-    "EhrhartCaps.all_multiples"
+    "EhrhartCaps.all_multiples",
+    "EhrhartCaps.classification",
+    "EhrhartCaps.simultaneous_lower"
   ],
   "permitted_axioms": [
     "propext",

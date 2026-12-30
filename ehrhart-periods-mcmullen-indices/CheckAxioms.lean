@@ -9,3 +9,5 @@ import Solution
 #print axioms EhrhartCaps.optimal_denominator
 #print axioms EhrhartCaps.denominator_bound
 #print axioms EhrhartCaps.all_multiples
+#print axioms EhrhartCaps.classification
+#print axioms EhrhartCaps.simultaneous_lower

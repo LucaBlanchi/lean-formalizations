@@ -24,10 +24,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Theorem 1 in the constructive direction, Proposition 5 and the
-    denominator and realization statements of Corollary 6. Classical
-    necessity results for higher face indices and the polygon calculation
-    are outside scope. See COVERAGE.md.
+    Theorem 1 in both directions, Proposition 5 and Corollary 6.
+    The polygon example and Python computations are outside scope.
+    See COVERAGE.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -38,10 +37,10 @@ automation:
     framework: OpenAI Codex
     tool_setup: Local Lean 4, Lake, Mathlib and Python checks
     cost:
-      wall_time: about 48 minutes
+      wall_time: about 80 minutes across two sessions
       spend_usd: not tracked
       hardware: local Apple silicon and remote model inference
-    prompting_notes: Formalize the convex realization theorem, verify the statements and audit axioms.
+    prompting_notes: Formalize the classification theorem in both directions, verify the statements and audit axioms.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
 fidelity:
@@ -49,7 +48,9 @@ fidelity:
     Exact real convex hulls with grid generators. Polynomiality on
     progressions follows from finite differences. Formal series and
     congruence sums replace the complex filter. Integral shears and a
-    centrally symmetric box are used for placement. See COVERAGE.md.
+    centrally symmetric box are used for placement. The classical necessity
+    theorems are proved via finite differences and an injection between
+    residue classes of barycentric weights. See COVERAGE.md.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -57,6 +58,16 @@ review:
 alignment:
   namespace: EhrhartCaps
   statements:
+  - source: Theorem 1
+    lean: EhrhartCaps.classification
+    module: Solution
+    status: proved
+    note: Equivalence for least positive periods and indices, including the symmetric case.
+  - source: Corollary 6
+    lean: EhrhartCaps.simultaneous_lower
+    module: Solution
+    status: proved
+    note: Divisibility of each index by the lcm of the corresponding suffix of periods.
   - source: Theorem 1
     lean: EhrhartCaps.period_and_index_sequences
     module: Solution

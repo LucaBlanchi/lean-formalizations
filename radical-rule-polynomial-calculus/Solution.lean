@@ -1,4 +1,6 @@
 module
+public import Mathlib.Data.Nat.Log
+import Mathlib.Tactic.Linarith
 public import Proofs
 
 @[expose] public section
@@ -71,5 +73,78 @@ theorem radical_count [CharZero K] (m l : ℕ) (hm : 3 ≤ m) (hl : 2*((m+1)/2)-
     (h : Steps D (family K (Fin m) (Fin l) Unit) ps) :
     (m+1)/2+1 ≤ D + ps.length * (D/2) := by
   exact step_bound m l hm hl ps h
+
+/-- Theorem 2, PC size. Every ordinary list refutation has at least 2^k monomials. -/
+theorem pc_size [CharZero K] {m k : ℕ} (hk : 2 ≤ k) (hm : 2*k ≤ m+1)
+    {A : List (MvPolynomial (Size.Var m false) K)}
+    (hl : Size.Valid (Size.inputs K m false) false A) (one : 1 ∈ A) :
+    2^k ≤ Size.cost A := by
+  exact Size.pc_lower hk hm hl one
+
+/-- Theorem 2, PCR size. The bound with complements, clearing the denominator. -/
+theorem pcr_size [CharZero K] {m k : ℕ} (hk : 2 ≤ k) (hm : 2*k ≤ m+1)
+    {A : List (MvPolynomial (Size.Var m true) K)}
+    (hl : Size.Valid (Size.inputs K m true) false A) (one : 1 ∈ A) :
+    4^k ≤ Size.cost A * 3^k := by
+  exact Size.size_lower hk hm hl one
+
+/-- Theorem 2, radical size. A cubic bound for the explicit radical refutation. -/
+theorem short_proof (K : Type) [Field K] {m : ℕ} (hm : 1 ≤ m) (pcr : Bool) :
+    ∃ L, Size.Valid (Size.inputs K m pcr) true L ∧ (1 : MvPolynomial (Size.Var m pcr) K) ∈ L ∧
+      Size.cost L ≤ 6*m^3 + 4*m^2 + 2 := by
+  exact Size.radical_short hm
+
+/-- Section 6, size simulation. Explicit multiplicative cost for eliminating n roots. -/
+theorem size_simulation {L : List (MvPolynomial σ K)}
+    (hf : ∀ P ∈ F, P.totalDegree ≤ D) (h : Size.Trace F L n) (one : 1 ∈ L) :
+    ∃ T, Size.Valid F false T ∧ 1 ∈ T ∧
+      Size.cost T ≤ Size.cost L * (4 + Size.cost L * (D + Size.cost L + Size.cost L))^n := by
+  exact Size.pc_cost h one (Size.trace_degree h hf)
+
+/-- Section 6, size versus number of radical steps. Finite inequality for odd and even block counts. -/
+theorem size_tradeoff [CharZero K] {m : ℕ} (hm : 3 ≤ m)
+    {A : List (MvPolynomial (Size.Var m false) K)}
+    (h : Size.Trace (Size.inputs K m false) A n) (one : 1 ∈ A) :
+    2^((m+1)/2) ≤ Size.cost A * (4 + Size.cost A * (2 + Size.cost A + Size.cost A))^n := by
+  exact Size.size_steps hm h one
+
+/-- Section 6, Nullstellensatz. Exact static degree on the family of Theorem 2. -/
+theorem static_degree [CharZero K] (m l : ℕ) (hm : 2 ≤ m) (hl : 2*m-1 ≤ l) :
+    1 ∈ staticSpace (family K (Fin m) (Fin l) Unit) D ↔ m+1 ≤ D := by
+  exact ⟨fun h => Classical.byContradiction fun hd => Static.lower hm hl (by omega) h, Static.upper⟩
+
+/-- Polynomial size forces at least a constant times m / log m radical inferences. -/
+theorem logarithmic_tradeoff [CharZero K] {m a : ℕ} (hm : 2^(8*a+4) ≤ m)
+    {A : List (MvPolynomial (Size.Var m false) K)}
+    (h : Size.Trace (Size.inputs K m false) A n) (one : 1 ∈ A)
+    (hs : Size.cost A ≤ m^a) :
+    m ≤ 4 * (2*a+3) * (Nat.log 2 m + 1) * n := by
+  let t := Nat.log 2 m
+  have ht : 8*a+4 ≤ t := Nat.le_log_of_pow_le (by decide) hm
+  have hsq (k : ℕ) (hk : 4 ≤ k) : k^2 ≤ 2^k := by
+    induction k, hk using Nat.le_induction with
+    | base => decide
+    | succ k hk ih => rw [pow_succ 2 k]; nlinarith
+  have htm : t^2 ≤ m := (hsq t (by omega)).trans
+    (Nat.pow_log_le_self _ (by have := Nat.two_pow_pos (8*a+4); omega))
+  have hm4 : 3 ≤ m := by nlinarith
+  have hx : 4 * ((t+1)*a) ≤ m := by nlinarith
+  let x := (t+1)*a
+  have hs' : Size.cost A ≤ 2^x := by
+    unfold x
+    rw [pow_mul]
+    exact hs.trans (Nat.pow_le_pow_left (Nat.lt_pow_succ_log_self (by decide : 1 < 2) m).le _)
+  have he : 4 + Size.cost A * (2 + Size.cost A + Size.cost A) ≤ 2^(3+x*2) := by
+    rw [pow_add,pow_mul]
+    have hp : 1 ≤ 2^x := Nat.one_le_two_pow
+    nlinarith [Nat.mul_le_mul hs' hs']
+  have hh := (size_tradeoff hm4 h one).trans (Nat.mul_le_mul hs' (Nat.pow_le_pow_left he n))
+  rw [← pow_mul,← pow_add] at hh
+  have hl := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp hh
+  have hu : (3+x*2)*n ≤ (2*a+3)*(t+1)*n := Nat.mul_le_mul_right _ (by unfold x; nlinarith)
+  change m ≤ 4*(2*a+3)*(t+1)*n
+  change 4*x ≤ m at hx
+  rw [mul_assoc 4, mul_assoc 4]
+  omega
 
 end RadicalPC

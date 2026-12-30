@@ -1,6 +1,6 @@
 # Degree bounds in polynomial calculus
 
-The ten comparison targets in Solution are in the RadicalPC namespace.
+The sixteen comparison targets in Solution are in the RadicalPC namespace.
 
 * `no_bound` proves Theorem 1 in characteristic zero for every d ≥ 2 and every proposed finite bound.
 * `sharp` proves Theorem 1 in prime characteristic for every d ≥ 2. A number n bounds the degree after elimination for all finite systems exactly when n ≥ max(d, p⌊d/2⌋).
@@ -35,4 +35,16 @@ For length below the threshold, Threshold separates the two systems by the input
 
 StepCost records the radical conclusions in order. Ordinary derivations between successive steps may use any earlier conclusion repeatedly. Multiplying the last suffix by the last radical conclusion yields an ordinary derivation of that conclusion. Replaying the suffix removes that step. Induction accounts for each listed step once.
 
-Outside the scope are size and PCR estimates, and the static Nullstellensatz assertion in §6.
+## Proof size and static degree
+
+* `pc_size` and `pcr_size` give the exponential lower bounds in Theorem 2. `short_proof` gives the cubic upper bound with an explicit constant.
+* `size_simulation` and `size_tradeoff` give the size estimates of §6. The latter is the finite inequality before taking logarithms. For size S and n root inferences it reads 2^⌈m/2⌉ ≤ S (4 + S(2+2S))^n for m ≥ 3. For S ≤ m^a and m ≥ 2^(8a+4), `logarithmic_tradeoff` proves m ≤ 4(2a+3)(⌊log₂ m⌋+1)n. A fixed multiplicative constant in the size bound is absorbed by increasing the integer exponent a by one for sufficiently large m.
+* `static_degree` gives the exact degree m+1 of a Nullstellensatz refutation in §6.
+
+Size.Valid uses a list in reverse proof order. Each step may use any earlier lines, including arbitrary linear combinations via the span of those lines. The occurrence of 1 suffices because the proof may end at its first occurrence. Size.cost counts all nonzero monomials with repetitions between lines. Size.Trace records the exact number of radical steps.
+
+Each block of 2m variables is indexed by a pair number and a bit. The last coordinate in Size.Var selects a sign, restricted to positive in PC. PCR includes both signs, their Boolean axioms and the equations identifying negative literals with complements. Choose one free member independently per pair. Fix the partner to zero in PC and to a random bit in PCR. A monomial involving k distinct pairs survives on at most the fraction (1/2)^k or (3/4)^k respectively, by testing one requested literal per pair. Monomials on fewer pairs have reduced degree below k regardless of the number of literals. Reduce proves the Boolean reductions within the degree bound. SizeLower applies the shifted substitution theorem. This also covers odd m.
+
+For size simulation, remove the first root step by treating its conclusion as an additional input for the remaining proof. After recursively converting that proof to PC, multiply it by the added input and then replay it without the multiplier. Expense is bounded by the original support and degree of the root. The PC part before the root is reused to supply its square.
+
+StaticSpace (Lean name `staticSpace`) is the span of input multiples whose multiplier and input degrees sum to at most D. Over a field the sum equals the product degree for nonzero terms. For the upper bound use descending induction on subsets of blocks. For the lower bound the projection onto square-zero coordinates forces the entries of a putative inverse on subsets I to be −|I|!, contradicting vanishing in top degree.
