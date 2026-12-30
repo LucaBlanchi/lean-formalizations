@@ -1,0 +1,67 @@
+name: Palomar preflight 81dd09c9
+on:
+  push:
+    branches: [codex/palomar-81dd09c9]
+permissions:
+  contents: read
+jobs:
+  baumslag-solitar-stability:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: cc780b54bb4e
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "baumslag-solitar-stability", "comparator_config_path": "baumslag-solitar-stability/comparator.json", "formalization_metadata_path": "baumslag-solitar-stability/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  mnev-universal-partition-theorem:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 2191e296308e
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "mnev-universal-partition-theorem", "comparator_config_path": "mnev-universal-partition-theorem/comparator.json", "formalization_metadata_path": "mnev-universal-partition-theorem/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  quantum-direct-product-xor-exponents:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 3a22f602cb71
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "quantum-direct-product-xor-exponents", "comparator_config_path": "quantum-direct-product-xor-exponents/comparator.json", "formalization_metadata_path": "quantum-direct-product-xor-exponents/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  quantum-parity-composition:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 3fc1f0d3d2a9
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "quantum-parity-composition", "comparator_config_path": "quantum-parity-composition/comparator.json", "formalization_metadata_path": "quantum-parity-composition/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  finite-homomorphism-tests-subgroup-profiles:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 1738996cfea6
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "finite-homomorphism-tests-subgroup-profiles", "comparator_config_path": "finite-homomorphism-tests-subgroup-profiles/comparator.json", "formalization_metadata_path": "finite-homomorphism-tests-subgroup-profiles/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  simplicial-volumes-projective-lens-spaces:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 8a0361cbf75c
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "simplicial-volumes-projective-lens-spaces", "comparator_config_path": "simplicial-volumes-projective-lens-spaces/comparator.json", "formalization_metadata_path": "simplicial-volumes-projective-lens-spaces/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
