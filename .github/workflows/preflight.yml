@@ -1,0 +1,17 @@
+name: Palomar preflight 9c70dc5b
+on:
+  push:
+    branches: [codex/palomar-9c70dc5b]
+permissions:
+  contents: read
+jobs:
+  manova-random-subframes:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 9c70dc5b0d0793e32e1b80fe453b418449362289
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 171f964b507e
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "manova-random-subframes", "comparator_config_path": "manova-random-subframes/comparator.json", "formalization_metadata_path": "manova-random-subframes/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
