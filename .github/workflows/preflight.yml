@@ -1,0 +1,17 @@
+name: Palomar preflight 292aa831
+on:
+  push:
+    branches: [codex/palomar-292aa831]
+permissions:
+  contents: read
+jobs:
+  simplicial-volumes-projective-lens-spaces:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 292aa831b5297f83cc8e03bc95f50332747582a7
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 735dda7d8161
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "simplicial-volumes-projective-lens-spaces", "comparator_config_path": "simplicial-volumes-projective-lens-spaces/comparator.json", "formalization_metadata_path": "simplicial-volumes-projective-lens-spaces/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
