@@ -1,6 +1,8 @@
 # Optimality and Rigidity of the MANOVA Law for Random Subframes
 
-Lean 4 proofs for independent and fixed-size sampling. The targets cover the two one-sided bounds of Theorem 1, all moment estimates and sharpness in Theorem 2, and the singular-value estimate of Lemma 3. The algebraic specification is derived from the density and atoms in §1. Both sides of the comparison with the full defect hold uniformly on compact parameter sets, for both gaps. The fixed-size comparison has an explicit additive error. A real frame simultaneously attains order 1/n for the two gaps. For iid nonnegative powers the results also include the capacity inequality, rigidity uniformly on compact intervals of aspect ratios and the mean square error inequality for tight frames.
+The Lean 4 targets cover all nine numbered results of the [manuscript](paper/main.tex), including the uniform first correction for equiangular tight frames in both sampling models. The proof constructs a continuous family of frames of order 42·2^l and proves exact agreement with the reference mean on an open interval for each fixed-size statistic.
+
+The project also gives explicit real Fourier witnesses, a two-level counterexample for random-power error, and both sides of the statistical restricted isometry threshold. The manuscript’s Legendre frames have finite error bounds in terms of the prime gap. A separate binary construction attains an O(n^(-1/2)) gap using matrices with fast products. The [statement map](COVERAGE.md) details the different arguments and the limits of these claims.
 
 - [Statement map and proof differences](COVERAGE.md)
 - [Manuscript](paper/main.tex) and [snapshot provenance](paper/snapshot.json)

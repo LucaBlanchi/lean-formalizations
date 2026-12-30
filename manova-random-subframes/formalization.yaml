@@ -2,8 +2,9 @@ version: v0.4
 project:
   name: Optimality and Rigidity of the MANOVA Law for Random Subframes
   description: >-
-    Nonasymptotic bounds for mean square error, capacity and all
-    centered moments for complex frames.
+    Finite-dimensional MANOVA inequalities, quantitative rigidity,
+    the first correction for equiangular tight frames, and applications
+    to random powers, statistical restricted isometry and binary frames.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -23,9 +24,13 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Both sampling models and optimal real frames in Theorem 1, moment and sharpness claims of
-    Theorem 2, and the singular-value estimate in Lemma 3. MANOVA
-    density and atoms verified by integration. Also the iid power capacity and tight error bounds, and capacity rigidity uniformly on compact aspect-ratio intervals. See COVERAGE.md.
+    The mathematical conclusions of the nine numbered statements.
+    Sampling with independent bits or a fixed size, singular and projection
+    estimates, all centered moments, the ETF bias with a uniform remainder,
+    the continuum example, Fourier attainment, iid powers and convex
+    comparisons. Additional results include noise amplification, the
+    statistical restricted isometry threshold and fast binary frames.
+    See COVERAGE.md for conventions and differences.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -36,10 +41,10 @@ automation:
     framework: OpenAI Codex
     tool_setup: Local Lean 4, Lake, Mathlib and Python checks
     cost:
-      wall_time: about 136 minutes plus a separate session for uniformity
+      wall_time: earlier sessions plus about 5 hours for the extensions
       spend_usd: not tracked
       hardware: local Apple silicon and remote model inference
-    prompting_notes: Formalize moment and optimality bounds for random subframes, verify the statements and audit axioms.
+    prompting_notes: Formalize the mathematical claims for random subframes, expand the bias and Fourier results, and check statements and axioms.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
 fidelity:
@@ -47,7 +52,15 @@ fidelity:
     The resolvent proof of alternating moments uses Efron-Stein inequalities
     and a finite Fourier transform. The error comparison uses a rational
     matrix test. The MANOVA references are given by the quadratic equation
-    and its logarithmic primitive, with a direct antiderivative proof. Soft splitting, an invertible frame change and a tail penalty replace the truncation and gradient arguments. See COVERAGE.md.
+    and its logarithmic primitive, with a direct antiderivative proof. Soft splitting, an invertible frame change and a tail penalty replace the truncation and gradient arguments.
+    Finite Fourier selection and real paired rows give explicit witnesses.
+    The ETF argument uses analytic continuation by overlapping disks.
+    Direct Haar moment and angle recursions give the statistical threshold.
+    A Kloosterman fourth moment gives finite bounds for the Legendre frames
+    in terms of the number of appended columns. The prime gap estimate
+    is outside the proof. A separate construction from complementary
+    sequences and Walsh transforms gives a faster asymptotic gap bound
+    without any prime gap input. See COVERAGE.md for precise scope.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -114,7 +127,7 @@ alignment:
     lean: ManovaMoments.optimal_order
     module: Solution
     status: proved
-    note: Lower bound for every full-row-rank complex frame with unit columns, and existence of a single real frame attaining the order 1/n for both gaps simultaneously.
+    note: Lower bound for every complex matrix of energy n, including rank-deficient ones, and existence of a single real frame attaining the order 1/n for both gaps simultaneously.
   - source: Theorem 1
     lean: ManovaMoments.fixed_size
     module: Solution
@@ -170,3 +183,153 @@ alignment:
     module: Solution
     status: proved
     note: Equivalence of convergence to zero of the gap and the defect, allowing variable dimensions and aspect ratios.
+  - source: Theorem 1 and §4
+    lean: ManovaMoments.fourier_frame
+    module: Solution
+    status: proved
+    note: "Every 0 < m < n admits a real unit-column tight frame from distinct sine and cosine pairs, with a constant row for odd m and n D(F) ≤ 21400."
+  - source: Theorem 1 and §4
+    lean: ManovaMoments.fourier_rates
+    module: Solution
+    status: proved
+    note: "The same Fourier frame achieves both independent-sampling gaps of order 1/n uniformly on compact parameter boxes."
+  - source: Proposition 8
+    lean: ManovaMoments.power_error_square
+    module: Solution
+    status: proved
+    note: "For unit-column tight frames the squared excess error is at most four times the iid capacity gap under a finite logarithmic moment."
+  - source: Proposition 8
+    lean: ManovaMoments.power_error_uniform
+    module: Solution
+    status: proved
+    note: "The upper error estimate in terms of D is uniform on compact aspect-ratio intervals. Any positive tolerance is allowed without moments, and zero tolerance is allowed for bounded powers."
+  - source: Proposition 8
+    lean: ManovaMoments.fourier_powers
+    module: Solution
+    status: proved
+    note: "One real Fourier witness attains the reference error and, for finite logarithmic moment, capacity. The bounds have a common constant at all interior aspect ratios in a compact interval."
+  - source: Theorem 5
+    lean: ManovaMoments.bias_parameter
+    module: Solution
+    status: proved
+    note: "Identification of x from the benchmark, its range in (0,1), and its strictly positive derivative."
+  - source: Theorem 5
+    lean: ManovaMoments.bias_spectrum
+    module: Solution
+    status: proved
+    note: "Hermitian squared-phase matrix W, positivity of det(I − xW) and differentiability of the bias coefficient."
+  - source: Theorem 5
+    lean: ManovaMoments.etf_bias
+    module: Solution
+    status: proved
+    note: "Both first corrections with a uniform o(1) remainder after multiplication by np. A common cutoff works for both means and sampling models."
+  - source: Proposition 6
+    lean: ManovaMoments.etf_continuum
+    module: Solution
+    status: proved
+    note: "Continuous families at orders 42·2^l. Strictly decreasing limiting coefficients in the deformation parameter for both means and models. Exact matching and both signs on open intervals at fixed sample size."
+  - source: Proposition 8
+    lean: ManovaMoments.power_counterexample
+    module: Solution
+    status: proved
+    note: "A 4 by 8 unit-column counterexample with two explicit positive power levels and rational probabilities."
+  - source: Proposition 9
+    lean: ManovaMoments.convex_comparison
+    module: Solution
+    status: proved
+    note: "Lower limit comparison for every continuous convex function under the energy constraint and vanishing E(P), with no uniform bound on the singular values."
+  - source: §6, one observation
+    lean: ManovaMoments.one_observation
+    module: Solution
+    status: proved
+    note: "Vanishing of either gap at one density and signal-to-noise ratio characterizes D tending to zero, as does convergence of expected active traces for all continuous tests of at most linear growth."
+  - source: §6, one observation
+    lean: ManovaMoments.empirical_criterion
+    module: Solution
+    status: proved
+    note: "Vanishing D is equivalent to convergence in probability of the empirical law against bounded continuous tests. Deviations of each such test have exponential tails."
+  - source: §6, statistical restricted isometry
+    lean: ManovaMoments.distortion_obstruction
+    module: Solution
+    status: proved
+    note: "Below the threshold, success is exponentially unlikely for unit columns with vanishing E(P), in either model."
+  - source: §7
+    lean: ManovaMoments.binary_rates
+    module: Solution
+    status: proved
+    note: "Real sign matrices at all interior limiting ratios with both gaps O(n^(-1/2)), bounded operator norm and a logarithmic number of circuit operations per coordinate for each product."
+  - source: §6, noise amplification
+    lean: ManovaMoments.noise_amplification
+    module: Solution
+    status: proved
+    note: "For nonsingular samples of size k < m the logarithmic excess d is nonnegative and n D(F) ≤ K(nd + 49/p)."
+  - source: §6, noise amplification
+    lean: ManovaMoments.duplicate_singular
+    module: Solution
+    status: proved
+    note: "A repeated column forces a singular sample of every size from two to n. The binary construction includes such a pair while D tends to zero."
+  - source: Proposition 6
+    lean: ManovaMoments.etf_reference
+    module: Solution
+    status: proved
+    note: "Identification of the explicit half-density reference used for both statistics of the Paley family."
+  - source: Lemma 4
+    lean: ManovaMoments.flow_roots
+    module: Solution
+    status: proved
+    note: "Uniqueness of the reference root in the real interval and analytic continuation on the complex disk of radius 1/32."
+  - source: Lemma 4
+    lean: ManovaMoments.flow_estimates
+    module: Solution
+    status: proved
+    note: "Two-sided transport estimates for U + V, invertibility for every mask and the weighted upper estimate for V in both parameter regimes."
+  - source: Lemma 4
+    lean: ManovaMoments.flow_lower
+    module: Solution
+    status: proved
+    note: "Reverse bound in terms of V alone with real sampling density and parameter bounded away from zero."
+  - source: §6, convex functions
+    lean: ManovaMoments.operator_finite
+    module: Solution
+    status: proved
+    note: "Operator-convex trace comparison at every finite dimension under independent sampling and the energy constraint."
+  - source: §6, convex functions
+    lean: ManovaMoments.operator_limit
+    module: Solution
+    status: proved
+    note: "Lower limit inequality for continuous operator-convex functions under either sampling model, allowing rank deficiency."
+  - source: §1
+    lean: ManovaMoments.unit_diagonal
+    module: Solution
+    status: proved
+    note: "The squared diagonal cost is at most four times the squared singular deviation for unit-column frames."
+  - source: §6, one observation
+    lean: ManovaMoments.trace_estimates
+    module: Solution
+    status: proved
+    note: "Two explicit estimates between singular deviation and the trace norm defect of FF*."
+  - source: §6, one observation
+    lean: ManovaMoments.trace_equivalence
+    module: Solution
+    status: proved
+    note: "The normalized singular and trace norm defects vanish together along sequences with positive limiting aspect ratio."
+  - source: §6, statistical restricted isometry
+    lean: ManovaMoments.distortion_attainment
+    module: Solution
+    status: proved
+    note: "Above the threshold a sequence of real unit-column frames with D tending to zero has exponentially unlikely failure at fixed sample size, for arbitrary dimension sequences with the prescribed limits."
+  - source: §7
+    lean: ManovaMoments.conjugate_gradient
+    module: Solution
+    status: proved
+    note: "For every mask, the regularized Gram matrix has spectrum in [1,1+ρK] if FF* ≤ KI. Zero-start conjugate gradients reach relative energy norm error η after at most the ceiling of 2(1+ρK) log(1/η) steps for 0 < η ≤ 1."
+  - source: §6, noise amplification
+    lean: ManovaMoments.noise_finite_optimum
+    module: Solution
+    status: proved
+    note: "The gap to any competing matrix of the same energy is at most the logarithmic excess d, at every nonnegative signal-to-noise ratio and fixed size 1 ≤ k ≤ m."
+  - source: §7
+    lean: ManovaMoments.legendre_rates
+    module: Solution
+    status: proved
+    note: "The Legendre frame with N prime and d appended columns satisfies n D(F) and both scaled absolute gaps bounded by a constant times 1+d+(log N)^4, with explicit operator and arithmetic bounds."

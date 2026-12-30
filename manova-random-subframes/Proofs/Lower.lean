@@ -1,5 +1,6 @@
 module
 
+public import Proofs.Numerals
 public import Proofs.Polar
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -13,6 +14,7 @@ open scoped ComplexOrder ComplexConjugate Matrix.Norms.L2Operator
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 variable {γ ρ p e : ℝ}
 
+attribute [local instance] twoAtLeastTwo in
 def stabilityCost (γ p ρ e : ℝ) :=
   rigidConstant γ p ρ e + tightCost γ p ρ e*(2+(2/p+2/(1-p))*(ρ/γ)*rigidConstant γ p ρ e)
 

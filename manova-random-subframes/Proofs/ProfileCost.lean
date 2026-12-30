@@ -1,5 +1,6 @@
 module
 
+public import Proofs.Numerals
 public import Proofs.Profile
 import Mathlib.Tactic.Linarith
 
@@ -12,9 +13,11 @@ open scoped ComplexOrder ComplexConjugate Matrix.Norms.L2Operator
 def diagCost {ι : Type} [Fintype ι] (P : Mat ι) (γ : ℝ) :=
   ∑ i, ‖P i i - γ‖^2
 
+attribute [local instance] eightAtLeastTwo in
 def offCost (p u e : ℝ) :=
   8 * fac p u e ^ 4 * (1+u)^2/(p*(1-p)*u^2) + 8*(1+fac p u e)^2*residual p u e^2
 
+attribute [local instance] twoAtLeastTwo in
 def totalCost (p u e : ℝ) :=
   2*fac p u e^2+2*residual p u e^2 + offCost p u e
 
