@@ -14,7 +14,7 @@ variable {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSp
 variable {N j k : ℕ} {u : ℂ} {r : ℕ} [NeZero r]
   {c : Sc A (Sphere N) n} {h : Allowed N r}
 
-lemma allowed_odd (k r : ℕ) : Order (2*k+2) r := Or.inl ⟨k+1,by omega⟩
+lemma allowed_odd (k r : ℕ) : Order (2*k+2) r := Or.inl ⟨k+1, Nat.two_mul (k+1)⟩
 lemma antipodal (N : ℕ) : Allowed N 1 := Or.inr rfl
 
 lemma order_two (N : ℕ) : Order N 2 := Or.inr rfl

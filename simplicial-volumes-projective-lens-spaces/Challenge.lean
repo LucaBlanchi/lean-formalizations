@@ -257,7 +257,7 @@ def orbit (_h : Order N r) : Setoid (Sphere N) :=
 
 abbrev Lens (h : Order N r) := Quotient (orbit h)
 
-lemma allowed_odd (k r : ℕ) : Order (2*k+2) r := Or.inl ⟨k+1,by omega⟩
+lemma allowed_odd (k r : ℕ) : Order (2*k+2) r := Or.inl ⟨k+1, Nat.two_mul (k+1)⟩
 
 
 lemma order_two (N : ℕ) : Order N 2 := Or.inr rfl
