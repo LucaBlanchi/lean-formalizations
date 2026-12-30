@@ -1,0 +1,57 @@
+name: Palomar preflight 729373ad
+on:
+  push:
+    branches: [codex/palomar-729373ad]
+permissions:
+  contents: read
+jobs:
+  cheeger-constants-random-walk-speeds:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 729373adbc83c52a95854285b3d46b6c1ef3194f
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: 26eb2ade6b88
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "cheeger-constants-random-walk-speeds", "comparator_config_path": "cheeger-constants-random-walk-speeds/comparator.json", "formalization_metadata_path": "cheeger-constants-random-walk-speeds/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  joint-word-distributions:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 729373adbc83c52a95854285b3d46b6c1ef3194f
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: d82bbcd48153
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "joint-word-distributions", "comparator_config_path": "joint-word-distributions/comparator.json", "formalization_metadata_path": "joint-word-distributions/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  ehrhart-periods-mcmullen-indices:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 729373adbc83c52a95854285b3d46b6c1ef3194f
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: e2574ccd1ed9
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "ehrhart-periods-mcmullen-indices", "comparator_config_path": "ehrhart-periods-mcmullen-indices/comparator.json", "formalization_metadata_path": "ehrhart-periods-mcmullen-indices/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  radical-rule-polynomial-calculus:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 729373adbc83c52a95854285b3d46b6c1ef3194f
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: fa838d3601f6
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "radical-rule-polynomial-calculus", "comparator_config_path": "radical-rule-polynomial-calculus/comparator.json", "formalization_metadata_path": "radical-rule-polynomial-calculus/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
+  weakly-unbounded-quantum-queries:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: LucaBlanchi/lean-formalizations
+      commit: 729373adbc83c52a95854285b3d46b6c1ef3194f
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: b8b594f032ee
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path": "weakly-unbounded-quantum-queries", "comparator_config_path": "weakly-unbounded-quantum-queries/comparator.json", "formalization_metadata_path": "weakly-unbounded-quantum-queries/formalization.yaml", "authorization_relationship": "I am a responsible author or maintainer"}'
