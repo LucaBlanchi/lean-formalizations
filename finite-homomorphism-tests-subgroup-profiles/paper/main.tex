@@ -310,6 +310,10 @@ Indeed, the identity column is characterized by positive entries and the charact
 
 An element \(x \in V\) with image \(v \in E\) has \(p\)th power \(v\) in \(Z\) and class \(x + \langle Av\rangle\). The power map therefore forces the matching class to have image \(Sv\), and its stabilizer gives \(S\langle Av\rangle = \langle A'Sv\rangle\). Thus \((A'S)^{- 1}SA\) preserves every line and is scalar. Apply (5). \qed
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorems 1 and 2, Corollary 3 and Propositions 7 and 8. This includes the sharp binary test orders and the comparison of character tables with power maps.
+
 \begin{thebibliography}{99}
 \bibitem{ref1}
 A. Ceres, C. Costoya and A. Viruel. \href{https://arxiv.org/abs/2506.01501}{Hom-counting functions, combinatorial categories and related problems}. arXiv:2506.01501 (2025).
@@ -342,5 +346,7 @@ A. Hubery. \href{https://doi.org/10.1090/S1088-4165-10-00374-2}{Hall polynomials
 
 \bibitem{ct}
 E. Chen and D. Tseng. \href{https://doi.org/10.1016/j.ffa.2013.05.006}{The splitting subspace conjecture}. \emph{Finite Fields Appl.} \textbf{24} (2013), 15--28.
+
+\bibitem{Lean} L. Blanchi, \emph{Finite Homomorphism Tests for Group Extensions and Subgroup Profiles of $p$-Groups}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0/finite-homomorphism-tests-subgroup-profiles}{GitHub, revision \texttt{81dd09c9}}.
 \end{thebibliography}
 \end{document}

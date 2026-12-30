@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/weakly-unbounded-quantum-queries.tex",
-  "site_commit": "f393e96ca86b66436c21f6afcb012adc781f5a82",
+  "site_commit": "662f79bb38bfe7790e27347a277f40979352313d",
   "sha256": {
-    "main.tex": "4d0b6e130139170843194261f377c7e450ff22d189a9004a3b524df0f366bd26"
+    "main.tex": "dce6643ae3c26077f0efb7dcb2b5997ffd0ee39a8487ed96ce2f3e3105135245"
   }
 }

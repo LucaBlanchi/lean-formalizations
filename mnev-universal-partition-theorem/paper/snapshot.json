@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/mnev-universal-partition-theorem.tex",
-  "site_commit": "f393e96ca86b66436c21f6afcb012adc781f5a82",
+  "site_commit": "662f79bb38bfe7790e27347a277f40979352313d",
   "sha256": {
-    "main.tex": "530df2510f9213c7969839acb81e15ecbd3c139605ae3c2b1495913443d78d29"
+    "main.tex": "00ae7c89f9a908b7be31f4488da6115e4ccf0afdfe18a5b1e8690b0f687f8229"
   }
 }

@@ -428,6 +428,10 @@ $w_{j+1}/w_j\ge Ac(m-j)/(j+1)^3$ for $j<m$, with $c=\min_{X\setminus C} FP>0$.
 Put $J=\lceil Bm^{1/3}\rceil$ with $B>2C_F$. For large $m$ choose $A$ so the ratios are at least two through size $2J$, uniformly in $m$. All contributing terms with $j\ge J$ have real filter value at least $1/2$ by \eqref{eq:taper}. Since $|W_0|\le1$ by contractivity on the circle, earlier filters have modulus at most $1+C_F m^{1/3}$, while their total weight is at most $2^{-J}w_{2J}$. Hence the signed sum is at least $1/4$ for large $m$. For the finitely many smaller positive $m$, increase $A$ so the term at $j=m$, whose filter is one, dominates all the others. This is uniform since entries in $C$ contribute identically one to $g$ and zero to $P$. Normalizing and splitting the amplitude proves the result.
 \end{proof}
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorems 1--5, including the critical rate and the cube-root correction. It uses the explicit quotient in the inverse formula and does not require the general state-conversion result.
+
 \begin{thebibliography}{99}
 
 \bibitem{ASW} A. Ambainis, R. \v Spalek and R. de Wolf,
@@ -464,5 +468,7 @@ On the fine-grained query complexity of symmetric functions,
 The multiplicative quantum adversary,
 \href{https://arxiv.org/abs/quant-ph/0703237}{arXiv:quant-ph/0703237} (2007).
 
+
+\bibitem{Lean} L. Blanchi, \emph{Direct Product and XOR Exponents in Quantum Query Complexity}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0/quantum-direct-product-xor-exponents}{GitHub, revision \texttt{81dd09c9}}.
 \end{thebibliography}
 \end{document}

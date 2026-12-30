@@ -235,6 +235,10 @@ Apply this change successively to the $q_i$, to $\lambda$ and to each pair $a,\d
 \subsection{Computing the chirotope}
 This gives a circuit version of the polynomial-time construction envisaged in \cite[\S7]{G}. Let $L$ be the description length of a division-free integer circuit with binary gates, including the input and output lists. Build constants by binary doubling and addition, and reuse each output wherever needed. The pair calculation has constant cost per gate, giving $O(L)$ labels in all. The orientation rules use the order of the labels, the prescribed comparison signs and previously computed signs. In particular, when a leading coefficient vanishes the next sign is determined by the direction formulas, without evaluating the circuit. Given $\sigma$, processing triples in insertion order takes $O(L^3)$ table operations on signs and indices of $O(\log(L+2))$ bits.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorem 1, including simultaneous stable equivalence and the common Nash embedding. It bounds the number of labels and the size of the orientation tables. The running time of the construction is outside its scope.
+
 \begin{thebibliography}{9}
 \bibitem{OM} A. Björner, M. Las Vergnas, B. Sturmfels, N. White and G. M. Ziegler, \emph{Oriented Matroids}, 2nd ed., Encyclopedia of Mathematics and its Applications \textbf{46}, Cambridge University Press, 1999.
 
@@ -251,5 +255,7 @@ This gives a circuit version of the polynomial-time construction envisaged in \c
 \bibitem{Shor} P. W. Shor, \emph{Stretchability of pseudolines is NP-hard}, in Applied Geometry and Discrete Mathematics, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. \textbf{4}, Amer. Math. Soc., 1991, 531--554.
 
 \bibitem{ZAK} G. M. Ziegler, L. Anderson and K. Knauer, \emph{Oriented matroids today}, Electron. J. Combin., Dynamic Survey 4, version 4, 2024.
+
+\bibitem{Lean} L. Blanchi, \emph{A Short Proof of Mnëv's Universal Partition Theorem}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0/mnev-universal-partition-theorem}{GitHub, revision \texttt{81dd09c9}}.
 \end{thebibliography}
 \end{document}

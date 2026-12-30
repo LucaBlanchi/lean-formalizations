@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/finite-homomorphism-tests-subgroup-profiles.tex",
-  "site_commit": "f393e96ca86b66436c21f6afcb012adc781f5a82",
+  "site_commit": "662f79bb38bfe7790e27347a277f40979352313d",
   "sha256": {
-    "main.tex": "0226d04d39cba4dd7cd7d995165687f8a77f5875a44da112a64ee4f229c7121b"
+    "main.tex": "5946cc42a6001529e88c41cee763072acf8191334a4b0ec4064e7585d8bedfec"
   }
 }

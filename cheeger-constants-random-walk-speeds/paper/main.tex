@@ -294,6 +294,10 @@ The word length lies between the maximum of the two standard lengths and that ma
 Map the second factor onto $\Z/5\Z$ by $x\mapsto1$, $y\mapsto2$. All twenty generators remain distinct. The same length comparison holds in the quotient and the second coordinate is bounded, so the speed is unchanged. The kernel has index five in the second free factor and hence is free of rank six.
 \end{proof}
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves the joint range and the uniform degree bounds in Theorem 1, the intervals in degrees four and 237 and the two quotient examples in Theorem 2.
+
 \begin{thebibliography}{KM}
 \raggedright
 \bibitem[BZ]{BZ} J. Brieussel and T. Zheng, \href{https://doi.org/10.4007/annals.2021.193.1.1}{Speed of random walks, isoperimetry and compression of finitely generated groups}, Ann. of Math. (2) \textbf{193} (2021), 1--105.
@@ -305,5 +309,7 @@ Map the second factor onto $\Z/5\Z$ by $x\mapsto1$, $y\mapsto2$. All twenty gene
 \bibitem[KP]{KP} M. Kassabov and I. Pak, \href{https://ems.press/journals/ggd/articles/14300174}{Monotone parameters on Cayley graphs of finitely generated groups}, Groups Geom. Dyn. \textbf{20} (2026), 1493--1521.
 
 \bibitem[P]{Parry} W. Parry, \href{https://doi.org/10.1090/S0002-9947-1992-1062874-3}{Growth series of some wreath products}, Trans. Amer. Math. Soc. \textbf{331} (1992), 751--759.
+
+\bibitem{Lean} L. Blanchi, \emph{The Joint Range of Cheeger Constants and Random Walk Speeds on Cayley Graphs}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/729373adbc83c52a95854285b3d46b6c1ef3194f/cheeger-constants-random-walk-speeds}{GitHub, revision \texttt{729373ad}}.
 \end{thebibliography}
 \end{document}

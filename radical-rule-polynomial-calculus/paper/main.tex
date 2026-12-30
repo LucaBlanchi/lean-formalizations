@@ -181,6 +181,10 @@ In characteristic zero Theorem~\ref{thm:family} gives the PC size lower bound \(
 
 In a static Nullstellensatz identity \(1=\sum_i R_i f_i\) with inputs \(f_i\), the degree is \(\max_i\deg(R_i f_i)\). The minimum on \(F_{m,L}\) is \(m + 1\) in characteristic zero when \(m\geq2\) and \(L\geq 2m-1\). Modulo the squares, a static identity for \(G_{m}\) must multiply \(s - 1\) by its unique inverse \(- \left( 1 + s + \cdots + s^{m} \right)\), whose degree is \(m\) since \(s^{m} = m!y_{1}\cdots y_{m}\). The geometric sum also gives an identity of degree \(m + 1\), since each term of \(s^{m + 1}\) is divisible by a square. Substitution preserves this upper bound. A static identity of degree at most \(m\) after substitution would, upon Boolean reduction and extraction of the \(h = 1\) coefficient from §2, give one of the same degree for \(G_{m}\): in each summand the multiplier degree plus the input degree is at most \(m\), so coefficient extraction commutes with multiplication by that input.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorems 1, 2 and 4, including the optimality of the thresholds. It also gives the size simulation, the lower bound on the number of radical steps for polynomial-size proofs and the exact static degree.
+
 \begin{thebibliography}{99}
 \bibitem{ref1}
 F. Part, N. Thapen and I. Tzameret. \href{https://doi.org/10.1016/j.apal.2024.103496}{First-order reasoning and efficient semi-algebraic proofs}. \emph{Annals of Pure and Applied Logic} 176 (2025), 103496.
@@ -205,5 +209,7 @@ R. M. Wilson. \href{https://doi.org/10.1016/S0195-6698(13)80046-7}{A diagonal fo
 
 \bibitem{dmm}
 Y. Dahiya, M. Mahajan and S. Mouli. \href{https://doi.org/10.4230/LIPIcs.SAT.2024.10}{New lower bounds for polynomial calculus over non-Boolean bases}. SAT (2024), LIPIcs 305, Article 10.
+
+\bibitem{Lean} L. Blanchi, \emph{Sharp Degree Bounds for Eliminating the Radical Rule in Polynomial Calculus}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/729373adbc83c52a95854285b3d46b6c1ef3194f/radical-rule-polynomial-calculus}{GitHub, revision \texttt{729373ad}}.
 \end{thebibliography}
 \end{document}

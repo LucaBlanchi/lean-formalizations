@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/quantum-direct-product-xor-exponents.tex",
-  "site_commit": "f393e96ca86b66436c21f6afcb012adc781f5a82",
+  "site_commit": "662f79bb38bfe7790e27347a277f40979352313d",
   "sha256": {
-    "main.tex": "53929d7ac03dbd88d0adfe328dd1043252ce57fa6861f3b894d88b062a1c5ea8"
+    "main.tex": "81183aa07a28ff94e4050ebc05f09fd6d5c6421a47d4b4ee4f136686f7c3e480"
   }
 }

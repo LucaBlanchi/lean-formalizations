@@ -248,6 +248,10 @@ The symmetric hull $S=\conv((P-w)\cup(w-P))$ for $w=(0,6000)$ has the same indic
 
 The \suppfile{verify_ehrhart.py}{Python verifier} constructs both hulls, computes their indices and counts lattice points by columns for $1\le n\le36$. Three values per residue class modulo $12$ determine the quadratic constituents. The script also checks Lemma~\ref{filter} on 584 caps in dimensions two through five.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves both directions of Theorem 1, including the centrally symmetric case, as well as Proposition 5 and Corollary 6. For necessity it counts lattice points in half-open simplices.
+
 \begin{thebibliography}{BSW}
 \raggedright
 \bibitem[BSW]{BSW} M. Beck, S. V. Sam and K. M. Woods, \href{https://arxiv.org/abs/math/0702242}{Maximal periods of (Ehrhart) quasi-polynomials}, J. Combin. Theory Ser. A \textbf{115} (2008), 517--525.
@@ -261,5 +265,7 @@ The \suppfile{verify_ehrhart.py}{Python verifier} constructs both hulls, compute
 \bibitem[MW]{MW} T. B. McAllister and K. M. Woods, \href{https://doi.org/10.1016/j.jcta.2004.08.006}{The minimum period of the Ehrhart quasi-polynomial of a rational polytope}, J. Combin. Theory Ser. A \textbf{109} (2005), 345--352.
 
 \bibitem[McM]{McM} P. McMullen, \href{https://doi.org/10.1007/BF01226481}{Lattice invariant valuations on rational polytopes}, Arch. Math. (Basel) \textbf{31} (1978), 509--516.
+
+\bibitem{Lean} L. Blanchi, \emph{Ehrhart Periods and McMullen Indices of Rational Polytopes}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/729373adbc83c52a95854285b3d46b6c1ef3194f/ehrhart-periods-mcmullen-indices}{GitHub, revision \texttt{729373ad}}.
 \end{thebibliography}
 \end{document}

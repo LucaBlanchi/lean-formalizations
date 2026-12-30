@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/ehrhart-periods-mcmullen-indices.tex",
-  "site_commit": "f393e96ca86b66436c21f6afcb012adc781f5a82",
+  "site_commit": "662f79bb38bfe7790e27347a277f40979352313d",
   "sha256": {
-    "main.tex": "6ac33ac62e4b7513edd4a789f632f70206630decc34fe06b7754c732b492e970"
+    "main.tex": "7c589076007f13dfed7fa18a2a629b83baec1c26d092bccd7b6b43f25adb660d"
   }
 }

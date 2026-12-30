@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/quantum-parity-composition.tex",
-  "site_commit": "f393e96ca86b66436c21f6afcb012adc781f5a82",
+  "site_commit": "662f79bb38bfe7790e27347a277f40979352313d",
   "sha256": {
-    "main.tex": "26807da29db9d855b830fde564d9403498372c1111328a152ba470c9cff5a2cd"
+    "main.tex": "cffeddec837107eab68338338f011b6e74aebdd38621822eb51b0c8f9001cbd4"
   }
 }

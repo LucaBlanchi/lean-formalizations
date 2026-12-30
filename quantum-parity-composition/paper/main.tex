@@ -345,6 +345,10 @@ The lower bound follows from $m+(d-m)(d-1)\le d^2$, $m\ge\lambda d/4$ and $d<8a/
 
 For comparison, the maximum sum-of-squares error at this budget is of order $\gamma^2$ \cite[Theorem 3]{first}. Theorem~\ref{th:gap} compares the two errors on one function and does not separate their maxima.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves all eleven numbered results. The specialization after Theorem 7 to one missing character in arbitrary dimension uses a separate exact-query classification outside the formalization.
+
 \begin{thebibliography}{99}
 \bibitem{abk} S. Aaronson, S. Ben-David and R. Kothari. \href{https://arxiv.org/abs/1511.01937}{Separations in query complexity using cheat sheets}. STOC 2016.
 
@@ -380,5 +384,7 @@ G. Xu and D. Qiu. \href{https://doi.org/10.1007/s11128-020-02975-0}{From the sum
 
 \bibitem{xu}
 G. Xu, H. Zhang, M. Wu, S. Xue and M. Liu. \href{https://arxiv.org/abs/2610.24518}{Exact quantum query complexity of the five-bit symmetric Boolean function $\mathrm{EXACT}^{5}_{3,4}$}. arXiv:2610.24518 (2026).
+
+\bibitem{Lean} L. Blanchi, \emph{Dual Polynomial Extraction and Exact Composition in Quantum Query Complexity}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0/quantum-parity-composition}{GitHub, revision \texttt{81dd09c9}}.
 \end{thebibliography}
 \end{document}

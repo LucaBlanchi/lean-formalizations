@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/baumslag-solitar-stability.tex",
-  "site_commit": "f393e96ca86b66436c21f6afcb012adc781f5a82",
+  "site_commit": "662f79bb38bfe7790e27347a277f40979352313d",
   "sha256": {
-    "main.tex": "9238e65158eb340ed9530e884ae1d09bb7e8b7a4abe942ab89df63a13b50a6f8"
+    "main.tex": "3f65859fe1b3d418536f5fb052dd3dd99a8cd882aa8a946b53eaa56770d30e27"
   }
 }

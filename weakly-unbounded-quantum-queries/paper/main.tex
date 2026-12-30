@@ -252,6 +252,10 @@ Run the interference computation with squared amplitude $\eta=\delta/4$ and the 
 \]
 on two copies, since $2(kN+1+2N)\le2n$ for $k\ge3$. The cost is $k+4d+1+\log(4/\delta)+d/2=k+O(d+\log k)$, as required.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorems 1--3 for circuits with complex amplitudes and the standard bit oracle. For the space bound it treats both pure circuits and mixtures whose components may make different numbers of queries.
+
 \begin{thebibliography}{99}
 \bibitem{aa} S. Aaronson and A. Ambainis. \href{https://arxiv.org/abs/1411.5729}{Forrelation: A problem that optimally separates quantum from classical computing}. arXiv:1411.5729.
 
@@ -266,5 +270,7 @@ on two copies, since $2(kN+1+2N)\le2n$ for $k\ge3$. The cost is $k+4d+1+\log(4/\
 \bibitem{gs} U. Girish and R. A. Servedio. \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.72}{Forrelation is extremally hard}. ITCS 2026, 72:1--72:22.
 
 \bibitem{mnr} A. Montanaro, H. Nishimura and R. Raymond. \href{https://doi.org/10.1016/j.tcs.2011.04.043}{Unbounded-error quantum query complexity}. Theoret. Comput. Sci. 412 (2011). Numbering from \href{https://arxiv.org/abs/0712.1446}{arXiv:0712.1446}.
+
+\bibitem{Lean} L. Blanchi, \emph{Sharp Separations in Weakly Unbounded-Error Query Complexity}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/729373adbc83c52a95854285b3d46b6c1ef3194f/weakly-unbounded-quantum-queries}{GitHub, revision \texttt{729373ad}}.
 \end{thebibliography}
 \end{document}

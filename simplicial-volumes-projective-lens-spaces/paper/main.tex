@@ -375,6 +375,10 @@ If $u=v$, the $11$ faces cancel and $E$ consists of one $01$ face $[h,q]$ and on
 If $u=-v$, both distinct $11$ faces survive. Within each of the types $01$ and $10$ either both faces survive or neither does, since the first two words now have opposite coefficients. Six faces are impossible. With two or four faces, types $101$ and $111$ would give exactly one of each mixed type. Types $011$ and $110$ have an uncancelled $00$ face, and no other type has any $11$ face. This excludes every possible correction.
 \end{proof}
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorems 1, 2 and 9, Proposition 7 and Corollary 8 using singular chains on the spaces in question. For the disc bundles it constructs a uniform filling directly.
+
 \begin{thebibliography}{BBB}
 \bibitem[AK]{AK}
 S. Avvakumov and R. Karasev. \href{https://doi.org/10.1007/s00454-026-00823-z}{Topological lower bounds on the sizes of simplicial complexes and simplicial sets}. \emph{Discrete Comput. Geom.} \textbf{75} (2026), 661--666.
@@ -396,5 +400,7 @@ B. Richter. \href{https://arxiv.org/abs/0811.4704}{Divided power structures and 
 
 \bibitem[S]{S}
 R. Sauer. \href{https://doi.org/10.2140/gt.2016.20.1035}{Volume and homology growth of aspherical manifolds}. \emph{Geom. Topol.} \textbf{20} (2016), 1035--1059.
+
+\bibitem{Lean} L. Blanchi, \emph{Integral and p-Adic Simplicial Volumes of Real Projective Spaces and Lens Spaces}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0/simplicial-volumes-projective-lens-spaces}{GitHub, revision \texttt{81dd09c9}}.
 \end{thebibliography}
 \end{document}

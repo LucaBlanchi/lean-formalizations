@@ -1,7 +1,7 @@
 {
   "source": "src/content/ai-math/radical-rule-polynomial-calculus.tex",
-  "site_commit": "f393e96ca86b66436c21f6afcb012adc781f5a82",
+  "site_commit": "662f79bb38bfe7790e27347a277f40979352313d",
   "sha256": {
-    "main.tex": "6ff94509853129e2da46b263c1a4117c169446912039ba25314641915469f4f7"
+    "main.tex": "5811c55140d0eb6161bde239f0c551e1c0b2c1a7ef6b910c67101432bdff6d5f"
   }
 }

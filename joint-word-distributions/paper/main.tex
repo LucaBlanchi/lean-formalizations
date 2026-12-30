@@ -233,6 +233,10 @@ An isomorphism would carry the thirteen radical lines of one group to those of t
 
 \suppfile{verify_word_pairs.py}{Python verifier} (\texttt{anc/verify\_word\_pairs.py}). The script enumerates the projective points, checks the ranks and spans, and counts the hyperplane intersections using only the Python standard library.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves Theorems A and B, Corollaries 1 and 3 and Proposition 2. For Theorem B it counts pencils of alternating forms over the prime field and gives an explicit finite error bound.
+
 \begin{thebibliography}{99}
 \bibitem{ref1}
 W. Cocke and M.-C. Ho. \href{https://doi.org/10.1016/j.jalgebra.2018.10.022}{The probability distribution of word maps on finite groups}. \emph{J. Algebra} \textbf{518} (2019), 440--452.
@@ -257,5 +261,7 @@ L. Blanchi. \href{https://hexagonmath.org/abs/2612.03179v1}{Finite homomorphism 
 
 \bibitem{ref8}
 J. B. Wilson. \href{https://theoryofcomputing.org/articles/v015a019/}{The threshold for subgroup profiles to agree is logarithmic}. \emph{Theory Comput.} \textbf{15} (2019), no. 19, 1--25.
+
+\bibitem{Lean} L. Blanchi, \emph{Word Probabilities and Joint Distributions on Finite Groups}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/729373adbc83c52a95854285b3d46b6c1ef3194f/joint-word-distributions}{GitHub, revision \texttt{729373ad}}.
 \end{thebibliography}
 \end{document}

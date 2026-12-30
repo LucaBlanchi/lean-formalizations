@@ -138,6 +138,10 @@ For permutation matrices \(P,R\) of size \(N\) at Hamming distance \(d\), each c
 
 Thus the commutator defect stays bounded below while the local defect decays exponentially. Choose even \(n=O(\log(1/\delta))\) with local defect at most \(\delta\) and apply the word inequality of §1 to any exact solution. Qualitative Hilbert--Schmidt stability \cite[Corollary D(3)]{ref5} extends to all finite \(p\) by uniform equivalence on unitaries.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves both theorems for the standard presentation and either sign of the exponent. It also gives the logarithmic lower bounds for the rank metric and the normalized Schatten norms.
+
 \begin{thebibliography}{99}
 \bibitem{ref1}
 O. Becker, A. Lubotzky and A. Thom. \href{https://doi.org/10.1215/00127094-2019-0024}{Stability and invariant random subgroups}. \emph{Duke Math. J.} 168 (2019), 2207--2234.
@@ -159,5 +163,7 @@ T. Riley. \href{https://pi.math.cornell.edu/~riley/Teaching/Solvable_groups/The_
 
 \bibitem{ct}
 Y. Cornulier and R. Tessera. \href{https://doi.org/10.1007/s10240-016-0087-3}{Geometric presentations of Lie groups and their Dehn functions}. \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} 125 (2017), 79--219.
+
+\bibitem{Lean} L. Blanchi, \emph{Logarithmic Lower Bounds for Permutation Stability of Solvable Baumslag--Solitar Groups}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/81dd09c9ecbca498cf1cb72fdc73ea872b54d7d0/baumslag-solitar-stability}{GitHub, revision \texttt{81dd09c9}}.
 \end{thebibliography}
 \end{document}
