@@ -26,4 +26,24 @@ theorem optimal (q : ℤ) (hq : 2 ≤ q.natAbs) :
     Tendsto (fun δ : ℝ => log (1/δ) * W q δ) (𝓝[>] 0) (𝓝 (log q.natAbs/4)) := by
   exact rate q hq
 
+open Matrix
+open scoped Matrix ComplexOrder
+
+theorem rankLogarithmic (K : Type*) [Field K] (q : ℤ) (hq : 2 ≤ q.natAbs) (b : ℝ) (hb : b < log q.natAbs/8) :
+    ∀ᶠ δ in 𝓝[>] (0:ℝ), ∃ (Y : Type) (_ : Fintype Y) (_ : Nonempty Y)
+      (_ : DecidableEq Y) (A T : (Matrix Y Y K)ˣ),
+      rankDist (T*A) (A^q*T) ≤ δ ∧
+      ∀ C S : (Matrix Y Y K)ˣ, S*C = C^q*S →
+        b ≤ log (1/δ) * (rankDist A C + rankDist T S) := by
+  exact rankObstruction K q hq b hb
+
+theorem schattenLogarithmic (q : ℤ) (hq : 2 ≤ q.natAbs) (p : ℝ) (hp : 1 ≤ p)
+    (b : ℝ) (hb : b < log q.natAbs / (4*p)) :
+    ∀ᶠ δ in 𝓝[>] (0:ℝ), ∃ (Y : Type) (_ : Fintype Y) (_ : Nonempty Y)
+      (_ : DecidableEq Y) (A T : unitary (Matrix Y Y ℂ)),
+      schatten p (T*A) (A^q*T) ≤ δ ∧
+      ∀ C S : unitary (Matrix Y Y ℂ), S*C = C^q*S →
+        b ≤ log (1/δ) * (schatten p A C + schatten p T S) := by
+  exact schattenObstruction q hq p hp b hb
+
 end BSStability

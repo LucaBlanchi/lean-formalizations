@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Basic.Complex.Basic
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
@@ -10,6 +12,9 @@ public import Mathlib.Logic.Equiv.Fintype
 /-! Product success scores at a fixed query rate. -/
 @[expose] public section
 noncomputable section
+/-- Use one named proof for the numeral 2 in definitions across modules. -/
+theorem DirectProduct.twoAtLeastTwo : Nat.AtLeastTwo (1 + 1) := by infer_instance
+
 namespace DirectProduct
 open Finset
 open scoped Classical
@@ -164,9 +169,11 @@ def Interfere (enc : X → Cube A) (n q : ℕ) (f : Word X n → ℝ) :=
     Pure (Fin n × A) W q u ∧ Pure (Fin n × A) W q v ∧
     ∀ x,f x = dot (u (input enc x)) (v (input enc x))
 
+attribute [local instance] DirectProduct.twoAtLeastTwo in
 def priorBias (enc : X → Cube A) (τ : Vec X) (r : ℝ) : Bounds :=
   fun n => {a | ∃ f,Interfere enc n ⌈r*n/2⌉₊ f ∧ a ≤ payoff τ f}
 
+attribute [local instance] DirectProduct.twoAtLeastTwo in
 def worstBias (enc : X → Cube A) (F : Vec X) (r : ℝ) : Bounds :=
   fun n => {a | ∃ f,Interfere enc n ⌈r*n/2⌉₊ f ∧ ∀ x,a ≤ (∏ i,F (x i))*f x}
 
@@ -199,6 +206,7 @@ def tone (i : Fin n) (x : Label n h) : ℝ := if i ∈ x.2.val then -1 else 1
 def code (x : Label n h) : Cube (Fin n) :=
   fun i => if i ∈ x.2.val then !x.1 else x.1
 
+attribute [local instance] DirectProduct.twoAtLeastTwo in
 def ratio (b j : ℕ) : ℝ := b / ((b:ℝ)+2*j)
 
 def step (z u t : ℝ) := z * (u+z*t)/(1+u*z*t)
@@ -217,6 +225,7 @@ def diag {X : Type} (f : Vec X) : Vec X →ₗ[ℝ] Vec X where
 
 def layerRate (n h : ℕ) (r : ℝ) := biasRate code (signed (uniformLaw (Label n h)) target) r
 
+attribute [local instance] DirectProduct.twoAtLeastTwo in
 def admissible {X A : Type} [Fintype X] (enc : X → Cube A) (F : Vec X) (H : End X) :=
   self H ∧ (∀ v,H (diag F v) = -diag F (H v)) ∧
   ∀ i v, dot (H v) v - dot (H (toggle enc i v)) (toggle enc i v) ≤ 2*dot v v
@@ -225,6 +234,112 @@ def signedAdv {X A : Type} [Fintype X] (enc : X → Cube A) (F : Vec X) :=
   sSup {a : ℝ | ∃ H, admissible enc F H ∧ ∃ v, 0 < dot v v ∧ a * dot v v = dot (H v) v}
 
 end DirectProduct.Layers
+
+namespace DirectProduct
+
+open Finset
+open scoped Classical
+variable {A W : Type} [Fintype W]
+
+/-- Real part of the Hermitian product. Its diagonal is the squared norm. -/
+def overlap (u v : W → ℂ) : ℝ :=
+  ∑ i, ((u i).re * (v i).re + (u i).im * (v i).im)
+
+structure UnitaryGate (W : Type) [Fintype W] where
+  act : (W → ℂ) →ₗ[ℂ] (W → ℂ)
+  preserve : ∀ u v, overlap (act u) (act v) = overlap u v
+
+inductive ComplexRun (A W : Type) [Fintype W] :
+    ℕ → (Cube A → W → ℂ) → Prop
+  | start (v : W → ℂ) (hv : overlap v v = 1) : ComplexRun A W 0 (fun _ => v)
+  | free {q v} (h : ComplexRun A W q v) (U : UnitaryGate W) :
+      ComplexRun A W q (fun x => U.act (v x))
+  | query {q v} (h : ComplexRun A W q v) (p : W → Option A) :
+      ComplexRun A W (q+1) (fun x w => (phase x (p w) : ℂ) * v x w)
+
+
+variable {X Y : Type} {n q : ℕ}
+
+def weight (z : ℂ) := z.re^2 + z.im^2
+
+def complexSuccess (enc : X → Cube A) (R : X → Y → Prop)
+    (v : Cube (Fin n × A) → W → ℂ) (o : W → Word Y n) (x : Word X n) :=
+  ∑ w,if ∀ i,R (x i) (o w i) then weight (v (input enc x) w) else 0
+
+def ComplexDecision (enc : X → Cube A) (n q : ℕ) (f : Word X n → ℝ) :=
+  ∃ (W : Type) (_ : Fintype W) (u : Cube (Fin n × A) → W → ℂ) (o : W → ℝ),
+    ComplexRun (Fin n × A) W q u ∧ (∀ i,o i*o i=1) ∧
+    ∀ x,f x = ∑ i,o i*weight (u (input enc x) i)
+
+end DirectProduct
+
+namespace DirectProduct.Hermitian
+open Layers
+open Finset hiding diag
+variable {X Y A : Type} [Fintype X]
+
+abbrev Operator (X : Type) := (X → ℂ) →ₗ[ℂ] (X → ℂ)
+
+def mult (F : Vec X) (v : X → ℂ) := fun x => (F x:ℂ)*v x
+
+def flipAt (enc : X → Cube A) (i : A) := mult (fun x => phase (enc x) (some i))
+
+attribute [local instance] DirectProduct.twoAtLeastTwo in
+def feasible (enc : X → Cube A) (F : Vec X) (H : Operator X) :=
+  (∀ u v,overlap (H u) v = overlap u (H v)) ∧ (∀ v,H (mult F v) = -mult F (H v)) ∧
+  ∀ i v,overlap (H v) v - overlap (H (flipAt enc i v)) (flipAt enc i v) ≤ 2*overlap v v
+
+def bound (enc : X → Cube A) (F : Vec X) :=
+  sSup {a : ℝ | ∃ H, feasible enc F H ∧ ∃ v, 0 < overlap v v ∧ a * overlap v v = overlap (H v) v}
+
+open scoped Classical
+
+abbrev Form (X : Type) := (X → X → ℂ) →ₗ[ℝ] ℝ
+
+def projector (u : X → ℂ) : X → X → ℂ :=
+  fun i j => ⟨(u i).re*(u j).re + (u i).im*(u j).im,(u i).im*(u j).re - (u i).re*(u j).im⟩
+
+def contractive (enc : X → Cube A) (z : ℝ) (P : Form X) :=
+  ∀ i v,z^2 * P (projector (flipAt enc i v)) ≤ P (projector v)
+
+def searchPrice (enc : X → Cube A) (R : X → Y → Prop) (p : Vec X) (z : ℝ) :=
+  sInf {c | ∃ P,contractive enc z P ∧ c = P 1 ∧
+    ∀ a v,(∑ x,if R x a then p x * weight (v x) else 0) ≤ P (projector v)}
+
+def xorPrice (enc : X → Cube A) (τ : Vec X) (z : ℝ) :=
+  sInf {c | ∃ P,contractive enc z P ∧ c = P 1 ∧
+    ∀ v,weight (∑ x,(τ x:ℂ) * v x) ≤ P (projector v)}
+
+end DirectProduct.Hermitian
+
+namespace DirectProduct
+open Finset Filter Topology
+open scoped Classical
+
+def Clock.third (n : ℕ) := (n:ℝ)^((1:ℝ)/3)
+
+open Clock
+variable {X A : Type}
+
+attribute [local instance] DirectProduct.twoAtLeastTwo in
+def budgets (enc : X → Cube A) (F : Vec X) (ε : ℝ) (k : ℕ) : Set ℕ :=
+  {q | ∃ f,Decision enc k q f ∧ ∀ w,1-2*ε ≤ (∏ i,F (w i))*f w}
+
+attribute [local instance] DirectProduct.twoAtLeastTwo in
+def cubicCost (enc : X → Cube A) (F : Vec X) (D : ℝ) :=
+  ∃ ε₀ : ℝ,0 < ε₀ ∧ ∀ ε : ℝ,0 < ε → ε < ε₀ → ∃ c C : ℝ,0 < c ∧ 0 < C ∧
+    ∀ᶠ k in atTop,∃ q,IsLeast (budgets enc F ε k) q ∧
+      D*k/2 + c*third k ≤ q ∧ (q:ℝ) ≤ D*k/2 + C*third k
+
+namespace Majority
+variable {n : ℕ}
+
+def bits (x : Cube (Fin n)) := univ.filter (fun i => x i = true)
+
+def sign (x : Cube (Fin n)) : ℝ := if (bits x).card ≤ n/2 then 1 else -1
+
+end Majority
+end DirectProduct
 
 namespace DirectProduct
 open Finset Filter Topology
@@ -305,5 +420,45 @@ omit [Fintype A] in
 theorem subcritical_xor {enc : X → Cube A} {F : Vec X} (hf : ∀ i,F i*F i=1)
     {r : ℝ} (hr : 0 ≤ r) (hlt : r < signedAdv enc F) :
     ∃ c : ℝ,0 < c ∧ c < 1 ∧ ∀ᶠ n in atTop, ∀ a ∈ worstBias enc F r n, a ≤ c^n := by sorry
+
+theorem critical_xor {enc : X → Cube A} {F : Vec X} (hi : Function.Injective enc) (hf : ∀ i,F i*F i=1) :
+    ∃ B : ℝ,0 < B ∧ ∀ᶠ n in atTop,
+      Real.exp (-B*Clock.third n) ∈ worstBias enc F (signedAdv enc F) n := by sorry
+
+theorem supercritical_xor {enc : X → Cube A} {F : Vec X} (hi : Function.Injective enc)
+    (hf : ∀ i,F i*F i=1) {r : ℝ} (hr : signedAdv enc F < r) :
+    Tendsto (fun n => sSup (worstBias enc F r n)) atTop (𝓝 1) := by sorry
+
+theorem amortized_xor {enc : X → Cube A} {F : Vec X} (hi : Function.Injective enc)
+    (hf : ∀ i,F i*F i=1) {ε : ℝ} (he : 0 < ε) :
+    ∃ C : ℝ,0 < C ∧ ∀ᶠ k in atTop,∃ q,IsLeast (budgets enc F ε k) q ∧
+      (q:ℝ) ≤ signedAdv enc F * k/2 + C*Clock.third k := by sorry
+
+theorem complementary_cost {n h b : ℕ} (hn : b+2*h=n) (hb : 0 < b) (hh : 0 < h) :
+    cubicCost (code (n:=n) (h:=h)) target (((n:ℝ)+1)/(b+1)) := by sorry
+
+theorem majority_cost {n h : ℕ} (hn : 2*h+1=n) (hh : 0 < h) :
+    cubicCost (id : Cube (Fin n) → Cube (Fin n)) Majority.sign ((n+1:ℝ)/2) := by sorry
+
+theorem majority_adversary {n h : ℕ} (hn : 2*h+1=n) (hh : 0 < h) :
+    signedAdv (id : Cube (Fin n) → Cube (Fin n)) Majority.sign = (n+1:ℝ)/2 := by sorry
+
+omit [Fintype X] [Nonempty X] [Fintype A] [Fintype Y] [Nonempty Y] in
+theorem complex_search {enc : X → Cube A} {R : X → Y → Prop} {n q : ℕ} {f : Word X n → ℝ} :
+    Search enc R n q f ↔ ∃ (I : Type) (_ : Fintype I) (v : Cube (Fin n × A) → I → ℂ)
+      (o : I → Word Y n),ComplexRun (Fin n × A) I q v ∧ f = complexSuccess enc R v o := by sorry
+
+omit [Fintype X] [Nonempty X] [Fintype A] in
+theorem complex_decision {enc : X → Cube A} {n q : ℕ} {f : Word X n → ℝ} :
+    ComplexDecision enc n q f ↔ Decision enc n q f := by sorry
+
+omit [Nonempty X] [Fintype A] in
+theorem complex_adversary (enc : X → Cube A) (F : Vec X) :
+    Hermitian.bound enc F = signedAdv enc F := by sorry
+
+omit [Nonempty X] [Fintype A] [Fintype Y] [Nonempty Y] in
+theorem complex_prices (enc : X → Cube A) (R : X → Y → Prop) (p τ : Vec X) (z : ℝ) :
+    Hermitian.searchPrice enc R p z = value enc R p z ∧
+    Hermitian.xorPrice enc τ z = cohValue enc τ z := by sorry
 
 end DirectProduct

@@ -20,7 +20,7 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Both main theorems for every integer q of absolute value at least two. The rank and Schatten extensions are outside this development.
+    Both main theorems for every integer q of absolute value at least two. Includes the logarithmic lower bounds for invertible matrices in normalized rank distance over every field and for unitaries in every finite normalized Schatten p-distance for p at least one.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -31,15 +31,15 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 15 minutes
+        wall_time: approximately 30 minutes across two sessions
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
-      prompting_notes: Prove the logarithmic lower bound and optimal normalized word test from first principles.
+      prompting_notes: Prove the logarithmic lower bound and optimal normalized word test from first principles, then extend the obstruction to both matrix metrics.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
 fidelity:
   divergences: >-
-    A modular clock with a digit register produces a commutator moving every point. A balanced walk argument bounds word errors directly, with an extra polynomial factor in place of the sharper filling area lemma.
+    A modular clock with a digit register produces a commutator moving every point. A balanced walk argument bounds word errors directly, with an extra polynomial factor in place of the sharper filling area lemma. The unitary proof telescopes with a trace pairing dominated by each Schatten distance.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -72,4 +72,14 @@ alignment:
       module: Solution
       status: proved
       note: Limit of the normalized word obstruction times the natural logarithm.
+    - source: Rank and Schatten metrics
+      lean: BSStability.rankLogarithmic
+      module: Solution
+      status: proved
+      note: Eventual witnesses against all invertible corrections over any field, at every constant below log(Q)/8.
+    - source: Rank and Schatten metrics
+      lean: BSStability.schattenLogarithmic
+      module: Solution
+      status: proved
+      note: Eventual witnesses against all unitary corrections at every constant below log(Q)/(4p).
 acknowledgements: Lean, Mathlib and the Palomar project template.

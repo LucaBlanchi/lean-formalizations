@@ -1,4 +1,6 @@
 module
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Data.Finset.SymmDiff
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
@@ -10,6 +12,9 @@ public import Mathlib.Algebra.BigOperators.Fin
 subspaces. The unassigned subspace is the idle part of a query. -/
 @[expose] public section
 noncomputable section
+/-- Use one named proof for the numeral 2 in definitions across modules. -/
+theorem ParityComposition.twoAtLeastTwo : Nat.AtLeastTwo (1 + 1) := by infer_instance
+
 namespace ParityComposition
 open Finset
 open scoped Classical
@@ -146,6 +151,7 @@ variable {D C H : Finset (Finset A)}
 def lin (D : Finset (Finset A)) := ∅ ∈ D ∧ ∀ u ∈ D, ∀ v ∈ D, u ∆ v ∈ D
 def mask (s : Finset A) (x : Cube A) := ∏ i ∈ s, sign (x i)
 def test (D : Finset (Finset A)) (x : Cube A) := decide (∀ s ∈ D, mask s x = 1)
+attribute [local instance] ParityComposition.twoAtLeastTwo in
 def tail (n q : ℕ) : ℝ := (#{s : Finset (Fin n) | q < #s}:ℝ) / 2^n
 
 end Code
@@ -166,6 +172,7 @@ def supportWord : List (Option A) → Finset A
   | none :: l => supportWord l
   | some i :: l => {i} ∆ supportWord l
 
+attribute [local instance] ParityComposition.twoAtLeastTwo in
 def coeff (p : Vec (Cube A)) (s : Finset A) :=
   inner (Code.mask s) p / 2^Fintype.card A
 
@@ -180,6 +187,177 @@ open Finset
 open scoped Classical
 
 variable {A B W : Type} [Fintype A] [Fintype B] [Fintype W]
+
+/-! Real and complex models for exact query budgets. Idle calls allow padding. -/
+/-- Real part of the Hermitian product. Its diagonal is the squared norm. -/
+def realPart (u v : W → ℂ) : ℝ :=
+  ∑ i, ((u i).re * (v i).re + (u i).im * (v i).im)
+
+structure UnitaryGate (W : Type) [Fintype W] where
+  act : (W → ℂ) →ₗ[ℂ] (W → ℂ)
+  preserve : ∀ u v, realPart (act u) (act v) = realPart u v
+
+
+abbrev CCircuitFn (A W : Type) := Cube A → (W → ℂ) → W → ℂ
+
+/-- Coordinate phase oracles in the eigenbasis of the bit flip. -/
+inductive CCircuit (A W : Type) [Fintype W] : ℕ → CCircuitFn A W → Prop
+  | start : CCircuit A W 0 (fun _ z => z)
+  | free {q U} (h : CCircuit A W q U) (G : UnitaryGate W) :
+      CCircuit A W q (fun x z => G.act (U x z))
+  | query {q U} (h : CCircuit A W q U) (p : W → Option A) :
+      CCircuit A W (q+1) (fun x z i => (letter x (p i) : ℂ)*U x z i)
+
+def herm (u v : W → ℂ) : ℂ := ⟨realPart u v,realPart (Complex.I • u) v⟩
+
+def celement (p : Vec (Cube A)) (t : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (U : CCircuitFn A W) (a b : W → ℂ),
+    CCircuit A W t U ∧ realPart a a = 1 ∧ realPart b b = 1 ∧
+    ∀ x, herm b (U x a) = (p x : ℂ)
+
+def cphase (f : Cube A → Bool) (t : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (U : CCircuitFn A W) (a b : W → ℂ),
+    CCircuit A W t U ∧ realPart a a = 1 ∧ realPart b b = 1 ∧
+    ∀ x,U x a = (sign (f x):ℂ) • b
+
+attribute [local instance] ParityComposition.twoAtLeastTwo in
+def cdecision (f : Cube A → Bool) (ε : ℝ) (t : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (U : CCircuitFn A W) (a : W → ℂ) (M : UnitaryGate W),
+    CCircuit A W t U ∧ realPart a a = 1 ∧ (∀ u, M.act (M.act u) = u) ∧
+    ∀ x,1-2*ε ≤ sign (f x)*realPart (U x a) (M.act (U x a))
+
+def bitCall (p : W → Option A) (x : Cube A) (v : Bool × W → ℂ) (i : Bool × W) :=
+  v (Bool.xor i.1 ((p i.2).elim false x),i.2)
+
+inductive BitCircuit (A W : Type) [Fintype W] : ℕ → CCircuitFn A (Bool × W) → Prop
+  | start : BitCircuit A W 0 (fun _ z => z)
+  | free {q U} (h : BitCircuit A W q U) (G : UnitaryGate (Bool × W)) :
+      BitCircuit A W q (fun x z => G.act (U x z))
+  | query {q U} (h : BitCircuit A W q U) (p : W → Option A) :
+      BitCircuit A W (q+1) (fun x z => bitCall p x (U x z))
+
+def bitPhase (f : Cube A → Bool) (t : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (U : CCircuitFn A (Bool × W)) (a b : Bool × W → ℂ),
+    BitCircuit A W t U ∧ realPart a a = 1 ∧ realPart b b = 1 ∧
+    ∀ x,U x a = (sign (f x):ℂ) • b
+
+attribute [local instance] ParityComposition.twoAtLeastTwo in
+def bitDecision (f : Cube A → Bool) (ε : ℝ) (t : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (U : CCircuitFn A (Bool × W))
+    (a : Bool × W → ℂ) (M : UnitaryGate (Bool × W)),
+    BitCircuit A W t U ∧ realPart a a = 1 ∧ (∀ u, M.act (M.act u) = u) ∧
+    ∀ x,1-2*ε ≤ sign (f x)*realPart (U x a) (M.act (U x a))
+
+attribute [local instance] ParityComposition.twoAtLeastTwo in
+def component (M : UnitaryGate W) (b : Bool) (u : W → ℂ) :=
+  (2:ℂ)⁻¹ • (u + (sign b:ℂ) • M.act u)
+
+def probability (M : UnitaryGate W) (b : Bool) (u : W → ℂ) :=
+  realPart (component M b u) (component M b u)
+
+def bitElement (p : Vec (Cube A)) (q : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (U : CCircuitFn A (Bool × W)) (a b : Bool × W → ℂ),
+    BitCircuit A W q U ∧ realPart a a = 1 ∧ realPart b b = 1 ∧
+    ∀ x,realPart b (U x a) = p x
+
+def element (p : Vec (Cube A)) (t : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (U : CircuitFn A W) (a b : Vec W),
+    Circuit A W t U ∧ inner a a = 1 ∧ inner b b = 1 ∧ ∀ x,inner b (U x a) = p x
+
+def fcbNorm (p : Vec (Cube A)) (t : ℕ) := sInf {r : ℝ | FourierBound p t r}
+
+def blockCompose (f : Cube A → Bool) (g : Cube B → Bool) (x : Cube (A × B)) :=
+  f (fun i => g (fun j => x (i,j)))
+
+def literal (g : Cube B → Bool) := ∃ i b,∀ x,g x = Bool.xor b (x i)
+
+def batch (s : W → Finset A) (x : Cube A) (v : Vec W) : Vec W :=
+  fun w => Code.mask (s w) x * v w
+
+attribute [local instance] ParityComposition.twoAtLeastTwo in
+def parallel (f : Cube A → Bool) (ε : ℝ) (q : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (s : W → Finset A) (a : Vec W) (M : Gate W),
+    (∀ i,#(s i) ≤ q) ∧ inner a a = 1 ∧ (∀ u,M.act (M.act u) = u) ∧
+    ∀ x,1-2*ε ≤ sign (f x)*inner (batch s x a) (M.act (batch s x a))
+
+def parallelError (f : Cube A → Bool) (q : ℕ) := sInf {ε : ℝ | 0 ≤ ε ∧ parallel f ε q}
+
+def parallelCost (f : Cube A → Bool) := sInf {q | parallel f 0 q}
+
+def squares (p : Vec (Cube A)) (q : ℕ) :=
+  ∃ (I : Type) (_ : Fintype I) (v : Cube A → Vec I),
+    (∀ i, (fun x => v x i) ∈ low A (q+1)) ∧ ∀ x, inner (v x) (v x) = p x
+
+def relaxed (f : Cube A → Bool) (ε : ℝ) (q : ℕ) :=
+  ∃ p,squares p q ∧ squares (1-p) q ∧ ∀ x,|p x - (if f x then 1 else 0)| ≤ ε
+
+def sosError (f : Cube A → Bool) (q : ℕ) := sInf {ε : ℝ | 0 ≤ ε ∧ relaxed f ε q}
+
+def scheduled (s : W → List (Option A)) (x : Cube A) (v : W → ℂ) (i : W) :=
+  (word (s i) x:ℂ)*v i
+
+attribute [local instance] ParityComposition.twoAtLeastTwo in
+def cparallel (f : Cube A → Bool) (ε : ℝ) (q : ℕ) :=
+  ∃ (W : Type) (_ : Fintype W) (s : W → List (Option A)) (a : W → ℂ) (M : UnitaryGate W),
+    (∀ i,(s i).length = q) ∧ realPart a a = 1 ∧ (∀ u,M.act (M.act u) = u) ∧
+    ∀ x,1-2*ε ≤ sign (f x)*realPart (scheduled s x a) (M.act (scheduled s x a))
+
+def complexLow (A : Type) (d : ℕ) : Submodule ℂ (Cube A → ℂ) :=
+  Submodule.span ℂ {u | ∃ n < d, ∃ a : Fin n → A, u = fun x => (character a x:ℂ)}
+
+def complexSquares (p : Vec (Cube A)) (q : ℕ) :=
+  ∃ (I : Type) (_ : Fintype I) (v : Cube A → I → ℂ),
+    (∀ i, (fun x => v x i) ∈ complexLow A (q+1)) ∧ ∀ x, realPart (v x) (v x) = p x
+
+def restrictedCosts (n : ℕ) (ε : ℝ) :=
+  {q : ℕ | ∃ f : Cube (Fin n) → Bool, sosCost f ≤ n/2 ∧ Q f ε = q}
+
+/-- Each source bit is a constant or one target variable, possibly complemented. -/
+def projects {A B : Type} (f : Cube A → Bool) (g : Cube B → Bool) :=
+  ∃ (p : A → Option B) (b : A → Bool),∀ x,
+    f (fun i => Bool.xor (b i) ((p i).elim false x)) = g x
+
+namespace Fano
+
+abbrev Select (k : ℕ) := (Fin 3 × Bool) ⊕ Fin k
+abbrev Bits (k : ℕ) := Select k ⊕ Fin 7
+
+def line : Fin 7 → Fin 3 → Fin 7 :=
+  ![![0,1,2],![0,3,4],![0,5,6],![1,3,5],![1,4,6],![2,3,6],![2,4,5]]
+
+def select {k : ℕ} (x : Cube (Select k)) (i : Fin 3) :=
+  Bool.xor (x (.inl (i,true))) (x (.inl (i,false)))
+
+def block (k : ℕ) (s : Cube (Fin 3) → Fin 7) (x : Cube (Bits k)) :=
+  Bool.xor (parity _ (x ∘ Sum.inl)) (parity _ (x ∘ Sum.inr ∘ line (s (select (x ∘ Sum.inl)))))
+
+end Fano
+
+namespace Code
+open scoped symmDiff
+variable [DecidableEq A]
+
+def missing (D : Finset (Finset A)) (r : ℕ) :=
+  sInf {m : ℕ | ∃ s : Finset A,#{u ∈ D | r < #(u ∆ s)} = m}
+
+def distance (D : Finset (Finset A)) (s : Finset A) :=
+  sInf {j : ℕ | ∃ u ∈ D,#(u ∆ s) = j}
+
+def radius (D : Finset (Finset A)) := univ.sup (distance D)
+
+end Code
+
+namespace Blocks
+variable {I : Type} [Fintype I] [DecidableEq I]
+
+abbrev Domain (n : I → ℕ) := Σ i,Fin (n i)
+
+def andParity (n : I → ℕ) (x : Cube (Domain n)) :=
+  decide (∀ i,parity (Fin (n i)) (fun j => x ⟨i,j⟩) = true)
+
+def cost (n : I → ℕ) := ∑ i,(n i+1)/2
+
+end Blocks
 
 theorem extraction {t d : ℕ} {ψ : Vec (Cube B)} {U : CircuitFn (A ⊕ B) W}
     (hU : Circuit (A ⊕ B) W t U) (h : dual ψ d) :
@@ -289,5 +467,113 @@ theorem error_exponent (q : ℕ → ℕ)
       (∀ᶠ n in atTop, a n + 2*b n = n ∧ #(E n) ≤ a n ∧ sos (f n) (q n) ∧
         0 < error (f n) (q n) ∧ 0 < tail n (q n) ∧ tail n (q n) < 1) ∧
       Tendsto (fun n => log (error (f n) (q n)) / log (tail n (q n))) atTop (𝓝 2) := by sorry
+
+theorem bit_queries (f : Cube A → Bool) (ε : ℝ) (q : ℕ) :
+    (bitDecision f ε q ↔ decision f ε q) ∧ (bitPhase f q ↔ phase f q) ∧
+    (cdecision f ε q ↔ decision f ε q) ∧ (cphase f q ↔ phase f q) := by sorry
+
+theorem bit_readout (f : Cube A → Bool) (ε : ℝ) (q : ℕ) :
+    bitDecision f ε q ↔
+      ∃ (W : Type) (_ : Fintype W) (U : CCircuitFn A (Bool × W))
+        (a : Bool × W → ℂ) (M : UnitaryGate (Bool × W)),
+        BitCircuit A W q U ∧ realPart a a = 1 ∧ (∀ u,M.act (M.act u) = u) ∧
+        ∀ x,probability M (!(f x)) (U x a) ≤ ε := by sorry
+
+theorem bit_extraction {t d : ℕ} {ψ : Vec (Cube B)} {U : CCircuitFn (A ⊕ B) (Bool × W)}
+    (hU : BitCircuit (A ⊕ B) W t U) (h : dual ψ d) :
+    ∃ (H : Type) (_ : Fintype H) (J K : (Bool × W → ℂ) →ₗ[ℂ] (Bool × H → ℂ))
+      (V : CCircuitFn A (Bool × H)),
+      (∀ u v,herm (J u) (J v) = herm u v) ∧
+      (∀ u v,herm (K u) (K v) = herm u v) ∧ BitCircuit A H (t-d) V ∧
+      ∀ x v w,herm (K w) (V x (J v)) = ∑ y,(ψ y:ℂ)*herm w (U (combine x y) v) := by sorry
+
+theorem bit_cancellation {t d : ℕ} {ψ : Vec (Cube B)} {U : CCircuitFn (A ⊕ B) (Bool × W)}
+    (hU : BitCircuit (A ⊕ B) W t U) (h : dual ψ d) (ht : t < d) (x : Cube A)
+    (v w : Bool × W → ℂ) : ∑ y,(ψ y:ℂ)*herm w (U (combine x y) v) = 0 := by sorry
+
+theorem fano_blocks (k : ℕ) {s : Cube (Fin 3) → Fin 7} (hs : Function.Surjective s) :
+    td (Fano.block k s) = 9+k ∧ L₀ (Fano.block k s) = 9+k ∧
+    ¬projects (Fano.block k s) (parity (Fin (9+k))) := by sorry
+
+theorem fano_five :
+    ∃ g : Cube (Fano.Bits 1) → Bool, ¬projects g (parity (Fin 10)) ∧
+      ∀ (A : Type) [Fintype A] (f : Cube A → Bool) (ε : ℝ),0 ≤ ε → ε < 1/2 →
+        Q (xorFn f g) ε = Q f ε + 5 := by sorry
+
+theorem block_substitution {f : Cube A → Bool} {g : Cube B → Bool} (hf : td f = L₀ f)
+    (hg : td g = L₀ g) {ε : ℝ} (p : 0 ≤ ε) (k : ε < 1/2) :
+    td (blockCompose f g) = td f*td g ∧ L₀ (blockCompose f g) = td f*td g ∧
+    L (blockCompose f g) ε = td f*td g ∧ Q (blockCompose f g) ε = (td f*td g+1)/2 := by sorry
+
+theorem multiplicative_blocks (g : Cube B → Bool) (c : ℕ) (h : ∃ x y,g x ≠ g y) :
+    ((∀ (A : Type) [Fintype A] (f : Cube A → Bool) (ε : ℝ),0 ≤ ε → ε < 1/2 →
+      Q (blockCompose f g) ε = c*Q f ε) ↔ c = 1 ∧ literal g) ∧
+    ((∀ (A : Type) [Fintype A] (f : Cube A → Bool) (ε : ℝ),0 ≤ ε → ε < 1/2 →
+      L (blockCompose f g) ε = c*L f ε) ↔ c = 1 ∧ literal g) := by sorry
+
+theorem fourier_ball (p : Vec (Cube A)) (t : ℕ) :
+    (FourierBound p t 1 ↔ bitElement p t) ∧ (FourierBound p t 1 ↔ element p t) ∧
+    (FourierBound p t 1 ↔ celement p t) := by sorry
+
+theorem fourier_maximum (A : Type) [Fintype A] (q : ℕ) (hq : Fintype.card A ≤ 2*q) :
+    ∃ E : ℝ,IsGreatest (Set.range (fun f : Cube A → Bool => error f q)) E ∧
+      0 ≤ E ∧ E < 1/2 ∧
+      IsGreatest {r : ℝ | ∃ p : Vec (Cube A),(∀ x,|p x| ≤ 1) ∧ fcbNorm p (2*q) = r}
+        (1/(1-2*E)) := by sorry
+
+theorem two_bit_norm :
+    IsGreatest {r : ℝ | ∃ p : Vec (Cube Bool),(∀ x,|p x| ≤ 1) ∧ fcbNorm p 2 = r}
+      (5/4) := by sorry
+
+theorem single_point [Nonempty A] (y : Cube A) :
+    error (fun x => decide (x = y)) (Fintype.card A-1) =
+      1/(1+((2:ℝ)^Fintype.card A-1)^2) := by sorry
+
+theorem parallel_squares (f : Cube A → Bool) (ε : ℝ) (q : ℕ) (p : Vec (Cube A)) :
+    (cparallel f ε q ↔ parallel f ε q) ∧ (complexSquares p q ↔ squares p q) ∧
+    (parallel f ε q → decision f ε q) ∧ (decision f ε q → relaxed f ε q) ∧
+    sosError f q ≤ error f q ∧ error f q ≤ parallelError f q := by sorry
+
+theorem sos_asymptotic {ε₀ : ℝ} (he : 0 < ε₀) (he' : ε₀ < 1/10) :
+    ∃ c : ℝ,0 < c ∧ ∀ᶠ n : ℕ in atTop,4 ∣ n → ∀ ε : ℝ,0 < ε → ε ≤ ε₀ →
+      ∃ q,IsGreatest (restrictedCosts n ε) q ∧
+        (n:ℝ)/2+c*min (n:ℝ) (√(n*log (1/ε))) ≤ q ∧
+        (q:ℝ) ≤ n/2+2*min (n:ℝ) (√(n*log (1/ε))) := by sorry
+
+theorem code_errors [DecidableEq A] {D : Finset (Finset A)} (h : Code.lin D) (hd : 1 < #D)
+    (r : ℕ) :
+    let m : ℝ := Code.missing D r
+    let d : ℝ := #D
+    m/(m+(d-m)*(d-1)) ≤ sosError (test D) r ∧
+    sosError (test D) r ≤ error (test D) r ∧
+    error (test D) r ≤ parallelError (test D) r ∧
+    parallelError (test D) r ≤ m^2/(m^2+(d-m)^2) := by sorry
+
+theorem one_missing [DecidableEq A] {D : Finset (Finset A)} {r : ℕ} (h : Code.lin D) (hd : 1 < #D)
+    (hm : Code.missing D r = 1) :
+    let e := 1/(1+(#D-1:ℝ)^2)
+    sosError (test D) r = e ∧ error (test D) r = e ∧ parallelError (test D) r = e := by sorry
+
+theorem code_radius [DecidableEq A] {D : Finset (Finset A)} (h : Code.lin D) :
+    let k := Fintype.card A - Code.radius D
+    sosCost (test D) = k ∧ Q (test D) 0 = k ∧ parallelCost (test D) = k := by sorry
+
+theorem and_parities {I : Type} [Fintype I] [DecidableEq I] {n : I → ℕ} (hn : ∀ i,0 < n i) :
+    sosCost (Blocks.andParity n) = Blocks.cost n ∧ Q (Blocks.andParity n) 0 = Blocks.cost n ∧
+    parallelCost (Blocks.andParity n) = Blocks.cost n := by sorry
+
+theorem and_odd_parities {I : Type} [Fintype I] [DecidableEq I] [Nonempty I]
+    {n : I → ℕ} (ho : ∀ i,n i % 2 = 1) :
+    let q := Blocks.cost n - 1
+    let e := 1/(1+((2:ℝ)^Fintype.card I-1)^2)
+    sosError (Blocks.andParity n) q = e ∧ error (Blocks.andParity n) q = e ∧
+    parallelError (Blocks.andParity n) q = e := by sorry
+
+theorem sharp_code_gap {a b q r : ℕ} (u : 0 < a) (l : q < a) (v : 2*b ≤ q) (e : r+b = q)
+    (p₁ : 0 < tail a r) (p₂ : tail a r ≤ 1/2) (y : 16*a*tail a q ≤ tail a r^2) :
+    ∃ E : Finset (Finset (Fin a)), #E ≤ a ∧
+      sos (xorFn (test E) (parity (Fin (2*b)))) q ∧
+      tail a r^2/(32*a:ℝ) ≤ error (xorFn (test E) (parity (Fin (2*b)))) q ∧
+      error (xorFn (test E) (parity (Fin (2*b)))) q ≤ tail a r^2/(tail a r^2+(1-tail a r)^2) := by sorry
 
 end ParityComposition

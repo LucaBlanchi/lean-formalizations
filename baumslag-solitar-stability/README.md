@@ -4,7 +4,7 @@
 
 [Paper](paper/main.tex) · [Proof guide and scope](COVERAGE.md)
 
-Lean proofs of both main theorems, for either sign of the exponent. The finite construction and upper bound differ from the paper. The final discussion of rank and Schatten metrics is outside the formalization.
+Lean proofs of both main theorems, for either sign of the exponent. The finite construction and upper bound differ from the paper. The project also gives logarithmic lower bounds for arbitrary invertible corrections over any field in normalized rank distance, and arbitrary unitary corrections in normalized Schatten distance for every real p ≥ 1.
 
 With the pinned toolchain in this directory run
 

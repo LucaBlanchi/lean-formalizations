@@ -2,9 +2,16 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "TwoProfiles.finiteTests",
+    "TwoProfiles.counterexamples",
+    "TwoProfiles.siblings",
     "TwoProfiles.tuplePair",
     "TwoProfiles.lower",
-    "TwoProfiles.upper"
+    "TwoProfiles.upper",
+    "TwoProfiles.powerMaps",
+    "TwoProfiles.planeTests",
+    "TwoProfiles.cyclicTests",
+    "TwoProfiles.sharpPair"
   ],
   "permitted_axioms": [
     "propext",

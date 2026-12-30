@@ -41,7 +41,7 @@ theorem minor (A : Matrix I J K) :
   exact ((isUnit_iff_isUnit_det _).mp (linearIndependent_rows_iff_isUnit.mp hl)).ne_zero
 
 abbrev F := ZMod 2
-variable [Algebra F K]
+variable {F : Type} [Field F] [Algebra F K]
 
 def pencil (A B : Matrix I J F) (a : K) : Matrix I J K :=
   Matrix.of fun i j => a*algebraMap F K (A i j)+algebraMap F K (B i j)

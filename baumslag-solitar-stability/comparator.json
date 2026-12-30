@@ -6,7 +6,9 @@
     "BSStability.logarithmic",
     "BSStability.noPolynomial",
     "BSStability.comparison",
-    "BSStability.optimal"
+    "BSStability.optimal",
+    "BSStability.rankLogarithmic",
+    "BSStability.schattenLogarithmic"
   ],
   "permitted_axioms": [
     "propext",

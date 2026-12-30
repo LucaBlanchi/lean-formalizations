@@ -1,4 +1,5 @@
 module
+public import Proofs.Numerals
 
 public import Proofs.Measurement
 public import Proofs.Labels
@@ -25,6 +26,7 @@ def tone (i : Fin n) (x : Label n h) : ℝ := if i ∈ x.2.val then -1 else 1
 def code (x : Label n h) : Cube (Fin n) :=
   fun i => if i ∈ x.2.val then !x.1 else x.1
 
+attribute [local instance] DirectProduct.twoAtLeastTwo in
 def ratio (b j : ℕ) : ℝ := b / ((b:ℝ)+2*j)
 
 def step (z u t : ℝ) := z * (u+z*t)/(1+u*z*t)

@@ -3,7 +3,7 @@ project:
   name: Direct Product and XOR Exponents in Quantum Query Complexity
   description: >-
     Exact limiting exponents for simultaneous search and XOR bias,
-    hard product distributions, inverse query budgets, explicit Hamming-layer prices and signed adversary bounds.
+    hard product distributions, inverse query budgets, explicit Hamming-layer prices, signed adversary bounds and sharp fixed-error costs.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -23,9 +23,10 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Theorems 1 through 3, the subcritical bound of Theorem 4, the general hard
-    marginal result and auxiliary model equivalences. The other regimes in
-    Theorem 4 and the cubic correction are outside scope. See COVERAGE.md.
+    All five numbered theorems, including the general XOR threshold and
+    sharp cubic-root corrections on complementary layers and full odd majority.
+    Includes complex model equivalences. The general state-conversion
+    auxiliary results in §2 are outside scope. See COVERAGE.md.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -36,7 +37,7 @@ automation:
     framework: OpenAI Codex
     tool_setup: Local Lean 4, Lake, Mathlib and Python checks
     cost:
-      wall_time: about 80 minutes over two sessions
+      wall_time: about 165 minutes over three sessions
       spend_usd: not tracked
       hardware: local Apple silicon and remote model inference
     prompting_notes: Formalize the main query exponents, verify the statements and audit axioms.
@@ -44,12 +45,14 @@ automation:
   notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
 fidelity:
   divergences: >-
-    Real phase-query model with explicit signed measurement equivalence.
+    Finite phase-query circuits with proved complex and real equivalence.
     The hard marginal argument uses compactness and sampling. The transfer
     argument uses a squared-energy recurrence. The inverse cost is the
     explicit logarithmic formula in the paper. Layer vectors are built from
     disjoint differences. A quadratic perturbation proves subcritical decay.
-    See COVERAGE.md.
+    A lossless finite network, a weighted subset identity, adaptive estimation
+    of the aggregate delay and a real second-difference bound prove the
+    remaining threshold and fixed-error results. See COVERAGE.md.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -127,3 +130,53 @@ alignment:
     module: Solution
     status: proved
     note: Strictly subcritical rates give exponential worst-case XOR decay for every signed problem.
+  - source: Theorem 4
+    lean: DirectProduct.critical_xor
+    module: Solution
+    status: proved
+    note: At the rounded threshold, an actual protocol has worst-case bias at least exp(−B k^(1/3)) for some B > 0 and all sufficiently large k.
+  - source: Theorem 4
+    lean: DirectProduct.supercritical_xor
+    module: Solution
+    status: proved
+    note: At every strictly supercritical rate the optimal worst-case bias tends to one.
+  - source: §4 fixed-error upper bound
+    lean: DirectProduct.amortized_xor
+    module: Solution
+    status: proved
+    note: For each fixed positive error, the minimum decision cost is at most Dk/2 + O(k^(1/3)) for arbitrary Boolean targets.
+  - source: Theorem 5
+    lean: DirectProduct.complementary_cost
+    module: Solution
+    status: proved
+    note: For n = b+2h with b,h positive, the least budget at every sufficiently small fixed positive error is k(n+1)/(2(b+1)) + Θ(k^(1/3)).
+  - source: Theorem 5
+    lean: DirectProduct.majority_cost
+    module: Solution
+    status: proved
+    note: For odd n ≥ 3 on the full cube, the corresponding cost is k(n+1)/4 + Θ(k^(1/3)).
+  - source: §4 majority
+    lean: DirectProduct.majority_adversary
+    module: Solution
+    status: proved
+    note: The signed adversary value of full odd majority for n ≥ 3 is (n+1)/2.
+  - source: §1 search model
+    lean: DirectProduct.complex_search
+    module: Solution
+    status: proved
+    note: Every randomized search score is realized by a single pure complex circuit with the same budget, and conversely.
+  - source: §1 decision model
+    lean: DirectProduct.complex_decision
+    module: Solution
+    status: proved
+    note: Complex and real decision circuits realize the same signed output functions at each query count.
+  - source: §4 signed adversary
+    lean: DirectProduct.complex_adversary
+    module: Solution
+    status: proved
+    note: The Hermitian and real adversary suprema agree by diagonal phase compression and complex extension.
+  - source: §1 prices
+    lean: DirectProduct.complex_prices
+    module: Solution
+    status: proved
+    note: Both search and coherence prices are unchanged when optimizing over forms on complex rank-one projectors.

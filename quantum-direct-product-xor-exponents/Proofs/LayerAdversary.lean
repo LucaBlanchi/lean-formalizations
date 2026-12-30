@@ -1,4 +1,5 @@
 module
+public import Proofs.Numerals
 
 public import Proofs.LayerEndpoints
 import Mathlib.Tactic.Linarith
@@ -15,6 +16,7 @@ open scoped Classical
 variable {n h j b : ℕ} {z : ℝ} {S T : Finset (Fin n)} {g f : Vec (Label n h)} {B : End (Label n h)} {i : Fin n}
 
 
+attribute [local instance] DirectProduct.twoAtLeastTwo in
 def admissible {X A : Type} [Fintype X] (enc : X → Cube A) (F : Vec X) (H : End X) :=
   self H ∧ (∀ v,H (diag F v) = -diag F (H v)) ∧
   ∀ i v, dot (H v) v - dot (H (toggle enc i v)) (toggle enc i v) ≤ 2*dot v v

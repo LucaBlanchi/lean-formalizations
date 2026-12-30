@@ -12,4 +12,11 @@ Take q integer of abs Q≥2, n≥4 even, N=Q^n−1. Use (x,s) in ZMod N × (ZMod
 
 For the upper bound, Walk and Affine rotate a null word at minimum height and parse it by joining excursions and wrapping them in an up and down step. Rational translations and dilations show that the total exponent is zero. Budget bounds each subexpression exponent by m Q^⌊m/2⌋ from inside and by (L−m) Q^⌊(L−m)/2⌋ from outside for total length L and sublength m. Taking the smaller gives at most L Q^⌊L/4⌋. Each wrap costs at most this times the defect. Rate absorbs the polynomial factor in the resulting error bound using exponential decay.
 
-This proof does not establish the sharper filling area lemma. No claim is made for changes of presentation, flexible stability, property testing, or matrix metrics.
+This proof does not establish the sharper filling area lemma. No claim is made for changes of presentation, flexible stability, property testing, or qualitative Hilbert–Schmidt stability.
+
+## Rank and Schatten metrics
+
+* `rankLogarithmic` quantifies over all fields and all exact corrections in the group of units of the matrix algebra. For every b < log(Q)/8 and all sufficiently small positive δ it produces matrices of normalized rank defect at most δ for which every correction has total cost at least b/log(1/δ). The upper bound on rank counts nonzero columns. For the lower bound choose a basis among the columns of the difference of the two permutation matrices. Each moved coordinate occurs in the support of a basis column and each such column covers at most two coordinates.
+* `schattenLogarithmic` has the same quantifiers for complex unitaries, with b < log(Q)/(4p) for each real p ≥ 1. The definition uses the p-mean of the square roots of the eigenvalues of the Gram matrix. At most rank-many singular values are nonzero and each is at most two. Apply the permutation example at Hamming defect (δ/2)^p. For the repair estimate, telescope in the supremum of |tr(U(A−B))|/N over unitaries U. This dominates Hamming distance on permutations by taking the inverse permutation as U. In an eigenbasis of the Gram matrix each diagonal entry is bounded by the corresponding column norm. The resulting average of singular values is bounded by the p-mean.
+
+These constants give lower bounds. The optimality assertion of Theorem 2 concerns only the permutation word test.

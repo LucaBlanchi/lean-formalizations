@@ -1,6 +1,6 @@
 # Direct Product and XOR Exponents in Quantum Query Complexity
 
-Lean 4 and Mathlib proofs of the exact limiting exponents in Theorems 1–3, the inverse search costs, and the existence of a single hard marginal at each query rate. The quantum model uses finite real phase-query circuits. The complementary-layer formula and signed adversary value are verified, as is strict subcritical decay for arbitrary signs in Theorem 4. The estimates at and above the general threshold and the cubic correction remain open here.
+Lean 4 and Mathlib proofs of Theorems 1–5. The 24 comparison targets include exact success and XOR exponents, the hard marginal and inverse costs, explicit complementary-layer prices, all three regimes at the signed adversary threshold and the sharp positive cubic-root correction for complementary layers and full odd majority. The proofs also identify the real and complex formulations of the circuits, the prices and the signed adversary. The auxiliary general state-conversion problem in §2 remains outside scope.
 
 - [Statement map and proof differences](COVERAGE.md)
 - [Manuscript](paper/main.tex) and [snapshot provenance](paper/snapshot.json)
@@ -21,4 +21,4 @@ The pinned toolchain and Mathlib revision appear in lean-toolchain and lakefile.
 
 ## Provenance
 
-Luca Blanchi directed the project. OpenAI Codex (GPT-6) developed and checked these proofs with Lean 4 and Mathlib. There has been no human mathematical review. Local compilation does not establish Palomar registration. The code is under the repository’s Apache-2.0 licence.
+Luca Blanchi directed the project. OpenAI Codex (GPT-6) developed and checked these proofs with Lean 4 and Mathlib. The complex circuit conversion adapts the realification argument from the sibling Weakly Unbounded Quantum Queries project under the same licence. The build is independent of that project. There has been no human mathematical review. Local compilation does not establish Palomar registration. The code is under the repository’s Apache-2.0 licence.

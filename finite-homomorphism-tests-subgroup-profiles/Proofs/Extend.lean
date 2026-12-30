@@ -5,8 +5,9 @@ public import Mathlib.Algebra.Module.ZMod
 noncomputable section
 namespace TwoProfiles
 open Classical
-variable {K : Type} [Field K] [Fintype K] [CharP K 2]
-attribute [local instance] ZMod.algebra
+variable {K : Type} [Field K] [Fintype K]
+section
+variable {F : Type} [Field F] [Algebra F K]
 
 variable {J : Type} [Fintype J]
 
@@ -20,7 +21,7 @@ theorem extend {V : Type} [AddCommGroup V] [Module F V] (f g : V →ₗ[F] K)
   have e := hs (f.quotKerEquivRange (Submodule.Quotient.mk x))
   simpa [t,LinearMap.quotKerEquivRange_apply_mk] using e.symm
 
-theorem match_vectors (a b : K)
+theorem match_vectors [Fintype F] (a b : K)
     (ha : Fintype.card J < (minpoly F a).natDegree)
     (hb : Fintype.card J < (minpoly F b).natDegree) :
     ∃ e : (J → K) ≃ (J → K), ∀ x, ∃ S : K ≃ₗ[F] K, ∀ i,
@@ -31,6 +32,10 @@ theorem match_vectors (a b : K)
   refine ⟨S,fun i => ⟨?_,?_⟩⟩
   · simpa [sys,Pi.single_apply,ite_mul] using hs (0,Pi.single i 1)
   simpa [sys,Pi.single_apply,ite_mul] using hs (Pi.single i 1,0)
+
+end
+variable [CharP K 2]
+attribute [local instance] ZMod.algebra
 
 def pair (x y : K) := (frobeniusEquiv K 2).symm (x*y)
 

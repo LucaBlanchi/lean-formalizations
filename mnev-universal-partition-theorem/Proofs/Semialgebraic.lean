@@ -72,12 +72,15 @@ lemma chambers [Finite E] (a b c : E) (χ : E → E → E → Ordering) :
   exact .sign ((((x j).sub (x i)).mul ((y k).sub (y i))).sub
     (((y j).sub (y i)).mul ((x k).sub (x i)))) _
 
-lemma Rat.fraction {F : S → Plane E} {g : S → ℝ} (r : Rat (charts F) g) : Fraction F g := by
-  induction r with
-  | @source f h =>
-    obtain ⟨i,u|u⟩ := h
-    · exact ⟨fun p => (p i).1,fun _ => 1,.source ⟨i,.inl rfl⟩,.one,by simp [u]⟩
-    exact ⟨fun p => (p i).2,fun _ => 1,.source ⟨i,.inr rfl⟩,.one,by simp [u]⟩
+/-- Clear all poles along a coordinate map. The denominator is kept
+positive even for division by a quantity of varying sign. -/
+lemma Rat.positiveFraction {g : S → ℝ} (h : Rat B g) (w : S → T)
+    (src : ∀ f, B f → ∃ p, Poly A p ∧ ∀ s, p (w s) = f s) :
+    ∃ n d, Poly A n ∧ Poly A d ∧ ∀ s, 0 < d (w s) ∧ n (w s) = g s * d (w s) := by
+  induction h with
+  | source h =>
+    obtain ⟨p,hp,e⟩ := src _ h
+    exact ⟨p,fun _ => 1,hp,.one,by simp [e]⟩
   | one => exact ⟨_,_,.one,.one,by simp⟩
   | add _ _ h k =>
     obtain ⟨_,_,a,b,u⟩ := h
@@ -102,6 +105,12 @@ lemma Rat.fraction {F : S → Plane E} {g : S → ℝ} (r : Rat (charts F) g) : 
       exact mul_self_pos.mpr (mul_ne_zero (e s) (v s).1.ne')
     rw [(u s).2,(v s).2]
     field_simp [e s]
+
+lemma Rat.fraction {F : S → Plane E} {g : S → ℝ} (r : Rat (charts F) g) : Fraction F g := by
+  apply r.positiveFraction F
+  rintro _ ⟨i,rfl|rfl⟩
+  · exact ⟨fun p => (p i).1,.source ⟨i,.inl rfl⟩,fun _ => rfl⟩
+  exact ⟨fun p => (p i).2,.source ⟨i,.inr rfl⟩,fun _ => rfl⟩
 
 lemma Fraction.test {F : Inputs N I → Plane E} {g : Inputs N I → ℝ} (r : Fraction F g)
     (h : productSeed N I E (fun s => g s.1)) :

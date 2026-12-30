@@ -1,6 +1,7 @@
 module
 
 public import Proofs
+import Mathlib.Tactic.Positivity
 
 /-! Exact search and XOR exponents. -/
 @[expose] public section
@@ -113,5 +114,56 @@ theorem subcritical_xor {enc : X → Cube A} {F : Vec X} (hf : ∀ i,F i*F i=1)
     {r : ℝ} (hr : 0 ≤ r) (hlt : r < signedAdv enc F) :
     ∃ c : ℝ,0 < c ∧ c < 1 ∧ ∀ᶠ n in atTop, ∀ a ∈ worstBias enc F r n, a ≤ c^n := by
   exact below_exp hf hr hlt
+
+theorem critical_xor {enc : X → Cube A} {F : Vec X} (hi : Function.Injective enc) (hf : ∀ i,F i*F i=1) :
+    ∃ B : ℝ,0 < B ∧ ∀ᶠ n in atTop,
+      Real.exp (-B*Clock.third n) ∈ worstBias enc F (signedAdv enc F) n := by
+  exact Clock.critical hi hf
+
+theorem supercritical_xor {enc : X → Cube A} {F : Vec X} (hi : Function.Injective enc)
+    (hf : ∀ i,F i*F i=1) {r : ℝ} (hr : signedAdv enc F < r) :
+    Tendsto (fun n => sSup (worstBias enc F r n)) atTop (𝓝 1) := by
+  exact Clock.supercritical hi hf hr
+
+theorem amortized_xor {enc : X → Cube A} {F : Vec X} (hi : Function.Injective enc)
+    (hf : ∀ i,F i*F i=1) {ε : ℝ} (he : 0 < ε) :
+    ∃ C : ℝ,0 < C ∧ ∀ᶠ k in atTop,∃ q,IsLeast (budgets enc F ε k) q ∧
+      (q:ℝ) ≤ signedAdv enc F * k/2 + C*Clock.third k := by
+  exact decision_upper hi hf he
+
+theorem complementary_cost {n h b : ℕ} (hn : b+2*h=n) (hb : 0 < b) (hh : 0 < h) :
+    cubicCost (code (n:=n) (h:=h)) target (((n:ℝ)+1)/(b+1)) := by
+  rw [← complementary_adversary hn hb,layer_adv hn hb]
+  exact layer_cubic hn hb hh
+
+theorem majority_cost {n h : ℕ} (hn : 2*h+1=n) (hh : 0 < h) :
+    cubicCost (id : Cube (Fin n) → Cube (Fin n)) Majority.sign ((n+1:ℝ)/2) := by
+  exact Majority.full_cubic hn hh
+
+theorem majority_adversary {n h : ℕ} (hn : 2*h+1=n) (hh : 0 < h) :
+    signedAdv (id : Cube (Fin n) → Cube (Fin n)) Majority.sign = (n+1:ℝ)/2 := by
+  exact (majority_cost hn hh).coefficient Function.injective_id Majority.sign_sq (by positivity)
+
+omit [Fintype X] [Nonempty X] [Fintype A] [Fintype Y] [Nonempty Y] in
+theorem complex_search {enc : X → Cube A} {R : X → Y → Prop} {n q : ℕ} {f : Word X n → ℝ} :
+    Search enc R n q f ↔ ∃ (I : Type) (_ : Fintype I) (v : Cube (Fin n × A) → I → ℂ)
+      (o : I → Word Y n),ComplexRun (Fin n × A) I q v ∧ f = complexSuccess enc R v o := by
+  exact Search.pure_complex
+
+omit [Fintype X] [Nonempty X] [Fintype A] in
+theorem complex_decision {enc : X → Cube A} {n q : ℕ} {f : Word X n → ℝ} :
+    ComplexDecision enc n q f ↔ Decision enc n q f := by
+  exact decision_equiv
+
+omit [Nonempty X] [Fintype A] in
+theorem complex_adversary (enc : X → Cube A) (F : Vec X) :
+    Hermitian.bound enc F = signedAdv enc F := by
+  exact Hermitian.same
+
+omit [Nonempty X] [Fintype A] [Fintype Y] [Nonempty Y] in
+theorem complex_prices (enc : X → Cube A) (R : X → Y → Prop) (p τ : Vec X) (z : ℝ) :
+    Hermitian.searchPrice enc R p z = value enc R p z ∧
+    Hermitian.xorPrice enc τ z = cohValue enc τ z := by
+  exact ⟨Hermitian.search_equal R p,Hermitian.xor_equal τ⟩
 
 end DirectProduct

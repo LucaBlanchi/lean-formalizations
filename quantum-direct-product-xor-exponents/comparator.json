@@ -15,7 +15,17 @@
     "DirectProduct.complementary_price",
     "DirectProduct.complementary_adversary",
     "DirectProduct.complementary_xor",
-    "DirectProduct.subcritical_xor"
+    "DirectProduct.subcritical_xor",
+    "DirectProduct.critical_xor",
+    "DirectProduct.supercritical_xor",
+    "DirectProduct.amortized_xor",
+    "DirectProduct.complementary_cost",
+    "DirectProduct.majority_cost",
+    "DirectProduct.majority_adversary",
+    "DirectProduct.complex_search",
+    "DirectProduct.complex_decision",
+    "DirectProduct.complex_adversary",
+    "DirectProduct.complex_prices"
   ],
   "permitted_axioms": [
     "propext",

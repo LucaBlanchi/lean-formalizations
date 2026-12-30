@@ -9,7 +9,10 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let targets := #[`TwoProfiles.tuplePair, `TwoProfiles.lower, `TwoProfiles.upper]
+  let targets := #[`TwoProfiles.finiteTests, `TwoProfiles.counterexamples,
+    `TwoProfiles.siblings, `TwoProfiles.tuplePair, `TwoProfiles.lower, `TwoProfiles.upper,
+    `TwoProfiles.powerMaps, `TwoProfiles.planeTests, `TwoProfiles.cyclicTests,
+    `TwoProfiles.sharpPair]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

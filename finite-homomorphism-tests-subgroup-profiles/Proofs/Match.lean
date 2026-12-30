@@ -44,7 +44,7 @@ theorem match_sets (f : U → Set R) (g : V → Set R)
   exact (e (f x) ⟨x,rfl⟩).property.symm
 end
 
-variable [Algebra F K] [Fintype K]
+variable {F : Type} [Field F] [Algebra F K] [Fintype K]
 
 theorem same_card (A B : Matrix I J F) (a b : K)
     (ha : Fintype.card J < (minpoly F a).natDegree)
@@ -60,9 +60,9 @@ theorem same_card (A B : Matrix I J F) (a b : K)
   rw [h] at hi
   rw [Nat.add_left_cancel (hi.trans hj.symm)]
 
-abbrev Row (J : Type) := (J → F) × (J → F)
+abbrev Row (F J : Type) := (J → F) × (J → F)
 
-def sys (a : K) (x : J → K) : Row J →ₗ[F] K where
+def sys (a : K) (x : J → K) : Row F J →ₗ[F] K where
   toFun r := ∑ j, (a*algebraMap F K (r.1 j) + algebraMap F K (r.2 j))*x j
   map_add' r s := by
     simp [mul_add,add_mul,← Finset.sum_add_distrib]
@@ -75,12 +75,12 @@ def sys (a : K) (x : J → K) : Row J →ₗ[F] K where
     intro i _
     ring
 
-theorem iso_match (a b : K)
+theorem iso_match [Fintype F] (a b : K)
     (ha : Fintype.card J < (minpoly F a).natDegree)
     (hb : Fintype.card J < (minpoly F b).natDegree) :
-    ∃ e : (J → K) ≃ (J → K), ∀ x, LinearMap.ker (sys a x) = LinearMap.ker (sys b (e x)) := by
-  let f (z : K) (x : J → K) := (LinearMap.ker (sys z x) : Set (Row J))
-  suffices hh : ∀ s : Set (Row J), Fintype.card {x // s ⊆ f a x} = Fintype.card {x // s ⊆ f b x} by
+    ∃ e : (J → K) ≃ (J → K), ∀ x, LinearMap.ker (sys (F := F) a x) = LinearMap.ker (sys (F := F) b (e x)) := by
+  let f (z : K) (x : J → K) := (LinearMap.ker (sys (F := F) z x) : Set (Row F J))
+  suffices hh : ∀ s : Set (Row F J), Fintype.card {x // s ⊆ f a x} = Fintype.card {x // s ⊆ f b x} by
     obtain ⟨e,he⟩ := match_sets _ _ hh
     exact ⟨e,fun x => SetLike.coe_injective (he x)⟩
   intro s

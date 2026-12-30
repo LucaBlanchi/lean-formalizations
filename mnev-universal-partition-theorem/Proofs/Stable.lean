@@ -1,6 +1,7 @@
 module
 
 public import Proofs.Bridge
+public import Proofs.Encoding
 
 @[expose] public noncomputable section
 
@@ -44,13 +45,13 @@ lemma recover {x : Mark W K → ℝ} (h : Run (program c) x) (a : Rules c ⊕ K 
   field_simp
 
 lemma stable [Fintype N] {f : K → MvPolynomial N ℤ} (C : Compiler c f) :
-    ∃ χ, Partition f (bar ⊥) pole tip (baseUnit c) (readout c) (program c).triples χ ∧
+    ∃ χ, Encoded χ ∧ Partition f (bar ⊥) pole tip (baseUnit c) (readout c) (program c).triples χ ∧
         Stable f (bar ⊥) pole tip (baseUnit c) (readout c) χ := by
   obtain ⟨x,h,_⟩ := compile C 0
   obtain ⟨a,d⟩ := draw h.blocks h.mono h.pos (fun _ => h.mono.monotone le_top)
   choose χ m loc full using h.tables a d
   have part := compiler_tables C h a d χ m loc full
-  refine ⟨χ,part,System c,affine,(fun s => source c s.base),allVars c,?_,?_,recovers,
+  refine ⟨χ,Table.encoded h d m part.axioms,part,System c,affine,(fun s => source c s.base),allVars c,?_,?_,recovers,
     all_steps C,forward C,backward⟩
   · intro y
     obtain ⟨x',r,t⟩ := compile C y

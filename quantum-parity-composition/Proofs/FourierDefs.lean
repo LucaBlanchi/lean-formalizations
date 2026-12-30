@@ -1,4 +1,5 @@
 module
+public import Proofs.Numerals
 public import Proofs.FCBDefinitions
 public import Proofs.CodeDefs
 import Mathlib.Tactic.Linarith
@@ -21,6 +22,7 @@ def supportWord : List (Option A) → Finset A
   | none :: l => supportWord l
   | some i :: l => {i} ∆ supportWord l
 
+attribute [local instance] ParityComposition.twoAtLeastTwo in
 def coeff (p : Vec (Cube A)) (s : Finset A) :=
   inner (Code.mask s) p / 2^Fintype.card A
 

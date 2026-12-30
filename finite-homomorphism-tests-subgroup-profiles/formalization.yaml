@@ -1,8 +1,8 @@
 version: v0.4
 project:
-  name: Binary subgroup profiles
+  name: Finite Homomorphism Tests for Group Extensions and Subgroup Profiles of p-Groups
   description: >-
-    Sharp linear scale for the number of generators needed in distinguishing finite groups of order a power of two.
+    Equivalence of finite tests and finite representation type, sibling tuples, binary subgroup profiles, induced families with test thresholds and rigidity from character tables with power maps.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -20,7 +20,7 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Corollary 3 in full. Includes a bijection of all ordered tuples carrying their free-group kernels.
+    Theorems 1 and 2, Corollary 3 and Propositions 7 and 8. Includes arbitrarily large families of split counterexamples and a bijection of all ordered tuples carrying their free-group kernels.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -31,15 +31,15 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 18 minutes
+        wall_time: approximately 18 minutes for the binary case and 112 minutes for the extension
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
-      prompting_notes: Prove the two-sided profile bounds for all binary orders in the paper.
+      prompting_notes: Prove the two-sided profile bounds, then extend the development to the finite-test criterion, the sibling construction, character tables and quantitative test bounds.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
 fidelity:
   divergences: >-
-    Direct construction using the inverse of Frobenius as a bilinear pairing, a primitive element and its inverse. Avoids using the stronger sibling theorem as an input.
+    Finite test families are expressed by bounds on order and coded by finite multiplication tables. A nilpotent Jordan block gives large indecomposables for Theorem 1. Corollary 3 uses inverse Frobenius and a primitive element and its inverse. Proposition 7 uses equivariant functions and any subgroup mapping onto D. Proposition 8 uses stabilizers directly.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -47,6 +47,21 @@ review:
 alignment:
   namespace: TwoProfiles
   statements:
+    - source: Theorem 1
+      lean: TwoProfiles.finiteTests
+      module: Solution
+      status: proved
+      note: All five equivalent conditions including the actual group-ring representation type.
+    - source: Theorem 1, negative cases
+      lean: TwoProfiles.counterexamples
+      module: Solution
+      status: proved
+      note: Arbitrary family size, identical orders and matching counts in both directions for every bounded test.
+    - source: Theorem 2
+      lean: TwoProfiles.siblings
+      module: Solution
+      status: proved
+      note: All primes, exact Möbius lower bound and both matchings with multiplicities.
     - source: Corollary 3, proof
       lean: TwoProfiles.tuplePair
       module: Solution
@@ -62,4 +77,24 @@ alignment:
       module: Solution
       status: proved
       note: For groups of order two to the n, the n-profile determines the group.
+    - source: Proposition 7, equation (2)
+      lean: TwoProfiles.planeTests
+      module: Solution
+      status: proved
+      note: All primes, base and induced groups, class bound and both test thresholds including the binary case.
+    - source: Proposition 7, equation (3)
+      lean: TwoProfiles.cyclicTests
+      module: Solution
+      status: proved
+      note: Both families and both test thresholds for every field basis and every selection of roots.
+    - source: Proposition 7, sharpness
+      lean: TwoProfiles.sharpPair
+      module: Solution
+      status: proved
+      note: A single pair of groups for every degree at least six attains both minimum orders.
+    - source: Proposition 8
+      lean: TwoProfiles.powerMaps
+      module: Solution
+      status: proved
+      note: Ordinary complex character tables with power maps determine the group for the multiplication law in equation (3).
 acknowledgements: Lean, Mathlib and the Palomar project template.

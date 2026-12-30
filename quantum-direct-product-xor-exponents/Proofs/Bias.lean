@@ -1,4 +1,5 @@
 module
+public import Proofs.Numerals
 
 public import Proofs.Pricing
 
@@ -31,9 +32,11 @@ def Interfere (enc : X → Cube A) (n q : ℕ) (f : Word X n → ℝ) :=
     Pure (Fin n × A) W q u ∧ Pure (Fin n × A) W q v ∧
     ∀ x,f x = dot (u (input enc x)) (v (input enc x))
 
+attribute [local instance] DirectProduct.twoAtLeastTwo in
 def priorBias (enc : X → Cube A) (τ : Vec X) (r : ℝ) : Bounds :=
   fun n => {a | ∃ f,Interfere enc n ⌈r*n/2⌉₊ f ∧ a ≤ payoff τ f}
 
+attribute [local instance] DirectProduct.twoAtLeastTwo in
 def worstBias (enc : X → Cube A) (F : Vec X) (r : ℝ) : Bounds :=
   fun n => {a | ∃ f,Interfere enc n ⌈r*n/2⌉₊ f ∧ ∀ x,a ≤ (∏ i,F (x i))*f x}
 

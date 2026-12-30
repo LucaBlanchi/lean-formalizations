@@ -23,10 +23,13 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Theorem 1 with all sign strata, explicit rational readout, local
-    realizability on six labels, stable equivalence and the common Nash
-    embedding. Includes the extra determinant and examples from section 2.
-    Excludes the table complexity remark and the historical interpretation.
+    Theorem 1, including simple acyclic chirotope axioms for every sign
+    vector, unnormalized realizability, rational readout, simultaneous
+    stable equivalence with polynomial projections and the common Nash
+    embedding. Linear label, cubic table and binary index bounds for
+    straight-line inputs, with a record-based sign evaluator. Section 2
+    intersections, determinant and projective invariance. Excludes a
+    machine-time analysis and the attribution of the historical diagrams.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -37,20 +40,20 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 55 minutes
+        wall_time: approximately 55 minutes initially and 25 minutes for the extension
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
-      prompting_notes: Select and verify high-impact mathematical results in the collection.
+      prompting_notes: Select and verify high-impact results, then complete the axioms and size estimates.
   spend_usd: not tracked
   notes: Luca Blanchi selected the research direction. Codex wrote the statements and proofs and performed local checks.
 fidelity:
   divergences: >-
-    Simple acyclic chirotopes are certified geometrically by positive basis,
-    pair extensions and realizability on every six labels. The construction
-    uses extra base translations and adjoins the slope ratio before the
-    anchor. Thus the number of auxiliary coordinates need not match the
-    example construction. Stable projections use rational coefficients
-    without poles, equivalent to polynomial ones by clearing squared denominators.
+    Acyclicity is in fundamental circuit form. Extra base translations
+    and a different order of the scalar choices change the number of
+    auxiliary variables. Five instructions per block suffice. Integer
+    literals are charged by binary length plus a sign bit. The common
+    size bound uses a least-cost description in an existence proof.
+    Computing the records within a time bound is outside the proof.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -58,14 +61,14 @@ review:
 alignment:
   namespace: Mnev
   statements:
-    - source: Theorem 1
+    - source: Theorem 1 and the final circuit paragraph
       lean: Mnev.universal_partition
       module: Solution
       status: proved
-      note: Direct simultaneous geometric formulation, with any finite sets of variables and polynomials.
+      note: Simultaneous for all sign vectors. Quantitative bounds hold for every straight-line description.
     - source: Section 2, orientation of y14 and the two intersection points
       lean: Mnev.extra_collinearity
       module: Solution
       status: proved
-      note: The determinant and its three evaluations for arbitrary anchor scale.
+      note: Homogeneous intersections, base crossing, invariant collinearity and determinant evaluations.
 acknowledgements: Lean, Mathlib and the Palomar project template.

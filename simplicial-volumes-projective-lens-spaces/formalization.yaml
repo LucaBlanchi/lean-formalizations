@@ -1,10 +1,11 @@
 version: v0.4
 project:
-  name: Integral and 2-adic bounds in the cyclic bar complex
+  name: Simplicial volumes of real projective spaces and lens spaces
   description: >-
-    Exact minima of detected mod-two cycles, integral and 2-adic minima
-    for the group of order two and a 2-adic gap for cyclic groups of order
-    divisible by eight. The proofs include the mod-four obstruction.
+    Theorems 1, 2 and 9, Proposition 7 and Corollary 8 on sphere quotients, products and disc bundles, including
+    exact volumes, strict comparisons, growth and stabilization for all primes.
+    The proof includes singular homology, chain realization, finite
+    boundary matrices and integral divided shuffles.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -23,9 +24,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Theorem 1 in the cyclic bar model, Lemma 11 and the mod-four obstruction.
-    No geometric comparison with fundamental classes, rational 2-adic bounds
-    or later growth and product results.
+    All of Theorems 1, 2 and 9, Propositions 4 and 7, Lemmas 5 and 6, the
+    underlying bar calculations and the precision-four obstruction.
+    Corollary 8 is also proved. The general filling lemma is bypassed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -48,9 +49,9 @@ automation:
     the mathematics and Lean development. The model entry records this formalization.
 fidelity:
   divergences: >-
-    The cycle condition is dual, with list representatives and detection
-    by carry and parity. The integral upper bound uses a direct bar cycle.
-    See PROOF-DIFFERENCES.md.
+    Paired real coordinates and finite-support singular chains on the quotient.
+    Mayer–Vietoris, periodic descent and explicit barycentric realization
+    replace several topological citations. See PROOF-DIFFERENCES.md.
 review:
   status: Self-assessed
   reviewers: []
@@ -100,4 +101,134 @@ alignment:
       module: Solution
       status: adapted
       note: "Three detected mod-two words have, up to order, the specified pattern with a common nonzero element of order two."
+    - source: "Theorem 1, orientation input"
+      lean: CyclicBar.lens_orientation
+      module: Solution
+      status: proved
+      note: "Free rank-one singular homology in top degree for every odd-dimensional lens space over every commutative ring."
+    - source: "Theorem 1, projective formula mod two"
+      lean: CyclicBar.projective_weightless
+      module: Solution
+      status: proved
+      note: "Minimal support of actual singular fundamental cycles in both parities, including degree one."
+    - source: "Theorem 1, projective norm formulas"
+      lean: CyclicBar.projective_volumes
+      module: Solution
+      status: proved
+      note: "Exact minima over singular generators in odd dimensions for the ordinary integer norm and the 2-adic integer norm."
+    - source: "Theorem 1, lens formula mod two"
+      lean: CyclicBar.lens_weightless
+      module: Solution
+      status: proved
+      note: "Exact singular support minimum for all orders divisible by four in dimensions 2k+3."
+    - source: "Theorem 1, 2-adic lower bound"
+      lean: CyclicBar.lens_integral_adic
+      module: Solution
+      status: proved
+      note: "The stronger lower bound holds for every singular generator over the 2-adic integers when eight divides the order."
+    - source: "Theorem 1, rational 2-adic formula"
+      lean: CyclicBar.lens_rational_adic
+      module: Solution
+      status: proved
+      note: "Exact rational 2-adic volume for every integral orientation when the order is a power of two and the half-dimension index is at least its exponent."
+    - source: "Theorem 1, strict comparisons"
+      lean: CyclicBar.lens_separation
+      module: Solution
+      status: proved
+      note: "Simultaneous strict comparisons in all stated dimensions and orders, including the seven-dimensional lens space of order eight."
+    - source: "Proposition 4"
+      lean: CyclicBar.lens_field_bounds
+      module: Solution
+      status: proved
+      note: "Both field estimates for every prime divisor of the order, in both integral orientations."
+    - source: "Lemma 5"
+      lean: CyclicBar.lens_slicing
+      module: Solution
+      status: proved
+      note: "The support and p-adic norm lower bounds in dimension 2k+3 are 2^k times the respective three-dimensional volumes."
+    - source: "Lemma 6"
+      lean: CyclicBar.lens_torsion
+      module: Solution
+      status: proved
+      note: "The support obstruction for every finite-precision and p-adic integral fundamental cycle in dimension three."
+    - source: "Section 5, two-precision estimate"
+      lean: CyclicBar.lens_reductions
+      module: Solution
+      status: proved
+      note: "The cost comparison between precision one and precision b+1 on every lens space considered here."
+    - source: "Section 4, divided shuffle estimates"
+      lean: CyclicBar.lens_shuffle
+      module: Solution
+      status: proved
+      note: "Explicit upper bounds using binary addition chains and the odd double factorial."
+    - source: "Theorem 2"
+      lean: CyclicBar.lens_growth
+      module: Solution
+      status: proved
+      note: "The uniform bounds as stated, and the p-adic lower bound obtained by reduction."
+    - source: "Theorem 2, dimension three"
+      lean: CyclicBar.lens_dimension_three
+      module: Solution
+      status: proved
+      note: "The two growth rates with absolute comparison constants 1/2 and 15."
+    - source: "Theorem 2, eventual gap"
+      lean: CyclicBar.lens_eventual_gap
+      module: Solution
+      status: proved
+      note: "For each prime and fixed dimension at least three, the integral p-adic volume eventually exceeds the weightless mod-p volume by a fixed positive number."
+    - source: "Proposition 7, quotient norm"
+      lean: CyclicBar.lens_quotient_norm
+      module: Solution
+      status: proved
+      note: "The normalized integer cost of each residue is the least p-adic norm of its lifts."
+    - source: "Proposition 7, stabilization"
+      lean: CyclicBar.lens_stabilization
+      module: Solution
+      status: proved
+      note: "Both volumes eventually stabilize for each fixed positive precision."
+    - source: "Proposition 7, distinct levels"
+      lean: CyclicBar.lens_precisions
+      module: Solution
+      status: proved
+      note: "One strictly increasing sequence of precisions gives simultaneous strict growth along every finite prefix for all sufficiently large orders."
+    - source: "Theorem 9, bundle model"
+      lean: CyclicBar.disc_clutching
+      module: Solution
+      status: proved
+      note: "The hemispheres have explicit product charts with transition the r-th power on the equator."
+    - source: "Theorem 9, relative homology"
+      lean: CyclicBar.disc_orientation
+      module: Solution
+      status: proved
+      note: "Relative fundamental cycles exist over every commutative ring and are detected exactly by their boundary."
+    - source: "Theorem 9, upper estimate"
+      lean: CyclicBar.disc_uniform_support
+      module: Solution
+      status: proved
+      note: "The support bound works for every positive multiple of p as Euler number."
+    - source: "Theorem 9"
+      lean: CyclicBar.disc_eventual_gap
+      module: Solution
+      status: proved
+      note: "A uniform positive gap between relative volumes over the p-adic integers and the prime field for all sufficiently large a."
+    - source: "Corollary 8, product estimates"
+      lean: CyclicBar.lens_products
+      module: Solution
+      status: proved
+      note: "The minimum support lies between the larger factor minimum and the binomial coefficient times their product for any two nontrivial odd lens spaces and any commutative ring."
+    - source: "Corollary 8"
+      lean: CyclicBar.lens_product_separation
+      module: Solution
+      status: proved
+      note: "For each prime a single closed connected product with an integral orientation realizes both strict inequalities."
+    - source: "Theorem 2, three-dimensional refinement"
+      lean: CyclicBar.lens_three_binary
+      module: Solution
+      status: proved
+      note: "The two estimates with a single word for the zero pair and a binary chain length satisfying 2+3ℓ < 6 log₂ p."
+    - source: "Section 5, explicit precision"
+      lean: CyclicBar.lens_precision_six
+      module: Solution
+      status: proved
+      note: "For a ≥ 6, precision six detects strictly more support than precision one. The gap in integral p-adic volume is at least p⁻⁵."
 acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

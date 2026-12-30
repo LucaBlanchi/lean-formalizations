@@ -136,26 +136,15 @@ def gate (port : Expr N → V) : Expr N → Gate V
   | .add i j => .add (port i) (port j)
   | .mul i j => .mul (port i) (port j)
 
-lemma make [Finite N] [Finite K] (f : K → MvPolynomial N ℤ) :
-    ∃ V : Type, Finite V ∧ ∃ c : Circuit V N K, Compiler c f := by
+lemma assemble (f : K → MvPolynomial N ℤ) (S : Set (Expr N))
+    (a b : K → Expr N)
+    (eq : ∀ k x, eval x (a k) - eval x (b k) = value (f k) (fun i => x i true - x i false))
+    (two_mem : two ∈ S) (iv : ∀ i t, input i t ∈ S)
+    (left : ∀ k, a k ∈ S) (right : ∀ k, b k ∈ S) (sum_mem : ∀ k, add (a k) (b k) ∈ S)
+    (cl : ∀ {e}, e ∈ S → terms e ⊆ S) :
+    ∃ c : Circuit S N K, Compiler c f := by
   classical
-  choose a b eq using fun k => arithmetic (f k)
-  let roots := Set.range (fun k => add (a k) (b k)) ∪
-    Set.range (fun i : N × Bool => input i.1 i.2) ∪ {two}
-  have rf : roots.Finite :=
-    ((Set.finite_range _).union (Set.finite_range _)).union (Set.finite_singleton _)
-  let S := ⋃ e ∈ roots, terms e
-  have fs : S.Finite := rf.biUnion fun i _ => finite_terms i
-  have sub (e) (h : e ∈ roots) : terms e ⊆ S := Set.subset_biUnion_of_mem h
-  have mem {e} (h : e ∈ roots) : e ∈ S := sub e h (self_mem _)
-  have both (k) : add (a k) (b k) ∈ roots := .inl (.inl ⟨k,rfl⟩)
-  have left (k) : a k ∈ S := sub _ (both k) (by rw [terms]; exact .inr (.inl (self_mem _)))
-  have right (k) : b k ∈ S := sub _ (both k) (by rw [terms]; exact .inr (.inr (self_mem _)))
-  have iv (i : N) (t : Bool) : input i t ∈ S := mem (.inl (.inr ⟨(i,t),rfl⟩))
-  have cl {e} (h : e ∈ S) : terms e ⊆ S := by
-    obtain ⟨l,hl,e'⟩ := Set.mem_iUnion₂.mp h
-    exact (closed l e').trans (sub l hl)
-  let port : Expr N → S := fun e => if h : e ∈ S then ⟨e,h⟩ else ⟨two,mem (.inr rfl)⟩
+  let port : Expr N → S := fun e => if h : e ∈ S then ⟨e,h⟩ else ⟨two,two_mem⟩
   have pv {e} (h : e ∈ S) : (port e).val = e := by simp [port,h]
   let c : Circuit S N K := ⟨fun i => gate port i.val,fun i t => port (input i t),
     fun k => port (a k),fun k => port (b k),fun k => port (add (a k) (b k))⟩
@@ -177,7 +166,7 @@ lemma make [Finite N] [Finite K] (f : K → MvPolynomial N ℤ) :
       | _ => simp [eval,gate,Gate.accept]
     · intro i b
       simp only [c,pv (iv i b),eval]
-  refine ⟨S,fs, c,?_,?_,?_,every,?_⟩
+  refine ⟨c,?_,?_,?_,every,?_⟩
   · intro x
     let z (i : N) (t : Bool) := if t then x i + (2 + (x i)^2) else 2 + (x i)^2
     have gt : ∀ i t, 1 < z i t := by
@@ -200,7 +189,7 @@ lemma make [Finite N] [Finite K] (f : K → MvPolynomial N ℤ) :
       | _ => exact Eq.symm (at_gate hy h)
     exact (eq k z).symm.trans (by rw [go _ (left k),go _ (right k)])
   · intro y hy k
-    exact at_gate hy (mem (both k))
+    exact at_gate hy (sum_mem k)
   · intro T B y hy h i
     have go (e : Expr N) (he : e ∈ S) : Rat B (fun t => y t (port e)) := by
       induction e with
@@ -214,6 +203,27 @@ lemma make [Finite N] [Finite K] (f : K → MvPolynomial N ℤ) :
         | exact ((hi li).add (hj lj)).congr (fun t => Eq.symm (at_gate (hy t) he))
         | exact ((hi li).mul (hj lj)).congr (fun t => Eq.symm (at_gate (hy t) he))
     exact (go _ i.property).congr (fun t => congrArg (y t) (Subtype.ext (pv i.property)))
+
+lemma make [Finite N] [Finite K] (f : K → MvPolynomial N ℤ) :
+    ∃ V : Type, Finite V ∧ ∃ c : Circuit V N K, Compiler c f := by
+  classical
+  choose a b eq using fun k => arithmetic (f k)
+  let roots := Set.range (fun k => add (a k) (b k)) ∪
+    Set.range (fun i : N × Bool => input i.1 i.2) ∪ {two}
+  have rf : roots.Finite :=
+    ((Set.finite_range _).union (Set.finite_range _)).union (Set.finite_singleton _)
+  let S := ⋃ e ∈ roots, terms e
+  have fs : S.Finite := rf.biUnion fun i _ => finite_terms i
+  have sub (e) (h : e ∈ roots) : terms e ⊆ S := Set.subset_biUnion_of_mem h
+  have mem {e} (h : e ∈ roots) : e ∈ S := sub e h (self_mem _)
+  have both (k) : add (a k) (b k) ∈ roots := .inl (.inl ⟨k,rfl⟩)
+  have left (k) : a k ∈ S := sub _ (both k) (by rw [terms]; exact .inr (.inl (self_mem _)))
+  have right (k) : b k ∈ S := sub _ (both k) (by rw [terms]; exact .inr (.inr (self_mem _)))
+  have iv (i : N) (t : Bool) : input i t ∈ S := mem (.inl (.inr ⟨(i,t),rfl⟩))
+  have cl {e} (h : e ∈ S) : terms e ⊆ S := by
+    obtain ⟨l,hl,e'⟩ := Set.mem_iUnion₂.mp h
+    exact (closed l e').trans (sub l hl)
+  exact ⟨S,fs,assemble f S a b eq (mem (.inr rfl)) iv left right (fun k => mem (both k)) cl⟩
 
 end Expr
 end Mnev

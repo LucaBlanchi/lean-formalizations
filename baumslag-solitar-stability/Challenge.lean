@@ -1,4 +1,7 @@
 module
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.MeanInequalitiesPow
 public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Order.Ring.Abs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
@@ -77,6 +80,42 @@ theorem comparison (q : ℤ) {δ : ℝ} (hd : 0 ≤ δ) : W q δ ≤ SR q δ := 
 
 theorem optimal (q : ℤ) (hq : 2 ≤ q.natAbs) :
     Tendsto (fun δ : ℝ => log (1/δ) * W q δ) (𝓝[>] 0) (𝓝 (log q.natAbs/4)) := by
+  sorry
+
+open Matrix
+open scoped Matrix ComplexOrder
+
+section
+variable {Y : Type} [Fintype Y] [DecidableEq Y] {K : Type*} [Field K]
+
+def rankDist (A B : (Matrix Y Y K)ˣ) : ℝ :=
+  ((A.val - B.val).rank : ℝ) / Fintype.card Y
+
+/-- Singular values, in the order of the chosen eigenbasis of the Gram matrix. -/
+def sv (M : Matrix Y Y ℂ) (i : Y) :=
+  Real.sqrt ((posSemidef_conjTranspose_mul_self M).isHermitian.eigenvalues i)
+
+/-- Normalized Schatten p-distance. -/
+def schatten (p : ℝ) (A B : unitary (Matrix Y Y ℂ)) : ℝ :=
+  ((∑ i, (sv (A.val - B.val) i) ^ p) / Fintype.card Y) ^ (1 / p)
+
+end
+
+theorem rankLogarithmic (K : Type*) [Field K] (q : ℤ) (hq : 2 ≤ q.natAbs) (b : ℝ) (hb : b < log q.natAbs/8) :
+    ∀ᶠ δ in 𝓝[>] (0:ℝ), ∃ (Y : Type) (_ : Fintype Y) (_ : Nonempty Y)
+      (_ : DecidableEq Y) (A T : (Matrix Y Y K)ˣ),
+      rankDist (T*A) (A^q*T) ≤ δ ∧
+      ∀ C S : (Matrix Y Y K)ˣ, S*C = C^q*S →
+        b ≤ log (1/δ) * (rankDist A C + rankDist T S) := by
+  sorry
+
+theorem schattenLogarithmic (q : ℤ) (hq : 2 ≤ q.natAbs) (p : ℝ) (hp : 1 ≤ p)
+    (b : ℝ) (hb : b < log q.natAbs / (4*p)) :
+    ∀ᶠ δ in 𝓝[>] (0:ℝ), ∃ (Y : Type) (_ : Fintype Y) (_ : Nonempty Y)
+      (_ : DecidableEq Y) (A T : unitary (Matrix Y Y ℂ)),
+      schatten p (T*A) (A^q*T) ≤ δ ∧
+      ∀ C S : unitary (Matrix Y Y ℂ), S*C = C^q*S →
+        b ≤ log (1/δ) * (schatten p A C + schatten p T S) := by
   sorry
 
 end BSStability

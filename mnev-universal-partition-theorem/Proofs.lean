@@ -1,3 +1,5 @@
 module
 
-public import Proofs.Nash
+public import Proofs.Homeomorphism
+public import Proofs.Collinearity
+public import Proofs.Unnormalized

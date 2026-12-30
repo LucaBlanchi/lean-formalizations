@@ -24,10 +24,9 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Theorems 1 through 3, Corollary 4 and Propositions 5 and 8 in the
-    real phase-query model, plus the approximate-degree inequality and
-    worst-case phase cost. Theorems 7 and 11, and parts of Corollary 9
-    and Lemma 10. See COVERAGE.md for exclusions.
+    All eleven numbered results in forty targets. Additional results cover
+    the Fano construction, block substitution, the even-level Fourier norm
+    maximum and AND of parities. See COVERAGE.md for auxiliary exclusions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -38,16 +37,19 @@ automation:
     framework: OpenAI Codex
     tool_setup: Local Lean 4, Lake, Mathlib and Python checks
     cost:
-      wall_time: about 55 minutes
+      wall_time: about two hours including the earlier development
       spend_usd: not tracked
       hardware: local Apple silicon and remote model inference
-    prompting_notes: Formalize the query composition results, verify the statements and audit axioms.
+    prompting_notes: Formalize the query composition results and extend coverage to the Fourier converse, uniform asymptotic and parallel model. Verify the statements and audit axioms.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
 fidelity:
   divergences: >-
     Extraction uses a moving degree boundary. The transitive case is
-    proved by translating a dual witness. All circuit coordinates are real.
+    proved by translating a dual witness. Bit and phase models are related
+    through complex realification and explicit answer-register rotations.
+    Gram flow separation proves the Fourier converse at all levels.
+    A trace barrier and elementary tail estimates yield Corollary 9.
     See COVERAGE.md for model conventions and proof differences.
 review:
   status: self-assessed
@@ -156,3 +158,103 @@ alignment:
     module: Solution
     status: proved
     note: The error exponent in the stated moderate deviation regime.
+  - source: Section 2
+    lean: ParityComposition.bit_queries
+    module: Solution
+    status: proved
+    note: Bit queries and phase queries agree at every decision and clean phase budget.
+  - source: Section 2
+    lean: ParityComposition.bit_readout
+    module: Solution
+    status: proved
+    note: Decision error written using squared projection lengths.
+  - source: Theorem 2
+    lean: ParityComposition.bit_extraction
+    module: Solution
+    status: proved
+    note: Complex compression for bit circuits with an explicit answer register.
+  - source: Theorem 2
+    lean: ParityComposition.bit_cancellation
+    module: Solution
+    status: proved
+    note: Complete cancellation in the complex bit model.
+  - source: Section 4.1
+    lean: ParityComposition.fano_blocks
+    module: Solution
+    status: proved
+    note: Exact threshold and phase costs and the projection obstruction for every surjective selector.
+  - source: Section 4.1
+    lean: ParityComposition.fano_five
+    module: Solution
+    status: proved
+    note: A universal five-query increment without a ten-bit parity projection.
+  - source: Section 4.2
+    lean: ParityComposition.block_substitution
+    module: Solution
+    status: proved
+    note: Product formula for substitution into every bit under the matching-degree assumptions.
+  - source: Section 4.2
+    lean: ParityComposition.multiplicative_blocks
+    module: Solution
+    status: proved
+    note: Only literals have universal constant multipliers for either cost.
+  - source: Lemma 6
+    lean: ParityComposition.fourier_ball
+    module: Solution
+    status: proved
+    note: The Fourier test unit ball equals the set of real parts of matrix elements at every level.
+  - source: Section 5
+    lean: ParityComposition.fourier_maximum
+    module: Solution
+    status: proved
+    note: Quantitative norm maximum in terms of worst decision error at even levels at least n.
+  - source: Section 5
+    lean: ParityComposition.two_bit_norm
+    module: Solution
+    status: proved
+    note: The two-bit maximum is five quarters.
+  - source: Section 5
+    lean: ParityComposition.single_point
+    module: Solution
+    status: proved
+    note: Exact error for one marked point at budget n−1.
+  - source: Section 6
+    lean: ParityComposition.parallel_squares
+    module: Solution
+    status: proved
+    note: Real and complex parallel and polynomial models agree, and all three errors are ordered.
+  - source: Corollary 9
+    lean: ParityComposition.sos_asymptotic
+    module: Solution
+    status: proved
+    note: Uniform sharp order of the restricted maximum for every positive error up to a fixed cutoff.
+  - source: Lemma 10
+    lean: ParityComposition.code_errors
+    module: Solution
+    status: proved
+    note: All four error inequalities for a nontrivial binary code.
+  - source: Lemma 10
+    lean: ParityComposition.one_missing
+    module: Solution
+    status: proved
+    note: Coincidence of all three errors if the least missing count is one.
+  - source: Lemma 10
+    lean: ParityComposition.code_radius
+    module: Solution
+    status: proved
+    note: Covering radius formula for the three exact costs, including the trivial code.
+  - source: Section 6.1
+    lean: ParityComposition.and_parities
+    module: Solution
+    status: proved
+    note: Exact cost for AND of parities on positive-length blocks.
+  - source: Section 6.1
+    lean: ParityComposition.and_odd_parities
+    module: Solution
+    status: proved
+    note: Exact error one query below the common cost for odd lengths.
+  - source: Proof of Theorem 11
+    lean: ParityComposition.sharp_code_gap
+    module: Solution
+    status: proved
+    note: Finite construction with both displayed constants and polynomial description.

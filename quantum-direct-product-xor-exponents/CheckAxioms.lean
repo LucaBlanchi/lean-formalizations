@@ -16,3 +16,13 @@ import Solution
 #print axioms DirectProduct.complementary_adversary
 #print axioms DirectProduct.complementary_xor
 #print axioms DirectProduct.subcritical_xor
+#print axioms DirectProduct.critical_xor
+#print axioms DirectProduct.supercritical_xor
+#print axioms DirectProduct.amortized_xor
+#print axioms DirectProduct.complementary_cost
+#print axioms DirectProduct.majority_cost
+#print axioms DirectProduct.majority_adversary
+#print axioms DirectProduct.complex_search
+#print axioms DirectProduct.complex_decision
+#print axioms DirectProduct.complex_adversary
+#print axioms DirectProduct.complex_prices
