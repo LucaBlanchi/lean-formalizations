@@ -1,7 +1,8 @@
 version: v0.4
 project:
-  name: Spectral Multiplicity Sets of Mixing Transformations — orbit, fibre and power calculations
+  name: Spectral Multiplicity Sets of Mixing Transformations — mixing models, orbits and powers
   description: >-
+    Mixing phase shifts with simple singular spectrum and separated powers.
     Construction of countable torsion groups with prescribed orbit counts.
     Exact fibre dimensions under the stated algebraic and rank conditions.
     Uniform transfer estimates and residual separation of powers under
@@ -23,7 +24,7 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Selected calculations in sections 2–7. The existence of the required
+    Selected calculations in sections 2–7. The existence of the general
     actions and their direct integral decompositions remains external.
     Neither of the two main ergodic realization theorems is claimed in full.
   sorry_count: 0
@@ -36,7 +37,7 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 30 minutes
+        wall_time: multiple sessions, including the phase construction
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
       prompting_notes: Prioritize the orbit and fibre construction and spectral separation for powers.
@@ -49,6 +50,9 @@ fidelity:
     replace simultaneous unitary diagonalization. A deterministic induction
     replaces iid sampling. Finite-stage spectral approximation is formulated
     with explicit hypotheses on weak continuity and dense test vectors.
+    Finite Gaussian laws on phases and a direct Gram matrix argument
+    give scalar spectral models. A marker and oscillatory coordinates
+    give the uniform partitions. See PROOF-DIFFERENCES.md.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -101,4 +105,14 @@ alignment:
       module: Solution
       status: proved
       note: A common conull carrier, measurable inverses, and preservation of multiplicity laws.
+    - source: Section 3.1, the independent Rajchman set
+      lean: SpectralMultiplicity.rajchman_pieces
+      module: Solution
+      status: proved
+      note: Includes disjoint compact pieces and decay for all measurable restrictions.
+    - source: Section 3.1, simple singular mixing models
+      lean: SpectralMultiplicity.mixing_systems
+      module: Solution
+      status: proved
+      note: Phase shifts with explicit scalar spectral conjugacies for all positive powers and uniform equipartitions.
 acknowledgements: Lean, Mathlib and the Palomar project template.

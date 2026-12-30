@@ -9,7 +9,7 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let targets := #[`DiagonalAmalgam.glue, `DiagonalAmalgam.cost_preserved, `DiagonalAmalgam.diagonal, `DiagonalAmalgam.first_stage, `DiagonalAmalgam.second_stage, `DiagonalAmalgam.Lattice.any_dense, `DiagonalAmalgam.Lattice.prescribed_values, `DiagonalAmalgam.Two.two_generators, `DiagonalAmalgam.Rot.finite_encoding, `DiagonalAmalgam.Rot.translation_scl, `DiagonalAmalgam.Rot.prescribe]
+  let targets := #[`DiagonalAmalgam.glue, `DiagonalAmalgam.glue_injective, `DiagonalAmalgam.cost_preserved, `DiagonalAmalgam.diagonal, `DiagonalAmalgam.first_stage, `DiagonalAmalgam.second_stage, `DiagonalAmalgam.Lattice.any_dense, `DiagonalAmalgam.Lattice.prescribed_values, `DiagonalAmalgam.Two.two_generators, `DiagonalAmalgam.Rot.finite_encoding, `DiagonalAmalgam.Rot.translation_scl, `DiagonalAmalgam.Rot.prescribe, `DiagonalAmalgam.bavard, `DiagonalAmalgam.scl_preserved, `DiagonalAmalgam.promote, `DiagonalAmalgam.promote_cover]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

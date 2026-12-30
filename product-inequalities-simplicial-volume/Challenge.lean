@@ -457,3 +457,76 @@ theorem upper_homology (hp : 2 ≤ p) (h4 : p ≤ 4) (hq : p ≤ q) (ne : p ≠ 
 
 end
 end ProductVolume
+
+namespace ProductVolume.Singular.Paired
+open Chain
+open scoped Classical
+noncomputable section
+
+section
+variable {K : Family} {n : ℕ} {I : Type*} [Fintype I]
+
+def listChain (a : I → K.obj (n+1)) (e w : I → ℝ) : C K (n+1) :=
+  ∑ i, (w i * e i) • basis (a i)
+
+def face (a : I → K.obj (n+1)) (t : I × Fin (n+1)) : K.obj n :=
+  K.res (a t.1) t.2.succAbove
+
+def orientation (e : I → ℝ) (t : I × Fin (n+1)) : ℝ :=
+  e t.1 * (-1:ℝ)^t.2.val
+
+end
+
+section
+variable {K : Family} {n m : ℕ}
+
+def glued (K : Family) (n m : ℕ) (x : C K (n+1)) : Prop :=
+  ∃ (a : Fin m → K.obj (n+1)) (e : Fin m → ℝ),
+    (∀ i, e i = 1 ∨ e i = -1) ∧ x = listChain (K := K) a e (fun _ => 1) ∧
+    ∀ b : K.obj n, Nonempty
+      ({t : Fin m × Fin (n+1) // face (K := K) a t = b ∧ orientation e t = 1} ≃
+       {t : Fin m × Fin (n+1) // face (K := K) a t = b ∧ orientation e t = -1})
+
+end
+
+section
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p q : ℕ}
+
+def tests (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] (p q : ℕ) (D : ℝ) : Prop :=
+  ∀ (m l : ℕ) (x : C (singular X) (p+1)) (y : C (singular Y) (q+1)),
+    glued (singular X) p m x → glued (singular Y) q l y →
+    volume (singular (X × Y)) (p+q+1) (shuffle x y) ≤ D * m * l
+
+end
+
+variable {K : Family} {n m : ℕ}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p q : ℕ}
+
+theorem cycle_of_pairing {x : C K (n+1)} (hg : glued K n m x) : bd K n x = 0 := by
+  sorry
+
+theorem exact_decomposition (x : C K (n+1)) (h : bd K n x = 0) :
+    ∃ l : List (ℝ × ℕ × C K (n+1)),
+      (∀ t ∈ l, 0 < t.1 ∧ glued K n t.2.1 t.2.2) ∧
+      (l.map (fun t => t.1 • t.2.2)).sum = x ∧
+      (l.map (fun t => t.1 * (t.2.1:ℝ))).sum = ‖x‖ := by
+  sorry
+
+theorem test_criterion {D : ℝ} (hd : 0 ≤ D) (h : 0 < p+q) :
+    tests X Y p q D ↔
+    ∀ (x : C (singular X) (p+1)) (y : C (singular Y) (q+1)),
+      bd (singular X) p x = 0 → bd (singular Y) q y = 0 →
+      volume (singular (X × Y)) (p+q+1) (shuffle x y) ≤
+        D * volume (singular X) (p+1) x * volume (singular Y) (q+1) y := by
+  sorry
+
+theorem surface_reduction :
+    tests X Y 2 2 (3/2) ↔
+    ∀ (x : C (singular X) 3) (y : C (singular Y) 3),
+      bd (singular X) 2 x = 0 → bd (singular Y) 2 y = 0 →
+      volume (singular (X × Y)) 5 (shuffle x y) =
+        3/2 * volume (singular X) 3 x * volume (singular Y) 3 y := by
+  sorry
+
+end
+end ProductVolume.Singular.Paired

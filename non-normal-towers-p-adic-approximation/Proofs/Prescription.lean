@@ -8,6 +8,9 @@ namespace NonNormalTower
 
 open Filter Topology
 
+theorem productTopology (p : ℕ) :
+    IsTopologicalGroup ((N : Test p (GroupAt p)) → DiscreteQuotient N) := inferInstance
+
 abbrev G (p : ℕ) := Completion p (GroupAt p)
 
 def bTwo (p : ℕ) (H : Subgroup (G p)) := freeRank p (H.comap (embedding p (GroupAt p)))

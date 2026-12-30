@@ -7,7 +7,11 @@
     "ProductRigidity.component_orbits",
     "ProductRigidity.generator_lift",
     "ProductRigidity.continuous_primitives",
-    "ProductRigidity.rigid_differential"
+    "ProductRigidity.rigid_differential",
+    "ProductRigidity.Torus.characteristic",
+    "ProductRigidity.Torus.split",
+    "ProductRigidity.Torus.values_eq",
+    "ProductRigidity.Torus.distinct"
   ],
   "permitted_axioms": [
     "propext",

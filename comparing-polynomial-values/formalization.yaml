@@ -4,8 +4,8 @@ project:
   description: >-
     Joint chain length gaps for powers, monomials in several bases and
     partial orders, polynomial substitution and both criteria for rational functions. The proof realizes every numerical semigroup as the
-    exponent set of a monic polynomial, and gives a qualitative joint
-    saving on arbitrarily long intervals for integer polynomials.
+    exponent set of a monic polynomial, and gives joint savings
+    on universal intervals for families of rational polynomials.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -33,11 +33,12 @@ related_formalizations:
     note: Common local development of the AMC foundations. See README for the modules adapted.
 status:
   scope: >-
-    Theorems 1.1, 1.2 and 4.1, the equivalence in Corollary 5.1 and the partial
+    Theorems 1.1, 1.2 and 4.1, Corollary 5.1 including the lower rate and the partial
     orders and several bases extensions. Proposition 2.2 for monic integral
-    polynomials with nonnegative coefficients. A qualitative version of
-    Theorem 6.2 for integral polynomials and both equivalences of Theorem 6.1
-    for arbitrary rational functions. No claim for rates, typical savings or all of section 2.
+    polynomials with nonnegative coefficients. Theorem 6.2 for finite families of
+    rational polynomials and both equivalences of Theorem 6.1 for arbitrary
+    rational functions. Rates in Theorem 6.1, typical
+    savings and parts of Section 2 are omitted.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -48,7 +49,7 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately one hour and forty minutes, excluding shared chain foundations
+        wall_time: initial development approximately one hour and forty minutes, additional work and shared chain foundations excluded
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
       prompting_notes: Select and verify high-impact mathematical results in the collection.
@@ -60,11 +61,14 @@ fidelity:
     second moments. Monic completion and an additive lift of the constant
     term avoid a quantitative nonmonic recovery estimate. The monomial
     construction gives monic parametrizations and eventual equality. The
-    interval argument uses root scaling with one fixed scale for each
-    finite family and width, without a prescribed rate. The general
+    interval proof uses root scaling, a common denominator and a diagonal
+    argument. Width and saving may be prescribed, with no upper bound on
+    the location of the interval. The general
     polynomial comparison samples a nonresonant sequence of chain lengths,
     then uses integer rounding at a quiet cut and finite inverse jets.
-    The reverse rational criterion uses Theorem 1.2. See README.
+    The reverse rational criterion uses Theorem 1.2. The rate in Corollary
+    5.1 follows from counting short monic trials using supporting linear
+    functionals for normalized sums and an integer projection. See README.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -96,7 +100,22 @@ alignment:
       lean: PolyPowers.joint_power_comparison
       module: Solution
       status: partial
-      note: The full equivalence without the lower rate.
+      note: Equivalence. Separate targets below give the lower rate.
+    - source: Corollary 5.1
+      lean: PolyPowers.joint_power_rate
+      module: Solution
+      status: proved
+      note: A witness below every sufficiently large real cutoff, with explicit constant 1/16384.
+    - source: Corollary 5.1
+      lean: PolyPowers.joint_power_cutoff
+      module: Solution
+      status: proved
+      note: Explicit double exponential cutoff for achieving any sufficiently large gap.
+    - source: Corollary 5.1, auxiliary bound
+      lean: PolyPowers.monic_test_count
+      module: Solution
+      status: proved
+      note: An elementary uniform estimate for the number of exceptional heights at fixed overhead.
     - source: Proposition 2.2
       lean: PolyPowers.family_stabilization
       module: Solution
@@ -117,6 +136,16 @@ alignment:
       module: Solution
       status: proved
       note: One assignment works for every ordered sublist.
+    - source: Theorem 6.2
+      lean: PolyPowers.universal_intervals
+      module: Solution
+      status: proved
+      note: Arbitrary width, saving and lower bound on the start, with unrestricted tower height.
+    - source: Theorem 6.2
+      lean: PolyPowers.logarithmic_intervals
+      module: Solution
+      status: proved
+      note: Both constants one, using a single chain throughout the full interval.
     - source: Theorem 6.2
       lean: PolyPowers.joint_intervals
       module: Solution

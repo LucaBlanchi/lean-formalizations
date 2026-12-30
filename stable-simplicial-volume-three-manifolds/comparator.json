@@ -2,6 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "JSJLocal.Transport.lifted_count",
     "JSJLocal.tree_bound",
     "JSJLocal.large_simplices",
     "JSJLocal.vanishing",

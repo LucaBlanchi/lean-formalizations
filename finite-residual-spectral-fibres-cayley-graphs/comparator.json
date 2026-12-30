@@ -2,7 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "FiniteResidual.nikolovSegal"
+    "FiniteResidual.nikolovSegal",
+    "FiniteResidual.shift_classification"
   ],
   "permitted_axioms": [
     "propext",

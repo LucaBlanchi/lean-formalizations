@@ -2,7 +2,7 @@ version: v0.4
 project:
   name: Stabilization and the Distribution of Addition Chain Lengths
   description: >-
-    Section 2 product schedules, Theorem 8, uniform logarithmic asymptotics and Corollary 10 on
+    Unbounded and persistent stabilization gains, Section 2 product schedules, Section 3 odd shell upper bound, Theorem 8, uniform logarithmic asymptotics and Corollary 10 on
     typical and exact ordinary and stable addition chain lengths.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
@@ -23,8 +23,8 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Section 2 product schedules, Theorem 8 and Corollary 10 in full, and the intervening uniform
-    logarithmic asymptotics. Large stabilization gains and fixed-excess
+    Theorems 1 and 2, Section 2 product schedules, Section 3 odd shell upper bound, Theorem 8 and Corollary 10 in full, and the intervening uniform
+    logarithmic asymptotics. Fixed-excess
     limiting laws are outside the verified scope.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -36,15 +36,18 @@ automation:
     framework: OpenAI Codex
     tool_setup: Local Lean 4, Lake, Mathlib and Python checks
     cost:
-      wall_time: about 44 minutes
+      wall_time: initial development about 44 minutes, further extensions excluded
       spend_usd: not tracked
       hardware: local Apple silicon and remote model inference
-    prompting_notes: Formalize the counting results, verify the statements and audit axioms.
+    prompting_notes: Formalize the addition chain results, verify the statements and audit axioms.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. An AI agent developed and checked the Lean proofs.
 fidelity:
   divergences: >-
-    The upper bound compares pairs of descriptions by matching prefixes.
+    Theorem 1 uses path splicing at free clock positions and explicit
+    separated parameters in place of the four-addition enumeration.
+    Theorem 2 uses an injective grid of coordinate perturbations on each shell.
+    The counting upper bound compares pairs of descriptions by matching prefixes.
     A recursive dictionary construction proves the lower bound without
     external counting estimates. See COVERAGE.md.
 review:
@@ -89,3 +92,23 @@ alignment:
     module: Solution
     status: proved
     note: Explicit schedules for each product before and after the prescribed shift.
+  - source: Theorem 1
+    lean: ChainLengths.prescribed_gain
+    module: Solution
+    status: proved
+    note: Every positive gain at an odd witness with explicit size and stable excess bounds.
+  - source: Theorem 1
+    lean: ChainLengths.maximum_gain
+    module: Solution
+    status: proved
+    note: Explicit lower rate for the maximum over odd integers.
+  - source: Theorem 2
+    lean: ChainLengths.persistent_gain
+    module: Solution
+    status: proved
+    note: Full count lower bound and both strict bounds on the first minimizing shift.
+  - source: Section 3
+    lean: ChainLengths.odd_shell_upper
+    module: Solution
+    status: proved
+    note: Matching upper order on odd integers of bounded stable excess.

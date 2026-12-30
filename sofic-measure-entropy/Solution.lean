@@ -101,3 +101,108 @@ theorem prefix_entropy (s : ℕ → Stage) (names : (i : ℕ) → ℕ → Finset
 end
 
 end SoficEntropy
+
+namespace SoficEntropy.Permutations
+open Function Finset Filter Equiv Topology MeasureTheory
+open scoped Classical
+
+section
+
+variable {V : Type} [Fintype V]
+
+theorem random_expansion {m : ℕ} (hm : m^4 ≤ Fintype.card V) :
+    m * (failures V).card ≤ 9 * Fintype.card (Perm V)^2 := by
+  exact tail hm
+
+variable {Ω : Type} [Fintype Ω]
+variable {I : Type} [Fintype I] {U : I → Type} [∀ i, Fintype (U i)]
+
+theorem fix_permutations (f : ∀ i, Ω → Perm (U i) × Perm (U i))
+    (hu : ∀ i p, (univ.filter fun x => f i x = p).card * Fintype.card (Perm (U i))^2 =
+      Fintype.card Ω)
+    (hm : ∀ i, (18 * Fintype.card I + 1)^4 ≤ Fintype.card (U i))
+    (loss : Ω → ℝ) (hl : ∀ x, 0 ≤ loss x) (δ : ℝ) (hδ : 0 < δ)
+    (he : 2 * ∑ x, loss x < δ * Fintype.card Ω) :
+    ∃ x, loss x < δ ∧ ∀ i, expands (fun _ => ()) (f i x).1 (f i x).2 256 ∧
+      ∀ v w, Relation.ReflTransGen (fun r s => s = (f i x).1 r ∨ s = (f i x).2 r) v w := by
+  obtain ⟨x,hx,h⟩ := select f hu hm loss hl δ hδ he
+  exact ⟨x,hx,fun i => ⟨h i,reachable (h i)⟩⟩
+
+end
+
+section
+
+variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
+    [CompactSpace X] [NormalSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
+    [μ.WeaklyRegular] {T U : X → X}
+
+theorem limit_gap {V : ℕ → Type} [∀ i, Fintype (V i)]
+    (a b : ∀ i, Equiv.Perm (V i)) (x : ∀ i, V i → X)
+    (hT : MeasurePreserving T μ μ) (hU : MeasurePreserving U μ μ)
+    (ct : Continuous T) (cu : Continuous U)
+    (ht : ∀ i v, x i (a i v) = T (x i v)) (hu : ∀ i v, x i (b i v) = U (x i v))
+    (he : ∀ᶠ i in atTop, expands (fun _ => ()) (a i) (b i) 256)
+    (hw : ∀ f : C(X,ℝ), Tendsto (fun i => av (fun v => f (x i v))) atTop
+      (𝓝 (∫ y, f y ∂μ)))
+    (f : Lp ℝ 2 μ) :
+    ‖f‖ ^ 2 - (inner ℝ f (embed μ 1)) ^ 2 ≤ 1048576 *
+      (‖f - shift hT f‖ ^ 2 + ‖f - shift hU f‖ ^ 2) := by
+  exact spectral a b x hT hU ct cu ht hu he hw f
+
+end
+
+namespace Names
+
+variable {G A : Type} [Group G] {B : ℕ → Type} [∀ p, Fintype (B p)]
+    {V : Type} [Fintype V] {π : ∀ p : ℕ, A → B p} {d : (G → A) → (G → A) → ℝ}
+    {μ : Set (G → A) → ℝ}
+
+variable {W : ℕ → Type} [∀ i, Fintype (W i)] (σ : ∀ i, G →* Perm (W i))
+
+variable [∀ i, Nonempty (W i)] [TopologicalSpace A] [CompactSpace A]
+
+theorem counting_names
+    (hn : ∀ p q, p ≤ q → ∀ x y, π q x = π q y → π p x = π p y)
+    (hs : ∀ x y, (∀ p, π p x = π p y) → x = y)
+    (hc : ∀ p, IsClopen {z : A × A | π p z.1 = π p z.2})
+    (hd : Continuous (fun z : (G → A) × (G → A) => d z.1 z.2))
+    (h0 : ∀ x, d x x = 0) (hp : ∀ x y, x ≠ y → 0 < d x y) :
+    entropy π d μ σ = exactRate π μ σ := by
+  exact formula (uniformity hn hs hc hd h0 hp) σ
+
+theorem full_rate
+    (hn : ∀ p q, p ≤ q → ∀ x y, π q x = π q y → π p x = π p y)
+    (hs : ∀ x y, (∀ p, π p x = π p y) → x = y)
+    (hc : ∀ p, IsClopen {z : A × A | π p z.1 = π p z.2})
+    (hd : Continuous (fun z : (G → A) × (G → A) => d z.1 z.2))
+    (h0 : ∀ x, d x x = 0) (hp : ∀ x y, x ≠ y → 0 < d x y)
+    (r : ℕ → ℝ) (hh : ∀ p, Counts π μ σ p (r p)) :
+    entropy π d μ σ = ⨆ p, ((r p * Real.log 2 : ℝ) : EReal) := by
+  exact rate_formula σ (uniformity hn hs hc hd h0 hp) r hh
+
+end Names
+end SoficEntropy.Permutations
+
+namespace SoficEntropy.Permutations
+open Function Finset Filter
+open scoped Classical
+namespace Names
+open MeasureTheory Topology
+variable {G A : Type} {B : ℕ → Type} {π : ∀ p : ℕ, A → B p}
+  [TopologicalSpace A]
+
+variable [CompactSpace A] [MeasurableSpace A] [OpensMeasurableSpace (G → A)]
+variable [∀ p, Fintype (B p)]
+theorem weak_tests {I : Type*} (l : Filter I)
+    (μ : Measure (G → A)) [IsProbabilityMeasure μ]
+    {W : I → Type} [∀ i, Fintype (W i)] [∀ i, Nonempty (W i)]
+    (φ : ∀ i, W i → G → A)
+    (hn : ∀ p q, p ≤ q → ∀ x y, π q x = π q y → π p x = π p y)
+    (hs : ∀ x y, (∀ p, π p x = π p y) → x = y)
+    (hc : ∀ p, IsClopen {z : A × A | π p z.1 = π p z.2}) :
+    (∀ f : C(G → A,ℝ), Tendsto (fun i => ∫ x, f x ∂empirical (φ i)) l (𝓝 (∫ x, f x ∂μ))) ↔
+      ∀ t : Test G, ∀ᶠ i in l, Good π μ.real t (φ i) := by
+  exact good_limit l μ φ hn hs hc
+
+end Names
+end SoficEntropy.Permutations

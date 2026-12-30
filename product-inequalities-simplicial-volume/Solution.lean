@@ -144,3 +144,45 @@ theorem upper_homology (hp : 2 ≤ p) (h4 : p ≤ 4) (hq : p ≤ q) (ne : p ≠ 
 
 end
 end ProductVolume
+
+namespace ProductVolume.Singular.Paired
+open Chain
+open scoped Classical
+noncomputable section
+
+variable {K : Family} {n m : ℕ}
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p q : ℕ}
+
+theorem cycle_of_pairing {x : C K (n+1)} (hg : glued K n m x) : bd K n x = 0 := by
+  exact glued_closed hg
+
+theorem exact_decomposition (x : C K (n+1)) (h : bd K n x = 0) :
+    ∃ l : List (ℝ × ℕ × C K (n+1)),
+      (∀ t ∈ l, 0 < t.1 ∧ glued K n t.2.1 t.2.2) ∧
+      (l.map (fun t => t.1 • t.2.2)).sum = x ∧
+      (l.map (fun t => t.1 * (t.2.1:ℝ))).sum = ‖x‖ := by
+  exact pieces x h
+
+theorem test_criterion {D : ℝ} (hd : 0 ≤ D) (h : 0 < p+q) :
+    tests X Y p q D ↔
+    ∀ (x : C (singular X) (p+1)) (y : C (singular Y) (q+1)),
+      bd (singular X) p x = 0 → bd (singular Y) q y = 0 →
+      volume (singular (X × Y)) (p+q+1) (shuffle x y) ≤
+        D * volume (singular X) (p+1) x * volume (singular Y) (q+1) y := by
+  exact criterion hd h
+
+theorem surface_reduction :
+    tests X Y 2 2 (3/2) ↔
+    ∀ (x : C (singular X) 3) (y : C (singular Y) 3),
+      bd (singular X) 2 x = 0 → bd (singular Y) 2 y = 0 →
+      volume (singular (X × Y)) 5 (shuffle x y) =
+        3/2 * volume (singular X) 3 x * volume (singular Y) 3 y := by
+  rw [criterion (by norm_num) (by decide)]
+  constructor
+  · intro ht x y hx hy
+    refine le_antisymm (ht x y hx hy) ?_
+    simpa using lower (by decide : 0 < 2) (by decide : 0 < 2) x y hx hy
+  · exact fun ht x y hx hy => (ht x y hx hy).le
+
+end
+end ProductVolume.Singular.Paired

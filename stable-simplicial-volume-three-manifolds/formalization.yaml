@@ -26,7 +26,9 @@ status:
     counting and the reduction of Theorem 1.1 to geometric data.
     Lemma 4.2, simultaneous support bound and the tower limits
     of Theorem 4.1 with transfer and cohomology inputs.
-    Excludes the manifold topology, deck descent and local homology.
+    Derives Theorem 1.2 by transporting local orientation cocycles
+    through equivariant prisms, given compatible lifts and chart data.
+    Excludes the construction of these geometric inputs on manifolds.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -71,6 +73,11 @@ alignment:
       module: Solution
       status: partial
       note: "The sharp counting estimate for a normalized non-Archimedean ring seminorm. Straight supplies local degree, incidence, degeneracy and individual volume data."
+    - source: "Lemmas 2.2, 3.1 and Theorem 1.2"
+      lean: JSJLocal.Transport.lifted_count
+      module: Solution
+      status: partial
+      note: "Derives the straightened degrees and large-term count from compatible lifts, cut and hull estimates, a relative cycle and local chart data for the original maps."
     - source: "Theorem 1.1, zero case"
       lean: JSJLocal.vanishing
       module: Solution

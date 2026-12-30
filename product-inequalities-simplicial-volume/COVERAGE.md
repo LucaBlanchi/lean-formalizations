@@ -2,8 +2,8 @@
 
 The statement numbers refer to the nine-page paper reproduced from
 [paper/main.tex](paper/main.tex). All targets live in namespace
-`ProductVolume`, module `Solution`. No target assumes a geometric theorem
-or a bound on the product operation.
+`ProductVolume`, module `Solution`. The reduction to paired simplices is an equivalence. Its geometric side
+is still needed to obtain the unconditional sharp upper bound in degree (2,2).
 
 | Paper | Target | Scope |
 |---|---|---|
@@ -23,6 +23,10 @@ or a bound on the product operation.
 | Theorem 1.1, lower bounds on classes | `lower_homology` | A single class represents the shuffle on every pair of representatives and satisfies the lower bound with coefficient 3/2 or 5/3. |
 | Section 5, gluing step of Lemma 5.1 | `gluing` | Exact equal-norm skew lift on real singular chains, with vanishing of one specified face. This replaces integral pairing and cutting, and is not the full abstract transfer lemma for arbitrary relative triangulations. |
 | Theorem 1.2 | `upper_homology` | All stated bidegrees, arbitrary topological spaces and real singular homology classes. The savings are strengthened from 1 to 3/2 for first degree 2 and from 1/2 to 1 for first degree 3. The saving 1/48 for first degree 4 is unchanged. |
+| Theorem 1.1, reduction | `Singular.Paired.cycle_of_pairing` | A signed simplex list with bijections between opposite occurrences of each face has zero boundary. |
+| Theorem 1.1, reduction | `Singular.Paired.exact_decomposition` | Every finite real cycle is an exact positive combination of such lists with total weighted length equal to its mass. |
+| Theorem 1.1, reduction | `Singular.Paired.test_criterion` | For p+q positive, any nonnegative upper coefficient holds on all real classes if and only if it holds on paired lists with cost given by their lengths. |
+| Theorem 1.1, reduction | `Singular.Paired.surface_reduction` | Equality for all pairs of real two-classes is equivalent to the upper bound 3/2 on paired triangle lists. |
 
 The homological product is characterized on all cycle representatives.
 Each class has such a representative by the image definition of homology.

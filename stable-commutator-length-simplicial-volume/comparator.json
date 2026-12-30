@@ -3,6 +3,7 @@
   "solution_module": "Solution",
   "theorem_names": [
     "DiagonalAmalgam.glue",
+    "DiagonalAmalgam.glue_injective",
     "DiagonalAmalgam.cost_preserved",
     "DiagonalAmalgam.diagonal",
     "DiagonalAmalgam.first_stage",
@@ -12,7 +13,11 @@
     "DiagonalAmalgam.Two.two_generators",
     "DiagonalAmalgam.Rot.finite_encoding",
     "DiagonalAmalgam.Rot.translation_scl",
-    "DiagonalAmalgam.Rot.prescribe"
+    "DiagonalAmalgam.Rot.prescribe",
+    "DiagonalAmalgam.bavard",
+    "DiagonalAmalgam.scl_preserved",
+    "DiagonalAmalgam.promote",
+    "DiagonalAmalgam.promote_cover"
   ],
   "permitted_axioms": [
     "propext",

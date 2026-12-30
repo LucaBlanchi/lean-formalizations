@@ -1,79 +1,65 @@
 # Universal Classification Complexity in Profinite and Homological Fibres
 
-Lean 4 proof of the word-problem form of Theorem A in
-[the preprint](https://hexagonmath.org/abs/2612.09651v1).
+Lean 4 proofs for [the preprint](https://hexagonmath.org/abs/2612.09651v1).
 The manuscript and provenance are in [paper/main.tex](paper/main.tex)
-and [paper/snapshot.json](paper/snapshot.json).
+and [paper/snapshot.json](paper/snapshot.json). The independent specifications
+are in [Challenge.lean](Challenge.lean). [Solution.lean](Solution.lean) exports
+the proved targets in the namespace `ProfiniteFibres`.
 
-## Statement
+## Main results
 
-Fix **any** finite presentation D. There is a fixed free rank m and, for
-each word w, a group G(w) of the form ℤ⁴ ⋊ Fₘ. The groups are torsion-free,
-finitely presented and residually finite. They all have isomorphic profinite
-completions. Each of the following is equivalent to equality of w and v in D.
+**Theorem A.** The proof constructs a universal computably enumerable
+equivalence relation E on the natural numbers. Every c.e. equivalence relation
+reduces to E by a primitive recursive function. A primitive recursive list of
+finite presentations describes groups ℤ⁴ ⋊ Fₘ of one fixed free rank, with two
+area-preserving integral blocks. The groups are torsion-free and residually
+finite, with isomorphic profinite completions. Isomorphism and abstract
+commensurability both coincide with E. The proof includes an embedding in
+SL₇(ℤ).
 
-* G(w) and G(v) are isomorphic.
-* They have isomorphic finite-index subgroups.
+**Theorem B, group assertion.** The same actions work after pullback from
+the free group to a closed surface group. A presentation by two copies of a
+surface with one boundary component specifies both the group and the
+handlebody projection. There is a fixed index whose equivalence class is
+undecidable.
 
-The monodromy is block diagonal with two determinant-one integral blocks.
-For each fixed generator of Fₘ and basis vector of ℤ⁴, its image is primitive
-recursive in the input word. No solution to the word problem is required.
+**Dilated families.** For any finitely presented, torsion-free, residually
+finite K and any action of T = ℤ² on K, the construction gives a family of
+split extensions with retractions to Δ = K ⋊ T. It retains universal
+classification, computable presentations and the common profinite genus.
+Every finite-index subgroup is directly indecomposable and has one end.
+The proof gives a common matching of Farber towers. In the surface case,
+each cover has an integral two-cycle of positive real simplicial seminorm.
+Cyclic inverse images from Δ exhibit classes of order exactly pᵏ in
+degree four for every prime p outside 2, 3, 5 and 7 and every positive k.
 
-The paper fixes a universal computably enumerable word problem at the outset.
-The formalization quantifies over all finite presentations. Instantiating it
-with such a universal presentation invokes the external existence result of
-Miller and Nies–Sorbi cited in §1. We do not prove that existence result, or
-an encoding of general finite presentations by natural numbers. The geometric
-comments after Theorem A and Theorems B–G are outside the scope.
+**Comparisons.** The bounded bar complex has explicit contractive comparison
+maps, relative primitives and transfer formulas. When the first torus
+direction acts trivially on K, each finite diagram also admits common
+quotients comparing integral homology, ordinary cohomology and real
+simplicial seminorms. One can specify a finite list of local systems
+finitely generated as abelian groups, allowing infinite monodromy. The
+quotients can be chosen simultaneously for all degrees. See
+[the statement map and proof guide](COVERAGE.md) for the quantifiers,
+chain models and the remaining parts of the paper.
 
-## Reading the statements
+## Scope
 
-[Challenge.lean](Challenge.lean) gives independent specifications in the
-namespace ProfiniteFibres. [Solution.lean](Solution.lean) exports three targets.
-
-1. **invisible_overgroup** embeds any finitely presented group in a finitely
-   presented group with no nontrivial finite quotients and with an element
-   distinct from its inverse. See Amalgam through Overgroup. Amalgamating
-   copies of Higman's group along infinite cyclic subgroups of D × ℤ
-   gives a direct proof of the input needed from §2.
-2. **rigid_action** constructs an integral representation of each free group
-   of finite rank at least three. A nonzero integral intertwiner between
-   two pullbacks with finite-index images forces the two maps to be inner
-   conjugates. See Rational, Projective and Line through Realize. This is
-   the consequence of §3 used here. We work over ℚ, using a slightly
-   different spacing of the marks. Descent on denominators gives the
-   rational fixed points. We do not claim a formalization of the stronger
-   statements for real commensurators or absolute irreducibility.
-3. **encode_words** is the main reduction. Base Y is the free product
-   of two copies of the free group on a finite alphabet Y. The theorem
-   supplies its isomorphism to a free group on Fin m. Plane and RankFour
-   use multiplicative notation for the additive integer lattices.
-   Special is preservation of signed area. FiniteRecipe gives the two
-   block formulas on the two free factors. Classifies uses Mathlib's
-   profinite completion in the category of profinite groups and
-   AbstractComm uses arbitrary finite-index subgroups on both sides.
-   FreeGroup.mk accepts arbitrary signed words, including unreduced words.
-   Code represents four integers by differences of naturals. The final
-   Primrec clause gives the coordinates at every fixed base element and
-   every fixed lattice vector, so it applies in particular to the finite
-   list of matrix entries specifying the actions.
-
-The comparison uses twisted fibre products (Twist through Recognition),
-limits of approximate isomorphisms (Align through Completion), and the
-intrinsic abelian radical of finite-index subgroups (Radical through
-Compare, FreeBase). The limit construction uses an ultrafilter to produce
-actual inverse continuous maps. Classification through Algorithm assembles
-the construction and proves primitive recursiveness using two folds on
-signed letters. A fixed finite presentation is a parameter throughout,
-not an input to a uniform algorithm for choosing generators in an
-unspecified overgroup.
+The results include the algebraic and computability content of A and B.
+The manifold assertions and finite classifying spaces are open here.
+The dilated construction uses free sources as in D, also when a prescribed
+group K is included. This leaves an auxiliary free factor in the projected
+base. The homology comparisons with that base do **not** give the prescribed
+homology of Δ in E and F. The proof does not give the nilpotent construction
+of C, the acyclic sources of E and F, or the final amalgam in G. The
+finite-diagram comparisons do not supply a coherent integral equivalence
+on the entire infinite diagram.
 
 ## Local verification
 
-From this directory run
+From this directory, with the pinned Mathlib dependencies available, run
 
 ```sh
-lake exe cache get
 lake build
 lake env lean CheckAxioms.lean
 ```

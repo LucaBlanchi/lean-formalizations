@@ -10,3 +10,6 @@ public import Proofs.Upper
 public import Proofs.FiniteHorizon
 public import Proofs.PolynomialCost
 public import Proofs.Single
+public import Proofs.TypicalRate
+public import Proofs.Effective.Overhead
+public import Proofs.Stabilize.Criterion

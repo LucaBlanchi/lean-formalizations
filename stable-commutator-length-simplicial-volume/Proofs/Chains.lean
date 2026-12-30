@@ -81,4 +81,11 @@ theorem QM.accepts (h : ∀ x b, Cost d x b → |q x| ≤ b) : QM d q := by
     simpa using h (atom x + atom y - atom (x*y)) d (by
       intro f hf; simpa using hf.defect x y)
 
+variable {B K : Type*} [Group B] [Group K]
+
+def Gluing (l : B →* G) (r : B →* H) (i : G →* K) (j : H →* K) :=
+  ∀ d : ℝ, 0 ≤ d → ∀ (p : Dual G) (q : Dual H), QM d p → QM d q →
+    p.comp (push l) = q.comp (push r) →
+    ∃ u : Dual K, QM d u ∧ u.comp (push i) = p ∧ u.comp (push j) = q
+
 end DiagonalAmalgam

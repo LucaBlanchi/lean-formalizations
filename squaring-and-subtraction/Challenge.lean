@@ -56,6 +56,11 @@ noncomputable def stableLength (n : ℕ) : ℕ :=
 noncomputable def gain (n : ℕ) : ℕ := length n - stableLength n
 
 
+noncomputable def Cost.log3 (x : ℝ) := Real.logb 2 (Real.logb 2 (Real.logb 2 x))
+
+noncomputable def Cost.saving (t : ℕ) :=
+  (Real.logb 2 t / Real.logb 2 (Real.logb 2 t)) / 65536
+
 open Filter Set Topology
 
 /-- Stable defects are precisely the minima along repeated squaring orbits. -/
@@ -222,6 +227,55 @@ theorem polynomial_upper (p : ℤ[X]) :
 /-- Section 7, a single subtraction, with an explicit constant. -/
 theorem single_subtraction (U V : ℕ) (h : V < U) (hp : 0 < V) :
     length (U-V) ≤ (length U+1)*(6*Nat.log 2 V+12) := by
+  sorry
+
+/-- Theorem 1.3, quantitative lower bound, even among squares with seven ones. -/
+theorem one_step_rate :
+    ∀ᶠ x : ℝ in atTop, ∃ n : ℕ, 1 < n ∧ (n:ℝ) ≤ x ∧
+      (Nat.digits 2 (n^2)).sum = 7 ∧
+      (length (n^2):ℝ) + (Cost.log3 x / Real.logb 2 (Cost.log3 x)) / 16384 ≤ length n := by
+  sorry
+
+/-- Section 4, quantitative monic lower bound on almost all tower heights.
+The set of exceptions on [X,2X] has size at most √X. -/
+theorem typical_monic_rate (p : ℤ[X]) (hp : p.Monic) (hd : 0 < p.natDegree)
+    (neg : ¬ ∀ i, 0 ≤ p.coeff i) (E : ℕ) :
+    ∀ᶠ X : ℕ in atTop, ∀ S : Finset ℕ, S ⊆ Finset.Icc X (2*X) →
+      (∀ t ∈ S, (length (p.eval (tower t:ℤ)).toNat:ℝ) ≤ t + (E:ℝ) + Cost.saving t) →
+      S.card^2 ≤ X := by
+  sorry
+
+/-- Theorem 1.4, lower rate on all but at most √X heights in [X,2X]. -/
+theorem typical_subtraction_rate :
+    ∀ᶠ X : ℕ in atTop, ∀ S : Finset ℕ, S ⊆ Finset.Icc X (2*X) →
+      (∀ t ∈ S, (length (tower t-1):ℝ) ≤ tau (tower t-1) + Cost.saving t) → S.card^2 ≤ X := by
+  sorry
+
+/-- Theorem 1.4, simulation with explicit absolute constants. -/
+theorem effective_simulation (n : ℕ) (hn : 1 < n) :
+    (length n : ℝ) ≤ 3*tau n +
+      (2:ℝ)^((2:ℝ)^(164*((tau n:ℝ)-Real.logb 2 (Real.logb 2 n))) : ℝ) := by
+  sorry
+
+/-- Section 4. At any fixed excess, testing the stable bound requires
+only a fixed number of squarings, independent of the tower height. -/
+theorem bounded_horizon (p : ℤ[X]) (hp : p.Monic) (hd : 0 < p.natDegree) (C : ℕ) :
+    ∃ J : ℕ, ∀ᶠ t : ℕ in atTop,
+      let a := (p.eval (tower t : ℤ)).toNat
+      stableLength a ≤ t+C ↔ length (a^(2^J)) ≤ t+C+J := by
+  sorry
+
+/-- Theorem 1.2. The stable dichotomy and the eventual value of the
+first minimizing index. Nonnegativity at that index gives j ≥ ν(p). -/
+theorem stable_dichotomy (p : ℤ[X]) (hp : p.Monic) (hd : 0 < p.natDegree) :
+    (∀ᶠ t : ℕ in atTop, 0 < p.eval (tower t : ℤ)) ∧
+    ((∃ i : ℕ, ∀ k, 0 ≤ (p^(2^i)).coeff k) →
+      ∃ B j : ℕ, (∀ k, 0 ≤ (p^(2^j)).coeff k) ∧ ∀ᶠ t : ℕ in atTop,
+        let a := (p.eval (tower t : ℤ)).toNat
+        stableLength a = t+B ∧ length (a^(2^j)) = t+B+j ∧
+          ∀ k < j, t+B+k < length (a^(2^k))) ∧
+    ((¬ ∃ i : ℕ, ∀ k, 0 ≤ (p^(2^i)).coeff k) →
+      ∀ B : ℕ, ∀ᶠ t : ℕ in atTop, t+B < stableLength ((p.eval (tower t : ℤ)).toNat)) := by
   sorry
 
 end AMC

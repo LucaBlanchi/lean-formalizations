@@ -7,7 +7,13 @@
     "SoficEntropy.class_repair",
     "SoficEntropy.separated_colours",
     "SoficEntropy.coupling_recovery",
-    "SoficEntropy.prefix_entropy"
+    "SoficEntropy.prefix_entropy",
+    "SoficEntropy.Permutations.random_expansion",
+    "SoficEntropy.Permutations.fix_permutations",
+    "SoficEntropy.Permutations.limit_gap",
+    "SoficEntropy.Permutations.Names.counting_names",
+    "SoficEntropy.Permutations.Names.full_rate",
+    "SoficEntropy.Permutations.Names.weak_tests"
   ],
   "permitted_axioms": [
     "propext",

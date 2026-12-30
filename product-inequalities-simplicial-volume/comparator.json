@@ -18,7 +18,11 @@
     "ProductVolume.lower_cycles",
     "ProductVolume.lower_homology",
     "ProductVolume.gluing",
-    "ProductVolume.upper_homology"
+    "ProductVolume.upper_homology",
+    "ProductVolume.Singular.Paired.cycle_of_pairing",
+    "ProductVolume.Singular.Paired.exact_decomposition",
+    "ProductVolume.Singular.Paired.test_criterion",
+    "ProductVolume.Singular.Paired.surface_reduction"
   ],
   "permitted_axioms": [
     "propext",

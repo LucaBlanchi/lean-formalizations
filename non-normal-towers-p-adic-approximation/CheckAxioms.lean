@@ -10,6 +10,8 @@ run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let targets := #[
+    `NonNormalTower.bar_comparison,
+    `NonNormalTower.power_subgroups,
     `NonNormalTower.residual_p,
     `NonNormalTower.vertical_injective,
     `NonNormalTower.normal_limits,

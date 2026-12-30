@@ -24,10 +24,11 @@ sources:
 status:
   scope: >-
     Theorem 1 for arbitrary dense maps and integral cellular incidence data
-    under the stated uniform filtration hypotheses, with sharpness at all
+    for open powerful finitely generated pro-p subgroups, with sharpness at all
     depths. Section 3 on disjoint families of transitive actions and all
     three cohomological invariants. Theorem 2 for the actual group and
-    completion with rational and localized cellular coefficients. Includes
+    completion with rational and localized cellular coefficients and a
+    comparison with ordinary group cohomology for every subgroup. Includes
     the cellular criterion for asphericity. Excludes geometric CW realization,
     singular comparison, Hurewicz and Whitehead, and the structural theory
     of compact p-adic analytic groups.
@@ -41,7 +42,7 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 100 minutes
+        wall_time: approximately 120 minutes
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
       prompting_notes: Formalize the simultaneous limits and then extend the proof to both main theorems and the transitive criterion.
@@ -54,7 +55,8 @@ fidelity:
     abelianization and Euler characteristic. Finite-stage generation uses
     the actual torsion units. Integral lattices modulo p+1 replace the
     Dirichlet argument in Section 3. Transfer and existence of normal
-    limits are proved. See README.md for the cellular conventions.
+    limits, the lower p-series estimates and the comparison with bar
+    cohomology are proved. See README.md for the cellular conventions.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -232,4 +234,14 @@ alignment:
       module: Solution
       status: proved
       note: No nonzero finitely supported cellular 2-chain annihilates the image of the universal coboundary.
+    - source: Section 2, lower p-series
+      lean: NonNormalTower.power_subgroups
+      module: Solution
+      status: proved
+      note: Includes p=2 and allows torsion. Existence of an open uniform subgroup is external.
+    - source: Section 4, comparison in degree two
+      lean: NonNormalTower.bar_comparison
+      module: Solution
+      status: proved
+      note: Inhomogeneous group cohomology with trivial coefficients for all subgroups.
 acknowledgements: Lean, Mathlib and the Palomar project template.

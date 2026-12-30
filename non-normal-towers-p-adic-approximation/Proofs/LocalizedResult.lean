@@ -6,6 +6,8 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 /-! Compare the invariants with the paper's coefficients, including the
 full module torsion submodule over ℤ[1/p]. -/
 @[expose] public noncomputable section
+attribute [local instance] NonNormalTower.productTopology
+attribute [local instance] NonNormalTower.ringIdSurj
 
 namespace NonNormalTower
 

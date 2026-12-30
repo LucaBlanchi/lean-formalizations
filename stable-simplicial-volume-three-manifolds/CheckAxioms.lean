@@ -12,6 +12,7 @@ run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
   let targets := #[
+    `JSJLocal.Transport.lifted_count,
     `JSJLocal.tree_bound,
     `JSJLocal.large_simplices,
     `JSJLocal.vanishing,

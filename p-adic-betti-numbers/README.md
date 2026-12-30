@@ -1,7 +1,8 @@
 # Realization and Integrality of p-Adic Betti Numbers
 
 A Lean 4 formalization of Theorem 1 for the compact two-dimensional
-affine target and of a multi-relator version of Theorem 2 in [the preprint](https://hexagonmath.org/abs/2612.03370v3).
+affine target and the one-relator embedding and prescription assertions
+of Theorem 2 in [the preprint](https://hexagonmath.org/abs/2612.03370v3).
 The local text is in [paper/main.tex](paper/main.tex). Its source revision
 and checksum are in [paper/snapshot.json](paper/snapshot.json).
 
@@ -35,9 +36,10 @@ injective, with dense image in the product. The proof checks compactness,
 absence of torsion, and a separating filtration by open normal subgroups of
 p-power index. The dimension five is encoded by two affine coordinates
 and openness in SL₂(ℤₚ), without invoking a theorem about Lie dimension.
-This variant uses several relators. It does not establish the one-relator
-claim of Theorem 2. Hyperbolicity and asphericity of the source as a graph
-of free groups are also outside this proof.
+There are two constructions. The first uses several relators. The second
+has a single defining word. In both, torsion-freeness of the source follows
+from the proved injection into a torsion-free target. Hyperbolicity and a
+finite two-dimensional classifying space are outside the formalization.
 
 ## Finite systems
 
@@ -65,7 +67,7 @@ the fixed bank of low-digit gates.
 
 ## Comparison targets
 
-All seven names are in the namespace `PadicBetti`. Their independent
+All eight names are in the namespace `PadicBetti`. Their independent
 statements appear in [Challenge.lean](Challenge.lean).
 
 | Target | Claim |
@@ -77,6 +79,7 @@ statements appear in [Challenge.lean](Challenge.lean).
 | `simultaneous_affine_tower` | A single choice of parameters gives integral shifted limits on a prescribed set of characteristics and algebraically independent shifted limits elsewhere. The integer can be specified in advance when the set is finite or contains zero. |
 | `affine_betti_realization` | Both assertions of Theorem 1 for the two-dimensional affine model, with the source described by small cancellation. |
 | `embedded_betti_realization` | Both prescriptions for a single fully residually free finitely presented source, with dense injections and a fixed product target. |
+| `one_relator_realization` | Same two conclusions with a single defining relation, fixing the presentation and target before prescribing any values. |
 
 In the two intermediate affine tower statements the leading 1 is the
 Euler shift. Both realization theorems include its derivation. Arbitrary
@@ -183,6 +186,32 @@ The cost is one leaf group for every pair of a row and a translator.
   includes mixed finite quotients, so arbitrary open normal chains
   give the same answer.
 
+## A single relation
+
+The separate construction in [Proofs/Single](Proofs/Single) uses a cyclic
+double. The two copies of a free group identify a word starting with a
+commutator on private generators. One can give both copies the same
+images modulo the auxiliary finite quotient. Twisting the second copy
+by powers of the common word preserves those images. This lets the
+proof use large powers and compactness instead of an argument on a
+representation variety.
+
+* `Compression.encoded` packs the affine system into one scalar
+  equation using the finite Heisenberg group over ℤ/pˢ, with s = 2d+1.
+  Orthogonal translates and projection differences supply a factor
+  c = (p−1)pˢ and a choice of low digits.
+* `Double`, `Embedding` and `Realize` prove discrimination by free groups
+  and construct the injection. `LocalGroup` and `Specialize` give an open
+  subgroup of SL₂ and its Heisenberg quotient.
+* `Projection`, `Ledger`, `Cost` and `Exact` compute the Fox rank. The
+  commutator terms generate the differences along the kernel of the
+  finite projection. After reduction, the two halves contribute the
+  same range. `Sequence` compares with arbitrary open normal chains.
+* `Adjust` and `Scaled` solve the remaining congruence and rescale the
+  characteristic-dependent increments. The additive shift is
+  1 + (1 + (p−1)a) with 0 ≤ a < pˢ. `Together` and `Final` choose a
+  single presentation before the low digits, the set S or the integer z.
+
 ## Reproduction
 
 Run in this directory with the pinned toolchain and Mathlib revision.
@@ -193,7 +222,7 @@ lake build
 lake env lean CheckAxioms.lean
 ```
 
-The seven placeholders in Challenge are intentional. The solution imports
+The eight placeholders in Challenge are intentional. The solution imports
 only the proof tree. The audit checks all declarations in Proofs and
 Solution against propext, Classical.choice and Quot.sound. Comparator and
 registry review are separate steps. No human mathematical review is claimed.

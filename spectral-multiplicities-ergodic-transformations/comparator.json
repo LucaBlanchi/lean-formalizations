@@ -10,7 +10,9 @@
     "SpectralMultiplicity.uniform_estimate",
     "SpectralMultiplicity.signed_frequency",
     "SpectralMultiplicity.residual_separation",
-    "SpectralMultiplicity.factor_powers"
+    "SpectralMultiplicity.factor_powers",
+    "SpectralMultiplicity.rajchman_pieces",
+    "SpectralMultiplicity.mixing_systems"
   ],
   "permitted_axioms": [
     "propext",

@@ -1,5 +1,9 @@
 module
 
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Algebra.BigOperators.Fin
+
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -285,3 +289,68 @@ theorem rigid_differential [CompleteSpace V]
 end
 
 end ProductRigidity
+
+namespace ProductRigidity.Torus
+open Matrix Polynomial Function
+open scoped Classical
+noncomputable section
+
+/-- Multiplication by 3 + φ on ℤ[φ]. -/
+def coeff : ℕ → ℤ × ℤ
+  | 0 => (1, 0)
+  | k+1 => let (u,v) := coeff k; (3*u+v, u+4*v)
+
+abbrev Four := Fin 4 → ℤ
+abbrev Six := Fin 6 → ℤ
+
+/-- Columns of the automorphism, in the two copies of the basis (1,φ). -/
+def columns (u v : ℤ) : Fin 4 → Four :=
+  ![![1,1,0,0], ![1,2,0,0], ![u,v,1,1], ![v,u+v,1,2]]
+
+/-- Order 12,13,14,23,24,34. -/
+def pairs : Fin 6 → Fin 4 × Fin 4 :=
+  ![(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)]
+
+def alternating (x : Six) (p q : Four) : ℤ :=
+  ∑ i : Fin 6, x i * (p (pairs i).1 * q (pairs i).2 - p (pairs i).2 * q (pairs i).1)
+
+def difference (u v : ℤ) (x : Six) : Six :=
+  fun i => alternating x (columns u v (pairs i).1) (columns u v (pairs i).2) - x i
+
+def pairing (x y : Six) : ℤ :=
+  x 0*y 5 - x 1*y 4 + x 2*y 3 + x 3*y 2 - x 4*y 1 + x 5*y 0
+
+def monodromy (u v : ℤ) : Matrix (Fin 4) (Fin 4) ℤ :=
+  Matrix.of (fun i j => columns u v j i)
+
+def truncate (z : Six) : Six := ![z 0, z 1, z 2, z 3, 0, 0]
+
+def tailPair (t d : ℤ) : Six := ![0,0,0,0,t,d]
+
+def values (k : ℕ) : Set ℤ :=
+  let u := (coeff k).1
+  let v := (coeff k).2
+  {n | ∃ x y : Six, difference u v x = 0 ∧ difference u v y = 0 ∧ pairing x y = n}
+
+theorem characteristic (u v : ℤ) :
+    (monodromy u v).charpoly = (X^2 - 3*X + 1)^2 ∧
+    IsUnit (monodromy u v) ∧ IsUnit (monodromy u v - 1) := by
+  sorry
+
+theorem split (k : ℕ) :
+    let u := (coeff k).1
+    let v := (coeff k).2
+    ∃ P Q : Six ≃ₗ[ℤ] Six,
+      (∀ z, difference u v (P z) = Q (truncate z)) ∧
+      ∀ t d t' d', pairing (P (tailPair t d)) (P (tailPair t' d')) =
+        10*11^k*t*t' := by
+  sorry
+
+theorem values_eq (k : ℕ) : values k = {n | 10 * 11^k ∣ n} := by
+  sorry
+
+theorem distinct : Injective values := by
+  sorry
+
+end
+end ProductRigidity.Torus

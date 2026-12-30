@@ -66,9 +66,9 @@ theorem compare [IsMulTorsionFree V] [Nontrivial V] {σ : Double R →* MulAut V
   have := finite_image I.left I.left_onto g
   have := finite_image (I.right s) (I.right_onto s) f
   have := finite_image (I.right t) (I.right_onto t) g
-  exact I.recognition s t f g (block_test hr _ _ _ _ (induced hb e)
-    (fun w a => induced_acts hb e w a) (induced_injective hb e) (scale_ne L) (scale_ne K)
-    (induced_hits hb e))
+  exact I.recognition s t f g (block_test hr _ _ _ _ (induced (preserved hb) e)
+    (fun w a => induced_acts (preserved hb) e w a) (induced_injective (preserved hb) e) (scale_ne L) (scale_ne K)
+    (induced_hits (preserved hb) e (preserved hb)))
 
 end Input
 end ProfiniteFibres

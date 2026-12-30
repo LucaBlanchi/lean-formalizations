@@ -1,5 +1,5 @@
 module
-public import Proofs.Amalgam
+public import Proofs.Bands.Glue
 public import Proofs.Central
 public import Mathlib.Tactic.Ring
 
@@ -50,11 +50,11 @@ def Lifts (E : Type u) [Group E] := ∀ {L B : Type u} [Group L] [Group B]
 
 variable (i : E →* D) (j : DoubleFree D →* J) (C : Central L (DoubleFree D))
 
-theorem diagonal_extension (hi : Injective i) (hi' : Preserves i)
-    (hj : Injective j) (lift : Lifts E)
-    (free : CH (unitMap (D := D)) (unitMap (D := D)))
-    (adj : CH j C.edge) :
-    ∃ k : E →* Amalgam j C.edge, Injective k ∧ Preserves k := by
+theorem diagonal_control (hi : Injective i) (hi' : Preserves i)
+    (hj : Injective j) (lift : Lifts E) :
+    ∃ k : E →* Amalgam j C.edge, Injective k ∧
+      ∀ d : ℝ, 0 ≤ d → ∀ q : Dual E, QM d q → ∃ p, QM d p ∧ p.comp (push k) = q ∧
+        p.comp (push (first j C.edge)) = 0 := by
   obtain ⟨s₁,h₁⟩ := lift C (in₁.comp i)
   obtain ⟨s₂,h₂⟩ := lift C (in₂.comp i)
   let e := C.pair.comp (s₁.prod s₂)
@@ -70,10 +70,15 @@ theorem diagonal_extension (hi : Injective i) (hi' : Preserves i)
   refine ⟨a.comp e,ha.comp inj,?_⟩
   intro d hd q hq
   obtain ⟨p,hp,rfl⟩ := hi' d hd q hq
-  obtain ⟨t,ht,ht₁,ht₂⟩ := signed hd hp free
-  obtain ⟨v,hv,_,he⟩ := gluing_of_adjustment adj d hd 0 (C.half t)
+  obtain ⟨t,ht,ht₁,ht₂⟩ := Bands.exact_gluing
+    (l := unitMap (D := D)) (r := unitMap (D := D))
+    (injective_of_subsingleton _) (injective_of_subsingleton _) d hd p (-p) hp hp.neg (by
+      apply dual_ext
+      intro x
+      simp [unitMap,hp.one])
+  obtain ⟨v,hv,zero,he⟩ := Bands.exact_gluing hj C.edge_injective d hd 0 (C.half t)
     (QM.zero hd) (C.half_qm ht) (by rw [C.half_edge]; rfl)
-  refine ⟨v,hv,?_⟩
+  refine ⟨v,hv,?_,zero⟩
   rw [push_comp,← LinearMap.comp_assoc]
   change v.comp (push (second j C.edge)) = C.half t at he
   unfold a
@@ -81,10 +86,19 @@ theorem diagonal_extension (hi : Injective i) (hi' : Preserves i)
   apply dual_ext
   intro x
   have hl : t (atom (in₁ (i x))) = p (atom (i x)) := by
-    simpa using DFunLike.congr_fun ht₁ (atom (i x))
+    simpa [in₁] using DFunLike.congr_fun ht₁ (atom (i x))
   have hr : t (atom (in₂ (i x))) = -p (atom (i x)) := by
-    simpa using DFunLike.congr_fun ht₂ (atom (i x))
+    simpa [in₂] using DFunLike.congr_fun ht₂ (atom (i x))
   simp [Central.half,el,er,hl,hr]
   ring
+
+theorem diagonal_extension (hi : Injective i) (hi' : Preserves i)
+    (hj : Injective j) (lift : Lifts E) :
+    ∃ k : E →* Amalgam j C.edge, Injective k ∧ Preserves k := by
+  obtain ⟨k,hk,h⟩ := diagonal_control i j C hi hi' hj lift
+  refine ⟨k,hk,?_⟩
+  intro d hd q hq
+  obtain ⟨p,hp,e,_⟩ := h d hd q hq
+  exact ⟨p,hp,e⟩
 
 end DiagonalAmalgam

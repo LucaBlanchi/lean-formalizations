@@ -15,15 +15,23 @@ open Classical Mapping Filter Topology
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-def shift (A p n : ℕ) : Motion (Bg A) (ZMod (p^n)) where
-  toFun g := Equiv.addLeft (ht (stable A) g : ZMod (p^n))
-  map_one' := by ext y; change _ + y = y; simp [ht]
-  map_mul' := by
-    intro g h
+theorem shiftOne (A p n : ℕ) :
+    (Equiv.addLeft (ht (stable A) 1 : ZMod (p^n)) : Equiv.Perm _) = 1 := by
+  ext y; change _ + y = y; simp [ht]
+
+theorem shiftMul (A p n : ℕ) (g h : Bg A) :
+    (Equiv.addLeft (ht (stable A) (g*h) : ZMod (p^n)) : Equiv.Perm _) =
+    (Equiv.addLeft (ht (stable A) g : ZMod (p^n)) : Equiv.Perm _) *
+    Equiv.addLeft (ht (stable A) h : ZMod (p^n)) := by
     ext y
     change (↑(ht (stable A) (g*h)) : ZMod (p^n)) + y =
       ↑(ht (stable A) g) + (↑(ht (stable A) h) + y)
     rw [show ht (stable A) (g*h) = ht (stable A) g + ht (stable A) h by rw [ht,map_mul];rfl,Int.cast_add,add_assoc]
+
+def shift (A p n : ℕ) : Motion (Bg A) (ZMod (p^n)) where
+  toFun g := Equiv.addLeft (ht (stable A) g : ZMod (p^n))
+  map_one' := shiftOne A p n
+  map_mul' := shiftMul A p n
 
 lemma shift_orders (A p n : ℕ) : HasPOrders p (shift A p n) := by
   intro g

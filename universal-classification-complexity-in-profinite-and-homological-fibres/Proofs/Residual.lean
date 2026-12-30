@@ -37,7 +37,8 @@ def detect (α : W →* MulAut A) (D : Type) [Group D] :
   map_one' := Equiv.ext (flow_one α)
   map_mul' x y := Equiv.ext (flow_mul α x y)
 
-lemma residual_base [Group.ResiduallyFinite A] [Group.FG A]
+lemma residual_probes [Group.ResiduallyFinite A]
+    (hF : ∀ F : Type, [Group F] → [Finite F] → Finite (A →* F))
     [Group.ResiduallyFinite W] (α : W →* MulAut A) :
     Group.ResiduallyFinite (SemidirectProduct A W α) := by
   apply Group.residuallyFinite_of_forall_exists_finite_monoidHom
@@ -48,7 +49,7 @@ lemma residual_base [Group.ResiduallyFinite A] [Group.FG A]
     obtain ⟨K,hK⟩ := Group.exists_finiteIndexNormalSubgroup_notMem a ha
     let D := A ⧸ K.toSubgroup
     let f : A →* D := QuotientGroup.mk' K.toSubgroup
-    have := finite_probes A D
+    have := hF D
     refine ⟨_,_,inferInstance,detect α D,?_⟩
     intro he
     have e := congrArg Prod.snd (Equiv.congr_fun he (f,1))
@@ -58,5 +59,9 @@ lemma residual_base [Group.ResiduallyFinite A] [Group.FG A]
   · obtain ⟨K,hK⟩ := Group.exists_finiteIndexNormalSubgroup_notMem w hw
     exact ⟨_,_,inferInstance,(QuotientGroup.mk' K.toSubgroup).comp rightHom,
       fun he => hK ((QuotientGroup.eq_one_iff _).mp he)⟩
+
+lemma residual_base [Group.ResiduallyFinite A] [Group.FG A]
+    [Group.ResiduallyFinite W] (α : W →* MulAut A) :
+    Group.ResiduallyFinite (SemidirectProduct A W α) := residual_probes (fun F => finite_probes A F) α
 
 end ProfiniteFibres

@@ -15,7 +15,8 @@ run_cmd do
     `PadicBetti.common_affine_tower,
     `PadicBetti.simultaneous_affine_tower,
     `PadicBetti.affine_betti_realization,
-    `PadicBetti.embedded_betti_realization]
+    `PadicBetti.embedded_betti_realization,
+    `PadicBetti.one_relator_realization]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

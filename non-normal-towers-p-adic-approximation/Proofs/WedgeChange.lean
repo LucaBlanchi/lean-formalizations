@@ -4,6 +4,7 @@ public import Proofs.Coefficient
 
 /-! Simultaneous coefficient change on all factors of the wedge. -/
 @[expose] public noncomputable section
+attribute [local instance] NonNormalTower.productTopology
 
 namespace NonNormalTower
 

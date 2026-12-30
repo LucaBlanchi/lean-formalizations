@@ -25,7 +25,13 @@
     "AMC.bounded_simulation",
     "AMC.selected_outputs",
     "AMC.polynomial_upper",
-    "AMC.single_subtraction"
+    "AMC.single_subtraction",
+    "AMC.one_step_rate",
+    "AMC.typical_monic_rate",
+    "AMC.typical_subtraction_rate",
+    "AMC.effective_simulation",
+    "AMC.bounded_horizon",
+    "AMC.stable_dichotomy"
   ],
   "permitted_axioms": [
     "propext",

@@ -28,7 +28,11 @@ run_cmd do
     `ProductVolume.lower_cycles,
     `ProductVolume.lower_homology,
     `ProductVolume.gluing,
-    `ProductVolume.upper_homology]
+    `ProductVolume.upper_homology,
+    `ProductVolume.Singular.Paired.cycle_of_pairing,
+    `ProductVolume.Singular.Paired.exact_decomposition,
+    `ProductVolume.Singular.Paired.test_criterion,
+    `ProductVolume.Singular.Paired.surface_reduction]
   let modules := env.header.moduleNames
   if modules.contains `Challenge then throwError "Challenge imported in proof tree"
   let mut checked : Nat := 0

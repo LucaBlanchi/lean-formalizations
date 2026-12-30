@@ -8,8 +8,8 @@ project:
     In Section 7 we construct a two-generator overgroup of any countable
     perfect group preserving homological injectivity and the real seminorm.
     A countable group embeds in a two-generator group with a contracting cochain
-    extension preserving exactness in degree three. One geometric torus
-    filling bound gives a non-effective version of the distance obstruction.
+    extension preserving exactness in degree three. We prove Theorem D including the
+    recursive presentation, the geometric estimate and the distance obstruction.
     We also construct the shift coding of Lemma 13.1, with a Boolean pattern test.
     Under explicit geometric and external splitting assumptions we
     establish the continuum lower bound for the dimension of the zero-seminorm
@@ -43,9 +43,8 @@ status:
     isometry on real classes, splitting on bounded cohomology, and preservation of defect bounds and
     dual evaluations on real chains, without
     computability or finite presentation.
-    A non-effective Theorem D from one torus boundary of filling norm
-    above three. Neither the geometric example nor recursive presentability
-    of the two-generator source is verified.
+    Theorem D with a computably enumerable two-generator presentation
+    and full distance from every finitely presented pullback.
     An independent proof of Lemma 13.1 for arbitrary triangular row data,
     including a verified Boolean test for arbitrary finite patterns.
     We strengthen this to an exact coboundary criterion modulo every integer
@@ -73,6 +72,7 @@ automation:
       prompting_notes: >-
         Formalize as much of the original proof of Theorem F as possible,
         keeping geometric data and external results as explicit hypotheses.
+        Subsequently complete Theorem D using an explicit geometric example.
   spend_usd: not tracked
   notes: >-
     Luca Blanchi directed the project. AI systems developed, wrote and reviewed
@@ -86,6 +86,9 @@ fidelity:
     A finite presentation splits sufficiently locally split extensions.
     This supplies the proof of finite generation in degree two.
     Shift coding uses slack on every interval and a finite-window extension.
+    For Theorem D we use ideal volumes on a mapping torus group and
+    computable upper bounds on primitive evaluations instead of detecting
+    a zero homology class.
     See COVERAGE.md and PROOF-DIFFERENCES.md.
 review:
   status: Self-assessed
@@ -134,8 +137,8 @@ alignment:
     - source: "Theorem D, §8"
       lean: ZeroSeminorm.degree_three
       module: Solution
-      status: partial
-      note: "Linear isometry of ℓ∞ into exact bounded cohomology in degree three of a two-generated group, with full distance from the pullback of every exact bounded class along every homomorphism to a finitely presented group. Conditional on one torus boundary of filling norm above three. Recursive presentability of the source is omitted."
+      status: adapted
+      note: "Linear isometry of ℓ∞ into exact bounded cohomology in degree three of a recursively presented two-generator group, with full distance from the pullback of every exact bounded class along every homomorphism to a finitely presented group. The real bar complex, the presentation and the geometric lower bound are all verified."
     - source: "Proposition 21.3, functional analysis"
       lean: ZeroSeminorm.bounded_section
       module: Solution

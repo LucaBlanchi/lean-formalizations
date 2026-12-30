@@ -5,7 +5,7 @@ project:
     The minimum support of a relative homology class over a field bounds the sum
     of the ranks of its cap products in either parity. We prove the underlying
     filtration, establish local and measured estimates, formalize cap shortening,
-    and construct a nonzero binary class of exact support 2^n in degree 2n of
+    and construct the unique nonzero binary class of exact support 2^n in degree 2n of
     complex projective n-space.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
@@ -26,10 +26,12 @@ related_formalizations: []
 status:
   scope: >-
     Theorem 1.1 on homology classes, additive lengths, local coefficients,
-    shortening, multiplication ranks, a direct singular cycle and cocycle
-    computation for complex projective space, the projective bundle inequalities
+    shortening, multiplication ranks, the mod-two fundamental class and
+    exact support volume and binary Poincaré duality of complex projective space, the projective bundle inequalities
     under fibre and cohomology hypotheses, and the algebraic and measured
     estimates in Section 5 with dimension, trace and duality inputs explicit.
+    Includes relative universal coefficients, the finite L² comparison via harmonic
+    projections, the Euler formula and the infima over families of actions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -52,10 +54,11 @@ automation:
     the mathematics and Lean development. The model entry records this formalization.
 fidelity:
   divergences: >-
-    Explicit simplicial chains and cochains. Manifold duality, identification
-    of the top projective class as fundamental, the analytic crossed product
-    and comparison with L²-Betti numbers are external. Projective space is
-    treated by lifting simplices and evaluating cocycles directly. See
+    Explicit simplicial chains and cochains. General manifold duality,
+    the cellular models, the construction of the analytic crossed product
+    and existence of a normalized additive dimension are external. Projective space is
+    treated by lifting simplices, evaluating cocycles and proving the top
+    homology bound by subdivision and Mayer–Vietoris. See
     COVERAGE.md and PROOF-DIFFERENCES.md.
 review:
   status: Self-assessed
@@ -205,7 +208,17 @@ alignment:
       lean: CapVolume.projective_volume
       module: Solution
       status: adapted
-      note: "For each n ≥ 1 a nonzero singular class of complex projective n-space in degree 2n over the binary field has minimal support 2ⁿ. No input on cohomology or duality. The fundamental class identification is external."
+      note: "For each n ≥ 1 a nonzero singular class of complex projective n-space in degree 2n over the binary field has minimal support 2ⁿ. No input on cohomology or duality."
+    - source: "Proposition 4.1"
+      lean: CapVolume.projective_fundamental
+      module: Solution
+      status: proved
+      note: "The unique nonzero top class has least support 2ⁿ. Binary homology vanishes above 2n."
+    - source: "§§2, 4"
+      lean: CapVolume.projective_duality
+      module: Solution
+      status: proved
+      note: "The chain-level cap product is an isomorphism on binary singular (co)homology of complex projective space in all complementary degrees."
     - source: "Proposition 4.2"
       lean: CapVolume.projective_bundle
       module: Solution
@@ -231,4 +244,24 @@ alignment:
       module: Solution
       status: adapted
       note: "For a probability action and an integral cycle downstairs, add injectivity of the cap product. The larger parity sum of dimensions of equivariant cohomology is bounded by the support infimum, then by the integral mass infimum and finally by the mass of the given integral cycle."
+    - source: "§2, universal coefficients over a field"
+      lean: CapVolume.relative_evaluation
+      module: Solution
+      status: proved
+      note: "Evaluation gives the relative cohomology isomorphism with the dual of relative homology in every degree, including infinite-dimensional groups."
+    - source: "§2, cup pairing"
+      lean: CapVolume.relative_cup_rank
+      module: Solution
+      status: proved
+      note: "The pairing of absolute and relative cohomology evaluated on the relative class has exactly the cap rank, with the Alexander–Whitney formula on representatives."
+    - source: "§5, finite cohomology comparison"
+      lean: CapVolume.trace_comparison
+      module: Solution
+      status: proved
+      note: "For a vector-state-preserving star-algebra map between concrete von Neumann algebras with cyclic source and separating target, finite cohomology dimensions normalized on idempotents agree with the source harmonic trace."
+    - source: "Theorem 5.1"
+      lean: CapVolume.foliated
+      module: Solution
+      status: adapted
+      note: "The absolute Euler characteristic and the larger parity sum of L²-Betti numbers bound the support and integral mass infima from below for any nonempty family of realizations of one finite complex. Assumes cellular comparison, cap injectivity and normalized tracial data."
 acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

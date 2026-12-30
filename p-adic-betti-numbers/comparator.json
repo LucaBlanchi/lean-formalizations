@@ -8,7 +8,8 @@
     "PadicBetti.common_affine_tower",
     "PadicBetti.simultaneous_affine_tower",
     "PadicBetti.affine_betti_realization",
-    "PadicBetti.embedded_betti_realization"
+    "PadicBetti.embedded_betti_realization",
+    "PadicBetti.one_relator_realization"
   ],
   "permitted_axioms": [
     "propext",

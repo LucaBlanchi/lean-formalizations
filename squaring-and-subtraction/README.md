@@ -2,9 +2,9 @@
 
 [Manuscript](paper/main.tex) · [Hexagon 2612.08738v2](https://hexagonmath.org/abs/2612.08738v2)
 
-This is a partial formalization. It covers the order theorem, the ordinary polynomial criterion, the unbounded savings on seven-bit squares, the recurring gains, unbounded stabilization time, the uniform upper estimate for the length, a divergent subtraction gap and linear simulation of signed programs near maximal growth. The full stable polynomial criterion, both lower rates and the dependence of the simulation overhead on the excess remain outside the scope.
+This is a partial formalization. It covers the order theorem, the ordinary and stable polynomial criteria, the unbounded savings on seven-bit squares, the recurring gains, unbounded stabilization time, the uniform upper estimate for the length, an explicit lower rate for the maximum one-step gain, a divergent subtraction gap with a lower rate on almost all tower heights, and simulation of signed programs with explicit double-exponential overhead. The pointwise subtraction lower rate at every sufficiently large height remains outside the scope.
 
-[Challenge.lean](Challenge.lean) contains the definitions and twenty-four comparison statements. [Solution.lean](Solution.lean) proves them from Mathlib and the local [proof modules](Proofs). The solution never imports Challenge. The [statement map](COVERAGE.md) details the correspondence, proof changes and omissions.
+[Challenge.lean](Challenge.lean) contains the definitions and thirty comparison statements. [Solution.lean](Solution.lean) proves them from Mathlib and the local [proof modules](Proofs). The solution never imports Challenge. The [statement map](COVERAGE.md) details the correspondence, proof changes and omissions.
 
 ## Reproduction
 

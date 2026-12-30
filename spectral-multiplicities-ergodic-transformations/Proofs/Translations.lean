@@ -12,9 +12,6 @@ open scoped Topology Pointwise
 
 variable {P : Type} {L : AddSubgroup Torus} {u : P → Torus} {w : P → ℕ}
 
-def NoTorsion (L : AddSubgroup Torus) :=
-  ∀ a ∈ L, ∀ n : ℕ, 0 < n → n • a = 0 → a = 0
-
 lemma rational_avoidance (hi : IndependentMod L u) (ht : NoTorsion L)
     {a : Torus} (ha : a ∈ rationalShifts) {x y : Torus}
     (hx : x ∈ carrier L u w) (hy : y ∈ carrier L u w) : x ≠ a + y := by

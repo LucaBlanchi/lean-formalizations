@@ -10,10 +10,10 @@ open Monoid
 
 variable {K X : Type} [Group K] [Infinite K] [Group.IsFinitelyPresented K]
 
-theorem classification (hi : Invisible K) (z : K) (hz : z⁻¹ ≠ z)
+theorem mounted_classification (hi : Invisible K) (z : K) (hz : z⁻¹ ≠ z)
     (π : FreeGroup X →* K) :
-    ∃ (Y : Type) (_ : Finite Y) (ρ : FreeGroup X → Base Y →* MulAut RankFour),
-      FiniteRecipe ρ ∧ Classifies π ρ := by
+    ∃ (Y : Type) (_ : Finite Y) (_ : Nonempty Y) (ρ : FreeGroup X → Base Y →* MulAut RankFour),
+      FiniteRecipe ρ ∧ Classifies π ρ ∧ Mounted π ρ := by
   obtain ⟨m,S,hS,⟨e⟩⟩ := Group.IsFinitelyPresented.exists_mulEquiv_presentedGroup (G:=Double K)
   have := hS.to_subtype
   have : Infinite (Double K) := Infinite.of_injective _ Coprod.inl_injective
@@ -38,6 +38,13 @@ theorem classification (hi : Invisible K) (z : K) (hz : z⁻¹ ≠ z)
     apply marked_sep z hz a b
     apply e.injective
     simpa [marked,f] using he
-  exact ⟨Alphabet S,inferInstance,through_quotient S hc hh π f hf _ hs⟩
+  exact ⟨Alphabet S,inferInstance,inferInstance,mounted_quotient S hc hh π f hf _ hs⟩
+
+theorem classification (hi : Invisible K) (z : K) (hz : z⁻¹ ≠ z)
+    (π : FreeGroup X →* K) :
+    ∃ (Y : Type) (_ : Finite Y) (ρ : FreeGroup X → Base Y →* MulAut RankFour),
+      FiniteRecipe ρ ∧ Classifies π ρ := by
+  obtain ⟨Y,hY,_,ρ,hr,h,_⟩ := mounted_classification hi z hz π
+  exact ⟨Y,hY,ρ,hr,h⟩
 
 end ProfiniteFibres

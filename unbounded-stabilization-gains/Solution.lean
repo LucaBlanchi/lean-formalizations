@@ -75,4 +75,40 @@ theorem product_schedules (L : List (ℕ × ℕ × ℕ × ℕ)) (D : List ℕ) :
     Reaches n (m+d+L.length) ∧ Reaches (2^H*n) (m+H+d) := by
   exact schedules L D
 
+/-- Theorem 1. Every positive gain occurs at an odd number with explicit
+bounds on the number and on the stable excess over its binary exponent. -/
+theorem prescribed_gain (g : ℕ) (p : 0 < g) :
+    ∃ n N : ℕ, Odd n ∧ 2^N ≤ n ∧ n < 2^(N+1) ∧ n ≤ 2^(2^(66000000*g)) ∧
+      length n = stableLength n + g ∧ stableLength n ≤ N+2400000*g := by
+  exact Gains.prescribed g p
+
+open Filter
+
+/-- Theorem 1. Lower rate for the maximum over odd numbers at every
+sufficiently large real cutoff. -/
+theorem maximum_gain :
+    ∀ᶠ X : ℝ in atTop, ∃ n : ℕ, Odd n ∧ (n:ℝ) ≤ X ∧
+      stableLength n + logb 2 (logb 2 X) / 132000000 ≤ (length n : ℝ) := by
+  exact Gains.maximum
+
+/-- Theorem 2. At every sufficiently large fixed excess and on each
+sufficiently large shell, many odd examples retain a linear gain
+through every early shift. Their first minimizing shift lies below N. -/
+theorem persistent_gain (η : ℝ) (p : 0 < η) (u : η < 1) :
+    ∃ c : ℝ, 0 < c ∧ ∀ᶠ d : ℕ in atTop, ∃ C : ℝ, 0 < C ∧
+    ∀ᶠ N : ℕ in atTop, ∃ S : Finset ℕ, C*(N:ℝ)^(d-1) ≤ S.card ∧
+    ∀ n ∈ S, Odd n ∧ 2^N ≤ n ∧ n < 2^(N+1) ∧ stableLength n = N+d ∧
+      (∀ h : ℕ, (h:ℝ) ≤ (1-η)*N →
+        (stableLength (2^h*n):ℝ) + c*d ≤ (length (2^h*n):ℝ)) ∧
+      ∃ j : ℕ, (1-η)*N < (j:ℝ) ∧ j < N ∧
+        IsLeast {i : ℕ | length (2^i*n) = stableLength n + i} j := by
+  exact Gains.persistent p u
+
+/-- Section 3. The upper count matches Theorem 2 even if we only
+prescribe an upper bound on the stable excess and a lower bound on n. -/
+theorem odd_shell_upper (d : ℕ) :
+    ∃ C : ℕ, 0 < C ∧ ∀ᶠ N : ℕ in atTop, ∀ S : Finset ℕ,
+      (∀ n ∈ S, Odd n ∧ 2^N ≤ n ∧ stableLength n ≤ N+d) → S.card ≤ C*N^(d-1) := by
+  exact Gains.upper_odd d
+
 end ChainLengths

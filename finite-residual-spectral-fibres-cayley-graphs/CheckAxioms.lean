@@ -9,7 +9,7 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let targets := #[`FiniteResidual.nikolovSegal]
+  let targets := #[`FiniteResidual.nikolovSegal, `FiniteResidual.shift_classification]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

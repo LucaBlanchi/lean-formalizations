@@ -62,8 +62,6 @@ lemma generic_test [BaireSpace Y] {i : Y → X} (hi : Continuous i)
 variable {P : Type} [TopologicalSpace P] [T2Space P] [CompactSpace P] [SecondCountableTopology P]
 variable {u : P → Torus} {w : P → ℕ} {L : AddSubgroup Torus}
 
-abbrev power (q : ℕ) (μ : Measure Torus) := μ.map (fun x => q • x)
-
 lemma tiny_tail {μ : Measure Torus} [IsFiniteMeasure μ] {S : Set Torus}
     (hm : MeasurableSet S) {f g : Torus → Torus} (hf : Measurable f) (hg : Measurable g)
     (hs : (μ.restrict S).map f ⟂ₘ (μ.restrict S).map g) {ε : ℝ}

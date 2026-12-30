@@ -12,7 +12,27 @@ run_cmd do
   let targets := #[
     `ProfiniteFibres.invisible_overgroup,
     `ProfiniteFibres.rigid_action,
-    `ProfiniteFibres.encode_words]
+    `ProfiniteFibres.encode_words,
+    `ProfiniteFibres.all_word_problems,
+    `ProfiniteFibres.theorem_A,
+    `ProfiniteFibres.theorem_B_groups,
+    `ProfiniteFibres.affine_embedding,
+    `ProfiniteFibres.dilated_retracts,
+    `ProfiniteFibres.abelian_inflation,
+    `ProfiniteFibres.bounded_diagrams,
+    `ProfiniteFibres.compared_families,
+    `ProfiniteFibres.chain_diagrams,
+    `ProfiniteFibres.farber_towers,
+    `ProfiniteFibres.split_comparisons,
+    `ProfiniteFibres.positive_surface_covers,
+    `ProfiniteFibres.abelian_seminorm,
+    `ProfiniteFibres.scalar_homology,
+    `ProfiniteFibres.projected_families,
+    `ProfiniteFibres.integral_diagrams,
+    `ProfiniteFibres.local_diagrams,
+    `ProfiniteFibres.one_ended_covers,
+    `ProfiniteFibres.homology_obstruction,
+    `ProfiniteFibres.local_products]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

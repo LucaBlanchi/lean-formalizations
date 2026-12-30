@@ -18,7 +18,9 @@ run_cmd do
     `SpectralMultiplicity.uniform_estimate,
     `SpectralMultiplicity.signed_frequency,
     `SpectralMultiplicity.residual_separation,
-    `SpectralMultiplicity.factor_powers]
+    `SpectralMultiplicity.factor_powers,
+    `SpectralMultiplicity.rajchman_pieces,
+    `SpectralMultiplicity.mixing_systems]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

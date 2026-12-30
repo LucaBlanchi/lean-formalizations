@@ -1,6 +1,6 @@
 # Statement map
 
-The six public targets belong to the ProductRigidity namespace.
+The ten public targets belong to the ProductRigidity namespace.
 Numbering refers to the 15-page [snapshot](paper/main.tex).
 
 | Manuscript | Lean target | Scope |
@@ -11,6 +11,10 @@ Numbering refers to the 15-page [snapshot](paper/main.tex).
 | Lemma 6.1, generator induction | `generator_lift` | Exactness in the middle of the derivation complex given the two sets of generator coordinates, triangular differential and degreewise cohomological conditions. |
 | Lemma 6.1, continuous choice | `continuous_primitives` | Constructs continuous primitives in an exact family by inverting its Laplacian. |
 | Lemma 6.1, conjugacy along a path | `rigid_differential` | Differentiates the chain identities, lifts the resulting derivation pair continuously and integrates to an automorphism preserving the product, grading, unit and kernel of a fixed projection. |
+| §4, torus bundles | `Torus.characteristic` | Constant characteristic polynomial and unimodularity of A and A − I. |
+| §4, torus bundles | `Torus.split` | Integral normal form of the second exterior pullback minus identity and pairing on its kernel. |
+| §4, torus bundles | `Torus.values_eq` | The kernel pairing has image exactly the multiples of 10 · 11^k. |
+| §4, torus bundles | `Torus.distinct` | Different indices give different sets of pairing values. |
 
 ## Inputs and exclusions
 
@@ -38,4 +42,5 @@ the derivation equations, continuous solutions or conjugacy.
 The project does not build the algebraic parameter space, prove
 semialgebraic triangulation, pass to Zariski closures, construct the
 free model or identify its derivation spaces with the stated coordinates.
-The arithmetic and topological applications remain outside the scope.
+The passage to integral forms and the topological applications remain
+outside the scope, except for the explicit integer calculations above.

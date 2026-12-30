@@ -99,4 +99,15 @@ theorem embedded_betti_realization (p : ℕ) [Fact p.Prime] :
         Power.InjectiveAcross Γ (D × L) y) := by
   exact Power.five p
 
+/-- The arithmetic and embedding assertions of Theorem 2 with a single defining word. -/
+theorem one_relator_realization (p : ℕ) [Fact p.Prime] :
+    ∃ (A D : Type) (_ : Fintype A) (_ : Group D) (_ : TopologicalSpace D)
+      (w : FreeGroup A) (L : Subgroup (Power.Two ℤ_[p])),
+      IsOpen (L : Set (Power.Two ℤ_[p])) ∧ Covers.AffineModel p D ∧ Power.ProTarget p (D × L) ∧
+      let Γ := PresentedGroup {w}
+      Power.Separates Γ ∧ (∀ α : ℤ_[p], Power.InjectiveAcross Γ (D × L) (fun _ => α)) ∧
+      (∀ (S : Set ℕ) (z : ℤ), ∃ y : ℕ → ℤ_[p], Outcome p S z y ∧
+        Power.InjectiveAcross Γ (D × L) y) := by
+  exact Single.conclusion p
+
 end PadicBetti

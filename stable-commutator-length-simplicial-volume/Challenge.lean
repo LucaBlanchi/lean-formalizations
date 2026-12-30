@@ -1,4 +1,6 @@
 module
+public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 public import Mathlib.Algebra.Group.Commute.Basic
 public import Mathlib.Analysis.Convex.Cone.Extension
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
@@ -70,6 +72,10 @@ def Adjustment (l : B →* G) (r : B →* H) (i : G →* K) (j : H →* K) :=
     Cost 1 (push i x + push j y) b → ∀ ε : ℝ, 0 < ε →
     ∃ (z : Chain B) (a c : ℝ), Cost 1 (x + push l z) a ∧
       Cost 1 (y - push r z) c ∧ a + c ≤ b + ε
+
+end
+section
+variable {G H : Type*} [Group G] [Group H] {B K : Type*} [Group B] [Group K]
 
 def Gluing (l : B →* G) (r : B →* H) (i : G →* K) (j : H →* K) :=
   ∀ d : ℝ, 0 ≤ d → ∀ (p : Dual G) (q : Dual H), QM d p → QM d q →
@@ -207,6 +213,11 @@ theorem glue {l : B →* G} {r : B →* H}
     (h : CH l r) : Gluing l r (first l r) (second l r) := by
   sorry
 
+/-- Exact defect bound for arbitrary injective edge maps. -/
+theorem glue_injective {l : B →* G} {r : B →* H}
+    (hl : Injective l) (hr : Injective r) : Gluing l r (first l r) (second l r) := by
+  sorry
+
 /-- Extension without increasing defect preserves every dual bound. -/
 theorem cost_preserved {i : G →* H} (hi : Preserves i)
     {d : ℝ} (hd : 0 ≤ d) (x : Chain G) (b : ℝ) :
@@ -220,9 +231,7 @@ variable (i : E →* D) (j : DoubleFree D →* J) (C : Central L (DoubleFree D))
 
 /-- Diagonal embedding into the pushout along a central quotient. -/
 theorem diagonal (hi : Injective i) (hi' : Preserves i)
-    (hj : Injective j) (lift : Lifts E)
-    (free : CH (unitMap (D := D)) (unitMap (D := D)))
-    (adj : CH j C.edge) :
+    (hj : Injective j) (lift : Lifts E) :
     ∃ k : E →* Amalgam j C.edge, Injective k ∧ Preserves k := by
   sorry
 
@@ -232,9 +241,7 @@ variable {E D J : Type u} [Group E] [Group D] [Group J]
 /-- Pass from finite normal generation to finite generation. -/
 theorem first_stage (i : E →* D) (j : DoubleFree D →* J)
     (hi : Injective i) (hi' : Preserves i) (hj : Injective j) (lift : Lifts E)
-    (normal : (⊤ : Subgroup D).IsFinitelyNormallyGenerated) [Group.FG J]
-    (free : CH (unitMap (D := D)) (unitMap (D := D)))
-    (adj : CH j (cover (MonoidHom.id (DoubleFree D)) surjective_id).edge) :
+    (normal : (⊤ : Subgroup D).IsFinitelyNormallyGenerated) [Group.FG J] :
     ∃ (K : Type u) (_ : Group K), Group.FG K ∧ ∃ k : E →* K, Injective k ∧ Preserves k := by
   sorry
 
@@ -242,9 +249,7 @@ theorem first_stage (i : E →* D) (j : DoubleFree D →* J)
 theorem second_stage {F : Type u} [Group F] [Group.IsFinitelyPresented F]
     [Group.IsFinitelyPresented J] {S : Set F} (gen : Subgroup.closure S = ⊤) (hs : S.Finite)
     (i : E →* D) (j : DoubleFree D →* J) (p : F →* DoubleFree D) (hp : Surjective p)
-    (hi : Injective i) (hi' : Preserves i) (hj : Injective j) (lift : Lifts E)
-    (free : CH (unitMap (D := D)) (unitMap (D := D)))
-    (adj : CH j (cover p hp).edge) :
+    (hi : Injective i) (hi' : Preserves i) (hj : Injective j) (lift : Lifts E) :
     Group.IsFinitelyPresented (Presented p hp j) ∧
       ∃ k : E →* Presented p hp j, Injective k ∧ Preserves k := by
   sorry
@@ -354,6 +359,8 @@ def scalar {J : Type} : (J →₀ ℤ) →+ (J →₀ ℝ) :=
 theorem translation_scl (t : ℝ) : scl (tr t) = |t|/2 := by
   sorry
 
+attribute [local instance 2000] NonUnitalNonAssocSemiring.toDistribSMul
+
 /-- Simultaneously prescribe any countable family of seminorms on free abelian blocks in one two-generator group. No effectiveness or finite presentation requirement. -/
 theorem prescribe (I J : Type) [Nonempty I] [Countable I] [Countable J]
     (N : I → Seminorm ℝ (J →₀ ℝ)) :
@@ -363,4 +370,37 @@ theorem prescribe (I J : Type) [Nonempty I] [Countable I] [Countable J]
   sorry
 
 end Rot
+
+/-- Generalized Bavard duality on a finite list, including the unbounded case. -/
+theorem bavard {G : Type} [Group G] (w : List G) (r : ℝ) :
+    (∀ n k : ℕ, Rot.Cost k (w.map (fun x => x^n)).prod →
+      (n : ℝ) * r ≤ 2*k + w.length) ↔
+      ∃ q : Dual G, QM 1 q ∧ r ≤ (w.map (fun x => q (atom x))).sum := by
+  sorry
+
+/-- Preservation for the infimum of normalized commutator lengths on elements of finite scl. -/
+theorem scl_preserved {G H : Type} [Group G] [Group H] (i : G →* H) (hi : Preserves i)
+    (g : G) (hg : (Rot.sclSet g).Nonempty) : Rot.scl (i g) = Rot.scl g := by
+  sorry
+
+
+/-- The finite-presentation step through to the superperfect recipient. Only an
+ordinary embedding of the intermediate finitely generated group in a finitely
+presented group is required. Perfectness plus Lifts encodes superperfectness. -/
+theorem promote {E D J : Type} [Group E] [Group D] [Group J]
+    [Group.IsPerfect E] [Group.FG D] [Group.IsFinitelyPresented J] (lift : Lifts E)
+    (i : E →* D) (hi : Injective i) (hp : Preserves i) (j : D →* J) (hj : Injective j) :
+    ∃ (L : Type) (_ : Group L), Group.IsFinitelyPresented L ∧ Group.IsPerfect L ∧
+      Lifts L ∧ ∃ k : E →* L, Injective k ∧ Preserves k := by
+  sorry
+
+/-- Without assuming the lifting property of the original perfect subgroup,
+one can preserve all quasimorphisms of its superperfect central cover. -/
+theorem promote_cover {G H : Type} [Group G] [Group H] [Group.FG G] [Group.IsPerfect G]
+    [Group.IsFinitelyPresented H] (j : G →* H) (hj : Injective j) :
+    ∃ (U : Type) (_ : Group U), Group.FG U ∧ Group.IsPerfect U ∧ Lifts U ∧
+      Nonempty (Central U G) ∧ ∃ (V : Type) (_ : Group V), Group.IsFinitelyPresented V ∧
+        Group.IsPerfect V ∧ Lifts V ∧ ∃ k : U →* V, Injective k ∧ Preserves k := by
+  sorry
+
 end DiagonalAmalgam

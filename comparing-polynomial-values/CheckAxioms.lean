@@ -9,7 +9,7 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let targets := #[`PolyPowers.power_order, `PolyPowers.eventual_power_gaps, `PolyPowers.exponent_semigroup, `PolyPowers.monic_exponent_semigroup, `PolyPowers.joint_power_comparison, `PolyPowers.family_stabilization, `PolyPowers.vector_order, `PolyPowers.eventual_vector_gaps, `PolyPowers.poset_orders, `PolyPowers.joint_intervals, `PolyPowers.monic_comparison, `PolyPowers.polynomial_comparison, `PolyPowers.rational_function_comparison]
+  let targets := #[`PolyPowers.power_order, `PolyPowers.eventual_power_gaps, `PolyPowers.exponent_semigroup, `PolyPowers.monic_exponent_semigroup, `PolyPowers.joint_power_comparison, `PolyPowers.family_stabilization, `PolyPowers.vector_order, `PolyPowers.eventual_vector_gaps, `PolyPowers.poset_orders, `PolyPowers.joint_intervals, `PolyPowers.monic_comparison, `PolyPowers.polynomial_comparison, `PolyPowers.rational_function_comparison, `PolyPowers.universal_intervals, `PolyPowers.logarithmic_intervals, `PolyPowers.joint_power_rate, `PolyPowers.joint_power_cutoff, `PolyPowers.monic_test_count]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

@@ -32,7 +32,9 @@ status:
     arbitrarily many two-classes in Proposition 4.2 holds with the same
     constant as in the paper, including the homological consequence.
     Theorem 1.2 is proved for every stated bidegree, with stronger
-    savings for first degrees two and three. The equality case of
+    savings for first degrees two and three. Exact real cycle decomposition
+    reduces equality in degree (2,2) to the estimate on paired triangles.
+    The unconditional equality case of
     Theorem 1.1, identification of fundamental classes, auxiliary
     triangulation statements and integral examples remain outside scope.
   sorry_count: 0
@@ -160,4 +162,24 @@ alignment:
       module: Solution
       status: adapted
       note: "All stated bidegrees, arbitrary topological spaces and real singular homology classes. The savings are strengthened from 1 to 3/2 for first degree 2 and from 1/2 to 1 for first degree 3. The saving 1/48 for first degree 4 is unchanged."
+    - source: "Theorem 1.1, paired-cycle reduction"
+      lean: ProductVolume.Singular.Paired.cycle_of_pairing
+      module: Solution
+      status: adapted
+      note: "A signed simplex list with bijections between opposite occurrences of each face has zero boundary."
+    - source: "Theorem 1.1, paired-cycle reduction"
+      lean: ProductVolume.Singular.Paired.exact_decomposition
+      module: Solution
+      status: adapted
+      note: "Every finite real cycle is an exact positive combination of such lists with total weighted length equal to its mass."
+    - source: "Theorem 1.1, paired-cycle reduction"
+      lean: ProductVolume.Singular.Paired.test_criterion
+      module: Solution
+      status: adapted
+      note: "For p+q positive, any nonnegative upper coefficient holds on all real classes if and only if it holds on paired lists with cost given by their lengths."
+    - source: "Theorem 1.1, paired-cycle reduction"
+      lean: ProductVolume.Singular.Paired.surface_reduction
+      module: Solution
+      status: adapted
+      note: "Equality for all pairs of real two-classes is equivalent to the upper bound 3/2 on paired triangle lists."
 acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

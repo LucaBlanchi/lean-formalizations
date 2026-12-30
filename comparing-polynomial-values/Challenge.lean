@@ -29,6 +29,8 @@ open Polynomial
 
 def input (p : ℤ[X]) (t : ℕ) : ℕ := (p.eval (tower t : ℤ)).toNat
 
+def Cost.log3 (x : ℝ) := Real.logb 2 (Real.logb 2 (Real.logb 2 x))
+
 end AMC
 
 namespace PolyPowers
@@ -127,6 +129,28 @@ theorem joint_power_comparison {m b : ℕ} {a : ℕ → ℕ} (hb : 0 < b) :
     (∃ B, ∀ n : ℕ, 0 < n → length (n^b) ≤ joint a m n+B) ↔ b ∈ Generated a m := by
   sorry
 
+/-- Corollary 5.1. Every missing exponent gives a quantitative excess.
+The ratio uses binary logarithms throughout. -/
+theorem joint_power_rate {m b : ℕ} {a : ℕ → ℕ} (hb : 0 < b) (bad : b ∉ Generated a m) :
+    ∀ᶠ x : ℝ in atTop, ∃ n : ℕ, 0 < n ∧ (n:ℝ) ≤ x ∧
+      (joint a m n:ℝ) + (Cost.log3 x / Real.logb 2 (Cost.log3 x)) / 16384 ≤ length (n^b) := by
+  sorry
+
+/-- An explicit inverse form of the rate in Corollary 5.1. -/
+theorem joint_power_cutoff {m b : ℕ} {a : ℕ → ℕ} (hb : 0 < b) (bad : b ∉ Generated a m) :
+    ∀ᶠ B : ℕ in atTop, ∃ n : ℕ, 0 < n ∧ n ≤ tower ((4096*B)^(4096*B)) ∧
+      joint a m n + B < length (n^b) := by
+  sorry
+
+/-- Finite test bound underlying Corollary 5.1. At most the stated number
+of sufficiently large heights can be cheap for a nonpositive monic input. -/
+theorem monic_test_count {p : ℤ[X]} (hp : p.Monic) (hd : 0 < p.natDegree) (neg : ¬ Pos p)
+    (C : ℕ) (S : Finset ℕ)
+    (big : ∀ t ∈ S, 2 * (∑ i ∈ Finset.range (p.natDegree+1), (p.coeff i).natAbs) + 4 ≤ t)
+    (short : ∀ t ∈ S, length (input p t) ≤ t+C) :
+    S.card ≤ (64*(C+2))^(12*(64*(C+2))) := by
+  sorry
+
 /-- Proposition 2.2, joint stabilization for monic positive-degree polynomials. -/
 theorem family_stabilization {m : ℕ} {P : ℕ → ℤ[X]} (hm : 0 < m) (ok : ∀ j < m, Nice (P j)) :
     ∃ B, ∀ᶠ t : ℕ in atTop, familyCost (fun j => input (P j) t) m = t+B := by
@@ -167,6 +191,27 @@ theorem joint_intervals (F : Finset ℤ[X]) (deg : ∀ f ∈ F, 2 ≤ f.natDegre
           ∀ f ∈ F, ∃ i ≤ l, (b i : ℤ) = f.eval (input P t+r : ℤ) := by
   sorry
 
+
+/-- Theorem 6.2 with arbitrary width, saving and lower bound on the start.
+The height of the construction is unrestricted. A single chain works for
+the entire interval. Only positive integral outputs are required. -/
+theorem universal_intervals (w B N : ℕ → ℕ) :
+    ∃ n : ℕ → ℕ, (∀ t, N t ≤ n t) ∧ ∀ F : Finset ℚ[X],
+      (∀ f ∈ F, 2 ≤ f.natDegree ∧ 0 < f.leadingCoeff) →
+      ∀ᶠ t : ℕ in atTop, ∃ b l, Chain b l ∧ ∀ r ≤ w t, l+B t < length (n t+r) ∧
+        ∀ f ∈ F, ∀ m : ℕ, 0 < m → f.eval ((n t+r:ℕ):ℚ) = m → Holds b l m := by
+  sorry
+
+/-- Theorem 6.2 with η = γ = 1 and the full interval as the subinterval.
+The parameter t indexes the intervals and need not equal a tower height. -/
+theorem logarithmic_intervals :
+    ∃ n : ℕ → ℕ, (∀ t, t+1 ≤ n t) ∧ ∀ F : Finset ℚ[X],
+      (∀ f ∈ F, 2 ≤ f.natDegree ∧ 0 < f.leadingCoeff) →
+      ∀ᶠ t : ℕ in atTop, ∃ b l, Chain b l ∧
+        Real.logb 2 t / Real.logb 2 (Real.logb 2 t) ≤ (t:ℝ) ∧
+        ∀ r ≤ t, (l:ℝ) + Real.logb 2 t / Real.logb 2 (Real.logb 2 t) ≤ length (n t+r) ∧
+          ∀ f ∈ F, ∀ m : ℕ, 0 < m → f.eval ((n t+r:ℕ):ℚ) = m → Holds b l m := by
+  sorry
 
 /-- Both comparisons of Theorem 6.1 for monic integral polynomials.
 The domain is the positive arguments for which the value is positive. -/

@@ -14,7 +14,13 @@ run_cmd do
     `SoficEntropy.class_repair,
     `SoficEntropy.separated_colours,
     `SoficEntropy.coupling_recovery,
-    `SoficEntropy.prefix_entropy]
+    `SoficEntropy.prefix_entropy,
+    `SoficEntropy.Permutations.random_expansion,
+    `SoficEntropy.Permutations.fix_permutations,
+    `SoficEntropy.Permutations.limit_gap,
+    `SoficEntropy.Permutations.Names.counting_names,
+    `SoficEntropy.Permutations.Names.full_rate,
+    `SoficEntropy.Permutations.Names.weak_tests]
   let mut checked : Nat := 0
   let mut found : Nat := 0
   for (name, _) in env.constants.toList do

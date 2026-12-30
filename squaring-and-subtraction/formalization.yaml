@@ -2,10 +2,10 @@ version: v0.4
 project:
   name: Addition–Multiplication Chains for Integers and Their Squares
   description: >-
-    Order types, the polynomial criterion for ordinary length, savings
+    Order types, the ordinary and stable polynomial criteria, savings
     under squaring, recurring stabilization gains, unbounded stabilization
     time, the uniform asymptotic upper bound, a divergent subtraction gap
-    and linear simulation of signed programs at bounded excess.
+    and signed simulation with explicit double-exponential overhead.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -25,9 +25,8 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Theorem 1.1, ordinary length and finite horizons in Theorem 1.2,
-    Theorem 1.3 except for the lower rate, and the qualitative parts of
-    Theorem 1.4, including simulation at bounded excess. Also the single
+    Theorems 1.1, 1.2 and 1.3, the qualitative subtraction gap with a lower rate at
+    almost all heights, and explicit simulation in Theorem 1.4. Also the single
     subtraction bound and a non-effective separation at stable cost.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -39,7 +38,7 @@ automation:
     framework: OpenAI Codex
     tool_setup: Local Lean 4, Lake, Mathlib and Python checks
     cost:
-      wall_time: about 72 minutes
+      wall_time: initial development about 72 minutes, further extensions excluded
       spend_usd: not tracked
       hardware: local Apple silicon and remote model inference
     prompting_notes: Formalize the main results, verify the statements and audit axioms.
@@ -48,10 +47,13 @@ automation:
 fidelity:
   divergences: >-
     The ordinary polynomial criterion uses a compactness argument and
-    dyadic alignment, avoiding Matveev. The seven-bit example uses the
+    dyadic alignment, avoiding Matveev. The stable criterion uses
+    residual logarithms, a bounded grid refinement and an elementary
+    irrationality argument. The seven-bit example uses the
     monic reciprocal of F. A ring of simultaneously simulable integer
-    families gives a slope of three for signed programs. The intercept
-    is existential. See COVERAGE.md.
+    families gives a slope of three for signed programs. A separate quantitative proof tracks expression degree and norm.
+    The lower rates use a finite count of short profiles shared with the
+    polynomial values companion project. See COVERAGE.md.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -179,4 +181,34 @@ alignment:
     module: Solution
     status: proved
     note: Explicit bound for one subtraction.
+  - source: Theorem 1.3
+    lean: AMC.one_step_rate
+    module: Solution
+    status: proved
+    note: A seven-bit square gives the required gain at each sufficiently large cutoff.
+  - source: Section 4
+    lean: AMC.typical_monic_rate
+    module: Solution
+    status: partial
+    note: The rate holds with at most square-root many exceptional heights in each dyadic interval.
+  - source: Theorem 1.4
+    lean: AMC.typical_subtraction_rate
+    module: Solution
+    status: partial
+    note: The lower rate holds at almost every tower height.
+  - source: Theorem 1.4
+    lean: AMC.effective_simulation
+    module: Solution
+    status: proved
+    note: Explicit constants for the full upper bound.
+  - source: Section 4
+    lean: AMC.bounded_horizon
+    module: Solution
+    status: proved
+    note: One fixed exponent suffices to test each fixed stable bound.
+  - source: Theorem 1.2
+    lean: AMC.stable_dichotomy
+    module: Solution
+    status: proved
+    note: Stable dichotomy and eventual first minimizing index.
 acknowledgements: We thank the Lean and Mathlib contributors.

@@ -17,7 +17,11 @@ run_cmd do
     `ProductRigidity.component_orbits,
     `ProductRigidity.generator_lift,
     `ProductRigidity.continuous_primitives,
-    `ProductRigidity.rigid_differential]
+    `ProductRigidity.rigid_differential,
+    `ProductRigidity.Torus.characteristic,
+    `ProductRigidity.Torus.split,
+    `ProductRigidity.Torus.values_eq,
+    `ProductRigidity.Torus.distinct]
   let modules := env.header.moduleNames
   if modules.contains `Challenge then throwError "Challenge imported in proof tree"
   let mut checked : Nat := 0

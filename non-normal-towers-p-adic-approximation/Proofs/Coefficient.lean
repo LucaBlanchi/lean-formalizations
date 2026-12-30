@@ -1,4 +1,5 @@
 module
+public import Proofs.Deck
 
 public import Proofs.Final
 public import Mathlib.LinearAlgebra.Dimension.Localization
@@ -8,6 +9,7 @@ public import Mathlib.RingTheory.Localization.BaseChange
 to be a localization by clearing denominators first in degree two and
 then in degree one. -/
 @[expose] public noncomputable section
+attribute [local instance] NonNormalTower.ringIdSurj
 
 namespace NonNormalTower.Mapping
 

@@ -2,8 +2,9 @@
 
 Selected results from [the paper](paper/main.tex), also available as
 [Hexagon 2612.03847v4](https://hexagonmath.org/abs/2612.03847v4).
-The nine comparison statements in [Challenge.lean](Challenge.lean) cover
-the algebra of the multiplicity construction, quantitative estimates for the
+The eleven comparison statements in [Challenge.lean](Challenge.lean) cover
+the algebra of the multiplicity construction, mixing models with simple
+spectrum at all positive powers, quantitative estimates for the
 transfer of models, and spectral separation under finite-vector approximation.
 The two main existence theorems for transformations remain open in this
 formalization.
@@ -46,8 +47,30 @@ edge as in the paper. All period and return calculations are proved directly.
 * **separated_times** and **uniform_estimate** (§3.2).
   [Layout](Proofs/Layout.lean) proves the progression estimate and the
   bound δ + 4η for every integer time under the partition and correlation
-  hypotheses. The action-theoretic construction of these inputs remains
-  external.
+  hypotheses. The partition input is proved in mixing_systems. The other inputs for
+  the group actions remain external.
+
+## Mixing models
+
+* **rajchman_pieces** (§3.1). For any countable subgroup of the circle
+  the construction gives a compact set independent modulo that subgroup
+  and a diffuse probability carried by the set. Every Borel restriction has
+  Fourier coefficients tending to zero. Infinitely many pairwise disjoint
+  compact subsets have positive measure.
+* **mixing_systems** (§3.1). For each piece we construct a shift on circle
+  sequences and an invariant diffuse probability. Each shift is mixing on
+  all complex L² vectors. For each positive power there is a surjective
+  linear isometry onto a scalar spectral space, intertwining every integer
+  iterate with multiplication by the corresponding character. The atom
+  at zero represents the constants. The remaining mass is positive and
+  concentrated on a Haar-null Borel set. These carriers distinguish both
+  the piece and the power, even modulo the chosen countable subgroup.
+  For each system, every positive k and every positive tolerance η,
+  the theorem also gives a measurable equipartition with the triangular
+  pair correlation bound η/k² simultaneously at all integer times.
+
+See [the construction](PROOF-DIFFERENCES.md) for the phase model and the
+argument used in place of Gaussian chaos decomposition.
 
 ## Powers and spectral measures
 
@@ -79,10 +102,11 @@ edge as in the paper. All period and return calculations are proved directly.
   equality of multiplicity laws for every dominated type. The multiplicity
   function takes values in the extended natural numbers.
 
-The proofs do not construct Gaussian shifts, the group actions, direct
-integrals or factor algebras. They do not prove the generic upper bound
+The phase models establish the simple-spectrum case. The general
+group actions, direct integrals and factor algebras remain outside the
+formalization. Also excluded are the generic upper bound
 or DenseModels for the actual systems, the separate disjointness of the
-centered W summand, its infinite multiplicity, or mixing and rigidity.
+centered W summand, its infinite multiplicity, or the full existence theorems with prescribed multiplicities.
 
 ## Checks
 

@@ -5,6 +5,7 @@ public import Proofs.CellularSystem
 /-! Identification of cohomology on finite coset sets with the
 cohomology of invariant cochains. -/
 @[expose] public noncomputable section
+attribute [local instance] NonNormalTower.ringIdSurj
 
 namespace NonNormalTower.Cells
 

@@ -2,6 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
+    "NonNormalTower.bar_comparison",
+    "NonNormalTower.power_subgroups",
     "NonNormalTower.residual_p",
     "NonNormalTower.vertical_injective",
     "NonNormalTower.normal_limits",

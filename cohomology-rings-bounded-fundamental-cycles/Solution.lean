@@ -171,3 +171,31 @@ theorem rigid_differential [CompleteSpace V]
 end
 
 end ProductRigidity
+
+namespace ProductRigidity.Torus
+open Matrix Polynomial Function
+open scoped Classical
+noncomputable section
+
+theorem characteristic (u v : ℤ) :
+    (monodromy u v).charpoly = (X^2 - 3*X + 1)^2 ∧
+    IsUnit (monodromy u v) ∧ IsUnit (monodromy u v - 1) := by
+  exact characteristic_proof u v
+
+theorem split (k : ℕ) :
+    let u := (coeff k).1
+    let v := (coeff k).2
+    ∃ P Q : Six ≃ₗ[ℤ] Six,
+      (∀ z, difference u v (P z) = Q (truncate z)) ∧
+      ∀ t d t' d', pairing (P (tailPair t d)) (P (tailPair t' d')) =
+        10*11^k*t*t' := by
+  exact split_proof k
+
+theorem values_eq (k : ℕ) : values k = {n | 10 * 11^k ∣ n} := by
+  exact values_eq_proof k
+
+theorem distinct : Injective values := by
+  exact distinct_proof
+
+end
+end ProductRigidity.Torus

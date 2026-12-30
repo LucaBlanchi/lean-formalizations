@@ -715,12 +715,6 @@ namespace ZeroSeminorm.Obstruction
 noncomputable section
 open Diagonal
 variable {E K J : Type} [Group E] [Group K] [Group J] {n : ℕ}
-def averaged (x : Fin (n+1) → E) : Bar.C E n :=
-  (Fintype.card (P (n+1)) : ℝ)⁻¹ • ∑ σ : P (n+1), parity σ • Bar.gen (x ∘ σ)
-def mark (x y : E) : Bar.C E 2 := averaged ![1,x,x*y] - averaged ![1,y,y*x]
-def Expensive (E : Type) [Group E] := ∃ x y : E, Commute x y ∧
-  (∃ w, Bar.bd E 2 w = mark x y) ∧ ∃ c : ℝ, 3 < c ∧
-    ∀ w, Bar.bd E 2 w = mark x y → c ≤ ‖w‖
 abbrev Seq := BoundedContinuousFunction ℕ ℝ
 section
 open Bar
@@ -949,9 +943,11 @@ theorem arbitrary_compression (E : Type) [Group E] [Countable E] :
       ∃ F : Bar.CochainMap E K, (∀ n, Function.LeftInverse ((Bar.pull j).lift n) (F.lift n)) ∧
         ∀ f ∈ Exact (Bar.bd E 2), F.act 3 f ∈ Exact (Bar.bd K 2) := by sorry
 
-/-- Theorem D. Non-effective variant from a single geometrical filling bound. -/
-theorem degree_three [Countable E] (hc : Obstruction.Expensive E) :
-    ∃ K : Type, ∃ _ : Group K, (∃ π : Digits.FTwo →* K, Function.Surjective π) ∧
+/-- Theorem D. Full distance obstruction for a recursively presented two-generator group. -/
+theorem degree_three :
+    ∃ R : Set (List (Bool × Bool)), Words.CE R ∧
+      let K := PresentedGroup (FreeGroup.mk '' R)
+      ∃ π : Digits.FTwo →* K, Function.Surjective π ∧
       ∃ T : Obstruction.Seq →ₗᵢ[ℝ] EH (Bar.bd K 2), ∀ (a : Obstruction.Seq) (J : Type) [Group J]
         [Group.IsFinitelyPresented J] (u : K →* J) (X : EH (Bar.bd J 2)),
         ‖a‖ ≤ ‖T a - Obstruction.pull u X‖ := by sorry

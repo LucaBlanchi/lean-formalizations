@@ -1,4 +1,5 @@
 module
+public import Proofs.CircleDefs
 
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 public import Mathlib.MeasureTheory.Measure.MutuallySingular
@@ -10,11 +11,6 @@ claim for every dominated factor type and every multiplicity function. -/
 
 namespace SpectralMultiplicity
 open Classical MeasureTheory Measure Function
-
-abbrev Torus := AddCircle (1 : ℝ)
-
-/-- Rational translations other than the identity. -/
-def rationalShifts : Set Torus := {a | a ≠ 0 ∧ ∃ k : ℕ, 0 < k ∧ k • a = 0}
 
 lemma shifts_countable : rationalShifts.Countable := by
   have hc : (⋃ k : ℕ, {a : Torus | (k+1) • a = 0}).Countable :=

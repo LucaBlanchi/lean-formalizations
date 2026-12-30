@@ -9,11 +9,6 @@ open Classical Function Finset MeasureTheory Measure
 
 variable {P : Type} {L : AddSubgroup Torus} {u : P → Torus} {w : P → ℕ}
 
-/-- Pure rotations excluded, but arbitrary angular offset in L allowed. -/
-def carrier (L : AddSubgroup Torus) (u : P → Torus) (w : P → ℕ) : Set Torus :=
-  ⋃ n : ℕ, ⋃ l : L, ⋃ e : Fin (n+1) → Bool,
-    (fun x => l.val + frequency u w x e) '' {x | Injective x}
-
 lemma carrier_disjoint (hi : IndependentMod L u) (hw : ∀ t, 0 < w t)
     {q r : ℕ} (hq : 0 < q) (hr : 0 < r) (hne : q ≠ r) :
     Disjoint ((fun t => q • t) '' carrier L u w)

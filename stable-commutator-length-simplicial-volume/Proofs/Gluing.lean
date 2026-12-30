@@ -15,11 +15,6 @@ def Adjustment (l : B →* G) (r : B →* H) (i : G →* K) (j : H →* K) :=
     ∃ (z : Chain B) (a c : ℝ), Cost 1 (x + push l z) a ∧
       Cost 1 (y - push r z) c ∧ a + c ≤ b + ε
 
-def Gluing (l : B →* G) (r : B →* H) (i : G →* K) (j : H →* K) :=
-  ∀ d : ℝ, 0 ≤ d → ∀ (p : Dual G) (q : Dual H), QM d p → QM d q →
-    p.comp (push l) = q.comp (push r) →
-    ∃ u : Dual K, QM d u ∧ u.comp (push i) = p ∧ u.comp (push j) = q
-
 theorem glue_one {l : B →* G} {r : B →* H} {i : G →* K} {j : H →* K}
     (h : Adjustment l r i j) (p : Dual G) (q : Dual H) (hp : QM 1 p) (hq : QM 1 q)
     (he : p.comp (push l) = q.comp (push r)) :

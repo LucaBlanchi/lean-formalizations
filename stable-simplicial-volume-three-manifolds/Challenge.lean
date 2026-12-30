@@ -412,3 +412,91 @@ theorem support_estimate {s : Finset I} {x : I → X _⦋width k+1⦌} {c : I �
 end
 
 end JSJLocal
+
+namespace JSJLocal.Transport
+noncomputable section
+open Function Finset Filter Convexity Metric MeasureTheory
+open scoped Classical ENNReal
+
+variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z] {n : ℕ}
+abbrev Δ (d : ℕ) := StdSimplex ℝ (Fin (d + 1))
+abbrev Sim (X : Type*) [TopologicalSpace X] (d : ℕ) := C(Δ d, X)
+
+variable {P : Type*} {A : Set Z} {B : Set X}
+variable {I R : Type*} [CommRing R] {s : Finset I} {a : I → R} {σ : I → Sim X 3}
+open Metric
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {D : Set E}
+
+def face (σ : Sim X (n+1)) (i : Fin (n+2)) : Sim X n :=
+  ⟨fun x => σ (x.map i.succAbove), σ.continuous.comp (StdSimplex.continuous_map ℝ _)⟩
+
+def Closed (z : Sim Z 3 → ℤ) : Prop :=
+  ∀ σ : Sim Z 4, z (face σ 0) - z (face σ 1) + z (face σ 2) -
+    z (face σ 3) + z (face σ 4) = 0
+
+/-- Testing the relative boundary equation against arbitrary two-cochains. -/
+def CycleAt (B : Set X) (s : Finset I) (a : I → R) (σ : I → Sim X 3) : Prop :=
+  ∀ f : Sim X 2 → R, (∀ τ : Sim X 2, Set.range τ ⊆ B → f τ = 0) →
+  ∑ i ∈ s, a i * (f (face (σ i) 0) - f (face (σ i) 1) +
+    f (face (σ i) 2) - f (face (σ i) 3)) = 0
+
+/-- After throwing away simplices missing x, the chain differs from the
+reference simplex by the boundary of a finite four-chain. -/
+def Local (s : Finset I) (a : I → R) (σ : I → Sim X 3) (x : X) (τ : Sim X 3) : Prop :=
+  ∃ (d : ℕ) (b : Fin d → R) (ρ : Fin d → Sim X 4),
+    ∀ f : Sim X 3 → R, (∀ η : Sim X 3, x ∉ Set.range η → f η = 0) →
+      (∑ i ∈ s, a i * f (σ i)) = f τ + ∑ j, b j *
+        (f (face (ρ j) 0) - f (face (ρ j) 1) + f (face (ρ j) 2) -
+          f (face (ρ j) 3) + f (face (ρ j) 4))
+
+/-- Models in homogeneous coordinates for the lifted retractions of the pieces.
+No hypothesis here on straightening, homotopy or degree. -/
+structure Lifts (B : Set X) (A : Set Z) (P : Type*) (D : Set E) where
+  convex : Convex ℝ D
+  ball : D ⊆ closedBall (0:E) 1
+  proj : P → C(Cusp D, Z)
+  lift : ∀ {d : ℕ}, Sim X d → P → Sim (Ray D) d
+  active : ∀ {d : ℕ}, Sim X d → Finset P
+  trivial : ∀ {d : ℕ} (τ : Sim X d) v, v ∉ active τ →
+    ∃ c : Cusp D, proj v c ∈ A ∧ ∀ x, (lift τ v x).1 = c
+  boundary : ∀ {d : ℕ} (τ : Sim X d), Set.range τ ⊆ B → active τ = ∅
+  deck : ∀ {d : ℕ} (τ : Sim X (d+1)) (j : Fin (d+2)), ∃ e : P ≃ P,
+    ∀ v, ∃ L : (ℝ × E) →ₗ[ℝ] (ℝ × E),
+      (∀ x : Δ d, L (vec (lift τ v (x.map j.succAbove))) = vec (lift (face τ j) (e v) x)) ∧
+      ∀ p q : Ray D, L (vec p) = vec q → proj v p.1 = proj (e v) q.1
+
+variable (G : Lifts B A P D)
+
+def original (τ : Sim X n) (v : P) : Sim Z n :=
+  ⟨fun x => G.proj v (G.lift τ v x).1,
+    (G.proj v).continuous.comp (G.lift τ v).continuous.fst⟩
+
+def vertices (τ : Sim X 3) (v : P) (j : Fin 4) :=
+  (G.lift τ v (.single j)).1.val
+
+def hull (τ : Sim X 3) (v : P) : Set Z :=
+  G.proj v '' (Cusp.val ⁻¹' convexHull ℝ (Set.range (vertices G τ v)))
+
+/-- Input on the unstraightened projections, with the local fundamental
+class supplied as a relative chain equation. -/
+def Oriented (G : Lifts B A P D) (s : Finset I) (a : I → R) (σ : I → Sim X 3)
+    (y : Z) (z : Sim Z 3 → ℤ) : Prop :=
+  y ∉ A ∧ Closed z ∧ (∀ τ : Sim Z 3, y ∉ Set.range τ → z τ = 0) ∧
+  ∃ (x : X) (τ : Sim X 3) (v : P), Local s a σ x τ ∧
+    (∀ η : Sim X 3, x ∉ Set.range η → ∀ w, y ∉ Set.range (original G η w)) ∧
+    v ∈ G.active τ ∧ z (original G τ v) = 1 ∧
+    ∀ w, w ≠ v → y ∉ Set.range (original G τ w)
+
+theorem lifted_count [MeasurableSpace Z] {μ : Measure Z} {c : ℝ} {N : RingSeminorm R}
+    (G : Lifts B A P D) (h : IsNonarchimedean N) (hn : N 1 = 1)
+    (hc : CycleAt B s a σ)
+    (hy : ∀ᵐ y ∂μ, ∃ z, Oriented G s a σ y z)
+    (ht : ∀ i ∈ s, Cut (vertices G (σ i)))
+    (hv : ∀ i ∈ s, ∀ v ∈ G.active (σ i), μ (hull G (σ i) v) ≤ ENNReal.ofReal c)
+    (hd : ∀ i ∈ s, ∀ v ∈ G.active (σ i),
+      ¬ AffineIndependent ℝ (vertices G (σ i) v) → μ (hull G (σ i) v) = 0) :
+    μ Set.univ ≤ ENNReal.ofReal c * ↑(s.filter (fun i => 1 ≤ N (a i))).card := by
+  sorry
+
+end
+end JSJLocal.Transport

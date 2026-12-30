@@ -14,7 +14,12 @@
     "PolyPowers.joint_intervals",
     "PolyPowers.monic_comparison",
     "PolyPowers.polynomial_comparison",
-    "PolyPowers.rational_function_comparison"
+    "PolyPowers.rational_function_comparison",
+    "PolyPowers.universal_intervals",
+    "PolyPowers.logarithmic_intervals",
+    "PolyPowers.joint_power_rate",
+    "PolyPowers.joint_power_cutoff",
+    "PolyPowers.monic_test_count"
   ],
   "permitted_axioms": [
     "propext",

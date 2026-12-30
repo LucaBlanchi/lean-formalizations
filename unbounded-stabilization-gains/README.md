@@ -1,6 +1,10 @@
 # Stabilization and the Distribution of Addition Chain Lengths
 
-Lean 4 and Mathlib proofs of the counting estimates, uniform logarithmic asymptotics, typical lengths and counts at exact length in Section 8. This project covers Theorem 8 and Corollary 10, together with the two explicit product constructions in Section 2. The results on unbounded stabilization savings and the fixed-excess limiting laws are outside the verified scope.
+Theorem 1 is proved in Lean 4 and Mathlib. Every positive stabilization gain occurs at an odd number, and the maximum gain up to X grows at least as fast as log log X. The proof gives explicit constants. The [path argument](Proofs/Gains/Charge.lean) avoids the finite enumeration in the manuscript.
+
+Theorem 2 and its matching upper bound are also proved. For every sufficiently large fixed stable excess d, the construction gives at least a constant times N^(d−1) odd examples on each sufficiently large shell N. A positive fraction of d as a gain persists until almost N doublings, and the first minimizing shift is strictly below N.
+
+This project also covers Theorem 8, uniform logarithmic asymptotics, Corollary 10 and the two explicit product constructions in Section 2. Fixed-excess limiting laws remain outside the verified scope.
 
 - [Statement map and proof differences](COVERAGE.md)
 - [Manuscript](paper/main.tex) and [snapshot provenance](paper/snapshot.json)

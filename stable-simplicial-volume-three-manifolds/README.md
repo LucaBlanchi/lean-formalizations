@@ -2,7 +2,7 @@
 
 Lean 4 proofs accompanying Luca Blanchi’s [Non-Archimedean Simplicial Volume of Three-Manifolds and Approximation in Towers](https://hexagonmath.org/abs/2612.05953v1). The frozen source is in [paper/main.tex](paper/main.tex).
 
-The complete parts include the Klein ball contraction with cusp topology, the finite-action tower construction and the simultaneous mod-p support estimate. Statements concerning manifolds are reductions with explicit geometric and cohomological inputs. See [COVERAGE.md](COVERAGE.md) and [PROOF-DIFFERENCES.md](PROOF-DIFFERENCES.md) before interpreting the claims.
+The complete parts include the Klein ball contraction with cusp topology, the finite-action tower construction and the simultaneous mod-p support estimate. The local counting proof transports integral orientation cocycles through the projected prisms from a relative chain representative. Statements concerning manifolds are reductions with explicit geometric and cohomological inputs. See [COVERAGE.md](COVERAGE.md) and [PROOF-DIFFERENCES.md](PROOF-DIFFERENCES.md) before interpreting the claims.
 
 ## Verify
 

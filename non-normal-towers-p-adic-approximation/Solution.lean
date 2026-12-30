@@ -3,6 +3,7 @@ module
 public import Proofs
 
 @[expose] public noncomputable section
+attribute [local instance] NonNormalTower.ringIdSurj
 
 namespace NonNormalTower
 
@@ -275,5 +276,24 @@ theorem universal_boundary (p : ℕ) [Fact p.Prime] (c : ∀ _i : Roles p, Group
     (cycle : ∀ i e, ∑ y ∈ (c i).support,
       c i y * differential (A:=magnitude p i) (universalSheet p i) e y = 0) : c = 0 := by
   exact boundary_proof p c cycle
+
+/-- The uniform subgroup step of Theorem 1. No torsion-freeness is needed. -/
+theorem power_subgroups (p : ℕ) [Fact p.Prime] {U E : Type} [Group U] [Group E]
+    [TopologicalSpace U] [IsTopologicalGroup U] [CompactSpace U] [TopologicalSpace E]
+    (ι : U →* E) (inj : Function.Injective ι) (op : IsOpenMap ι) (fg : DenseFG U)
+    (pro : ∀ x : U, x ≠ 1 → ∃ N : Subgroup U, Open N ∧ Basic p N ∧ x ∉ N)
+    (pow : ∀ x y : U, (y*x)⁻¹*(x*y) ∈ (Subgroup.closure
+      (Set.range fun z : U => z^(if p = 2 then p*p else p))).topologicalClosure) :
+    ∃ D : ℕ → Subgroup U, (∀ i x, x ∈ D i ↔ ∃ z, z^(p^i) = x) ∧
+      Filtration p D ∧ Descending (fun i => (D i).map ι) := by
+  obtain ⟨f,d⟩ := Power.full (p:=p) (G:=U) pro pow fg
+  exact ⟨Power.P p,fun _ _ => Power.powers pro pow, f, Power.descend inj op d⟩
+
+/-- For every subgroup and trivial coefficients over any commutative ring,
+the degree-two cellular answer is ordinary group cohomology. -/
+theorem bar_comparison (p : ℕ) [Fact p.Prime] (K : Subgroup (GroupAt p))
+    (R : Type) [CommRing R] : Nonempty (Ordinary.H2 K R ≃ₗ[R]
+      (∀ i : Roles p, cellCoeff R (A:=magnitude p i) (actionAt K i))) := by
+  exact Ordinary.comparison K R
 
 end NonNormalTower

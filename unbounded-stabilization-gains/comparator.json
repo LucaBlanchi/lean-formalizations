@@ -8,7 +8,11 @@
     "ChainLengths.logarithmic_asymptotics",
     "ChainLengths.typical",
     "ChainLengths.exact_distribution",
-    "ChainLengths.product_schedules"
+    "ChainLengths.product_schedules",
+    "ChainLengths.prescribed_gain",
+    "ChainLengths.maximum_gain",
+    "ChainLengths.persistent_gain",
+    "ChainLengths.odd_shell_upper"
   ],
   "permitted_axioms": [
     "propext",

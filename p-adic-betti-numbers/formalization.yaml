@@ -26,8 +26,8 @@ status:
   scope: >-
     Theorem 1 for the two-dimensional affine target, with the source specified
     by its finite small cancellation presentation. Both prescriptions of
-    Theorem 2 for a fully residually free source with several relators.
-    General analytic targets, the single-relator condition, and external
+    Theorem 2 for a fully residually free one-relator group, plus a separate
+    construction with several relators. General targets in Theorem 1 and external
     geometric consequences of the presentations are outside the scope.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -39,7 +39,7 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 115 minutes
+        wall_time: approximately 175 minutes including the one-relator extension
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
       prompting_notes: Formalize a connected core of the arithmetic and representation-theoretic construction.
@@ -53,7 +53,8 @@ fidelity:
     p-adically. A finite bank of translation constraints implements the low digits.
     Work in first cohomology via Shapiro and pad with private letters in
     two strips. Prove chain independence by comparing vertical return times.
-    For embeddings glue one surface boundary per row and translator.
+    For the multi-relator variant glue one surface boundary per row and translator.
+    The one-relator proof uses a cyclic double and finite Heisenberg compression.
     Use large powers, a finite torus construction and Baire in place of
     representation varieties. See README.md for details.
 review:
@@ -98,4 +99,9 @@ alignment:
       module: Solution
       status: proved
       note: Both prescriptions by dense injections into an affine model times an open subgroup of SL₂ over the p-adic integers.
+    - source: Theorem 2, one-relator embedding and both prescriptions
+      lean: PadicBetti.one_relator_realization
+      module: Solution
+      status: proved
+      note: Fully residually free source and explicit product target. Hyperbolicity and the classifying space are outside scope.
 acknowledgements: Lean, Mathlib and the Palomar project template.

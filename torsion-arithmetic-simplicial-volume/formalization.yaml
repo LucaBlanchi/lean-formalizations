@@ -2,7 +2,8 @@ version: v0.4
 project:
   name: Exceptional primes for simplicial volume
   description: >-
-    The two uniform large-prime comparisons and the finite precision gap
+    Stable comparisons for towers and products of covers, cup matrices,
+    torsion and denominators in p-adic volumes, two uniform large-prime comparisons and the finite precision gap
     for degree-one singular cycles, with a direct proof of the improved
     determinant estimate in even dimension and an adjugate lifting argument.
   authors: [Luca Blanchi]
@@ -23,10 +24,18 @@ sources:
 related_formalizations: []
 status:
   scope: >-
-    Proposition 6.1 and the subsequent precision gap, for degree-one
-    singular cycles with a given integer-valued orientation test. Identifying
-    that test with the fundamental class on manifolds, the geometric
-    realization theorems and other sections are outside this development.
+    Section 3 with factor maps, ranks and covering data, including
+    a chain product and transfer along finite topological coverings.
+    Product orientations, cap detection and cofinality are inputs.
+    Proposition 4.1 with cap injectivity through the cycle dimension.
+    Lemma 5.1 and Proposition 5.2 on all simplicial pairs. Theorem 5.3
+    and Corollary 5.4 with explicit integral cohomology and duality inputs.
+    Proposition 6.1, the subsequent gap and finiteness of the exceptional
+    primes for any integral generator in infinite cyclic top homology.
+    Section 7 and the arithmetic step of the Appendix with explicit
+    hypotheses on integral cycles and cohomology. The manifold
+    orientation theorem and the geometric realization
+    theorems are external.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -49,7 +58,8 @@ automation:
     the mathematics and Lean development. The model entry records this formalization.
 fidelity:
   divergences: >-
-    Singular chains are finite families with a degree test. Paired incidence
+    Section 5 uses a Schur complement and log-majorization.
+    Section 6 uses finite families with a degree test. Paired incidence
     expansion and an adjugate correction replace graph analysis and Smith
     normal form. See PROOF-DIFFERENCES.md.
 review:
@@ -91,4 +101,149 @@ alignment:
       module: Solution
       status: adapted
       note: "For any k with p^(k+1)>D(N), the mod-p size lifts to p-adic integers or every p-adic integral cycle costs at least N+p^(−k). The latter lower bound also holds over the field if it does not exceed p."
+    - source: "Lemma 5.1"
+      lean: BoundaryMinors.cap_length
+      module: Solution
+      status: proved
+      note: "The sum of lengths of the cap images in one parity is bounded by the sum of lengths of the coefficient ideals."
+    - source: "Proposition 5.2, Smith factors"
+      lean: BoundaryMinors.spectral_mass
+      module: Solution
+      status: proved
+      note: "A diagonal presentation by integral matrices exists for every rectangular p-adic matrix. Its sum of norms is unique."
+    - source: "Proposition 5.2"
+      lean: BoundaryMinors.spectral_lower
+      module: Solution
+      status: proved
+      note: "The sum of the spectral masses of the cup matrices is bounded by the relative rational p-adic volume for every finite family in degrees of one parity."
+    - source: "Proposition 5.2, determinant form"
+      lean: BoundaryMinors.determinant_lower
+      module: Solution
+      status: proved
+      note: "The geometric mean lower bound for square nonsingular blocks of positive total size."
+    - source: "Theorem 5.3, torsion profile"
+      lean: BoundaryMinors.torsion_profile
+      module: Solution
+      status: proved
+      note: "The finite-precision inequality at every layer follows from the listed split integral cohomology summands and cap injectivity."
+    - source: "Theorem 5.3, coefficients"
+      lean: BoundaryMinors.coefficient_exponents
+      module: Solution
+      status: proved
+      note: "Nonzero p-adic coefficients have integral norm exponents and the required maximum exists."
+    - source: "Theorem 5.3"
+      lean: BoundaryMinors.denominator_bounds
+      module: Solution
+      status: proved
+      note: "All three inequalities for each relative representative, with explicit top homology, cap duality and cohomology hypotheses."
+    - source: "After Theorem 5.3"
+      lean: BoundaryMinors.volume_interval
+      module: Solution
+      status: proved
+      note: "The rational p-adic class volume lies between the stated minimum and the integral p-adic class volume."
+    - source: "Corollary 5.4, split summands"
+      lean: BoundaryMinors.deep_torsion
+      module: Solution
+      status: proved
+      note: "Each parity gives a lower bound from deep torsion even when only some summands are specified."
+    - source: "Corollary 5.4, universal coefficients"
+      lean: BoundaryMinors.residual_betti
+      module: Solution
+      status: proved
+      note: "Complete integral data give the exact mod-p Betti number in every degree up to the top."
+    - source: "Corollary 5.4"
+      lean: BoundaryMinors.residual_volume
+      module: Solution
+      status: proved
+      note: "The maximum of the two residual Betti sums equals the maximum free sum plus the total number of p-primary factors. It bounds rational p-adic volume from below when each factor is deep enough."
+    - source: "Proposition 4.1, order"
+      lean: BoundaryMinors.torsion_order
+      module: Solution
+      status: proved
+      note: "Integral cap detection bounds the torsion order by P raised to the full support size."
+    - source: "Proposition 4.1, joint estimate"
+      lean: BoundaryMinors.torsion_support
+      module: Solution
+      status: proved
+      note: "Rational detection adds the Betti sum of the same parity from the chosen degree through the cycle dimension to the logarithm of the torsion order."
+    - source: "Proposition 6.1, fundamental classes"
+      lean: BoundaryMinors.class_thresholds
+      module: Solution
+      status: proved
+      note: "Both comparisons for homology classes given only the integral generator, with attainment at the second threshold."
+    - source: "After Proposition 6.1, fundamental classes"
+      lean: BoundaryMinors.class_gap
+      module: Solution
+      status: proved
+      note: "A representative on N simplices or the precision gap for the infima over the specified classes."
+    - source: "Section 6, change of coefficients"
+      lean: BoundaryMinors.top_generators
+      module: Solution
+      status: proved
+      note: "Generation in all four coefficient systems if integral homology one degree lower has no p-torsion."
+    - source: "Introduction, exceptional primes"
+      lean: BoundaryMinors.nonzero_degree
+      module: Solution
+      status: proved
+      note: "An integral multiple of nonzero degree realizes the rational minimal support."
+    - source: "Introduction, exceptional primes"
+      lean: BoundaryMinors.large_prime_agreement
+      module: Solution
+      status: proved
+      note: "Above the first threshold, any prime avoiding that degree gives equality of the four volumes."
+    - source: "Introduction, exceptional primes"
+      lean: BoundaryMinors.eventual_agreement
+      module: Solution
+      status: proved
+      note: "All four volumes agree for every sufficiently large prime."
+    - source: "Section 7, universal lower estimates"
+      lean: BoundaryMinors.parity_floor
+      module: Solution
+      status: proved
+      note: "Degree one forces one simplex in odd dimension and two in even dimension. Integral p-adic volume dominates the mod-p minimum."
+    - source: "Appendix, cost three"
+      lean: BoundaryMinors.two_term_volume
+      module: Solution
+      status: proved
+      note: "The obstruction modulo p² and a two-term integral cycle imply field volume p+1. This includes p=2."
+    - source: "Section 7 and Appendix, Theorem 2"
+      lean: BoundaryMinors.prescribed_volumes
+      module: Solution
+      status: proved
+      note: "Simultaneous volume formulas and inequalities from integral cycles, cohomology and the single-simplex obstruction. Construction of manifolds with these data remains external."
+    - source: "Section 3, Theorem 1"
+      lean: BoundaryMinors.stable_vanishing
+      module: Solution
+      status: proved
+      note: "A fixed nonzero degree and uniformly bounded mass give both rational vanishing results and the other two away from its primes."
+    - source: "Section 3, Theorem 1"
+      lean: BoundaryMinors.stable_lower
+      module: Solution
+      status: proved
+      note: "Linear rank growth and cap injectivity bound stable mod-p and integral p-adic volumes below."
+    - source: "Proposition 3.2"
+      lean: BoundaryMinors.product_growth
+      module: Solution
+      status: proved
+      note: "Product ranks and cycles of omitted degrees imply both bounds uniformly in the degree tuple."
+    - source: "Section 3, Theorem 1"
+      lean: BoundaryMinors.stable_product
+      module: Solution
+      status: proved
+      note: "Under transfer to product covers, stable integral volume is positive exactly when some prime divides all indices."
+    - source: "Proposition 3.2 and Theorem 1"
+      lean: BoundaryMinors.assembled_products
+      module: Solution
+      status: proved
+      note: "Product bounds from fixed-degree maps, lifts and rank growth on the factors, with cap detection on the product. Cofinality of product covers gives the stable criterion."
+    - source: "Section 3, Theorem 1"
+      lean: BoundaryMinors.stable_sources
+      module: Solution
+      status: proved
+      note: "Both vanishing and the stable lower bounds for one tower from maps of fixed degree and homology ranks."
+    - source: "Section 3, transfer"
+      lean: BoundaryMinors.cover_transfer
+      module: Solution
+      status: proved
+      note: "A finite topological covering of the prescribed degree transfers integral fundamental cycles with controlled mass and exact chain projection."
 acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

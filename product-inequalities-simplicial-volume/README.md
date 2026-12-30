@@ -26,7 +26,10 @@ for the signed gluing construction and the finite identities.
 
 The proof also establishes sharpness of the alternating product bound on
 one simplex in all bidegrees (2,q) with q ≥ 2. Global equality in bidegree
-(2,2) requires the reverse inequality, which is outside the present project.
+(2,2) is reduced to an upper estimate on finite lists of signed triangles
+with oppositely paired edges. The decomposition is exact, with no rational
+approximation error. The geometric estimate on such lists (via the surface
+product formula in the paper) is still external.
 The proof also establishes Proposition 4.1 on cup squares in bounded
 cohomology, together with a sharp example on a single simplex.
 Proposition 4.2 on products of arbitrarily many two-classes and its

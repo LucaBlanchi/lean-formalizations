@@ -99,4 +99,25 @@ theorem factor_powers (μ : Measure Torus)
         (ν.map (fun x => q • x)).map (f ∘ g) = ν.map f := by
   exact powers_proof μ ht
 
+open scoped Topology
+open AddCircle
+
+/-- §3.1. Independent Rajchman support relative to any countable subgroup,
+with disjoint pieces and decay for every measurable restriction. -/
+theorem rajchman_pieces (L : AddSubgroup Torus) [Countable L] :
+    HasPieces L := by
+  obtain ⟨K,ρ,hc,hρ,hk,hi,hd⟩ := Raj.independent L
+  have ha := Raj.diffuse hd
+  obtain ⟨P,hP,hsep⟩ := Raj.pieces hc.isClosed hk
+  exact ⟨K,ρ,P,hc,hρ,ha,ae_iff.mp hk,hi,fun _ h =>
+    tendsto_zero_iff_norm_tendsto_zero.mpr (Raj.restrict hd h),hP,hsep⟩
+
+/-- §3.1. A countable family of mixing systems with simple singular spectrum
+for every positive power. The nonconstant carriers are simultaneously
+separated, even after translation by any given countable subgroup. Each system
+admits equipartitions with the uniform triangular correlation estimate. -/
+theorem mixing_systems (L : AddSubgroup Torus) [Countable L] :
+    ∃ μ τ B, Raj.IsFamily L μ τ B ∧ ∀ i, Raj.HasLayout (μ i) := by
+  exact Raj.family L
+
 end SpectralMultiplicity

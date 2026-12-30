@@ -1,5 +1,8 @@
 module
 
+public import Mathlib.MeasureTheory.Group.Circle
+public import Mathlib.MeasureTheory.Function.L2Space
+
 public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.Analysis.Fourier.AddCircle
@@ -10,7 +13,6 @@ public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.Integral.Regular
 public import Mathlib.MeasureTheory.Measure.Haar.Basic
@@ -255,6 +257,69 @@ theorem factor_powers (μ : Measure Torus)
       Set.LeftInvOn g (fun x => q • x) B ∧
       ∀ ν : Measure Torus, ν ≪ μ → ∀ f : Torus → ℕ∞, Measurable f →
         (ν.map (fun x => q • x)).map (f ∘ g) = ν.map f := by
+  sorry
+
+open scoped Topology
+open AddCircle
+
+def HasPieces (L : AddSubgroup Torus) :=
+    ∃ (K : Set Torus) (ρ : Measure Torus) (P : ℕ → Set Torus),
+      IsCompact K ∧ IsProbabilityMeasure ρ ∧ NullSingletonClass ρ ∧ ρ Kᶜ = 0 ∧
+      IndependentMod L (fun x : K => x.val) ∧
+      (∀ B : Set Torus, MeasurableSet B →
+        Tendsto (fun n : ℤ => ∫ x in B, fourier n x ∂ρ) cofinite (𝓝 0)) ∧
+      (∀ i, IsCompact (P i) ∧ P i ⊆ K ∧ 0 < ρ (P i)) ∧ Pairwise (Disjoint on P)
+
+/-- §3.1. Independent Rajchman support relative to any countable subgroup,
+with disjoint pieces and decay for every measurable restriction. -/
+theorem rajchman_pieces (L : AddSubgroup Torus) [Countable L] :
+    HasPieces L := by
+  sorry
+
+namespace Raj
+
+abbrev PhaseShift := ℤ → Circle
+
+def timeShift (n : ℤ) (x : PhaseShift) : PhaseShift := fun i => x (n+i)
+
+/-- The Koopman representation at a positive power, constants included.
+Evaluation at the atom of mass one agrees with integration. -/
+def SimpleAt (μ : Measure PhaseShift) (mp : ∀ i, MeasurePreserving (timeShift i) μ μ)
+    (q : ℕ) (τ : Measure Torus) (B : Set Torus) :=
+  IsFiniteMeasure τ ∧ τ {0} = 1 ∧ 0 < τ {0}ᶜ ∧
+  MeasurableSet B ∧ 0 ∉ B ∧ volume B = 0 ∧ τ (insert 0 B)ᶜ = 0 ∧
+  ∃ U : Lp ℂ 2 μ ≃ₗᵢ[ℂ] Lp ℂ 2 τ,
+    (∀ f, U f 0 = ∫ x, f x ∂μ) ∧
+    ∀ n : ℤ, ∀ f, ∀ᵐ t ∂τ, U (Lp.compMeasurePreserving _ (mp (n*q)) f) t =
+      fourier n t * U f t
+
+def IsFamily (L : AddSubgroup Torus) (μ : ℕ → Measure PhaseShift)
+    (τ : ℕ → ℕ → Measure Torus) (B : ℕ → ℕ → Set Torus) :=
+  (∀ i, IsProbabilityMeasure (μ i) ∧ NullSingletonClass (μ i) ∧
+    ∃ mp : ∀ n, MeasurePreserving (timeShift n) (μ i) (μ i),
+      (∀ f g : Lp ℂ 2 (μ i),
+        Tendsto (fun n => inner ℂ f (Lp.compMeasurePreserving _ (mp n) g))
+          cofinite (𝓝 ((∫ x, g x ∂(μ i)) * (starRingEnd ℂ) (∫ x, f x ∂(μ i))))) ∧
+      ∀ q : ℕ, 0 < q → SimpleAt (μ i) mp q (τ i q) (B i q)) ∧
+  (∀ i j q r, 0 < q → 0 < r → ∀ s ∈ B i q, ∀ t ∈ B j r,
+    s - t ∈ L → i = j ∧ q = r ∧ s = t)
+
+def HasLayout (μ : Measure PhaseShift) : Prop :=
+  ∀ k : ℕ, 0 < k → ∀ η : ℝ, 0 < η →
+    ∃ Y : Fin k → Set PhaseShift,
+      (∀ i, MeasurableSet (Y i) ∧ μ.real (Y i) = 1/(k:ℝ)) ∧
+      Pairwise (Disjoint on Y) ∧ (⋃ i, Y i) = Set.univ ∧
+      ∀ i j n, |μ.real (Y i ∩ timeShift n ⁻¹' Y j) -
+        layout (diagonalWeight 1 k n) i j| ≤ η / ((k:ℝ)^2)
+
+end Raj
+
+/-- §3.1. A countable family of mixing systems with simple singular spectrum
+for every positive power. The nonconstant carriers are simultaneously
+separated, even after translation by any given countable subgroup. Each system
+admits equipartitions with the uniform triangular correlation estimate. -/
+theorem mixing_systems (L : AddSubgroup Torus) [Countable L] :
+    ∃ μ τ B, Raj.IsFamily L μ τ B ∧ ∀ i, Raj.HasLayout (μ i) := by
   sorry
 
 end SpectralMultiplicity

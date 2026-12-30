@@ -23,11 +23,13 @@ are in the namespace `PolyPowers`.
 | Theorem 1.2 | `polynomial_comparison` | All three statements for nonconstant integer polynomials with positive leading coefficients. |
 | Proposition 2.2 | `family_stabilization` | Eventual constant offset for joint chains of monic nonconstant polynomials with nonnegative integral coefficients. |
 | Theorem 4.1 | `exponent_semigroup`, `monic_exponent_semigroup` | Every numerical semigroup. Monic with positive linear coefficient if the coefficient modulus is one. |
-| Corollary 5.1 | `joint_power_comparison` | Equivalence without a quantitative rate. |
+| Corollary 5.1 | `joint_power_comparison`, `joint_power_rate`, `joint_power_cutoff` | Equivalence and the lower rate, with explicit constant 1/16384 for all sufficiently large real cutoffs. |
+| Monic test for Corollary 5.1 | `monic_test_count` | Uniform finite bound on the number of cheap heights for a monic polynomial with a negative coefficient. |
 | §5, partial orders | `poset_orders` | One assignment for every ordered sublist. Full enumerations are the usual linear extensions. |
 | §5, several bases | `vector_order`, `eventual_vector_gaps` | Both directions, independent residues, and eventual equality on one common tower with a monic polynomial for each base. |
 | Theorem 6.1 | `rational_function_comparison`, `monic_comparison` | Both equivalences for every nonconstant rational function with infinitely many positive integer values on positive arguments. Also an independent monic case. |
-| Theorem 6.2 | `joint_intervals` | For any finite family of integral polynomials of degree at least two with positive leading coefficients, one chain computes the whole family across any prescribed fixed interval width with unbounded saving over every argument. |
+| Theorem 6.2 | `universal_intervals`, `logarithmic_intervals` | All finite families of rational polynomials. One chain works on the full interval for arbitrary prescribed widths and savings, in particular with both constants equal to one. |
+| Theorem 6.2, auxiliary version | `joint_intervals` | For any finite family of integral polynomials of degree at least two with positive leading coefficients, one chain computes the whole family across any prescribed fixed interval width with unbounded saving over every argument. |
 
 The initial segment of length m of a function on naturals represents
 a list. Thus the gap at index j compares the cost of the new output
@@ -46,11 +48,13 @@ identity of rational functions is expressed by cross multiplication.
 Using a pair with a common factor only removes finitely many arguments
 and makes no difference to either equivalence.
 
-The quantitative coefficient estimates, explicit rates, typical-cost
-estimates and growth laws for the width of intervals are outside the
-scope. In the interval theorem the polynomial
-parametrizing the start can depend on the family and the width, but is
-independent of the saving. Every shift from zero to the width is included.
+The quantitative coefficient estimates, lower rates in
+Theorem 6.1 and typical-cost estimates are outside the scope. For
+Theorem 6.2, the starts are independent of the family. The index t is
+free as in the theorem statement. We do not obtain the location bound
+of the manuscript construction, where log log of the start is t + O(1).
+The auxiliary integral result instead uses a single monic parametrization
+that can depend on the family and width and is independent of the saving.
 
 ## Proof map and differences
 
@@ -115,6 +119,52 @@ monic. This avoids applying a nonmonic coefficient estimate.
   constructions with joint stabilization and prove both converses.
   `Poset` implements the prime assignment of §5.
 
+### Quantitative separation of powers
+
+The proof of Corollary 5.1 uses only elementary real inequalities. Its
+finite estimate counts exceptional heights. Unlike Lemma 2.1 of the
+manuscript, it does not exclude every single sufficiently large height
+at overhead proportional to log t / log log t.
+
+* `Records`, `Skeleton` and `Circuit` sort the chain and retain only
+  nonsquaring operations in a finite description. At height t with
+  length t+C, there are at most 6(C+1)+1 such operations. A square
+  preserves the normalized logarithm xᵢ = log₂(aᵢ)/2ⁱ. An operand from
+  register j contributes xⱼ/2^(i−j). For each retained operation record
+  its two operand indices in the compressed list, its kind and three
+  numerical parameters, the two differences i−j and the index i.
+* `Entropy` gives supporting linear functionals for a normalized sum.
+  The third coordinate is 2^(−i), and setting this coordinate to zero
+  replaces the sum by the maximum. Setting either operand coordinate
+  to zero replaces that integer by one. `ReplayMask` checks that all
+  projections are still integers.
+* `Profiles` and `Counting` group equal descriptions, then repeatedly
+  restrict to a large fibre if a numerical parameter takes a popular
+  value. Otherwise choose a test in which every unfixed parameter
+  exceeds the corresponding parameter of some witness by a specified
+  margin. There are at most three witnesses per operation, plus one.
+  `Blend` and `CompareCircuit` bound the normalized output of the test
+  by the average of its projection and the mean of the witnesses.
+  A nonzero normalized operand is bounded below by 2^(−C−1), so a
+  single witness absorbs a suppressed coordinate.
+* `Separation` and `Coupled` compare against a still earlier profile.
+  The projection has the same normalized value at both heights and
+  is at most the test. The later errors are smaller than the grid
+  spacing between distinct earlier integers on the log scale. Hence the
+  projection gives the exact leading power of two. Past the earlier
+  height plus C the projected chain uses products and copies alone.
+* `Borrow` and `Quantitative` extract a long run ending at a power
+  of two. A negative coefficient forces a long block of ones in the
+  binary expansion, impossible for the positive suffix with small
+  coefficient sum. No common grid is required for these two expansions.
+  For weight W equal to the sum of absolute coefficients, at most
+  (64(C+2))^(768(C+2)) heights t ≥ 2W+4 can have length at most t+C.
+* `Size`, `LogRate` and `PowerRate` use the monic semigroup separator.
+  For every sufficiently large B there is an argument at most
+  T indexed by (4096B)^(4096B) with excess greater than B. Interpolation
+  between adjacent cutoffs yields the claimed rate. The maximum is
+  stated by giving a witness at or below each real cutoff.
+
 ### Polynomial comparison
 
 * The general substitution test requires nonmonic values, possibly with
@@ -169,6 +219,26 @@ argument simultaneously to all translates of the finite family, then
 uses the negative quadratic coefficient of each shifted argument.
 `Evaluation` supplements this with direct Horner evaluation and the
 linear case of the reverse comparison.
+
+`RationalInterval` clears one denominator D for the whole family. For
+each polynomial f and shift r, if f(Ds+r) is ever a natural number,
+translate the integral polynomial obtained on the progression through
+that witness back by s. This gives an integral polynomial for f(DX+r).
+Empty classes require no output. Apply the same quartic dilation to all
+these polynomials. In `Universal`, the shifts of the argument now have
+common leading coefficient D and negative quadratic coefficient. If at
+every sufficiently late tower height some shift is cheap, choose one
+such shift at each height and apply `recover_denominator` to this varying
+polynomial. This contradicts the negative coefficient.
+
+Enumerate the rational polynomials and use the first t+1 at stage t.
+Take a sufficiently late tower height for the prescribed width, saving
+and lower bound on the start. Every fixed finite family is eventually
+included. A chain witnessing all positive integral values on the entire
+interval also witnesses the pointwise bounds, even if some output sets
+are empty. With shifts 0 through t, the interval has t+1 terms. The
+binary log ratio is at most t for t ≥ 4, so the same interval also
+qualifies as the required subinterval.
 
 ## Shared foundations and checks
 

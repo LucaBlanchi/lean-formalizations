@@ -1,8 +1,8 @@
 version: v0.4
 project:
-  name: Two generators and one profinite completion
+  name: Finite residuals and classification of two-generator groups
   description: >-
-    A continuum of pairwise noncommensurable residually finite groups of derived length three with one profinite completion.
+    A continuous coding of the free group shift and a continuum of pairwise noncommensurable residually finite groups of derived length three with one profinite completion.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -20,7 +20,7 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Corollary 6.2 in full, including bi-orderability and the central extension. The Borel classification results are outside this project.
+    Corollary 6.2 in full, including bi-orderability and the central extension. Positive part of Theorem A for all even moduli including zero. The negative Borel assertions are outside this project.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -31,15 +31,15 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: two local development sessions, exact time not tracked
+        wall_time: several local development sessions, exact time not tracked
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
-      prompting_notes: Prove the two-generator answer to Nikolov and Segal without additional hypotheses.
+      prompting_notes: Prove the two-generator answer to Nikolov and Segal and extend the verification to the positive construction of Theorem A.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
 fidelity:
   divergences: >-
-    Alternative proof using periodic grids with one central coordinate per grid, a finitely supported flow and a lexicographic positive cone. This does not identify the witnesses with the paper groups.
+    Alternative proof using periodic grids with one central coordinate per grid, a finitely supported flow and a lexicographic positive cone. This does not identify the witnesses with the paper groups. The shift proof uses finite coefficient scans in place of rational extension of the lattice isomorphism.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -52,4 +52,9 @@ alignment:
       module: Solution
       status: proved
       note: Quantified family, derived length exactly three, commensurability via finite-index subgroups, topological group isomorphisms, bi-orders and surjections with central kernel.
+    - source: Theorem A, positive construction
+      lean: FiniteResidual.shift_classification
+      module: Solution
+      status: proved
+      note: Continuous injection with the orbit equivalences, abelian stabilization, marked central quotients, finite residual and order for modulus zero.
 acknowledgements: Lean, Mathlib and the Palomar project template.

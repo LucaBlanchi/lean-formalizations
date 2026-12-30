@@ -2,8 +2,8 @@ version: v0.4
 project:
   name: Diagonal amalgamation and lattice interpolation
   description: >-
-    Extension of homogeneous quasimorphisms using the two-vertex adjustment
-    inequality, finite generation and presentation of the diagonal amalgams,
+    Extension of homogeneous quasimorphisms across two-vertex amalgams,
+    Bavard duality for integral lists, finite presentation and central covers,
     lattice interpolation and simultaneous realization of seminorms
     in two-generator groups.
   authors: [Luca Blanchi]
@@ -23,8 +23,10 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Partial. The gluing and two embedding stages assume the dual adjustment
-    formula and the specified lifting and group-theoretic inputs. The lattice
+    Partial. Gluing for injective edges is unconditional. The promotion step
+    assumes a superperfect source, an extension to a finitely generated
+    intermediate group and an ordinary embedding of that intermediate group
+    into a finitely presented group. The lattice
     result covers the geometry and convergence, without computability.
     The main classification and manifold realization theorems are outside the scope.
   sorry_count: 0
@@ -37,16 +39,16 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 50 minutes
+        wall_time: approximately 105 minutes over two sessions
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
-      prompting_notes: Formalize diagonal amalgamation and seminorm realization including the geometric part of the rank-five lemma from the preprint.
+      prompting_notes: Formalize diagonal amalgamation and seminorm realization including the geometric part of the rank-five lemma from the preprint. Extend the proof to gluing for injections, duality and finite presentation with central lifting.
   spend_usd: not tracked
   notes: Luca Blanchi directed the project. OpenAI Codex wrote the Lean development and checked it locally.
 fidelity:
   divergences: >-
     Unquotiented finite chains tested against homogeneous functionals.
-    Two vertices only. The finite presentation allows an arbitrary finitely
+    Two vertices only, using paired words and separation on sequences. The finite presentation allows an arbitrary finitely
     presented source of the surjection. A Baire argument supplies a generic
     dense projection in place of the specific algebraic one. A separate
     two-generator construction gives simultaneous realization for arbitrary
@@ -72,7 +74,7 @@ alignment:
       lean: DiagonalAmalgam.diagonal
       module: Solution
       status: proved
-      note: Explicit central lifting and adjustment assumptions.
+      note: Central lifting property of E and injectivity of both embeddings.
     - source: Section 4.3, first stage
       lean: DiagonalAmalgam.first_stage
       module: Solution
@@ -113,3 +115,28 @@ alignment:
       module: Solution
       status: proved
       note: Two generators, arbitrary countable family, no effective or finite presentation conclusion.
+    - source: Section 2
+      lean: DiagonalAmalgam.glue_injective
+      module: Solution
+      status: proved
+      note: Two injective edge maps, independent of the adjustment formula.
+    - source: Section 2, duality
+      lean: DiagonalAmalgam.bavard
+      module: Solution
+      status: proved
+      note: Integral list criterion using actual commutator decompositions.
+    - source: Section 2, duality
+      lean: DiagonalAmalgam.scl_preserved
+      module: Solution
+      status: proved
+      note: Normalized commutator infima for elements of finite scl.
+    - source: Section 4.3
+      lean: DiagonalAmalgam.promote
+      module: Solution
+      status: proved
+      note: From an ordinary ambient embedding to a superperfect recipient under the indicated hypotheses.
+    - source: Section 4.3, variant
+      lean: DiagonalAmalgam.promote_cover
+      module: Solution
+      status: proved
+      note: Variant for a superperfect central cover of a finitely generated perfect subgroup.

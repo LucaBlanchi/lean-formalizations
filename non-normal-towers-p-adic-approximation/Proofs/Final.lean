@@ -5,6 +5,7 @@ public import Proofs.Prescription
 public import Proofs.Units
 
 @[expose] public noncomputable section
+attribute [local instance] NonNormalTower.productTopology
 
 namespace NonNormalTower
 

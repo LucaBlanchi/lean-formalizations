@@ -69,9 +69,9 @@ lemma extension (g : G) : ∃ f : (I → P) → P, Continuous f ∧
     exact ⟨fun z => z i * (χ (S.branch i b) * (z i)⁻¹),by fun_prop,by simp [dl,orbit]⟩
 
 include hg dh dl in
-theorem faithful [Countable G] (hc : Function.Injective χ) :
+theorem faithful_orbit [Countable G] (hc : Function.Injective χ) :
     ∃ θ : G →* P, Function.Injective θ ∧ (∀ a, θ (S.hub a) = χ a) ∧
-      ∃ c : I → P, ∀ i b, θ (S.leaf i b) = c i * (χ (S.branch i b) * (c i)⁻¹) := by
+      ∃ c ∈ closure (Set.range (fun n : ℕ => S.orbit χ ^ n)), ∀ i b, θ (S.leaf i b) = c i * (χ (S.branch i b) * (c i)⁻¹) := by
   classical
   choose F cf ef using S.extension d dh dl hg χ
   let U := fun g : {g : G // g ≠ 1} => {z | F g.val z ≠ 1}
@@ -91,7 +91,7 @@ theorem faithful [Countable G] (hc : Function.Injective χ) :
     { toFun := fun g => F g c
       map_one' := ex 1 (fun _ => 1) continuous_const (by simp)
       map_mul' := fun x y => ex _ (fun z => F x z * F y z) ((cf x).mul (cf y)) (by simp [ef]) }
-  refine ⟨θ,?_,fun a => ex _ (fun _ => χ a) continuous_const (by simp [dh]),c,?_⟩
+  refine ⟨θ,?_,fun a => ex _ (fun _ => χ a) continuous_const (by simp [dh]),c,hc,?_⟩
   · intro x y he
     by_contra h
     have ht : θ (x*y⁻¹) ≠ 1 := hn ⟨_,mt mul_inv_eq_one.mp h⟩
@@ -99,6 +99,13 @@ theorem faithful [Countable G] (hc : Function.Injective χ) :
   · intro i b
     exact ex _ (fun z => z i * (χ (S.branch i b) * (z i)⁻¹)) (by fun_prop)
       (by simp [dl,orbit])
+
+include hg dh dl in
+theorem faithful [Countable G] (hc : Function.Injective χ) :
+    ∃ θ : G →* P, Function.Injective θ ∧ (∀ a, θ (S.hub a) = χ a) ∧
+      ∃ c : I → P, ∀ i b, θ (S.leaf i b) = c i * (χ (S.branch i b) * (c i)⁻¹) := by
+  obtain ⟨θ,hθ,he,c,_,hl⟩ := S.faithful_orbit d dh dl hg χ hc
+  exact ⟨θ,hθ,he,c,hl⟩
 
 end Star
 end PadicBetti.Power

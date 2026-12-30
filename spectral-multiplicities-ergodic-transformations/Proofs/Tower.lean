@@ -7,14 +7,6 @@ public import Proofs.Translations
 namespace SpectralMultiplicity
 open Classical MeasureTheory Measure Set Filter Function
 
-/-- A compact alphabet of independent points modulo a countable torsion-free
-group of rotations. Weighting accommodates the different lattice ranks. -/
-def SignedCarrier (S : Set Torus) : Prop :=
-  ∃ (P : Type) (_ : TopologicalSpace P) (_ : T2Space P) (_ : CompactSpace P)
-    (_ : SecondCountableTopology P) (u : P → Torus) (w : P → ℕ) (L : AddSubgroup Torus),
-    Countable L ∧ NoTorsion L ∧ IndependentMod L u ∧ Continuous u ∧ Continuous w ∧
-    (∀ t, 0 < w t) ∧ S = carrier L u w
-
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
 def Approximation (i : Y → X) (F : X → Measure Torus) : Prop :=
@@ -63,10 +55,6 @@ lemma sum_separation (F : ℕ → Measure Torus) (hn : ∀ n k, n ≤ k → F n 
   intro k
   exact (hs (max n k)).mono_ac ((hn n _ (le_max_left _ _)).map hf)
     ((hn k _ (le_max_right _ _)).map hg)
-
-def Separated (μ : Measure Torus) : Prop :=
-  (μ ⟂ₘ addHaar) ∧ (∀ a ∈ rationalShifts, μ ⟂ₘ μ.map (fun x => a+x)) ∧
-  ∀ q r : ℕ, 0 < q → 0 < r → q ≠ r → power q μ ⟂ₘ power r μ
 
 lemma sum_result (F : ℕ → Measure Torus) (hn : ∀ n k, n ≤ k → F n ≪ F k)
     (ht : ∀ n, ∀ a ∈ rationalShifts, F n ⟂ₘ (F n).map (fun x => a+x))

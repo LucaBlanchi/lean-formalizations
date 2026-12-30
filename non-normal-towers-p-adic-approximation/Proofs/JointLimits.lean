@@ -4,6 +4,7 @@ public import Proofs.LocalizedResult
 
 /-! Theorem 2 with exactly the two coefficient rings of the statement. -/
 @[expose] public noncomputable section
+attribute [local instance] NonNormalTower.productTopology
 
 namespace NonNormalTower
 

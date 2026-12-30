@@ -172,3 +172,28 @@ theorem support_estimate {s : Finset I} {x : I → X _⦋width k+1⦌} {c : I �
 end
 
 end JSJLocal
+
+namespace JSJLocal.Transport
+noncomputable section
+open Function Finset Filter Convexity Metric MeasureTheory
+open scoped Classical ENNReal
+
+variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z] {n : ℕ}
+variable {P : Type*} {A : Set Z} {B : Set X}
+variable {I R : Type*} [CommRing R] {s : Finset I} {a : I → R} {σ : I → Sim X 3}
+open Metric
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {D : Set E}
+
+theorem lifted_count [MeasurableSpace Z] {μ : Measure Z} {c : ℝ} {N : RingSeminorm R}
+    (G : Lifts B A P D) (h : IsNonarchimedean N) (hn : N 1 = 1)
+    (hc : CycleAt B s a σ)
+    (hy : ∀ᵐ y ∂μ, ∃ z, Oriented G s a σ y z)
+    (ht : ∀ i ∈ s, Cut (vertices G (σ i)))
+    (hv : ∀ i ∈ s, ∀ v ∈ G.active (σ i), μ (hull G (σ i) v) ≤ ENNReal.ofReal c)
+    (hd : ∀ i ∈ s, ∀ v ∈ G.active (σ i),
+      ¬ AffineIndependent ℝ (vertices G (σ i) v) → μ (hull G (σ i) v) = 0) :
+    μ Set.univ ≤ ENNReal.ofReal c * ↑(s.filter (fun i => 1 ≤ N (a i))).card := by
+  exact large_count G h hn hc hy ht hv hd
+
+end
+end JSJLocal.Transport

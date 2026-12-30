@@ -10,6 +10,11 @@ are exactly the cocycles of the invariant complex. -/
 
 namespace NonNormalTower
 
+/-- Name this instance uniformly in the independent statement and proof modules. -/
+theorem ringIdSurj (R : Type) [CommRing R] : RingHomSurjective (RingHom.id R) := inferInstance
+
+attribute [local instance] ringIdSurj
+
 open Classical Module
 
 variable {Q A B R : Type} [Group Q] [CommRing R] [AddCommGroup A] [AddCommGroup B]

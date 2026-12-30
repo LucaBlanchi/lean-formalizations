@@ -194,3 +194,24 @@ explicit permutations and cancellations the remaining terms cost at
 most 47T. Thus 48D ≤ 47T and the saving is 1/48. This verifies the
 needed inequality directly, without invoking the determinant argument
 or geometric triangulation results in the paper.
+
+## Real cycles and lists with paired faces
+
+The final reduction of Theorem 1.1 in §3 uses density of rational cycles.
+`Proofs/Paired` instead decomposes a finite real cycle exactly. Choose
+a rational basis of the reals and approximate its inclusion by rational
+values so that the resulting additive map is positive on the finitely
+many absolute coefficients. Clearing denominators on these coefficients
+gives natural multiplicities. Additivity preserves all face equations.
+Subtract the largest possible multiple of these integral weights and
+recurse on the strictly smaller support. The signs stay fixed throughout,
+so the weighted lengths add up to the original norm. Every integral list
+has the same number of positive and negative occurrences of each face,
+giving the required bijections.
+
+The product estimate now transfers by linearity in each argument and
+passage to quotient seminorms. In degree (2,2) the reverse implication
+uses the triangle inequality and the forward implication also uses the
+proved lower bound. Splitting vertices into surface components, identifying
+their fundamental classes and applying the sharp surface product theorem
+remain geometric steps outside this formalization.

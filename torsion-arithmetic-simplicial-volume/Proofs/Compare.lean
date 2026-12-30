@@ -28,8 +28,10 @@ theorem above_rational (l : J < P) (h : 2 ≤ P) (b : Boundary P J B)
   have j := size_lower l h (V-1)
   exact ⟨n,u,rational_lower u (by exact_mod_cast (show V ≤ p by omega))⟩
 
-theorem gap (l : J < P) (h : 2 ≤ P) (b : Boundary P J B)
-    (e : Least B w (ZMod p) N) (t : D P J N < (p:ℤ)^(k+1)) :
+theorem gap_of_units (l : J < P) (h : 2 ≤ P) (b : Boundary P J B)
+    (e : ∀ {I : Type} [Fintype I] (s : I → X) (x : I → ℤ_[p]), Fundamental B w s x →
+      ∃ S : Finset I, N ≤ S.card ∧ ∑ i ∈ S, ‖x i‖ = S.card)
+    (t : D P J N < (p:ℤ)^(k+1)) :
     (∃ (I : Type) (_inst : Fintype I) (s : I → X) (x : I → ℤ_[p]),
       Fintype.card I = N ∧ Fundamental B w s x) ∨
     Lower B w ℤ_[p] (N+(p:ℝ)^(-(k:ℤ))) := by
@@ -40,7 +42,7 @@ theorem gap (l : J < P) (h : 2 ≤ P) (b : Boundary P J B)
   unfold Lower at a
   push Not at a
   obtain ⟨I,inst,s,x,f,c⟩ := a
-  obtain ⟨S,hS,v,u⟩ := reduction e x f
+  obtain ⟨S,hS,v⟩ := e s x f
   have m : (S.card:ℝ) ≤ ∑ i, ‖x i‖ := by
     rw [←v]
     exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S) (fun i _ _ => norm_nonneg _)
@@ -65,5 +67,15 @@ theorem gap (l : J < P) (h : 2 ≤ P) (b : Boundary P J B)
     exact a.map φ
   obtain ⟨z,hz⟩ := (normalize hc v').2
   exact ⟨↥S,_,_,z,by simpa using j,hz⟩
+
+theorem gap (l : J < P) (h : 2 ≤ P) (b : Boundary P J B)
+    (e : Least B w (ZMod p) N) (t : D P J N < (p:ℤ)^(k+1)) :
+    (∃ (I : Type) (_inst : Fintype I) (s : I → X) (x : I → ℤ_[p]),
+      Fintype.card I = N ∧ Fundamental B w s x) ∨
+    Lower B w ℤ_[p] (N+(p:ℝ)^(-(k:ℤ))) := by
+  refine gap_of_units l h b ?_ t
+  intro I _ s x f
+  obtain ⟨S,r,u,_⟩ := reduction e x f
+  exact ⟨S,r,u⟩
 
 end BoundaryMinors

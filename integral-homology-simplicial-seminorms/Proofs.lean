@@ -7,6 +7,7 @@ public import Proofs.StarControl
 public import Proofs.Split
 public import Proofs.DualCost
 public import Proofs.TorusPower
+public import Proofs.Volume.Distance
 public import Proofs.Shift
 public import Proofs.ShiftWindows
 public import Proofs.WordLimit

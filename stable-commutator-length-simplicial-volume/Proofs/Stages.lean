@@ -34,22 +34,18 @@ theorem normal_double (h : (⊤ : Subgroup D).IsFinitelyNormallyGenerated) :
 
 theorem stage_one (i : E →* D) (j : DoubleFree D →* J)
     (hi : Injective i) (hi' : Preserves i) (hj : Injective j) (lift : Lifts E)
-    (normal : (⊤ : Subgroup D).IsFinitelyNormallyGenerated) [Group.FG J]
-    (free : CH (unitMap (D := D)) (unitMap (D := D)))
-    (adj : CH j (cover (MonoidHom.id (DoubleFree D)) surjective_id).edge) :
+    (normal : (⊤ : Subgroup D).IsFinitelyNormallyGenerated) [Group.FG J] :
     ∃ (K : Type u) (_ : Group K), Group.FG K ∧ ∃ k : E →* K, Injective k ∧ Preserves k := by
   exact ⟨Presented (MonoidHom.id _) surjective_id j,inferInstance,
     finite_generation _ _ _ (normal_double normal),
-    diagonal_extension i j _ hi hi' hj lift free adj⟩
+    diagonal_extension i j _ hi hi' hj lift⟩
 
 theorem stage_two {F : Type u} [Group F] [Group.IsFinitelyPresented F]
     [Group.IsFinitelyPresented J] {S : Set F} (gen : Subgroup.closure S = ⊤) (hs : S.Finite)
     (i : E →* D) (j : DoubleFree D →* J) (p : F →* DoubleFree D) (hp : Surjective p)
-    (hi : Injective i) (hi' : Preserves i) (hj : Injective j) (lift : Lifts E)
-    (free : CH (unitMap (D := D)) (unitMap (D := D)))
-    (adj : CH j (cover p hp).edge) :
+    (hi : Injective i) (hi' : Preserves i) (hj : Injective j) (lift : Lifts E) :
     Group.IsFinitelyPresented (Presented p hp j) ∧
       ∃ k : E →* Presented p hp j, Injective k ∧ Preserves k :=
-  ⟨finite_presentation p hp j gen hs, diagonal_extension i j _ hi hi' hj lift free adj⟩
+  ⟨finite_presentation p hp j gen hs, diagonal_extension i j _ hi hi' hj lift⟩
 
 end DiagonalAmalgam

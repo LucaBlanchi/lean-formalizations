@@ -10,20 +10,8 @@ open Classical Function Finset
 
 variable {P : Type} {n k : ℕ}
 
-def evaluate (u : P → Torus) : (P →₀ ℤ) →+ Torus :=
-  Finsupp.liftAddHom fun t => zmultiplesHom Torus (u t)
-
-/-- No nonzero combination of the atoms can lie in the rotation group L. -/
-def IndependentMod (L : AddSubgroup Torus) (u : P → Torus) :=
-  ∀ c, evaluate u c ∈ L → c = 0
-
-def sign (b : Bool) : ℤ := if b then 1 else -1
-
 def coefficients (q : ℕ) (w : P → ℕ) (x : Fin n → P) (e : Fin n → Bool) : P →₀ ℤ :=
   ∑ i, Finsupp.single (x i) ((q : ℤ) * w (x i) * sign (e i))
-
-def frequency (u : P → Torus) (w : P → ℕ) (x : Fin n → P) (e : Fin n → Bool) : Torus :=
-  ∑ i, sign (e i) • (w (x i) • u (x i))
 
 lemma evaluate_coeff (u : P → Torus) (q : ℕ) (w : P → ℕ) (x : Fin n → P) (e : Fin n → Bool) :
     evaluate u (coefficients q w x e) = q • frequency u w x e := by

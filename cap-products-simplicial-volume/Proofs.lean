@@ -15,3 +15,7 @@ public import Proofs.MultiplyRank
 public import Proofs.Betti
 public import Proofs.BaseMass
 public import Proofs.PairRank
+public import Proofs.Top.Fundamental
+public import Proofs.Top.Duality
+public import Proofs.Trace.Mass
+public import Proofs.Relative

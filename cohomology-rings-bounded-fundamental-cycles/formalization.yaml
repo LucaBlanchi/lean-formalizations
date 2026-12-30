@@ -3,7 +3,8 @@ project:
   name: Rigidity of products and differentials
   description: >-
     Graded orbit rigidity under perfect pairings, continuous lifting
-    in exact complexes and conjugacy of variable differentials.
+    in exact complexes, conjugacy of variable differentials and
+    exterior-square forms of the torus bundle monodromies.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -24,7 +25,8 @@ status:
   scope: >-
     The orbit arguments in Lemmas 3.2 and 6.1 for smooth paths,
     and the Euclidean component conclusion of Lemma 3.2 with explicit
-    topological inputs. Excludes free models, parameter schemes,
+    topological inputs. Includes the explicit integral calculations
+    for the torus bundles in Section 4. Excludes free models, parameter schemes,
     arithmetic reduction and manifold applications.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -90,4 +92,24 @@ alignment:
       module: Solution
       status: partial
       note: "Differentiates the chain identities, lifts the resulting derivation pair continuously and integrates to an automorphism preserving the product, grading, unit and kernel of a fixed projection."
+    - source: "Section 4, torus bundles"
+      lean: ProductRigidity.Torus.characteristic
+      module: Solution
+      status: proved
+      note: "Constant characteristic polynomial and unimodularity of A and A − I."
+    - source: "Section 4, torus bundles"
+      lean: ProductRigidity.Torus.split
+      module: Solution
+      status: proved
+      note: "Integral normal form of the second exterior pullback minus identity and pairing on its kernel."
+    - source: "Section 4, torus bundles"
+      lean: ProductRigidity.Torus.values_eq
+      module: Solution
+      status: proved
+      note: "The kernel pairing has image exactly the multiples of 10 · 11^k."
+    - source: "Section 4, torus bundles"
+      lean: ProductRigidity.Torus.distinct
+      module: Solution
+      status: proved
+      note: "Different indices give different sets of pairing values."
 acknowledgements: Lean, Mathlib, OpenAI Codex and the Palomar template.

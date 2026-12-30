@@ -46,4 +46,32 @@ theorem nikolovSegal :
       (∀ r s, r ≠ s → ¬ Related (G r) (G s)) := by
   sorry
 
+local notation "F₂" => FreeGroup Bool
+
+/-- The positive part of Theorem A. Marked groups are given by characteristic
+functions of normal subgroups of the free group. We allow all even moduli,
+including zero (the infinite cyclic case), and arbitrary abelian factors. -/
+theorem shift_classification :
+    ∃ (N : Subgroup F₂) (_ : N.Normal),
+      Group.ResiduallyFinite (F₂ ⧸ N) ∧ derivedSeries (F₂ ⧸ N) 3 = ⊥ ∧
+      ∀ n : ℕ, 2 ∣ n →
+        ∃ (R : (F₂ → Bool) → Subgroup F₂) (_ : ∀ r, (R r).Normal)
+          (χ : (F₂ → Bool) → F₂ → Bool),
+          Continuous χ ∧ Function.Injective χ ∧ (∀ r w, χ r w = true ↔ w ∈ R r) ∧
+          (∀ r, Subgroup.center (F₂ ⧸ R r) = derivedSeries (F₂ ⧸ R r) 2 ∧
+            Nonempty (derivedSeries (F₂ ⧸ R r) 2 ≃* Multiplicative (ZMod n)) ∧
+            (∀ x, x ∈ derivedSeries (F₂ ⧸ R r) 2 ↔
+              ∀ (H : Type) [Group H] [Finite H] (m : (F₂ ⧸ R r) →* H), m x = 1) ∧
+            (n = 0 → Bi (F₂ ⧸ R r)) ∧
+            (∃ t : (F₂ ⧸ R r) →* (F₂ ⧸ derivedSeries F₂ 2),
+              t.ker = derivedSeries (F₂ ⧸ R r) 2 ∧
+              ∀ w, t (QuotientGroup.mk' (R r) w) = QuotientGroup.mk' (derivedSeries F₂ 2) w) ∧
+            (∃ t : (F₂ ⧸ N) →* (F₂ ⧸ R r), t.ker ≤ Subgroup.center (F₂ ⧸ N) ∧
+              ∀ w, t (QuotientGroup.mk' N w) = QuotientGroup.mk' (R r) w)) ∧
+          ∀ r s, (Nonempty ((F₂ ⧸ R r) ≃* (F₂ ⧸ R s)) ↔ ∃ x, ∀ w, r w = s (x*w)) ∧
+            (Related (F₂ ⧸ R r) (F₂ ⧸ R s) ↔ ∃ x, ∀ w, r w = s (x*w)) ∧
+            ∀ (H T : Type) [CommGroup H] [CommGroup T],
+              Related ((F₂ ⧸ R r) × H) ((F₂ ⧸ R s) × T) → ∃ x, ∀ w, r w = s (x*w) := by
+  sorry
+
 end FiniteResidual

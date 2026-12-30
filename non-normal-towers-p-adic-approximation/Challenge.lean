@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.FreeAbelianGroup.Finsupp
 public import Mathlib.Algebra.Module.Lattice
 public import Mathlib.Algebra.Module.Torsion.Basic
@@ -28,6 +30,11 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 @[expose] public noncomputable section
 
 namespace NonNormalTower
+
+/-- Name this instance uniformly in the independent statement and proof modules. -/
+theorem ringIdSurj (R : Type) [CommRing R] : RingHomSurjective (RingHom.id R) := inferInstance
+
+attribute [local instance] ringIdSurj
 
 open Classical Monoid Filter Topology Module
 
@@ -128,6 +135,11 @@ def CompletedTower (p : ℕ) {G : Type} [TopologicalSpace G] [Group G] (N H : �
   Descending N ∧ Descending H ∧
   ∀ i, (N i).Normal ∧ H i ≤ N i ∧ N (i+1) ≤ H i ∧ (H i).relIndex (N i) = p ∧ ¬(H i).Normal
 
+theorem productTopology (p : ℕ) :
+    IsTopologicalGroup ((N : Test p (GroupAt p)) → DiscreteQuotient N) := inferInstance
+
+attribute [local instance] productTopology
+
 abbrev G (p : ℕ) := Completion p (GroupAt p)
 
 def Away (p : ℕ) (M : Type) [AddCommGroup M] :=
@@ -222,15 +234,23 @@ def stable (A : ℕ) : Height (Bg A) :=
 
 end Mapping
 
-def shift (A p n : ℕ) : Motion (Bg A) (ZMod (p^n)) where
-  toFun g := Equiv.addLeft (ht (stable A) g : ZMod (p^n))
-  map_one' := by ext y; change _ + y = y; simp [ht]
-  map_mul' := by
-    intro g h
+theorem shiftOne (A p n : ℕ) :
+    (Equiv.addLeft (ht (stable A) 1 : ZMod (p^n)) : Equiv.Perm _) = 1 := by
+  ext y; change _ + y = y; simp [ht]
+
+theorem shiftMul (A p n : ℕ) (g h : Bg A) :
+    (Equiv.addLeft (ht (stable A) (g*h) : ZMod (p^n)) : Equiv.Perm _) =
+    (Equiv.addLeft (ht (stable A) g : ZMod (p^n)) : Equiv.Perm _) *
+    Equiv.addLeft (ht (stable A) h : ZMod (p^n)) := by
     ext y
     change (↑(ht (stable A) (g*h)) : ZMod (p^n)) + y =
       ↑(ht (stable A) g) + (↑(ht (stable A) h) + y)
     rw [show ht (stable A) (g*h) = ht (stable A) g + ht (stable A) h by rw [ht,map_mul];rfl,Int.cast_add,add_assoc]
+
+def shift (A p n : ℕ) : Motion (Bg A) (ZMod (p^n)) where
+  toFun g := Equiv.addLeft (ht (stable A) g : ZMod (p^n))
+  map_one' := shiftOne A p n
+  map_mul' := shiftMul A p n
 
 def torus (p n : ℕ) : Motion (Bg 1) (ZMod (p^n)) := 1
 
@@ -673,6 +693,57 @@ theorem cellular_chain {A : ℕ} {Y : Type} (α : Motion (Bg A) Y) (v : Y → �
 theorem universal_boundary (p : ℕ) [Fact p.Prime] (c : ∀ _i : Roles p, GroupAt p →₀ ℤ)
     (cycle : ∀ i e, ∑ y ∈ (c i).support,
       c i y * differential (A:=magnitude p i) (universalSheet p i) e y = 0) : c = 0 := by
+  sorry
+
+/-- The uniform subgroup step of Theorem 1. No torsion-freeness is needed. -/
+theorem power_subgroups (p : ℕ) [Fact p.Prime] {U E : Type} [Group U] [Group E]
+    [TopologicalSpace U] [IsTopologicalGroup U] [CompactSpace U] [TopologicalSpace E]
+    (ι : U →* E) (inj : Function.Injective ι) (op : IsOpenMap ι) (fg : DenseFG U)
+    (pro : ∀ x : U, x ≠ 1 → ∃ N : Subgroup U, Open N ∧ Basic p N ∧ x ∉ N)
+    (pow : ∀ x y : U, (y*x)⁻¹*(x*y) ∈ (Subgroup.closure
+      (Set.range fun z : U => z^(if p = 2 then p*p else p))).topologicalClosure) :
+    ∃ D : ℕ → Subgroup U, (∀ i x, x ∈ D i ↔ ∃ z, z^(p^i) = x) ∧
+      Filtration p D ∧ Descending (fun i => (D i).map ι) := by
+  sorry
+
+namespace Ordinary
+
+/-- Inhomogeneous, unnormalized cocycles for the trivial action. -/
+def cycles (B R : Type) [Group B] [CommRing R] : Submodule R (B → B → R) where
+  carrier := {c | ∀ g h k, c h k - c (g*h) k + c g (h*k) - c g h = 0}
+  zero_mem' := by intro g h k; simp
+  add_mem' := by
+    intro a b ha hb g h k
+    simp only [Pi.add_apply]
+    linear_combination ha g h k + hb g h k
+  smul_mem' := by
+    intro r a ha g h k
+    simp only [Pi.smul_apply,smul_eq_mul,← mul_sub,← mul_add,ha g h k,mul_zero]
+
+def cob (B R : Type) [Group B] [CommRing R] : (B → R) →ₗ[R] cycles B R where
+  toFun f := ⟨fun g h => f h - f (g*h) + f g,by
+    intro g h k
+    simp only [mul_assoc]
+    ring⟩
+  map_add' f g := by
+    apply Subtype.ext; funext a b
+    change (f b+g b) - (f (a*b)+g (a*b)) + (f a+g a) =
+      (f b - f (a*b) + f a) + (g b - g (a*b) + g a)
+    ring
+  map_smul' r f := by
+    apply Subtype.ext; funext a b
+    change (r*f b) - r*f (a*b) + r*f a = r*(f b-f (a*b)+f a)
+    ring
+
+abbrev H2 (B R : Type) [Group B] [CommRing R] := (cycles B R) ⧸ LinearMap.range (cob B R)
+
+end Ordinary
+
+/-- For every subgroup and trivial coefficients over any commutative ring,
+the degree-two cellular answer is ordinary group cohomology. -/
+theorem bar_comparison (p : ℕ) [Fact p.Prime] (K : Subgroup (GroupAt p))
+    (R : Type) [CommRing R] : Nonempty (Ordinary.H2 K R ≃ₗ[R]
+      (∀ i : Roles p, cellCoeff R (A:=magnitude p i) (actionAt K i))) := by
   sorry
 
 end NonNormalTower

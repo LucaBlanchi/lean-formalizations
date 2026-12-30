@@ -1,4 +1,9 @@
 module
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 public import Mathlib.Algebra.Field.ZMod
@@ -332,3 +337,188 @@ theorem prefix_entropy (s : ℕ → Stage) (names : (i : ℕ) → ℕ → Finset
 end
 
 end SoficEntropy
+
+namespace SoficEntropy.Permutations
+open Function Finset Filter Equiv Topology MeasureTheory
+open scoped Classical
+
+section
+
+variable {V : Type} [Fintype V]
+
+def failures (V : Type) [Fintype V] : Finset (Perm V × Perm V) :=
+  univ.filter (fun p => ¬ expands (fun _ => ()) p.1 p.2 256)
+
+theorem random_expansion {m : ℕ} (hm : m^4 ≤ Fintype.card V) :
+    m * (failures V).card ≤ 9 * Fintype.card (Perm V)^2 := by
+  sorry
+
+variable {Ω : Type} [Fintype Ω]
+variable {I : Type} [Fintype I] {U : I → Type} [∀ i, Fintype (U i)]
+
+theorem fix_permutations (f : ∀ i, Ω → Perm (U i) × Perm (U i))
+    (hu : ∀ i p, (univ.filter fun x => f i x = p).card * Fintype.card (Perm (U i))^2 =
+      Fintype.card Ω)
+    (hm : ∀ i, (18 * Fintype.card I + 1)^4 ≤ Fintype.card (U i))
+    (loss : Ω → ℝ) (hl : ∀ x, 0 ≤ loss x) (δ : ℝ) (hδ : 0 < δ)
+    (he : 2 * ∑ x, loss x < δ * Fintype.card Ω) :
+    ∃ x, loss x < δ ∧ ∀ i, expands (fun _ => ()) (f i x).1 (f i x).2 256 ∧
+      ∀ v w, Relation.ReflTransGen (fun r s => s = (f i x).1 r ∨ s = (f i x).2 r) v w := by
+  sorry
+
+end
+
+section
+
+variable {V : Type} [Fintype V]
+def av (f : V → ℝ) : ℝ := (∑ v, f v) / Fintype.card V
+
+variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
+    [CompactSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
+    {T U : X → X}
+
+def shift (hT : MeasurePreserving T μ μ) : Lp ℝ 2 μ →ₗᵢ[ℝ] Lp ℝ 2 μ :=
+  Lp.compMeasurePreservingₗᵢ ℝ T hT
+
+def embed (μ : Measure X) [IsProbabilityMeasure μ] : C(X,ℝ) →L[ℝ] Lp ℝ 2 μ :=
+  ContinuousMap.toLp 2 μ ℝ
+
+end
+
+section
+
+variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
+    [CompactSpace X] [NormalSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
+    [μ.WeaklyRegular] {T U : X → X}
+
+theorem limit_gap {V : ℕ → Type} [∀ i, Fintype (V i)]
+    (a b : ∀ i, Equiv.Perm (V i)) (x : ∀ i, V i → X)
+    (hT : MeasurePreserving T μ μ) (hU : MeasurePreserving U μ μ)
+    (ct : Continuous T) (cu : Continuous U)
+    (ht : ∀ i v, x i (a i v) = T (x i v)) (hu : ∀ i v, x i (b i v) = U (x i v))
+    (he : ∀ᶠ i in atTop, expands (fun _ => ()) (a i) (b i) 256)
+    (hw : ∀ f : C(X,ℝ), Tendsto (fun i => av (fun v => f (x i v))) atTop
+      (𝓝 (∫ y, f y ∂μ)))
+    (f : Lp ℝ 2 μ) :
+    ‖f‖ ^ 2 - (inner ℝ f (embed μ 1)) ^ 2 ≤ 1048576 *
+      (‖f - shift hT f‖ ^ 2 + ‖f - shift hU f‖ ^ 2) := by
+  sorry
+
+end
+
+namespace Names
+
+variable {G A : Type} [Group G] {B : ℕ → Type} [∀ p, Fintype (B p)]
+    {V : Type} [Fintype V] {π : ∀ p : ℕ, A → B p} {d : (G → A) → (G → A) → ℝ}
+    {μ : Set (G → A) → ℝ}
+
+structure Test (G : Type) where
+  win : Finset G
+  depth : ℕ
+  tol : ℝ
+  pos : 0 < tol
+
+def agrees (π : ∀ p, A → B p) (F : Finset G) (p : ℕ) (x y : G → A) : Prop :=
+  ∀ g ∈ F, π p (x g) = π p (y g)
+
+def freq (φ : V → G → A) (C : Set (G → A)) : ℝ :=
+  ((univ.filter fun v => φ v ∈ C).card : ℝ) / Fintype.card V
+
+def Good (π : ∀ p, A → B p) (μ : Set (G → A) → ℝ) (t : Test G) (φ : V → G → A) : Prop :=
+  ∀ C : Set (G → A), (∀ x y, agrees π t.win t.depth x y → (x ∈ C ↔ y ∈ C)) →
+    |freq φ C - μ C| ≤ t.tol
+
+def name (σ : G →* Perm V) (f : V → A) (v : V) (g : G) := f (σ g v)
+
+def words (π : ∀ p, A → B p) (μ : Set (G → A) → ℝ) (p : ℕ)
+    (t : Test G) (σ : G →* Perm V) : Finset (V → B p) :=
+  univ.filter fun w => ∃ f : V → A, Good π μ t (name σ f) ∧ π p ∘ f = w
+
+def models (π : ∀ p, A → B p) (d : (G → A) → (G → A) → ℝ) (μ : Set (G → A) → ℝ)
+    (t : Test G) (σ : G →* Perm V) (ε : ℝ) (S : Finset (V → G → A)) : Prop :=
+  (∀ φ ∈ S, Good π μ t φ ∧ ∀ g ∈ t.win,
+    ∑ v, d (φ (σ g v)) (fun h => φ v (h*g)) ^ 2 ≤ t.tol^2 * Fintype.card V) ∧
+  ∀ φ ∈ S, ∀ ψ ∈ S, φ ≠ ψ → ∃ v, ε ≤ d (φ v) (ψ v)
+
+def exactRate (π : ∀ p, A → B p) (μ : Set (G → A) → ℝ)
+    {W : ℕ → Type} [∀ i, Fintype (W i)] (σ : ∀ i, G →* Perm (W i)) : EReal :=
+  ⨆ p, ⨅ t, limsup (fun i => rate (Fintype.card (W i)) (words π μ p t (σ i)).card) atTop
+
+def pack (π : ∀ p, A → B p) (d : (G → A) → (G → A) → ℝ) (μ : Set (G → A) → ℝ)
+    (ε : ℝ) (t : Test G) (σ : G →* Perm V) : EReal :=
+  ⨆ S, ⨆ (_ : models π d μ t σ ε S), rate (Fintype.card V) S.card
+
+def entropy (π : ∀ p, A → B p) (d : (G → A) → (G → A) → ℝ) (μ : Set (G → A) → ℝ)
+    {W : ℕ → Type} [∀ i, Fintype (W i)] (σ : ∀ i, G →* Perm (W i)) : EReal :=
+  ⨆ ε : Set.Ioi (0 : ℝ), ⨅ t, limsup (fun i => pack π d μ ε.val t (σ i)) atTop
+
+variable {W : ℕ → Type} [∀ i, Fintype (W i)] (σ : ∀ i, G →* Perm (W i))
+
+/-- The actual projected names admit a lossless finite encoding by
+the stage variables. One can choose the encoding for each test. -/
+def Counts (π : ∀ p, A → B p) (μ : Set (G → A) → ℝ)
+    (σ : ∀ i, G →* Perm (W i)) (p : ℕ) (r : ℝ) : Prop :=
+  ∃ (s : ℕ → Stage) (names : (i : ℕ) → Test G → Finset (s i).Name) (D : ℝ),
+    (∀ i, Fintype.card (W i) = (s i).sites) ∧
+    (∀ i t, (words π μ p t (σ i)).card = (names i t).card) ∧
+    Tendsto (fun i => ((s i).sites : ℝ)) atTop atTop ∧
+    Tendsto (fun i => ((s i).freeBits : ℝ) / (s i).sites) atTop (𝓝 r) ∧
+    (∀ᶠ i in atTop, (s i).checkCost D) ∧
+    (∀ t, ∀ᶠ i in atTop, (s i).enough (names i t)) ∧
+    ∀ δ : ℝ, 0 < δ → ∃ t, ∀ᶠ i in atTop, (s i).recovers (names i t) δ
+
+variable [∀ i, Nonempty (W i)] [TopologicalSpace A] [CompactSpace A]
+
+theorem counting_names
+    (hn : ∀ p q, p ≤ q → ∀ x y, π q x = π q y → π p x = π p y)
+    (hs : ∀ x y, (∀ p, π p x = π p y) → x = y)
+    (hc : ∀ p, IsClopen {z : A × A | π p z.1 = π p z.2})
+    (hd : Continuous (fun z : (G → A) × (G → A) => d z.1 z.2))
+    (h0 : ∀ x, d x x = 0) (hp : ∀ x y, x ≠ y → 0 < d x y) :
+    entropy π d μ σ = exactRate π μ σ := by
+  sorry
+
+theorem full_rate
+    (hn : ∀ p q, p ≤ q → ∀ x y, π q x = π q y → π p x = π p y)
+    (hs : ∀ x y, (∀ p, π p x = π p y) → x = y)
+    (hc : ∀ p, IsClopen {z : A × A | π p z.1 = π p z.2})
+    (hd : Continuous (fun z : (G → A) × (G → A) => d z.1 z.2))
+    (h0 : ∀ x, d x x = 0) (hp : ∀ x y, x ≠ y → 0 < d x y)
+    (r : ℕ → ℝ) (hh : ∀ p, Counts π μ σ p (r p)) :
+    entropy π d μ σ = ⨆ p, ((r p * Real.log 2 : ℝ) : EReal) := by
+  sorry
+
+end Names
+end SoficEntropy.Permutations
+
+namespace SoficEntropy.Permutations
+open Function Finset Filter
+open scoped Classical
+namespace Names
+open MeasureTheory Topology
+variable {G A : Type} {B : ℕ → Type} {π : ∀ p : ℕ, A → B p}
+  [TopologicalSpace A]
+
+variable [CompactSpace A] [MeasurableSpace A] [OpensMeasurableSpace (G → A)]
+section
+variable {V : Type} [Fintype V] [Nonempty V]
+
+def empirical (φ : V → G → A) : Measure (G → A) :=
+  (Fintype.card V : ENNReal)⁻¹ • Measure.sum (fun v => Measure.dirac (φ v))
+
+end
+
+variable [∀ p, Fintype (B p)]
+theorem weak_tests {I : Type*} (l : Filter I)
+    (μ : Measure (G → A)) [IsProbabilityMeasure μ]
+    {W : I → Type} [∀ i, Fintype (W i)] [∀ i, Nonempty (W i)]
+    (φ : ∀ i, W i → G → A)
+    (hn : ∀ p q, p ≤ q → ∀ x y, π q x = π q y → π p x = π p y)
+    (hs : ∀ x y, (∀ p, π p x = π p y) → x = y)
+    (hc : ∀ p, IsClopen {z : A × A | π p z.1 = π p z.2}) :
+    (∀ f : C(G → A,ℝ), Tendsto (fun i => ∫ x, f x ∂empirical (φ i)) l (𝓝 (∫ x, f x ∂μ))) ↔
+      ∀ t : Test G, ∀ᶠ i in l, Good π μ.real t (φ i) := by
+  sorry
+
+end Names
+end SoficEntropy.Permutations

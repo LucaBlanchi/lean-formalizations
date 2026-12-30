@@ -5,7 +5,8 @@ project:
     Joint laws of coefficients and solutions to sparse binary systems agree on
     small sets of coordinates, even as the numbers of completions differ
     exponentially. Includes finite and nonatomic colour recovery and the
-    asymptotic fixed-resolution counting argument.
+    fixed-resolution counting argument, quantitative random expansion,
+    a limiting spectral gap and the entropy identity for exact names.
   authors: [Luca Blanchi]
   responsible_maintainers: [Luca Blanchi]
   license: Apache-2.0
@@ -23,9 +24,9 @@ sources:
     license: CC BY 4.0
 status:
   scope: >-
-    Sections 2 to 5, from the code parameters through deterministic counts,
+    Sections 1 to 5, from the code parameters through deterministic counts,
     recovery estimates and a conditional rate formula. Excludes Appendix A,
-    random permutation models, construction of actions, verification of the
+    local-law concentration, construction of actions, verification of the
     asymptotic modelling hypotheses and the relabeling argument in section 6.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -37,7 +38,7 @@ automation:
       framework: OpenAI Codex
       tool_setup: Lean 4, Lake, Mathlib and Python on macOS
       cost:
-        wall_time: approximately 22 minutes
+        wall_time: approximately 55 minutes across two sessions
         spend_usd: not tracked
         hardware: local Apple silicon and remote model inference
       prompting_notes: Select and verify substantive high-impact parts of the manuscript.
@@ -48,8 +49,9 @@ fidelity:
     Explicit finite estimates replace several asymptotic arguments. The
     dual distance and filling constants are natural numbers. The coupling
     argument starts with equality of the limiting endpoint measures.
-    The entropy formula concerns abstract families of finite names at a
-    fixed resolution satisfying the hypotheses in README.md.
+    The entropy formula uses finite cylinder tests. Its numerical value
+    requires the finite-stage counting hypotheses for each prefix.
+    The expansion and gap estimates use explicit nonoptimal constants.
 review:
   status: self-assessed
   reviewers: [OpenAI Codex]
@@ -87,4 +89,34 @@ alignment:
       module: Solution
       status: adapted
       note: The fixed-resolution formula under explicit deterministic hypotheses on good names.
+    - source: Section 3.4, expansion
+      lean: SoficEntropy.Permutations.random_expansion
+      module: Solution
+      status: proved
+      note: Explicit bound for the uniform law on pairs of permutations.
+    - source: Section 3.4, fixing permutations
+      lean: SoficEntropy.Permutations.fix_permutations
+      module: Solution
+      status: proved
+      note: Simultaneous choices under uniform marginals, size and mean loss bounds.
+    - source: Section 3.4, spectral gap
+      lean: SoficEntropy.Permutations.limit_gap
+      module: Solution
+      status: proved
+      note: Real L² bound for an equivariant weak limit on a compact normal space.
+    - source: Section 1, counting names
+      lean: SoficEntropy.Permutations.Names.counting_names
+      module: Solution
+      status: adapted
+      note: Separation and cylinder-test entropy equals the exact name rate.
+    - source: Sections 4 and 5, entropy
+      lean: SoficEntropy.Permutations.Names.full_rate
+      module: Solution
+      status: adapted
+      note: Conditional on counts and density estimates at every prefix.
+    - source: Section 1, weak-star neighbourhoods
+      lean: SoficEntropy.Permutations.Names.weak_tests
+      module: Solution
+      status: proved
+      note: For empirical laws, convergence against continuous functions is equivalent to eventual passage of each cylinder test.
 acknowledgements: Lean, Mathlib and the Palomar project template.

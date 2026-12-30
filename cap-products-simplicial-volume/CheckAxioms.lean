@@ -44,7 +44,13 @@ run_cmd do
     `CapVolume.multiplication_rank,
     `CapVolume.evaluation_duality,
     `CapVolume.betti_bound,
-    `CapVolume.pairing_rank]
+    `CapVolume.pairing_rank,
+    `CapVolume.projective_fundamental,
+    `CapVolume.projective_duality,
+    `CapVolume.trace_comparison,
+    `CapVolume.foliated,
+    `CapVolume.relative_evaluation,
+    `CapVolume.relative_cup_rank]
   let modules := env.header.moduleNames
   if modules.contains `Challenge then throwError "Challenge imported in proof tree"
   let mut checked : Nat := 0

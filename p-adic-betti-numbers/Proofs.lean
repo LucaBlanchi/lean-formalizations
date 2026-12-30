@@ -1,3 +1,3 @@
 module
 
-public import Proofs.Embedded
+public import Proofs.Single.Final

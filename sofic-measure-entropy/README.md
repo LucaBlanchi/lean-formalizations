@@ -1,7 +1,8 @@
 # The Range of Sofic Measure Entropy
 
 Lean 4 proofs of the matching-marginal lemma, the exact counts, the
-colour recovery arguments and the fixed-resolution entropy estimate in
+colour recovery arguments, permutation expansion, limiting spectral gap
+and the passage from exact names to entropy in
 [The Range of Sofic Measure Entropy](https://hexagonmath.org/abs/2612.03763v1).
 The manuscript and provenance are in [paper/](paper/).
 
@@ -60,8 +61,50 @@ colour estimates. `Diagonal` and `Recovery` give the measure argument.
 `Hamming`, `Count`, `Resolution` and `Models` deduce the rate by a
 weighted Hamming ball estimate and a two-parameter squeeze.
 
-The existence of the initial codes in Appendix A, construction and
-concentration of the random permutation models, extraction of limiting
+## Permutations and entropy
+
+Six further targets are in `SoficEntropy.Permutations`.
+
+* **random_expansion (§3.4).** Among pairs of permutations of n points,
+  at most a fraction 9/m fail the exit bound 1/256 if n ≥ m⁴ and m > 0.
+  For a j-set with 2j ≤ n, put ℓ = ⌊j/256⌋. Pad its union with a nearby
+  image to size j + ℓ, then delete ℓ points. This gives at most
+  binom(n,ℓ)² possible images. Packing subsets gives
+  binom(n,ℓ)⁸ ≤ binom(n,j). Permutation transport counts each image
+  equally often. The proof sums the two-permutation bound over j.
+* **fix_permutations (§3.4).** For k uniform pair marginals on one
+  finite sample space, sizes ≥ (18k + 1)⁴ and nonnegative loss of mean
+  below δ/2, some sample has loss below δ, expands in each coordinate
+  and connects every ordered pair by forward edges. The marginals can
+  be dependent. The small mean still has to be proved for the model.
+* **limit_gap (§3.4).** Equivariant labels on expanding finite models
+  converging against continuous functions give a Poincaré inequality
+  with constant 1048576 for every real L² function. The proof uses
+  finite coarea, a median and density of continuous functions. It assumes
+  two continuous measure-preserving maps on a compact normal space
+  with weakly regular Borel probability.
+* **Names.weak_tests (§1).** For any net of nonempty finite samples,
+  convergence of their empirical laws against all real continuous
+  functions is equivalent to eventually satisfying each cylinder test.
+  The proof approximates a continuous function by constants on a finite
+  clopen partition. At a fixed window and depth there are only finitely
+  many unions of atoms, so convergence is uniform over these unions.
+* **Names.counting_names (§1).** On compact alphabets with nested
+  separating clopen prefixes, for genuine finite actions, the entropy
+  defined by uniform separation, mean square equivariance and finite
+  cylinder tests equals the exact projected name rate in the extended
+  reals. Tests control all unions of pattern cylinders on a finite
+  window. The upper bound repairs a map from its identity coordinate
+  and counts the possible exceptional records by Hamming balls.
+  The lower bound uses exactly equivariant maps. We use this cylinder
+  definition throughout, without identifying all conventions for entropy.
+* **Names.full_rate (§§4–5).** Under `Counts` at each prefix, the full
+  entropy is the supremum of the prefix densities times log 2. This
+  requires encodings of the stage counts, enough good completions,
+  recovery, bounded check costs and convergence of the densities.
+
+The existence of the initial codes in Appendix A, local-law concentration
+of the random permutation models, extraction of limiting
 actions, verification of the model hypotheses for those actions and
 relabeling argument of §6 are not formalized.
 

@@ -311,5 +311,90 @@ theorem pairing_rank (A : X.Subcomplex) (α : homology K A m) (d : ℕ) (hd : d 
         ∑ j : c.support, (c j * a.val (front d j.val)) * w (classOf K A (back (m-d) j.val)) :=
   pairing A α d hd
 
+
+/-- Proposition 4.1. The unique nonzero mod-two class in degree 2n
+has least support 2^n. Higher homology vanishes. -/
+theorem projective_fundamental (n : ℕ) :
+    (∃ α : homology (ZMod 2) (⊥ : (Projective.singular n).Subcomplex) (2*n),
+      α ≠ 0 ∧ volume ⊥ α = 2^n ∧ ∀ β, β ≠ 0 → β = α) ∧
+    ∀ m > 2*n, ∀ γ : homology (ZMod 2) (⊥ : (Projective.singular n).Subcomplex) m, γ = 0 := by
+  exact ⟨Top.fundamental n,Top.vanish n⟩
+
+
+/-- Poincaré duality for complex projective n-space over the binary field,
+including the value of the cap isomorphism on any representatives. -/
+theorem projective_duality (n d : ℕ) (h : d ≤ 2*n)
+    (α : homology (ZMod 2) (⊥ : (Projective.singular n).Subcomplex) (2*n)) (p : α ≠ 0) :
+    let S := Projective.singular n
+    ∃ E : Cohomology (ZMod 2) S d ≃ₗ[ZMod 2] homology (ZMod 2) (⊥ : S.Subcomplex) (2*n-d),
+      ∀ c : Chains (ZMod 2) S (2*n), (relations (ZMod 2) ⊥ (2*n)).mkQ c = α.val →
+      ∀ a : cocycles (ZMod 2) S d, (E ((coboundaries (ZMod 2) S d).mkQ a)).val =
+        cap ⊥ c d a := by
+  exact Top.duality n d h α p
+
+
+section
+open Trace MeasureTheory
+open scoped ENNReal
+variable {H J : Type u} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  [NormedAddCommGroup J] [InnerProductSpace ℂ J] [CompleteSpace J]
+  {A : VonNeumannAlgebra H} {B : VonNeumannAlgebra J} {ξ : H} {η : J} {c : ℕ → ℕ}
+/-- Finite cohomology after changing operator algebras. Both sides
+are computed by the same harmonic projection in the source. -/
+theorem trace_comparison {n k : ℕ} (a : Mat (Alg A) n m) (b : Mat (Alg A) m k)
+    (hz : ∀ i j, ∑ l, a i l * b l j = 0)
+    {f : Alg A →⋆ₐ[ℂ] Alg B} (h : Preserves f ξ η)
+    {L : Dimension (Alg B)} (hn : Normalized L η) :
+    L.size (Trace.Coh (Trace.lift f.toRingHom a) (Trace.lift f.toRingHom b)) =
+      trKer (harm a b) ξ ∧
+    ∀ M : Dimension (Alg A), Normalized M ξ → M.size (Trace.Coh a b) = trKer (harm a b) ξ := by
+  refine ⟨cohomology_trace a b hn h hz,?_⟩
+  intro M hm
+  rw [harm_size _ _ hm hz,ker_trace_self hm]
+
+/-- Theorem 5.1 for any nonempty family of measured realizations of one
+finite model. A singleton gives the bounds for an individual action. -/
+theorem foliated {U : X.Subcomplex} {Γ : Type u} [Group Γ] (b : Chains ℤ X m)
+    (a : Diff (Alg A) c) (ha : ComplexUpTo a m) {ι : Type v} [Nonempty ι]
+    {Ω : ι → Type u} [∀ i, MeasurableSpace (Ω i)] (μ : ∀ i, Measure (Ω i))
+    [∀ i, IsProbabilityMeasure (μ i)] {F : ι → Type u} [∀ i, NormedAddCommGroup (F i)]
+    [∀ i, InnerProductSpace ℂ (F i)] [∀ i, CompleteSpace (F i)]
+    {C : ∀ i, VonNeumannAlgebra (F i)} (G : ∀ i, Deck U Γ (Alg (C i)))
+    (P : ∀ i, (G i).Crossed (μ i)) (hb : ∀ i, (G i).BaseCycle b)
+    {y : ∀ i, F i} {f : ∀ i, Alg A →⋆ₐ[ℂ] Alg (C i)} {L : ∀ i, Dimension (Alg (C i))}
+    (hn : ∀ i, Normalized (L i) (y i)) (h : ∀ i, Preserves (f i) ξ (y i))
+    (hi : ∀ i, Integrates (P i).ι (y i) (μ i)) (hc : ∀ i, Cellular (G i) a (f i) m)
+    (hd : ∀ i, (G i).Dual (Deck.fromInt (Alg (C i)) b)) :
+    let S := ⨅ i, (P i).massInf b (Deck.supportCost (μ i))
+    let I := ⨅ i, (P i).massInf b (Deck.integralCost (μ i))
+    let M := max (Trace.parity a ξ m 0) (Trace.parity a ξ m 1)
+    ENNReal.ofReal |Trace.euler c m| ≤ M ∧ M ≤ S ∧ S ≤ I ∧
+      I ≤ ∑ j ∈ b.support, ((b j).natAbs : ℝ≥0∞) := by
+  let i := Classical.arbitrary ι
+  exact ⟨euler_bound a ha (hn i) (h i), le_iInf fun j =>
+    Trace.measured (G j) (P j) b ha (hn j) (h j) (hi j) (hc j) (hd j),
+    iInf_mono fun j => (P j).support_mass b,
+    iInf_le_of_le i ((P i).mass_base b (hb i))⟩
+
+end
+
+/-- Relative universal coefficients over a field in arbitrary dimensions. -/
+theorem relative_evaluation (A : X.Subcomplex) (d : ℕ) :
+    ∃ E : Relative.Coh K A d ≃ₗ[K] (homology K A d →ₗ[K] K),
+      ∀ a : Relative.coc K A d, ∀ (c : Chains K X d) (x : homology K A d),
+      (relations K A d).mkQ c = x.val →
+      E ((Relative.cob K A d).mkQ a) x = Finsupp.linearCombination K a.val c := by
+  exact Relative.pairing K A d
+
+/-- Rank of the absolute-relative cup pairing evaluated on the relative class. -/
+theorem relative_cup_rank (A : X.Subcomplex) (α : homology K A m) (d : ℕ) (hd : d ≤ m) :
+    ∃ B : Cohomology K X d →ₗ[K] (Relative.Coh K A (m-d) →ₗ[K] K),
+      Module.finrank K B.range = Module.finrank K (capImage A α d) ∧
+      ∀ (c : Chains K X m), (relations K A m).mkQ c = α.val →
+      ∀ (a : cocycles K X d) (v : Relative.coc K A (m-d)),
+      B ((coboundaries K X d).mkQ a) ((Relative.cob K A (m-d)).mkQ v) =
+        ∑ j : c.support, (c j * a.val (front d j.val)) * v.val (back (m-d) j.val) := by
+  exact Relative.cup_rank A α d hd
+
 end
 end CapVolume

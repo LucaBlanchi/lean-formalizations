@@ -1,6 +1,7 @@
-# Rigidity of products and differentials
+# Rigidity of products and differentials and the torus bundle calculation
 
-Lean 4 proofs of the orbit arguments in §§3 and 6 of
+Lean 4 proofs of the orbit arguments in §§3 and 6 and the
+integral matrix calculations in §4 of
 [Homotopy Finiteness and Integral Simplicial Volume](https://hexagonmath.org/abs/2612.05966v3).
 See the [source snapshot](paper/main.tex).
 
@@ -13,6 +14,12 @@ For differentials, generator coordinates, the dual complex, and the
 cohomological hypotheses are explicit inputs. The proof constructs a
 continuous primitive in the derivation complex, and integrates it to an
 automorphism preserving the distinguished subspace.
+
+For the torus bundles, the formalization computes the characteristic
+polynomial, gives integral bases reducing the exterior-square difference
+to a projection of rank four and determines all values of the pairing
+on its kernel. It does not construct the manifolds, identify their
+cohomology via the Wang sequence or apply the entropy formula.
 
 This is a partial formalization. It does not derive homotopy finiteness for
 manifolds. See [COVERAGE.md](COVERAGE.md) and

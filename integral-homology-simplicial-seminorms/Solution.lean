@@ -136,13 +136,24 @@ theorem arbitrary_compression (E : Type) [Group E] [Countable E] :
         ∀ f ∈ Exact (Bar.bd E 2), F.act 3 f ∈ Exact (Bar.bd K 2) := by
   exact Obstruction.arbitrary_compression E
 
-/-- Theorem D. Non-effective variant from a single geometrical filling bound. -/
-theorem degree_three [Countable E] (hc : Obstruction.Expensive E) :
-    ∃ K : Type, ∃ _ : Group K, (∃ π : Digits.FTwo →* K, Function.Surjective π) ∧
+/-- Theorem D. Full distance obstruction for a recursively presented two-generator group. -/
+theorem degree_three :
+    ∃ R : Set (List (Bool × Bool)), Words.CE R ∧
+      let K := PresentedGroup (FreeGroup.mk '' R)
+      ∃ π : Digits.FTwo →* K, Function.Surjective π ∧
       ∃ T : Obstruction.Seq →ₗᵢ[ℝ] EH (Bar.bd K 2), ∀ (a : Obstruction.Seq) (J : Type) [Group J]
         [Group.IsFinitelyPresented J] (u : K →* J) (X : EH (Bar.bd J 2)),
         ‖a‖ ≤ ‖T a - Obstruction.pull u X‖ := by
-  exact Obstruction.degree_three hc
+  obtain ⟨L,T,ht,h⟩ := Vol.experiment
+  let V := Boundaries (Bar.bd (Vol.K L) 2)
+  let W := V.mkQ.comp T
+  have he (a : Obstruction.Seq) : ‖W a‖ = ‖a‖ := by
+    refine le_antisymm ((Submodule.Quotient.norm_mk_le _ _).trans (ht a)) ?_
+    have hh := Vol.apart (1 : Vol.K L →* FreeGroup Bool) (h a) 0
+    rw [map_zero,sub_zero] at hh
+    exact hh
+  exact ⟨Vol.rel L,Vol.rel_ce L,Vol.proj L,PresentedGroup.mk_surjective _,
+    ⟨W,he⟩,fun a _ _ _ u X => Vol.apart u (h a) X⟩
 
 open Encoding
 
