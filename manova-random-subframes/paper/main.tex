@@ -1124,6 +1124,10 @@ of $I+\rho G_S$ is uniformly bounded, so the conjugate gradient method started a
 requires $O(\log(2/\eta))$ iterations for relative energy norm error
 $\eta$ in exact arithmetic. The support is assumed known.
 
+\section*{Formalization}
+
+The Lean~4 formalization \cite{Lean} proves all nine numbered results. For the Legendre construction it gives a finite bound in terms of the prime gap. A separate binary construction gives the inverse square root rate without estimates on primes.
+
 \begin{thebibliography}{99}
 \bibitem{BHP} R. C. Baker, G. Harman and J. Pintz,
 \href{https://doi.org/10.1112/plms/83.3.532}{The difference between consecutive primes, II},
@@ -1179,5 +1183,7 @@ J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
 \bibitem{SW} Y. Shmalo, \href{https://doi.org/10.5281/zenodo.25690762}{Sharp erasure Welch bounds of orders five and six}, preprint, 2026.
 
 \bibitem{Leg} G. Zhang, R. Mathar and Q. Zhou, \href{https://doi.org/10.1049/el.2016.0765}{Deterministic bipolar measurement matrices with flexible sizes from Legendre sequence}, Electron. Lett. \textbf{52} (2016), 928--930.
+
+\bibitem{Lean} L. Blanchi, \emph{Optimality and Rigidity of the MANOVA Law for Random Subframes}, Lean~4 formalization, \href{https://github.com/LucaBlanchi/lean-formalizations/tree/9c70dc5b0d0793e32e1b80fe453b418449362289/manova-random-subframes}{GitHub, revision \texttt{9c70dc5b}}.
 \end{thebibliography}
 \end{document}
